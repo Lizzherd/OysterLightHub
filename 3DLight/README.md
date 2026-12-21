@@ -251,7 +251,7 @@ node --test tests/core.test.js tests/api.test.js tests/cinema.test.js
 
 需要强制核对所有图片时，运行测试前设置 `$env:OYSTER_REQUIRE_MEDIA='1'`。默认允许本机图库缺失，仍校验全部目录信息及存在的文件。
 
-`lighting-data.js` 和 `cinema-data.js` 是生成物，供 `file://` 页面使用。服务端直接加载 `lighting.json` 和 `cinema.json`，改目录后需重启服务。校验覆盖设备图片、全部兼容型号与预设、几何和光质、模型材质、Agent 文件往返、HTTP、SSE 和真实 MCP 子进程。测试仅使用临时端口。
+`lighting-data.js` 和 `cinema-data.js` 是生成物，供 `file://` 页面使用。服务端直接加载 `lighting.json` 和 `cinema.json`，改目录后需重启服务。校验覆盖设备图片、全部兼容型号与预设、几何和光质、模型材质、Agent 文件往返、HTTP、SSE 和真实 MCP 子进程。测试仅使用临时端口。另有可选的浏览器检查 `node tests/browser.js`，需要安装 Playwright 并准备 Chromium，或将 `OYSTER_CHROME` 设为现有 Chrome 可执行文件路径。可验证电影分区、单选、缩略图、下载和回读。
 
 ## 参考与署名
 
