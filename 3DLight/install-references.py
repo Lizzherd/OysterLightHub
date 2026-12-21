@@ -57,7 +57,9 @@ def product_photo(spec, cache):
             img = bitmap.to_pil().convert('RGB').copy()
             bitmap.close()
             page.close()
-            return img.crop(tuple(4 * x for x in spec['bounds']))
+            from PIL import ImageOps
+            crop = img.crop(tuple(4 * x for x in spec['bounds']))
+            return ImageOps.mirror(crop) if spec.get('mirror') else crop
     img = image_from_web(spec['url'])
     if 'bounds' in spec:
         scale = img.width / spec['width']
