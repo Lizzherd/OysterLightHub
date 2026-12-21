@@ -1,0 +1,25 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+*.zip
+
+# Local, third-party reference libraries and screenshots containing their photos.
+/3DLight/cinema/*/*.jpg
+/3DLight/products/*.webp
+/3DLight/screenshots/*
+!/3DLight/screenshots/01-stage.png
+!/3DLight/screenshots/08-compact.png
+!/3DLight/screenshots/09-atmosphere.png
+!/3DLight/screenshots/11-oyster.png
+!/3DLight/screenshots/13-galaxy.png
+!/3DLight/screenshots/15-json.png
+!/3DLight/screenshots/17-drawers.png
+!/3DLight/screenshots/brand.png
+!/3DLight/screenshots/logo.png

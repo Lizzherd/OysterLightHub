@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>3D灯光 · OysterLightLab</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="panel.css">
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="catalogue.js"></script>
+  <script defer src="lighting-data.js"></script>
+  <script defer src="cinema-data.js"></script>
+  <script defer src="cinema.js"></script>
+  <script defer src="light.js"></script>
+  <script defer src="optics.js"></script>
+  <script defer src="describe.js"></script>
+  <script defer src="textures.js"></script>
+  <script defer src="atmosphere.js"></script>
+  <script defer src="oyster.js"></script>
+  <script defer src="stage.js"></script>
+  <link rel="stylesheet" href="gear.css">
+  <script defer src="catalog-search.js"></script>
+  <script defer src="media.js"></script>
+  <script defer src="gear.js"></script>
+  <script defer src="controls.js"></script>
+  <link rel="stylesheet" href="drawers.css">
+  <script defer src="drawers.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <header class="titlebar">
+    <img src="icon.svg" alt="" class="logo">
+    <h1>OysterLightLab</h1>
+    <span class="divider"></span><span class="app-title">3D 灯光</span>
+    <div class="space"></div>
+    <button type="button" id="resetAll" class="reset" title="重置灯光、电影模式、场景效果与视角，可撤销场景参数" aria-label="重置全部参数"><span>重置</span></button>
+    <button id="undo" class="history" title="撤销 Ctrl+Z" aria-label="撤销" disabled></button>
+    <button id="redo" class="history" title="重做 Ctrl+Y" aria-label="重做" disabled></button>
+    <span class="divider"></span>
+    <button id="connection" title="接口与场景文件" aria-label="接口与场景文件"><span></span><b>本地模式</b></button>
+    <button id="fold" class="square" title="收起面板" aria-label="收起面板"></button>
+    <button id="close" class="square" title="关闭面板" aria-label="关闭面板"></button>
+  </header>
+  <main id="workspace">
+    <section id="stage" aria-label="三维布光预览">
+      <canvas id="viewport" tabindex="0" aria-label="三维灯光。方向键调整角度，加减键调整距离，双击恢复视图"></canvas>
+      <canvas id="atmosphere" aria-hidden="true"></canvas>
+      <div class="hud top">
+        <div class="hud-line">
+          <i id="lightDot"></i><strong id="currentLightName"></strong><span class="light-dash"></span><span id="typeName"></span>
+        </div>
+        <div class="light-stats"><span id="dirName"></span><span id="colorName"></span><span id="intensityName"></span></div>
+        <button class="quality-badge" id="qualityBadge" title="查看当前灯光说明"></button>
+      </div>
+      <div class="stage-tools">
+        <button id="help" class="view-action" title="操作帮助" aria-label="操作帮助" aria-expanded="false" aria-controls="instructions"></button>
+        <div id="instructions" hidden>
+          <b>布光操作</b>
+          <p>拖动蓝点调整水平角，拖动灯球调整垂直角，拖动双箭头调整距离。</p>
+          <p>滚轮缩放，双击恢复。放大模型后拖动可以换角度查看。</p>
+        </div>
+      </div>
+      <div class="hud bottom">
+        <div class="axis"><b>X</b><span id="posX"></span><b>Y</b><span id="posY"></span><b>Z</b><span id="posZ"></span></div>
+        <div class="position-stats"><span>水平 <b id="angleXName"></b></span><span>垂直 <b id="angleYName"></b></span><span>距离 <b id="distanceName"></b></span></div>
+      </div>
+      <div class="view-tools">
+        <button id="inspect" class="view-action" aria-pressed="false" title="近距离查看模型，拖动可转动视角"><span>放大模型</span></button>
+      </div>
+      <a id="photoCredit" title="银河全景背景，取景及调色处理 · CC BY 4.0" href="https://www.eso.org/public/images/eso0932a/" target="_blank" rel="noopener noreferrer">ESO/S. Brunier</a>
+      <div id="stageError" role="alert" hidden></div>
+    </section>
+    <div id="split" role="separator" tabindex="0" aria-label="调整控制面板宽度" aria-orientation="vertical"></div>
+    <aside>
+      <div class="box" id="scroller">
+        <section class="drawer" id="lightsDrawer">
+          <div class="drawer-head">
+            <h2><button class="drawer-toggle" data-symbol="tune" aria-expanded="true" aria-controls="lightsBody">灯光设置<span id="lightSummary"></span></button></h2>
+          </div>
+          <div class="drawer-body" id="lightsBody">
+        <div class="manager">
+          <div class="row"><label for="lightSelect">当前光源</label><output id="lightCount"></output></div>
+          <div class="bar">
+            <select id="lightSelect" aria-label="当前编辑光源"></select>
+            <button id="addLight" class="primary" aria-label="新增光源" title="新增光源">＋</button>
+            <button id="removeLight" aria-label="删除光源" title="删除光源">−</button>
+          </div>
+        </div>
+        <fieldset id="controls">
+          <label class="caption" for="typeButton">光源类型</label>
+          <select id="lightType" hidden aria-label="光源类型"></select>
+          <button class="chooser" type="button" id="typeButton" aria-haspopup="listbox" aria-expanded="false"></button>
+          <div id="gear" hidden>
+            <div class="row caption"><label for="productButton" id="productLabel">设备与规格</label><button id="readSpecs" type="button">光照说明 ↗</button></div>
+            <button class="chooser" type="button" id="productButton" aria-haspopup="dialog" aria-expanded="false"></button>
+            <div class="product">
+              <button id="photo" type="button" title="放大产品图"><img id="productImage" alt=""></button>
+              <div><strong id="shortQuality"></strong><div id="shortCoverage"></div><div id="shortDistance"></div></div>
+            </div>
+            <div id="sizeRow">
+              <div class="row dimensions-caption">
+                <label for="sizeCm" id="sizeLabel">直径</label>
+                <span id="sizeKind"></span>
+                <button id="restoreSize" title="还原参考尺寸">还原</button>
+              </div>
+              <div class="bar dim-inputs">
+                <input id="sizeCm" type="number" min="0.1" max="10000" step="any" aria-label="宽度、直径或边长">
+                <span id="times">×</span>
+                <input id="heightCm" type="number" min="0.1" max="10000" step="any" aria-label="高度">
+                <select id="sizeUnit" aria-label="显示尺寸单位"><option value="1">cm</option><option value="2.54">in</option><option value="30.48">ft</option></select>
+              </div>
+              <div id="sizes" class="sizes"></div>
+            </div>
+            <div class="bar" id="rotationRow">
+              <label for="rotationDeg">旋转</label><input id="rotationDeg" type="number" min="0" max="360" step="any">°
+              <button id="turnBox" title="绕灯轴旋转 90°">↻ 90°</button>
+            </div>
+            <div id="diffusionRow" class="bar">
+              <label for="diffusion">扩散</label>
+              <select id="diffusion"><option value="open">无前布</option><option value="front">单层</option><option value="double">双层</option></select>
+              <button id="grid" type="button" aria-pressed="false" title="模拟前置格栅限制侧漏">格栅</button>
+            </div>
+            <div id="focusRow" class="bar"><label for="focus">调焦</label><select id="focus"><option value="spot">聚焦</option><option value="balanced">中间</option><option value="flood">散焦</option></select></div>
+            <div id="beamRow"><div class="row"><label for="beamAngle">光束角</label><output id="beamValue"></output></div><input id="beamAngle" type="range" step="1"></div>
+            <div class="bar" id="fillRow"><label for="fillPercent" title="被照亮的宽度和高度占发光面名义尺寸的比例">照满比例</label><input type="range" id="fillPercent" min="1" max="100" step="1"><output id="fillValue"></output></div>
+            <div class="bar scale"><label for="unitScale">每单位</label><input type="number" id="unitScale" min="0.01" max="10" step="0.01">米</div>
+          </div>
+          <div class="row color-head">
+            <label for="colorPicker">灯光颜色</label>
+            <button id="colorMode" class="mode" title="切换颜色和色温">颜色</button>
+            <output id="hexTag"></output>
+          </div>
+          <input type="color" id="colorPicker" aria-label="灯光颜色">
+          <div id="temperatureRow" class="bar" hidden>
+            <input type="range" id="colorTemp" min="2000" max="11000" step="50" aria-label="色温">
+            <output id="tempTag"></output>
+          </div>
+          <div class="caption">灯光纹理</div>
+          <div class="buttons" id="textures" role="group" aria-label="灯光纹理"></div>
+          <div class="row brightness"><label for="intensity">亮度</label><input id="intensity" type="range" min="0" max="150" step="1"><span class="edit-number"><input type="number" min="0" max="150" step="1" id="iTag" aria-label="亮度数值">%</span></div>
+          <div id="angles"></div>
+          <div id="rangeDistance"></div>
+          <div class="caption">快捷角度</div>
+          <div id="quick" class="buttons" role="group" aria-label="快捷角度"></div>
+        </fieldset>
+          </div>
+        </section>
+        <section class="drawer" id="cinemaDrawer">
+          <div class="drawer-head">
+            <h2><button class="drawer-toggle" data-symbol="cinematic" aria-expanded="true" aria-controls="cinemaBody">电影模式<span id="filmSummary"></span></button></h2>
+          </div>
+          <div class="drawer-body" id="cinemaBody">
+            <div id="filmOptions" role="radiogroup" aria-label="电影光感，仅应用一种">
+              <label class="film-none"><input type="radio" name="filmStyle" value="无" checked>无<span>仅使用灯光设置</span></label>
+              <div id="filmChosen" hidden></div>
+              <div class="film-search"><span data-symbol="search"></span><input type="search" id="filmSearch" autocomplete="off" aria-label="搜索电影光感或片名" placeholder="搜索光感或片名" maxlength="80"></div>
+              <div id="filmGroups"></div>
+              <p id="filmEmpty" hidden>没有匹配的光感，试试片名或光线特征。</p>
+            </div>
+          </div>
+        </section>
+        <section class="drawer" id="effectsDrawer">
+          <div class="drawer-head">
+            <h2><button class="drawer-toggle" data-symbol="layers" aria-expanded="true" aria-controls="effectsBody">场景效果<span id="effectSummary"></span></button></h2>
+          </div>
+          <div class="drawer-body" id="effectsBody">
+        <div id="effects"></div>
+        <div class="option render">
+          <label for="renderMode">渲染模式</label>
+          <select id="renderMode" title="指定导出描述中的渲染风格"></select>
+        </div>
+          </div>
+        </section>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <section class="drawer config-drawer" id="configDrawer">
+        <div class="drawer-head">
+          <h2><button class="drawer-toggle" data-symbol="folder" aria-expanded="true" aria-controls="library">布光配置<span id="configSummary"></span></button></h2>
+        </div>
+        <div class="box library" id="library">
+        <div class="bar">
+          <select id="configSelect" aria-label="选择配置"></select>
+          <output id="configCount"></output>
+        </div>
+        <div class="bar">
+          <input id="configName" type="text" placeholder="配置名称" aria-label="配置名称" maxlength="48">
+          <button id="addConfig" title="新增配置" aria-label="新增配置" class="primary">＋</button>
+          <button id="updateConfig" title="更新自定义配置" aria-label="更新自定义配置" class="primary">✎</button>
+          <button id="deleteConfig" title="删除自定义配置" aria-label="删除自定义配置">×</button>
+        </div>
+        </div>
+      </section>
+      <div class="actions">
+        <button id="exportJson" type="button" class="primary" title="下载包含全部光源、环境效果和绘光说明的场景 JSON">导出示意 JSON</button>
+        <button id="importPrompt" class="primary" title="查看并导出全场灯光描述">导入提示词</button>
+      </div>
+    </aside>
+  </main>
+  <section id="paused" hidden><button class="primary" id="resume">重新打开 3D灯光</button></section>
+  <div id="choices" tabindex="-1" hidden></div>
+  <dialog id="filmDetail" aria-labelledby="filmDetailTitle">
+    <div class="row"><h2 id="filmDetailTitle"></h2><button class="square" id="closeFilm" aria-label="关闭电影参考图" data-symbol="close"></button></div>
+    <div id="filmViewer"><img id="filmFull" alt=""></div>
+    <div class="row film-caption"><strong id="filmTitle"></strong><output id="filmIndex"></output></div>
+    <p id="filmNote"></p>
+    <div id="filmThumbs"></div>
+    <div id="filmText"></div>
+    <div id="filmLinks"></div>
+  </dialog>
+  <dialog id="detail">
+    <div class="row"><h2 id="specName"></h2><button class="square" id="closeDetail" aria-label="关闭详情">×</button></div>
+    <div id="specImages"></div><p id="specCaption"></p><div id="specText"></div>
+    <div id="refs"></div>
+  </dialog>
+  <dialog id="export">
+    <div class="row"><h2 id="dialogTitle">灯光描述</h2><button id="dismiss" class="square" aria-label="关闭">×</button></div>
+    <div class="tabs" role="group" aria-label="导出类型">
+      <button data-tab="chat">AI 会话</button><button data-tab="prompt">提示词</button>
+      <button data-tab="json">场景 JSON</button><button data-tab="api">接口</button>
+    </div>
+    <p id="explain"></p>
+    <textarea id="result" spellcheck="false" readonly aria-label="灯光描述或场景文件"></textarea>
+    <p id="dialogStatus" aria-live="polite"></p>
+    <div class="bar dialog-actions">
+      <button id="readFile">导入 JSON</button>
+      <input type="file" id="chooseFile" accept=".json,application/json" hidden>
+      <button id="saveImage">预览图</button>
+      <button id="download">另存为</button>
+      <button id="copy" class="primary">复制</button>
+    </div>
+  </dialog>
+  <noscript>请启用 JavaScript 查看三维布光。</noscript>
+</body>
+</html>

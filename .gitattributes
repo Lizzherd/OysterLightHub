@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.ico binary
+*.webp binary
+*.jpg binary
+3DLight/vendor/three.min.js -text
+3DLight/cinema-data.js linguist-generated=true
+3DLight/lighting-data.js linguist-generated=true

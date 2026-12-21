@@ -1,0 +1,1165 @@
+{
+  "catalogues": {
+    "catalog": "https://www.godox.com/Downloads/Godox_Photography_Lighting_Catalogue_EN.pdf",
+    "continuous": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+    "knowled": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf"
+  },
+  "images": {
+    "AD-S.webp": {
+      "doc": "catalog",
+      "page": 87,
+      "width": 500,
+      "bounds": [
+        48,
+        41,
+        167,
+        175
+      ]
+    },
+    "AD-S60S.webp": {
+      "doc": "catalog",
+      "page": 87,
+      "width": 1000,
+      "bounds": [
+        50,
+        481,
+        144,
+        589
+      ]
+    },
+    "AD.webp": {
+      "doc": "knowled",
+      "page": 62,
+      "width": 1000,
+      "bounds": [
+        171,
+        43,
+        443,
+        303
+      ]
+    },
+    "AD65.webp": {
+      "doc": "catalog",
+      "page": 87,
+      "width": 500,
+      "bounds": [
+        95,
+        243,
+        141,
+        295
+      ]
+    },
+    "BDR-55.webp": {
+      "doc": "catalog",
+      "page": 94,
+      "width": 1020,
+      "bounds": [
+        90,
+        73,
+        203,
+        244
+      ]
+    },
+    "BDR-S.webp": {
+      "doc": "catalog",
+      "page": 94,
+      "width": 1020,
+      "bounds": [
+        295,
+        69,
+        402,
+        244
+      ]
+    },
+    "BDR-W.webp": {
+      "doc": "catalog",
+      "page": 94,
+      "width": 1020,
+      "bounds": [
+        98,
+        376,
+        197,
+        528
+      ]
+    },
+    "BF10.webp": {
+      "doc": "knowled",
+      "page": 61,
+      "width": 1000,
+      "bounds": [
+        182,
+        227,
+        225,
+        272
+      ]
+    },
+    "BF12.webp": {
+      "doc": "knowled",
+      "page": 61,
+      "width": 500,
+      "bounds": [
+        92,
+        144,
+        110,
+        168
+      ]
+    },
+    "BR15.webp": {
+      "doc": "knowled",
+      "page": 22,
+      "width": 500,
+      "bounds": [
+        14,
+        34,
+        39,
+        55
+      ]
+    },
+    "BR30.webp": {
+      "doc": "knowled",
+      "page": 22,
+      "width": 500,
+      "bounds": [
+        55,
+        38,
+        68,
+        52
+      ]
+    },
+    "BR45.webp": {
+      "doc": "knowled",
+      "page": 22,
+      "width": 500,
+      "bounds": [
+        84,
+        35,
+        96,
+        54
+      ]
+    },
+    "BW-octa.webp": {
+      "doc": "catalog",
+      "page": 87,
+      "width": 500,
+      "bounds": [
+        437,
+        54,
+        474,
+        115
+      ]
+    },
+    "BW-rect.webp": {
+      "doc": "catalog",
+      "page": 87,
+      "width": 500,
+      "bounds": [
+        341,
+        49,
+        368,
+        119
+      ]
+    },
+    "BW-strip.webp": {
+      "doc": "catalog",
+      "page": 87,
+      "width": 500,
+      "bounds": [
+        392,
+        47,
+        419,
+        120
+      ]
+    },
+    "C10R.webp": {
+      "doc": "knowled",
+      "page": 47,
+      "width": 920,
+      "bounds": [
+        796,
+        37,
+        862,
+        139
+      ]
+    },
+    "C7R.webp": {
+      "doc": "knowled",
+      "page": 47,
+      "width": 920,
+      "bounds": [
+        682,
+        37,
+        746,
+        139
+      ]
+    },
+    "CS-D.webp": {
+      "doc": "catalog",
+      "page": 90,
+      "width": 500,
+      "bounds": [
+        314,
+        50,
+        459,
+        174
+      ]
+    },
+    "CS-T.webp": {
+      "doc": "continuous",
+      "page": 65,
+      "width": 500,
+      "bounds": [
+        31,
+        48,
+        205,
+        167
+      ]
+    },
+    "CS50.webp": {
+      "doc": "knowled",
+      "page": 22,
+      "width": 500,
+      "bounds": [
+        395,
+        31,
+        487,
+        59
+      ]
+    },
+    "EF-4090.webp": {
+      "doc": "catalog",
+      "page": 83,
+      "width": 500,
+      "bounds": [
+        154,
+        138,
+        187,
+        204
+      ]
+    },
+    "EF-octa.webp": {
+      "doc": "catalog",
+      "page": 83,
+      "width": 500,
+      "bounds": [
+        30,
+        134,
+        100,
+        197
+      ]
+    },
+    "EF-rect.webp": {
+      "doc": "catalog",
+      "page": 83,
+      "width": 500,
+      "bounds": [
+        142,
+        54,
+        201,
+        116
+      ]
+    },
+    "EF-silver.webp": {
+      "doc": "catalog",
+      "page": 84,
+      "width": 500,
+      "bounds": [
+        143,
+        62,
+        202,
+        132
+      ]
+    },
+    "EF-sq.webp": {
+      "doc": "catalog",
+      "page": 83,
+      "width": 500,
+      "bounds": [
+        33,
+        54,
+        97,
+        117
+      ]
+    },
+    "EF-white.webp": {
+      "doc": "catalog",
+      "page": 84,
+      "width": 500,
+      "bounds": [
+        34,
+        62,
+        96,
+        133
+      ]
+    },
+    "FLS10.webp": {
+      "doc": "continuous",
+      "page": 59,
+      "width": 920,
+      "bounds": [
+        243,
+        214,
+        407,
+        389
+      ]
+    },
+    "FLS5.webp": {
+      "doc": "continuous",
+      "page": 59,
+      "width": 920,
+      "bounds": [
+        176,
+        65,
+        355,
+        206
+      ]
+    },
+    "FLS8.webp": {
+      "doc": "continuous",
+      "page": 59,
+      "width": 920,
+      "bounds": [
+        38,
+        184,
+        182,
+        324
+      ]
+    },
+    "FS.webp": {
+      "url": "https://www.godox.com/static/upload/image/20261102/1793599817664519.jpg",
+      "width": 500,
+      "bounds": [
+        137,
+        80,
+        365,
+        253
+      ]
+    },
+    "FW-octa.webp": {
+      "doc": "catalog",
+      "page": 87,
+      "width": 500,
+      "bounds": [
+        434,
+        133,
+        477,
+        203
+      ]
+    },
+    "FW-rect.webp": {
+      "doc": "catalog",
+      "page": 87,
+      "width": 500,
+      "bounds": [
+        342,
+        131,
+        374,
+        205
+      ]
+    },
+    "FW-strip.webp": {
+      "doc": "catalog",
+      "page": 87,
+      "width": 500,
+      "bounds": [
+        394,
+        132,
+        418,
+        203
+      ]
+    },
+    "GF14.webp": {
+      "doc": "knowled",
+      "page": 61,
+      "width": 500,
+      "bounds": [
+        203,
+        103,
+        222,
+        124
+      ]
+    },
+    "GL.webp": {
+      "doc": "knowled",
+      "page": 16,
+      "width": 500,
+      "bounds": [
+        14,
+        133,
+        38,
+        160
+      ]
+    },
+    "GO.webp": {
+      "doc": "knowled",
+      "page": 16,
+      "width": 500,
+      "bounds": [
+        202,
+        130,
+        224,
+        162
+      ]
+    },
+    "GP.webp": {
+      "doc": "knowled",
+      "page": 16,
+      "width": 500,
+      "bounds": [
+        76,
+        132,
+        99,
+        159
+      ]
+    },
+    "GS.webp": {
+      "doc": "knowled",
+      "page": 16,
+      "width": 500,
+      "bounds": [
+        142,
+        129,
+        162,
+        161
+      ]
+    },
+    "GUBW-octa.webp": {
+      "doc": "catalog",
+      "page": 88,
+      "width": 500,
+      "bounds": [
+        432,
+        237,
+        479,
+        305
+      ]
+    },
+    "GUBW-rect.webp": {
+      "doc": "catalog",
+      "page": 88,
+      "width": 500,
+      "bounds": [
+        93,
+        235,
+        145,
+        306
+      ]
+    },
+    "GUBW-sq.webp": {
+      "doc": "catalog",
+      "page": 88,
+      "width": 500,
+      "bounds": [
+        30,
+        241,
+        64,
+        306
+      ]
+    },
+    "M600R.webp": {
+      "doc": "knowled",
+      "page": 17,
+      "width": 920,
+      "bounds": [
+        533,
+        34,
+        648,
+        159
+      ]
+    },
+    "MGR15.webp": {
+      "doc": "knowled",
+      "page": 16,
+      "width": 500,
+      "bounds": [
+        15,
+        30,
+        36,
+        56
+      ]
+    },
+    "MGR20.webp": {
+      "doc": "knowled",
+      "page": 16,
+      "width": 500,
+      "bounds": [
+        60,
+        33,
+        86,
+        54
+      ]
+    },
+    "MGR30.webp": {
+      "doc": "knowled",
+      "page": 16,
+      "width": 500,
+      "bounds": [
+        109,
+        33,
+        131,
+        53
+      ]
+    },
+    "MGR45.webp": {
+      "doc": "knowled",
+      "page": 16,
+      "width": 500,
+      "bounds": [
+        156,
+        32,
+        179,
+        53
+      ]
+    },
+    "ML-CS30.webp": {
+      "doc": "continuous",
+      "page": 8,
+      "width": 500,
+      "bounds": [
+        22,
+        41,
+        45,
+        65
+      ]
+    },
+    "ML-SF3030.webp": {
+      "doc": "continuous",
+      "page": 8,
+      "width": 500,
+      "bounds": [
+        184,
+        40,
+        207,
+        65
+      ]
+    },
+    "ML-SF50.webp": {
+      "doc": "continuous",
+      "page": 8,
+      "width": 500,
+      "bounds": [
+        77,
+        37,
+        99,
+        68
+      ]
+    },
+    "MS60R.webp": {
+      "doc": "knowled",
+      "page": 23,
+      "width": 920,
+      "bounds": [
+        524,
+        34,
+        672,
+        149
+      ]
+    },
+    "P128.webp": {
+      "doc": "catalog",
+      "page": 73,
+      "width": 1020,
+      "bounds": [
+        578,
+        516,
+        760,
+        651
+      ]
+    },
+    "P158.webp": {
+      "doc": "catalog",
+      "page": 73,
+      "width": 1020,
+      "bounds": [
+        791,
+        516,
+        1000,
+        651
+      ]
+    },
+    "P68.webp": {
+      "doc": "catalog",
+      "page": 73,
+      "width": 1020,
+      "bounds": [
+        576,
+        189,
+        754,
+        318
+      ]
+    },
+    "P88.webp": {
+      "doc": "catalog",
+      "page": 73,
+      "width": 1020,
+      "bounds": [
+        790,
+        189,
+        973,
+        318
+      ]
+    },
+    "P90L.webp": {
+      "doc": "catalog",
+      "page": 89,
+      "width": 500,
+      "bounds": [
+        71,
+        50,
+        194,
+        195
+      ]
+    },
+    "QR-P.webp": {
+      "doc": "catalog",
+      "page": 89,
+      "width": 500,
+      "bounds": [
+        313,
+        47,
+        446,
+        196
+      ]
+    },
+    "QR-PT.webp": {
+      "doc": "continuous",
+      "page": 64,
+      "width": 500,
+      "bounds": [
+        27,
+        43,
+        207,
+        171
+      ]
+    },
+    "RFT-13.webp": {
+      "doc": "catalog",
+      "page": 93,
+      "width": 1020,
+      "bounds": [
+        627,
+        203,
+        720,
+        292
+      ]
+    },
+    "RFT-14.webp": {
+      "doc": "catalog",
+      "page": 93,
+      "width": 1020,
+      "bounds": [
+        819,
+        207,
+        925,
+        291
+      ]
+    },
+    "RFT-17.webp": {
+      "doc": "catalog",
+      "page": 93,
+      "width": 1020,
+      "bounds": [
+        826,
+        65,
+        920,
+        155
+      ]
+    },
+    "RFT-19.webp": {
+      "doc": "catalog",
+      "page": 93,
+      "width": 1020,
+      "bounds": [
+        624,
+        70,
+        715,
+        154
+      ]
+    },
+    "RFT-3.webp": {
+      "doc": "catalog",
+      "page": 93,
+      "width": 500,
+      "bounds": [
+        306,
+        255,
+        341,
+        287
+      ]
+    },
+    "RFT-4.webp": {
+      "doc": "catalog",
+      "page": 93,
+      "width": 500,
+      "bounds": [
+        441,
+        233,
+        482,
+        319
+      ]
+    },
+    "S60Bi.webp": {
+      "doc": "continuous",
+      "page": 18,
+      "width": 920,
+      "bounds": [
+        168,
+        61,
+        290,
+        212
+      ]
+    },
+    "SB-BW.webp": {
+      "doc": "catalog",
+      "page": 87,
+      "width": 1020,
+      "bounds": [
+        579,
+        105,
+        665,
+        236
+      ]
+    },
+    "SB-FW.webp": {
+      "doc": "catalog",
+      "page": 87,
+      "width": 1020,
+      "bounds": [
+        579,
+        276,
+        665,
+        407
+      ]
+    },
+    "SB-mini.webp": {
+      "doc": "catalog",
+      "page": 95,
+      "width": 500,
+      "bounds": [
+        26,
+        40,
+        70,
+        81
+      ]
+    },
+    "SF.webp": {
+      "doc": "catalog",
+      "page": 82,
+      "width": 500,
+      "bounds": [
+        26,
+        59,
+        211,
+        191
+      ]
+    },
+    "SN-04.webp": {
+      "doc": "catalog",
+      "page": 94,
+      "width": 1020,
+      "bounds": [
+        628,
+        87,
+        716,
+        229
+      ]
+    },
+    "SN-05.webp": {
+      "doc": "catalog",
+      "page": 94,
+      "width": 1020,
+      "bounds": [
+        282,
+        405,
+        414,
+        511
+      ]
+    },
+    "ST.webp": {
+      "doc": "catalog",
+      "page": 86,
+      "width": 500,
+      "bounds": [
+        54,
+        44,
+        188,
+        107
+      ]
+    },
+    "SW.webp": {
+      "doc": "catalog",
+      "page": 86,
+      "width": 500,
+      "bounds": [
+        54,
+        112,
+        188,
+        179
+      ]
+    },
+    "TL120.webp": {
+      "doc": "continuous",
+      "page": 32,
+      "width": 920,
+      "bounds": [
+        234,
+        206,
+        394,
+        286
+      ]
+    },
+    "TL180.webp": {
+      "doc": "continuous",
+      "page": 33,
+      "width": 500,
+      "bounds": [
+        16,
+        33,
+        221,
+        160
+      ]
+    },
+    "TL30.webp": {
+      "doc": "continuous",
+      "page": 31,
+      "width": 500,
+      "bounds": [
+        99,
+        46,
+        219,
+        90
+      ]
+    },
+    "TL60.webp": {
+      "doc": "continuous",
+      "page": 30,
+      "width": 920,
+      "bounds": [
+        16,
+        71,
+        434,
+        300
+      ]
+    },
+    "TP.webp": {
+      "doc": "knowled",
+      "page": 42,
+      "width": 500,
+      "bounds": [
+        328,
+        19,
+        432,
+        77
+      ]
+    },
+    "UB001.webp": {
+      "url": "https://www.godox.com/static/upload/image/20220226/1645842821885724.png"
+    },
+    "UB002.webp": {
+      "url": "https://www.godox.com/static/upload/image/20220226/1645843123195449.png"
+    },
+    "UB003.webp": {
+      "url": "https://www.godox.com/static/upload/image/20220226/1645842943205480.png"
+    },
+    "UB004.webp": {
+      "url": "https://www.godox.com/static/upload/image/20220226/1645842920338127.jpg"
+    },
+    "UB006.webp": {
+      "url": "https://www.godox.com/static/upload/image/20220226/1645843103208909.png"
+    },
+    "UB007.webp": {
+      "url": "https://www.godox.com/static/upload/image/20220226/1645843162162774.png"
+    },
+    "UB008.webp": {
+      "url": "https://www.godox.com/static/upload/image/20220226/1645843891975610.png"
+    },
+    "UB009.webp": {
+      "url": "https://www.godox.com/static/upload/image/20220226/1645843932123747.png"
+    },
+    "UB010.webp": {
+      "url": "https://www.godox.com/static/upload/image/20220226/1645843965832920.png"
+    },
+    "UBD.webp": {
+      "doc": "catalog",
+      "page": 92,
+      "width": 500,
+      "bounds": [
+        160,
+        220,
+        217,
+        285
+      ]
+    },
+    "UBL1.webp": {
+      "doc": "catalog",
+      "page": 92,
+      "width": 500,
+      "bounds": [
+        284,
+        213,
+        336,
+        245
+      ]
+    },
+    "UBL2.webp": {
+      "doc": "catalog",
+      "page": 92,
+      "width": 500,
+      "bounds": [
+        358,
+        212,
+        408,
+        246
+      ]
+    },
+    "UBL3.webp": {
+      "doc": "catalog",
+      "page": 92,
+      "width": 500,
+      "bounds": [
+        429,
+        213,
+        481,
+        245
+      ]
+    },
+    "UBS.webp": {
+      "doc": "catalog",
+      "page": 92,
+      "width": 500,
+      "bounds": [
+        19,
+        222,
+        85,
+        280
+      ]
+    },
+    "UBW-octa.webp": {
+      "doc": "catalog",
+      "page": 88,
+      "width": 500,
+      "bounds": [
+        166,
+        145,
+        214,
+        209
+      ]
+    },
+    "UBW-rect.webp": {
+      "doc": "catalog",
+      "page": 88,
+      "width": 500,
+      "bounds": [
+        101,
+        144,
+        141,
+        210
+      ]
+    },
+    "UBW-sq.webp": {
+      "doc": "catalog",
+      "page": 88,
+      "width": 500,
+      "bounds": [
+        28,
+        155,
+        66,
+        200
+      ]
+    },
+    "UBW.webp": {
+      "doc": "catalog",
+      "page": 92,
+      "width": 500,
+      "bounds": [
+        93,
+        220,
+        157,
+        281
+      ]
+    },
+    "UL-octa.webp": {
+      "doc": "catalog",
+      "page": 85,
+      "width": 500,
+      "bounds": [
+        32,
+        114,
+        98,
+        164
+      ]
+    },
+    "UL-rect.webp": {
+      "doc": "catalog",
+      "page": 85,
+      "width": 500,
+      "bounds": [
+        30,
+        49,
+        100,
+        105
+      ]
+    },
+    "UL-sq.webp": {
+      "doc": "catalog",
+      "page": 85,
+      "width": 500,
+      "bounds": [
+        138,
+        62,
+        193,
+        102
+      ]
+    },
+    "UL-strip.webp": {
+      "doc": "catalog",
+      "page": 85,
+      "width": 500,
+      "bounds": [
+        156,
+        128,
+        175,
+        163
+      ]
+    },
+    "US-octa.webp": {
+      "doc": "catalog",
+      "page": 88,
+      "width": 500,
+      "bounds": [
+        433,
+        142,
+        479,
+        210
+      ]
+    },
+    "US-rect.webp": {
+      "doc": "catalog",
+      "page": 88,
+      "width": 500,
+      "bounds": [
+        361,
+        141,
+        399,
+        211
+      ]
+    },
+    "US-sq.webp": {
+      "doc": "catalog",
+      "page": 88,
+      "width": 500,
+      "bounds": [
+        287,
+        145,
+        327,
+        210
+      ]
+    },
+    "USW-octa.webp": {
+      "doc": "catalog",
+      "page": 88,
+      "width": 500,
+      "bounds": [
+        432,
+        237,
+        479,
+        305
+      ]
+    },
+    "USW-rect.webp": {
+      "doc": "catalog",
+      "page": 88,
+      "width": 500,
+      "bounds": [
+        93,
+        235,
+        141,
+        306
+      ]
+    },
+    "USW-sq.webp": {
+      "doc": "catalog",
+      "page": 88,
+      "width": 500,
+      "bounds": [
+        24,
+        241,
+        68,
+        307
+      ]
+    },
+    "br0.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Softboxes/_products/octamini-main.jpg"
+    },
+    "br1.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Softboxes/_products/Softbox-35-x-60-cm-1.1-x-2-33.560.00.jpg"
+    },
+    "br10.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Softboxes/_products/broncolor-Softbox-60-x-100-cm-2-x-3.3-33.562.00.jpg"
+    },
+    "br11.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Softboxes/_products/33.563.00-Softbox100x100-corrected.jpg"
+    },
+    "br2.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Softboxes/_products/broncolor-Beautybox-65-33.568.00.jpg"
+    },
+    "br3.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Softboxes/_products/Softbox-60-x-60-cm-2-x-2-33.561.00.jpg"
+    },
+    "br4.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Softboxes/_products/broncolor-Octabox-75-cm-2.5-33.600.00.jpg"
+    },
+    "br5.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Softboxes/_products/broncolor-Octabox-150-cm-4.5-33.601.00.jpg"
+    },
+    "br6.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Softboxes/_products/Softbox-90-x-120-cm-3-x-3.9-33.565.00.jpg"
+    },
+    "br7.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Softboxes/_products/broncolor-Softbox-120-x-180-cm-3.9-x-5.9-33.566.00.jpg"
+    },
+    "br8.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Softboxes/_products/broncolor-Softbox-30-x-120-cm-1-x-3.9-33.564.00.jpg"
+    },
+    "br9.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Softboxes/_products/Softbox-30-x-180-cm-1-x-5.9-33.567.00.jpg"
+    },
+    "brpara1.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Para/Para-88/_products/broncolor-Para-88-reflector-33.482.00.jpg"
+    },
+    "brpara4.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Para/Para-133/_products/broncolor-Para-133-reflector-33.550.00.jpg"
+    },
+    "brpara8.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Para/Para-177/_products/broncolor-Para-177-kit-without-adapter-33.551.03.jpg"
+    },
+    "brpara9.webp": {
+      "url": "https://broncolor.swiss/assets/img/Products/Light-Shapers/Para/Para-222-Kit/_products/broncolor-Para-222-kit-without-adapter-33.552.03.jpg"
+    },
+    "parabolic.webp": {
+      "doc": "catalog",
+      "page": 73,
+      "width": 1020,
+      "bounds": [
+        62,
+        85,
+        417,
+        307
+      ]
+    },
+    "rotalux-deep-octa.webp": {
+      "url": "https://dev.elinchrom.com/wp-content/uploads/rotalux-deep-octa_tbn-580x580.jpg"
+    },
+    "rotalux-octa.webp": {
+      "url": "https://dev.elinchrom.com/wp-content/uploads/rotalux-octa_tbn-580x580.jpg"
+    },
+    "rotalux-recta.webp": {
+      "url": "https://dev.elinchrom.com/wp-content/uploads/rotalux-recta_tbn-580x580.jpg"
+    },
+    "rotalux-square.webp": {
+      "url": "https://dev.elinchrom.com/wp-content/uploads/rotalux-square_tbn-580x580.jpg"
+    },
+    "rotalux-strip.webp": {
+      "url": "https://dev.elinchrom.com/wp-content/uploads/rotalux-strip_tbn-580x580.jpg"
+    }
+  }
+}

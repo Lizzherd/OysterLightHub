@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -58 678 734" role="img" aria-label="OysterLightLab">
+  <defs>
+    <radialGradient id="pearl" cx=".45" cy=".39" r=".70">
+      <stop stop-color="#fffef2"/><stop offset=".48" stop-color="#fff6d3"/>
+      <stop offset=".85" stop-color="#fbe7b7"/><stop offset="1" stop-color="#e8ce9d"/>
+    </radialGradient>
+    <radialGradient id="mantle" cx=".43" cy=".51" r=".70">
+      <stop stop-color="#fffae4"/><stop offset=".65" stop-color="#fff1c3"/><stop offset="1" stop-color="#dfc698"/>
+    </radialGradient>
+    <radialGradient id="back" cx=".25" cy=".45" r=".76">
+      <stop stop-color="#fffbe3"/><stop offset=".66" stop-color="#ffefc0"/><stop offset="1" stop-color="#dbc092"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0" y1=".15" x2=".9" y2=".47">
+      <stop stop-color="#797775"/><stop offset=".48" stop-color="#5f5d63"/><stop offset="1" stop-color="#74716b"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1=".2" y1="0" x2=".56" y2="1">
+      <stop stop-color="#f8e7c3"/><stop offset=".52" stop-color="#ecd7a8"/><stop offset="1" stop-color="#c8a56f"/>
+    </linearGradient>
+    <filter id="halo" x="-40%" y="-38%" width="180%" height="176%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="31"/>
+    </filter>
+    <path id="body" d="M203 574C101 565 61 516 62 396C63 320 89 279 144 244C153 172 185 165 220 134C271 86 281 17 366 15C432 12 482 52 491 110C505 169 595 160 571 284C558 332 610 392 551 446C534 505 508 593 452 591C417 590 389 567 346 585C298 603 269 634 203 574Z"/>
+  </defs>
+  <use href="#body" fill="#ffdf80" stroke="#ffe599" stroke-width="40" opacity=".76" filter="url(#halo)"/>
+  <path fill="url(#back)" stroke="#dec290" stroke-width="10" d="M215 574C100 570 60 516 62 396Q62 256 193 219L341 420Z"/>
+  <path fill="url(#mantle)" stroke="url(#edge)" stroke-linejoin="round" stroke-linecap="round" stroke-width="30" d="M184 449C130 423 139 374 151 331C169 274 129 209 215 152C276 111 270 26 366 18C432 13 482 52 491 110C505 169 595 160 571 284C558 332 604 388 549 442"/>
+  <path fill="url(#pearl)" stroke="url(#stroke)" stroke-width="8" d="M277 606C207 605 183 494 194 392C201 255 275 128 384 128C481 126 563 248 561 386C560 478 506 590 455 591C431 593 395 571 368 578C332 582 315 606 277 606Z"/>
+  <g fill="#efe4c9" stroke="#645e58" stroke-width="13"><circle cx="426" cy="390" r="16"/><ellipse cx="503" cy="385" rx="13.7" ry="16"/></g>
+</svg>

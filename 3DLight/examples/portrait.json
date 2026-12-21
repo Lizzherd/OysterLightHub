@@ -1,0 +1,49 @@
+{
+  "metersPerUnit": 0.3,
+  "selected": 0,
+  "lights": [
+    {
+      "name": "左前主光",
+      "lightType": "softbox",
+      "model": "QR-P90",
+      "sizeCm": 90,
+      "diffusion": "double",
+      "grid": false,
+      "fillPercent": 100,
+      "colorTemperature": 5100,
+      "intensity": 80,
+      "horizontalAngle": 315,
+      "verticalAngle": 56,
+      "distance": 5
+    },
+    {
+      "name": "右后轮廓光",
+      "lightType": "softbox",
+      "model": "SB-FW-35160",
+      "sizeCm": 30,
+      "heightCm": 145,
+      "rotationDeg": 0,
+      "diffusion": "front",
+      "grid": true,
+      "fillPercent": 100,
+      "colorTemperature": 6000,
+      "intensity": 47,
+      "horizontalAngle": 123,
+      "verticalAngle": 73,
+      "distance": 7
+    },
+    {
+      "name": "窗外柔日光",
+      "lightType": "soft_daylight",
+      "lightColor": "#E7F1FF",
+      "intensity": 16,
+      "horizontalAngle": 35,
+      "verticalAngle": 60,
+      "distance": 9
+    }
+  ],
+  "darken": false,
+  "lossless": true,
+  "renderMode": "无",
+  "cinematicStyle": "无"
+}
