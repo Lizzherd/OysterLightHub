@@ -1,0 +1,94 @@
+{
+  "lights": [
+    {
+      "name": "光源1",
+      "horizontalAngle": 315,
+      "verticalAngle": 56,
+      "distance": 5,
+      "texture": "none",
+      "colorMode": "temperature",
+      "colorTemperature": 5100,
+      "lightColor": "#FFE6D1",
+      "intensity": 80,
+      "lightType": "softbox",
+      "model": "QR-P90",
+      "sizeCm": 90,
+      "fillPercent": 100,
+      "grid": false,
+      "diffusion": "double"
+    },
+    {
+      "name": "光源2",
+      "horizontalAngle": 123,
+      "verticalAngle": 73,
+      "distance": 7,
+      "texture": "none",
+      "colorMode": "temperature",
+      "colorTemperature": 6000,
+      "lightColor": "#FFF6ED",
+      "intensity": 47,
+      "lightType": "softbox",
+      "model": "SB-FW-35160",
+      "sizeCm": 30,
+      "heightCm": 145,
+      "rotationDeg": 0,
+      "fillPercent": 100,
+      "grid": true,
+      "diffusion": "front"
+    },
+    {
+      "name": "光源3",
+      "horizontalAngle": 35,
+      "verticalAngle": 60,
+      "distance": 9,
+      "texture": "none",
+      "colorMode": "color",
+      "colorTemperature": 6900,
+      "lightColor": "#E7F1FF",
+      "intensity": 16,
+      "lightType": "soft_daylight"
+    }
+  ],
+  "selected": 2,
+  "metersPerUnit": 0.3,
+  "skylight": {
+    "enabled": false,
+    "preset": "noon_12"
+  },
+  "fog": {
+    "enabled": false,
+    "preset": "mist",
+    "color": "#DCE8FF",
+    "density": 24,
+    "range": 72,
+    "height": 30
+  },
+  "cloud": {
+    "enabled": false,
+    "preset": "soft",
+    "color": "#E8EEF8",
+    "amount": 32,
+    "range": 68,
+    "height": 76
+  },
+  "weather": {
+    "enabled": false,
+    "preset": "drizzle",
+    "color": "#DDE7F5",
+    "amount": 32,
+    "wind": 22,
+    "depth": 48
+  },
+  "dispersion": {
+    "enabled": false,
+    "preset": "prism",
+    "amount": 36,
+    "spread": 42,
+    "angle": 24
+  },
+  "darken": false,
+  "lossless": false,
+  "cinematicStyle": "无",
+  "cinematic": false,
+  "renderMode": "无"
+}

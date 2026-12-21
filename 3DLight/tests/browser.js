@@ -20,6 +20,22 @@ async function validate(page,address){
   assert.equal(await style(),'无');
   assert.equal(await page.locator('.titlebar #resetAll').count(),1);
   assert.equal(await page.locator('.drawer-toggle').count(),4);
+  // Every chapter in the beginner guide must be importable without earlier steps.
+  for(const [index,step] of ['01-key','02-rim','03-fill'].entries()){
+    const file=path.join(dir,'examples','tutorial',step+'.json');
+    const snapshot=JSON.parse(fs.readFileSync(file,'utf8'));
+    await click('#importPrompt');
+    await page.locator('#chooseFile').setInputFiles(file);
+    await page.locator('#export').waitFor({state:'hidden'});
+    assert.deepEqual(await page.evaluate(()=>Oyster3D.getScene()),snapshot);
+    const result=await page.evaluate(()=>Oyster3D.exportScene());
+    assert.equal(result.lights.length,index+1);
+    assert.equal(result.selected,index);
+    assert.equal(result.cinematicStyle,'无');
+    assert.equal(result.lossless,false);
+    assert.equal(result.lights[0].lightQuality.classification,'软光');
+    if(index>0)assert.equal(result.lights[1].lightQuality.summary,'宽轴硬光 · 高轴软光');
+  }
   await page.evaluate(s=>Oyster3D.setScene(s),portrait);
   for(const panel of ['lightsBody','effectsBody','library','cinemaBody']){
     const button='[aria-controls="'+panel+'"]';
