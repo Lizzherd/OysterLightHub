@@ -4,7 +4,7 @@
 
 ## 一张照片如何得到可修改的光层
 
-[![OysterLightLab 标志关系图](01-logo-relations-69045096.png)](01-logo-relations.svg)
+[![OysterLightLab 标志关系图](01-logo-relations-4184fc60.png)](01-logo-relations.svg)
 
 假设人物站在冷色街道上，身后有暖色橱窗。你希望金发边缘吃到一点暖光，手指仍然压在地面上。可以用[阴天外景示例](../../LightPaint/examples/studies/01-overcast-rim.3dlight.json)起步，再按实际光源调整方位。
 
