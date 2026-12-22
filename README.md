@@ -2,7 +2,7 @@
 
 **OysterLightLab** 让你用一句话或三维灯位为照片设计光影。在本机预览、微调，确认后再把可编辑的光层和蒙版写入 Photoshop。
 
-[![OysterLightLab 标志关系图。Gear、Cinema、Effects 属于 LuminPlanet，Eous、Aethon、Pyrois、Phlegon 的识别结果汇入 Apollo。LuminPlanet 的灯位、Apollo 的区域与材质、Yggdrasil 的光感参考汇入 AgPicasso。Astra 规划图层，确认后经 MCP 写入 Photoshop。](docs/architecture/01-logo-relations-4184fc60.png)](docs/architecture/01-logo-relations.svg)
+[![OysterLightLab 标志关系图。Gear、Cinema、Effects 属于 LuminPlanet，Eous、Aethon、Pyrois、Phlegon 的识别结果汇入 Apollo。LuminPlanet 的灯位、Apollo 的区域与材质、Yggdrasil 的四支光感参考（Odin、Sif、Thor、Loki）汇入 AgPicasso。Astra 规划图层，确认后经 MCP 写入 Photoshop。](docs/architecture/01-logo-relations-a5ba2eb8.png)](docs/architecture/01-logo-relations.svg)
 
 [安装与试用](#安装和第一次使用) · [技术路线图](#技术路线) · [语义绘光](#语义绘光) · [3D 打光教程](#3d-打光) · [直接跟练三灯](#三灯实操) · [导出给 Agent](#导出逻辑) · [接入 Agent](#接入-agent)
 
@@ -59,7 +59,7 @@ node 3DLight/server.js --open
 
 **Yggdrasil** 是项目内置的摄影光照先验模型。它从 COS 正片中学习光感的统计范围，提示哪些高光、肤色和阴影值得检查。随项目复制的数值模型、你自己的经验记录、Astra 的账号和调用权限分别管理。
 
-[四匹日马与七个模型](docs/architecture/README.md#apollo-的四匹日马) · [图解与完整步骤](docs/architecture/README.md) · [训练复现](LightPaint/training/README.md) · [八份 COS 灯位跟练](LightPaint/examples/studies/README.md)
+[世界树的四个分支](docs/architecture/README.md#yggdrasil-的四个分支) · [四匹日马与七个模型](docs/architecture/README.md#apollo-的四匹日马) · [图解与完整步骤](docs/architecture/README.md) · [训练复现](LightPaint/training/README.md) · [八份 COS 灯位跟练](LightPaint/examples/studies/README.md)
 
 <details>
 <summary>展开查看光感模型的训练方法和首轮对照实验</summary>

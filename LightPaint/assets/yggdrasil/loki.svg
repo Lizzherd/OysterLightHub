@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Loki"><title>Loki</title><desc>材质响应 · 变幻曲刃与宝石的反射切面</desc><defs><linearGradient id="loki-tree" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="68" y2="109"><stop stop-color="#19C698"/><stop offset=".53" stop-color="#03966B"/><stop offset="1" stop-color="#005548"/></linearGradient></defs>
+<g fill="url(#loki-tree)"><path d="M43 63Q78 55 99 4C101 52 78 70 60 80Z"/>
+<path d="M41 61Q47 42 72 30L98 6C83 39 64 54 41 61Z" fill-opacity=".64"/>
+<path d="M27 48L39 54L43 67L59 83L67 85L70 96L53 92L45 85L29 102L31 113L17 119L8 110L14 96L24 98L40 80L33 73Z"/>
+<path fill-rule="evenodd" d="M76 78L99 64L122 78V101L99 115L76 101ZM83 81L99 90L115 81L99 72ZM83 87V97L96 105V95ZM102 95V105L115 97V87Z"/></g>
+<path transform="translate(46 29) scale(0.7272727272727273) translate(-64 -25)" fill="#F6A822" d="M62.8 4.9 Q64 0 65.2 4.9 C68.5 17.8 71 20.5 83.4 23.6 Q88.5 25 83.4 26.4 C71 29.5 68.5 32.2 65.2 45.1 Q64 50 62.8 45.1 C59.5 32.2 57 29.5 44.6 26.4 Q39.5 25 44.6 23.6 C57 20.5 59.5 17.8 62.8 4.9Z"/></svg>

@@ -4,7 +4,7 @@
 
 ## 一张照片如何得到可修改的光层
 
-[![OysterLightLab 标志关系图](01-logo-relations-4184fc60.png)](01-logo-relations.svg)
+[![OysterLightLab 标志关系图](01-logo-relations-a5ba2eb8.png)](01-logo-relations.svg)
 
 假设人物站在冷色街道上，身后有暖色橱窗。你希望金发边缘吃到一点暖光，手指仍然压在地面上。可以用[阴天外景示例](../../LightPaint/examples/studies/01-overcast-rim.3dlight.json)起步，再按实际光源调整方位。
 
@@ -28,6 +28,19 @@
 | [Phlegon](../../Apollo/assets/phlegon.svg) · 表面材质 | 物体内的布料、玻璃、金属等候选材质 | 检查反射范围和亮度，先核对不确定的材质 |
 
 人物和五官分析会按画面内容启用。图片看不见的表面、深度和实际灯位仍需要结合原片判断。四组的品牌名、标志和基础模型对应关系保存在 [families.json](../../Apollo/families.json)。
+
+## Yggdrasil 的四个分支
+
+| 标志 | 工作 | 设计取意 |
+| --- | --- | --- |
+| [Odin](../../LightPaint/assets/yggdrasil/odin.svg) · 奥丁 | 全图光感 | 靛蓝的长矛穿过眼睛。汇总画面各处的明暗、反差和冷暖。 |
+| [Sif](../../LightPaint/assets/yggdrasil/sif.svg) · 希芙 | 人像受光 | 金发化为剑锋，衬出侧脸。关注亮面、眼窝与颈侧的过渡。 |
+| [Thor](../../LightPaint/assets/yggdrasil/thor.svg) · 索尔 | 背景物体 | 红色战锤里有山脊和电蓝光点。观察地面、墙体、天空等与主体的层次。 |
+| [Loki](../../LightPaint/assets/yggdrasil/loki.svg) · 洛基 | 材质响应 | 翡翠绿的曲刃与切面晶体。关注光位改变时亮斑的范围与变化。 |
+
+这些是项目对世界树的四个分支命名。[《散文埃达》](https://en.wikisource.org/wiki/The_Prose_Edda_%281916_translation_by_Arthur_Gilchrist_Brodeur%29/Gylfaginning)和[《格里姆尼尔之歌》](https://www.voluspa.org/literal/grimnismal.htm)中没有找到四条主枝的一组固定名称。
+
+[《诗语法》](https://en.wikisource.org/wiki/The_Prose_Edda_%281916_translation_by_Arthur_Gilchrist_Brodeur%29/Sk%C3%A1ldskaparm%C3%A1l)记述了奥丁的长矛 Gungnir、索尔的战锤 Mjölnir 和希芙的金发。希芙在[《洛基的争辩》](https://www.voluspa.org/literal/lokasenna.htm)中举杯调解。希芙的剑是本项目设计的金发意象。洛基的曲刃从[《菲约尔斯维之歌》第 25、26 节](https://ora.ox.ac.uk/objects/uuid%3A0dba033f-529a-4d94-a57b-07169380deca/files/dws859g355#page=96)所述的 Lævateinn 取意，形状与配色均为项目设计。
 
 ## 模型和个人复盘各自保存什么
 

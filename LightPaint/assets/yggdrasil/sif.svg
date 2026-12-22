@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Sif"><title>Sif</title><desc>人像受光 · 金发化作剑锋与侧脸，保留脸侧负形</desc><defs><linearGradient id="sif-tree" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="68" y2="109"><stop stop-color="#FFCE45"/><stop offset=".53" stop-color="#F29C08"/><stop offset="1" stop-color="#C4620F"/></linearGradient></defs>
+<g fill="url(#sif-tree)"><g transform="translate(6 0)"><path d="M54 3L62 17V69L54 80L46 69V17Z"/>
+<path d="M39 20C24 26 16 40 16 52Q17 70 40 76Q13 52 39 31Z"/>
+<path d="M69 15Q92 18 96 40Q82 29 69 29Z"/>
+<path d="M82 34Q94 40 93 50L102 61L93 65L90 76Q87 83 69 77V70L83 72L85 59L91 57L85 50Z"/>
+<path d="M68 46Q75 49 84 47L76 54Z"/>
+<path d="M14 73Q54 96 94 73Q89 88 60 93V108L68 114L54 123L40 114L48 108V93Q18 87 14 73Z"/></g></g>
+<path transform="translate(41 53) scale(0.44090909090909086) translate(-64 -25)" fill="#ED720F" d="M62.8 4.9 Q64 0 65.2 4.9 C68.5 17.8 71 20.5 83.4 23.6 Q88.5 25 83.4 26.4 C71 29.5 68.5 32.2 65.2 45.1 Q64 50 62.8 45.1 C59.5 32.2 57 29.5 44.6 26.4 Q39.5 25 44.6 23.6 C57 20.5 59.5 17.8 62.8 4.9Z"/></svg>

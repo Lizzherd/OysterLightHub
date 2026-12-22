@@ -2,7 +2,7 @@
 <defs><marker id="a101114" viewBox="0 0 18 16" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="16" refX="15" refY="8" orient="auto"><path d="M2 2 L15 8 L2 14" fill="none" stroke="#101114" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <rect width="1680" height="1040" fill="#fff"/>
 <g id="Gear" data-label="Gear · 灯具与附件"><title>Gear · 灯具与附件</title>
-<g transform="translate(47.5 15.5) scale(0.945312)"><defs>
+<g transform="translate(64 16) scale(0.671875)"><defs>
 <radialGradient id="i4-gear-ball" cx=".74" cy=".18" r=".9"><stop stop-color="#FFF8CE"/><stop offset=".35" stop-color="#FFAF16"/><stop offset=".78" stop-color="#F98400"/><stop offset="1" stop-color="#C04006"/></radialGradient>
 <linearGradient id="i4-gear-ring" x1="1" x2="0" y1=".1" y2=".9"><stop stop-color="#FFAF16"/><stop offset="1" stop-color="#F98400"/></linearGradient>
 <radialGradient id="i4-gear-light"><stop stop-color="#FFFEF6"/><stop offset=".15" stop-color="#FFFEF6"/><stop offset=".39" stop-color="#FFAF16"/><stop offset=".59" stop-color="#FFAF16"/><stop offset=".66" stop-color="#FFAF16" stop-opacity=".35"/><stop offset="1" stop-color="#FFAF16" stop-opacity="0"/></radialGradient>
@@ -16,11 +16,11 @@
 <path d="M53 38L63 36L72 45L77 60L74 72L64 74L55 66L50 51Z" stroke-width="3.6" fill="#FFFDF2" fill-opacity=".72"/>
 <path d="M82 46L88 41M86 56L95 54M86 67L93 70"/>
 </g></g></g>
-<text x="198" y="69" font-size="32" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Gear</text>
-<text x="198" y="113" font-size="26" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">灯具与附件</text>
+<text x="177" y="56" font-size="30" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Gear</text>
+<text x="177" y="91" font-size="25" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">灯具与附件</text>
 </g>
 <g id="Cinema" data-label="Cinema · 电影光感"><title>Cinema · 电影光感</title>
-<g transform="translate(47.5 158.5) scale(0.945312)"><defs>
+<g transform="translate(64 103) scale(0.671875)"><defs>
 <radialGradient id="i9-cinema-ball" cx=".74" cy=".18" r=".9"><stop stop-color="#CBFFFE"/><stop offset=".35" stop-color="#00AFB7"/><stop offset=".78" stop-color="#007DAD"/><stop offset="1" stop-color="#123E94"/></radialGradient>
 <linearGradient id="i9-cinema-ring" x1="1" x2="0" y1=".1" y2=".9"><stop stop-color="#00AFB7"/><stop offset="1" stop-color="#007DAD"/></linearGradient>
 <radialGradient id="i9-cinema-light"><stop stop-color="#FFFEF6"/><stop offset=".15" stop-color="#FFFEF6"/><stop offset=".39" stop-color="#00AFB7"/><stop offset=".59" stop-color="#00AFB7"/><stop offset=".66" stop-color="#00AFB7" stop-opacity=".35"/><stop offset="1" stop-color="#00AFB7" stop-opacity="0"/></radialGradient>
@@ -33,11 +33,11 @@
 <path fill="none" stroke="white" stroke-width="4" d="M46 53V79M82 53V79"/>
 <path d="M64 56Q66 65 75 67Q66 69 64 78Q62 69 53 67Q62 65 64 56Z"/>
 </g></g></g>
-<text x="198" y="212" font-size="32" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Cinema</text>
-<text x="198" y="256" font-size="26" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">电影光感</text>
+<text x="177" y="143" font-size="30" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Cinema</text>
+<text x="177" y="178" font-size="25" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">电影光感</text>
 </g>
 <g id="Effects" data-label="Effects · 场景效果"><title>Effects · 场景效果</title>
-<g transform="translate(47.5 301.5) scale(0.945312)"><defs>
+<g transform="translate(64 190) scale(0.671875)"><defs>
 <radialGradient id="i14-effects-ball" cx=".74" cy=".18" r=".9"><stop stop-color="#F1E7FF"/><stop offset=".35" stop-color="#6556DB"/><stop offset=".78" stop-color="#4D39C4"/><stop offset="1" stop-color="#25227D"/></radialGradient>
 <linearGradient id="i14-effects-ring" x1="1" x2="0" y1=".1" y2=".9"><stop stop-color="#6556DB"/><stop offset="1" stop-color="#4D39C4"/></linearGradient>
 <radialGradient id="i14-effects-light"><stop stop-color="#FFFEF6"/><stop offset=".15" stop-color="#FFFEF6"/><stop offset=".39" stop-color="#6556DB"/><stop offset=".59" stop-color="#6556DB"/><stop offset=".66" stop-color="#6556DB" stop-opacity=".35"/><stop offset="1" stop-color="#6556DB" stop-opacity="0"/></radialGradient>
@@ -50,102 +50,149 @@
 <path d="M44 72C29 72 29 52 43 52C47 39 66 40 69 56C82 53 88 72 73 72H66"/>
 <path d="M57 67L45 86M67 79L58 94M79 79L72 90"/>
 </g></g></g>
-<text x="198" y="355" font-size="32" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Effects</text>
-<text x="198" y="399" font-size="26" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">场景效果</text>
+<text x="177" y="230" font-size="30" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Effects</text>
+<text x="177" y="265" font-size="25" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">场景效果</text>
 </g>
-<path d="M349 76 H359 Q377 76 377 94 V344 Q377 362 359 362 H349" fill="none" stroke="#101114" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M349 219 H420" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
+<path d="M326 59 H341 Q358 59 358 76 V216 Q358 233 341 233 H326" fill="none" stroke="#101114" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="326" y1="146" x2="358" y2="146" stroke="#101114" stroke-width="2.7"/>
+<path d="M358 146 H425" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
 <g id="Eous" data-label="Eous · 场景与物体"><title>Eous · 场景与物体</title>
-<g transform="translate(47.5 465.5) scale(0.840278)"><defs><linearGradient id="i21-eousline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#2141A6"/><stop offset="1" stop-color="#1470DE"/></linearGradient></defs><g fill="none" stroke="url(#i21-eousline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 59Q29 42 61 31L60 12Q74 18 76 34L93 18L89 39Q105 46 103 63L129 96Q133 107 120 114Q112 118 106 109L86 93Q70 94 66 78C61 58 84 65 78 82Q72 100 56 126"/>
+<g transform="translate(64 302) scale(0.597222)"><defs><linearGradient id="i22-eousline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#2141A6"/><stop offset="1" stop-color="#1470DE"/></linearGradient></defs><g fill="none" stroke="url(#i22-eousline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 59Q29 42 61 31L60 12Q74 18 76 34L93 18L89 39Q105 46 103 63L129 96Q133 107 120 114Q112 118 106 109L86 93Q70 94 66 78C61 58 84 65 78 82Q72 100 56 126"/>
 <path d="M85 51Q92 46 99 52Q92 61 85 51Z" fill="#2141A6" stroke="none"/>
 <path d="M61 46Q43 52 39 62M115 99L118 97"/>
 <path d="M11 113 32 88 43 102 60 80M14 120H40"/>
 <path class="light" d="M10 78A15.5 15.5 0 0 1 41 78Z" fill="#FFAC16" stroke="none"/></g></g>
-<text x="198" y="519" font-size="32" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Eous</text>
-<text x="198" y="563" font-size="26" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">场景与物体</text>
+<text x="177" y="342" font-size="30" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Eous</text>
+<text x="177" y="377" font-size="25" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">场景与物体</text>
 </g>
 <g id="Aethon" data-label="Aethon · 人体与服饰"><title>Aethon · 人体与服饰</title>
-<g transform="translate(47.5 607.5) scale(0.840278)"><defs><linearGradient id="i26-aethonline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#4448BA"/><stop offset="1" stop-color="#8A42D4"/></linearGradient></defs><g fill="none" stroke="url(#i26-aethonline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 121Q35 94 35 75Q35 41 64 31Q58 24 60 10Q73 16 79 33L98 16L94 40Q108 49 104 62L126 93Q130 106 117 110Q109 112 103 104L86 89Q67 85 68 70Q69 61 77 67Q84 74 73 88Q66 96 70 108"/>
+<g transform="translate(64 389) scale(0.597222)"><defs><linearGradient id="i27-aethonline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#4448BA"/><stop offset="1" stop-color="#8A42D4"/></linearGradient></defs><g fill="none" stroke="url(#i27-aethonline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 121Q35 94 35 75Q35 41 64 31Q58 24 60 10Q73 16 79 33L98 16L94 40Q108 49 104 62L126 93Q130 106 117 110Q109 112 103 104L86 89Q67 85 68 70Q69 61 77 67Q84 74 73 88Q66 96 70 108"/>
 <path d="M58 46C23 59 61 93 39 124M62 63Q53 75 58 89M114 96L116 94"/>
 <path d="M87 51Q94 46 100 52Q94 61 87 51Z" fill="#4448BA" stroke="none"/>
 <path d="M12 102Q21 92 21 81Q18 49 39 31M47 25L50 23"/>
 <path d="M67 105Q46 99 48 126Q66 122 70 109Q79 93 94 100Q96 110 92 122Q81 120 70 110"/>
 <circle class="light" cx="70" cy="109" r="8" fill="#FFAC16" stroke="none"/></g></g>
-<text x="198" y="661" font-size="32" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Aethon</text>
-<text x="198" y="705" font-size="26" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">人体与服饰</text>
+<text x="177" y="429" font-size="30" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Aethon</text>
+<text x="177" y="464" font-size="25" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">人体与服饰</text>
 </g>
 <g id="Pyrois" data-label="Pyrois · 面部与五官"><title>Pyrois · 面部与五官</title>
-<g transform="translate(47.5 749.5) scale(0.840278)"><defs><linearGradient id="i31-pyroisline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#AA2D7D"/><stop offset="1" stop-color="#DE4663"/></linearGradient></defs><g fill="none" stroke="url(#i31-pyroisline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M34 123C66 104 20 87 39 61Q49 44 64 35Q56 25 57 12Q72 18 78 32L97 15L93 39Q106 45 104 61L127 92Q132 103 119 111Q108 115 102 104L84 89Q74 93 68 82"/>
+<g transform="translate(64 476) scale(0.597222)"><defs><linearGradient id="i32-pyroisline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#AA2D7D"/><stop offset="1" stop-color="#DE4663"/></linearGradient></defs><g fill="none" stroke="url(#i32-pyroisline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M34 123C66 104 20 87 39 61Q49 44 64 35Q56 25 57 12Q72 18 78 32L97 15L93 39Q106 45 104 61L127 92Q132 103 119 111Q108 115 102 104L84 89Q74 93 68 82"/>
 <path d="M56 128C51 110 57 90 74 68Q83 55 71 48Q52 38 35 47Q25 55 26 65L14 79L25 82L22 90Q25 95 31 95L32 103Q40 108 51 100"/>
 <path d="M43 68Q55 52 68 63Q61 77 43 68ZM85 50Q94 45 99 52M118 95L115 97"/>
 <circle class="light" cx="56" cy="65.5" r="4.8" fill="#FFAC16" stroke="none"/></g></g>
-<text x="198" y="803" font-size="32" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Pyrois</text>
-<text x="198" y="847" font-size="26" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">面部与五官</text>
+<text x="177" y="516" font-size="30" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Pyrois</text>
+<text x="177" y="551" font-size="25" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">面部与五官</text>
 </g>
 <g id="Phlegon" data-label="Phlegon · 表面材质"><title>Phlegon · 表面材质</title>
-<g transform="translate(47.5 891.5) scale(0.840278)"><defs><linearGradient id="i36-phlegonline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#086793"/><stop offset="1" stop-color="#00A689"/></linearGradient></defs><g fill="none" stroke="url(#i36-phlegonline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 93Q32 68 37 51L67 31L66 12L83 32L99 18L98 41Q109 49 107 63L131 94Q134 106 121 112Q113 117 106 107L87 90L72 86L58 126"/>
+<g transform="translate(64 563) scale(0.597222)"><defs><linearGradient id="i37-phlegonline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#086793"/><stop offset="1" stop-color="#00A689"/></linearGradient></defs><g fill="none" stroke="url(#i37-phlegonline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 93Q32 68 37 51L67 31L66 12L83 32L99 18L98 41Q109 49 107 63L131 94Q134 106 121 112Q113 117 106 107L87 90L72 86L58 126"/>
 <path d="M15 111L52 56L70 48M35 125L56 90M70 48L59 69L72 86L82 64L70 48M116 98L120 96"/>
 <path d="M87 52Q96 46 102 53Q95 61 87 52Z" fill="#086793" stroke="none"/>
 <path class="light" fill="#FFAC16" stroke="none" d="M26 15Q27 11 28 15Q31 29 43 31Q47 32 43 33Q31 36 28 49Q27 53 26 49Q23 36 10 33Q6 32 10 31Q23 28 26 15Z"/></g></g>
-<text x="198" y="945" font-size="32" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Phlegon</text>
-<text x="198" y="989" font-size="26" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">表面材质</text>
+<text x="177" y="603" font-size="30" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Phlegon</text>
+<text x="177" y="638" font-size="25" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">表面材质</text>
 </g>
-<path d="M349 526 H359 Q377 526 377 544 V934 Q377 952 359 952 H349" fill="none" stroke="#101114" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M349 668 H377 M349 810 H377" fill="none" stroke="#101114" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M377 614 H420" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
+<path d="M326 345 H341 Q358 345 358 362 V589 Q358 606 341 606 H326" fill="none" stroke="#101114" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="326" y1="432" x2="358" y2="432" stroke="#101114" stroke-width="2.7"/>
+<line x1="326" y1="519" x2="358" y2="519" stroke="#101114" stroke-width="2.7"/>
+<path d="M358 476 H425" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
+<g id="Odin" data-label="Odin · 全图光感"><title>Odin · 全图光感</title>
+<g transform="translate(64 675) scale(0.671875)"><defs><linearGradient id="i46-odin-tree" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="68" y2="109"><stop stop-color="#5573D6"/><stop offset=".53" stop-color="#303E9C"/><stop offset="1" stop-color="#202458"/></linearGradient></defs>
+<g fill="url(#i46-odin-tree)"><path fill-rule="evenodd" d="M64 2L82 31L70 38V49H58V38L46 31Z M64 14L68 31L64 34L60 31Z"/>
+<path fill-rule="evenodd" d="M6 66Q31 38 64 38Q97 38 122 66Q95 94 64 94Q33 94 6 66ZM22 66Q41 84 64 84Q87 84 106 66Q87 48 64 48Q41 48 22 66Z"/>
+<path fill-rule="evenodd" d="M64 41A24 24 0 1 0 64 89A24 24 0 1 0 64 41ZM64 49A16 16 0 1 1 64 81A16 16 0 1 1 64 49Z"/>
+<path d="M58 87H70V109L84 101V110L64 122L44 110V101L58 109Z"/></g>
+<path transform="translate(64 65) scale(0.6818181818181818) translate(-64 -25)" fill="#F1A428" d="M62.8 4.9 Q64 0 65.2 4.9 C68.5 17.8 71 20.5 83.4 23.6 Q88.5 25 83.4 26.4 C71 29.5 68.5 32.2 65.2 45.1 Q64 50 62.8 45.1 C59.5 32.2 57 29.5 44.6 26.4 Q39.5 25 44.6 23.6 C57 20.5 59.5 17.8 62.8 4.9Z"/></g>
+<text x="177" y="715" font-size="30" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Odin</text>
+<text x="177" y="750" font-size="25" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">全图光感</text>
+</g>
+<g id="Sif" data-label="Sif · 人像受光"><title>Sif · 人像受光</title>
+<g transform="translate(64 762) scale(0.671875)"><defs><linearGradient id="i51-sif-tree" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="68" y2="109"><stop stop-color="#FFCE45"/><stop offset=".53" stop-color="#F29C08"/><stop offset="1" stop-color="#C4620F"/></linearGradient></defs>
+<g fill="url(#i51-sif-tree)"><g transform="translate(6 0)"><path d="M54 3L62 17V69L54 80L46 69V17Z"/>
+<path d="M39 20C24 26 16 40 16 52Q17 70 40 76Q13 52 39 31Z"/>
+<path d="M69 15Q92 18 96 40Q82 29 69 29Z"/>
+<path d="M82 34Q94 40 93 50L102 61L93 65L90 76Q87 83 69 77V70L83 72L85 59L91 57L85 50Z"/>
+<path d="M68 46Q75 49 84 47L76 54Z"/>
+<path d="M14 73Q54 96 94 73Q89 88 60 93V108L68 114L54 123L40 114L48 108V93Q18 87 14 73Z"/></g></g>
+<path transform="translate(41 53) scale(0.44090909090909086) translate(-64 -25)" fill="#ED720F" d="M62.8 4.9 Q64 0 65.2 4.9 C68.5 17.8 71 20.5 83.4 23.6 Q88.5 25 83.4 26.4 C71 29.5 68.5 32.2 65.2 45.1 Q64 50 62.8 45.1 C59.5 32.2 57 29.5 44.6 26.4 Q39.5 25 44.6 23.6 C57 20.5 59.5 17.8 62.8 4.9Z"/></g>
+<text x="177" y="802" font-size="30" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Sif</text>
+<text x="177" y="837" font-size="25" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">人像受光</text>
+</g>
+<g id="Thor" data-label="Thor · 背景物体"><title>Thor · 背景物体</title>
+<g transform="translate(64 849) scale(0.671875)"><defs><linearGradient id="i56-thor-tree" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="68" y2="109"><stop stop-color="#FA6050"/><stop offset=".53" stop-color="#D83341"/><stop offset="1" stop-color="#8D2142"/></linearGradient></defs>
+<g fill="url(#i56-thor-tree)"><path fill-rule="evenodd" d="M45 21L54 12H74L83 21L104 15L118 27V61L107 73L71 67V105L78 111L64 121L50 111L57 105V67L21 73L10 61V27L24 15ZM23 28V60L44 35L58 48L70 41L82 53L105 59V28L81 32H47Z"/>
+<path d="M29 61L44 43L58 57L69 49L88 61L64 57Z" fill="white"/>
+<path d="M55 83L73 74V79L55 88ZM55 95L73 86V91L55 100Z" fill="white"/></g>
+<path transform="translate(89 42) scale(0.4772727272727273) translate(-64 -25)" fill="#009EEA" d="M62.8 4.9 Q64 0 65.2 4.9 C68.5 17.8 71 20.5 83.4 23.6 Q88.5 25 83.4 26.4 C71 29.5 68.5 32.2 65.2 45.1 Q64 50 62.8 45.1 C59.5 32.2 57 29.5 44.6 26.4 Q39.5 25 44.6 23.6 C57 20.5 59.5 17.8 62.8 4.9Z"/></g>
+<text x="177" y="889" font-size="30" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Thor</text>
+<text x="177" y="924" font-size="25" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">背景物体</text>
+</g>
+<g id="Loki" data-label="Loki · 材质响应"><title>Loki · 材质响应</title>
+<g transform="translate(64 936) scale(0.671875)"><defs><linearGradient id="i61-loki-tree" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="68" y2="109"><stop stop-color="#19C698"/><stop offset=".53" stop-color="#03966B"/><stop offset="1" stop-color="#005548"/></linearGradient></defs>
+<g fill="url(#i61-loki-tree)"><path d="M43 63Q78 55 99 4C101 52 78 70 60 80Z"/>
+<path d="M41 61Q47 42 72 30L98 6C83 39 64 54 41 61Z" fill-opacity=".64"/>
+<path d="M27 48L39 54L43 67L59 83L67 85L70 96L53 92L45 85L29 102L31 113L17 119L8 110L14 96L24 98L40 80L33 73Z"/>
+<path fill-rule="evenodd" d="M76 78L99 64L122 78V101L99 115L76 101ZM83 81L99 90L115 81L99 72ZM83 87V97L96 105V95ZM102 95V105L115 97V87Z"/></g>
+<path transform="translate(46 29) scale(0.7272727272727273) translate(-64 -25)" fill="#F6A822" d="M62.8 4.9 Q64 0 65.2 4.9 C68.5 17.8 71 20.5 83.4 23.6 Q88.5 25 83.4 26.4 C71 29.5 68.5 32.2 65.2 45.1 Q64 50 62.8 45.1 C59.5 32.2 57 29.5 44.6 26.4 Q39.5 25 44.6 23.6 C57 20.5 59.5 17.8 62.8 4.9Z"/></g>
+<text x="177" y="976" font-size="30" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Loki</text>
+<text x="177" y="1011" font-size="25" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">材质响应</text>
+</g>
+<path d="M326 718 H341 Q358 718 358 735 V962 Q358 979 341 979 H326" fill="none" stroke="#101114" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="326" y1="805" x2="358" y2="805" stroke="#101114" stroke-width="2.7"/>
+<line x1="326" y1="892" x2="358" y2="892" stroke="#101114" stroke-width="2.7"/>
+<path d="M358 849 H425" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
 <g id="input" data-label="01 · 灯位与光质"><title>01 · 灯位与光质</title>
-<g transform="translate(473.5 114.5) scale(1.17969)"><defs><radialGradient id="i44-iconball" cx=".74" cy=".20" r=".87"><stop offset="0" stop-color="#DBFAFF"/><stop offset=".35" stop-color="#31CAFA"/><stop offset=".76" stop-color="#165BCF"/><stop offset="1" stop-color="#292DAD"/></radialGradient></defs><circle cx="64" cy="64" r="21.3" fill="url(#i44-iconball)"/><defs><linearGradient id="i44-iconring0" x1="1" x2="0" y1="0.1" y2="0.9"><stop stop-color="#55C5F4"/><stop offset="1" stop-color="#1972D9"/></linearGradient></defs><circle cx="64" cy="64" r="54" pathLength="360" transform="rotate(-42 64 64)" fill="none" stroke="url(#i44-iconring0)" stroke-linecap="round" stroke-width="4.1" stroke-dasharray="360 360"/><defs><linearGradient id="i44-iconring1" x1="1" x2="0" y1="0.1" y2="0.9"><stop stop-color="#55C5F4"/><stop offset="1" stop-color="#089CCC"/></linearGradient></defs><circle cx="64" cy="64" r="43" pathLength="360" transform="rotate(203 64 64)" fill="none" stroke="url(#i44-iconring1)" stroke-linecap="round" stroke-width="4.1" stroke-dasharray="360 360"/><defs><linearGradient id="i44-iconring2" x1="1" x2="0" y1="0.1" y2="0.9"><stop stop-color="#55C5F4"/><stop offset="1" stop-color="#1C68DD"/></linearGradient></defs><circle cx="64" cy="64" r="32" pathLength="360" transform="rotate(71 64 64)" fill="none" stroke="url(#i44-iconring2)" stroke-linecap="round" stroke-width="4.1" stroke-dasharray="360 360"/><defs><radialGradient id="i44-iconlt0"><stop stop-color="#FFFEF6"/><stop offset=".15" stop-color="#FFFEF6"/><stop offset=".39" stop-color="#FFAF16"/><stop offset=".60" stop-color="#FFAF16"/><stop offset=".66" stop-color="#FFAF16" stop-opacity=".34"/><stop offset="1" stop-color="#FFAF16" stop-opacity="0"/></radialGradient></defs><circle cx="104.13" cy="27.87" r="13.4" fill="url(#i44-iconlt0)"/><defs><radialGradient id="i44-iconlt1"><stop stop-color="#FFFEF6"/><stop offset=".15" stop-color="#FFFEF6"/><stop offset=".39" stop-color="#00AFB7"/><stop offset=".60" stop-color="#00AFB7"/><stop offset=".66" stop-color="#00AFB7" stop-opacity=".34"/><stop offset="1" stop-color="#00AFB7" stop-opacity="0"/></radialGradient></defs><circle cx="24.42" cy="47.20" r="12.5" fill="url(#i44-iconlt1)"/><defs><radialGradient id="i44-iconlt2"><stop stop-color="#FFFEF6"/><stop offset=".15" stop-color="#FFFEF6"/><stop offset=".39" stop-color="#6556DB"/><stop offset=".60" stop-color="#6556DB"/><stop offset=".66" stop-color="#6556DB" stop-opacity=".34"/><stop offset="1" stop-color="#6556DB" stop-opacity="0"/></radialGradient></defs><circle cx="74.42" cy="94.26" r="11.4" fill="url(#i44-iconlt2)"/></g>
-<text x="549" y="323" font-size="38" font-weight="650" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">LuminPlanet</text>
-<path d="M676 219 H740 Q763 219 763 242 V399 Q763 431 795 431 H888" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
-<text x="718" y="190" font-size="29" font-weight="550" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">灯位</text>
+<g transform="translate(461 50) scale(1.17188)"><defs><radialGradient id="i70-iconball" cx=".74" cy=".20" r=".87"><stop offset="0" stop-color="#DBFAFF"/><stop offset=".35" stop-color="#31CAFA"/><stop offset=".76" stop-color="#165BCF"/><stop offset="1" stop-color="#292DAD"/></radialGradient></defs><circle cx="64" cy="64" r="21.3" fill="url(#i70-iconball)"/><defs><linearGradient id="i70-iconring0" x1="1" x2="0" y1="0.1" y2="0.9"><stop stop-color="#55C5F4"/><stop offset="1" stop-color="#1972D9"/></linearGradient></defs><circle cx="64" cy="64" r="54" pathLength="360" transform="rotate(-42 64 64)" fill="none" stroke="url(#i70-iconring0)" stroke-linecap="round" stroke-width="4.1" stroke-dasharray="360 360"/><defs><linearGradient id="i70-iconring1" x1="1" x2="0" y1="0.1" y2="0.9"><stop stop-color="#55C5F4"/><stop offset="1" stop-color="#089CCC"/></linearGradient></defs><circle cx="64" cy="64" r="43" pathLength="360" transform="rotate(203 64 64)" fill="none" stroke="url(#i70-iconring1)" stroke-linecap="round" stroke-width="4.1" stroke-dasharray="360 360"/><defs><linearGradient id="i70-iconring2" x1="1" x2="0" y1="0.1" y2="0.9"><stop stop-color="#55C5F4"/><stop offset="1" stop-color="#1C68DD"/></linearGradient></defs><circle cx="64" cy="64" r="32" pathLength="360" transform="rotate(71 64 64)" fill="none" stroke="url(#i70-iconring2)" stroke-linecap="round" stroke-width="4.1" stroke-dasharray="360 360"/><defs><radialGradient id="i70-iconlt0"><stop stop-color="#FFFEF6"/><stop offset=".15" stop-color="#FFFEF6"/><stop offset=".39" stop-color="#FFAF16"/><stop offset=".60" stop-color="#FFAF16"/><stop offset=".66" stop-color="#FFAF16" stop-opacity=".34"/><stop offset="1" stop-color="#FFAF16" stop-opacity="0"/></radialGradient></defs><circle cx="104.13" cy="27.87" r="13.4" fill="url(#i70-iconlt0)"/><defs><radialGradient id="i70-iconlt1"><stop stop-color="#FFFEF6"/><stop offset=".15" stop-color="#FFFEF6"/><stop offset=".39" stop-color="#00AFB7"/><stop offset=".60" stop-color="#00AFB7"/><stop offset=".66" stop-color="#00AFB7" stop-opacity=".34"/><stop offset="1" stop-color="#00AFB7" stop-opacity="0"/></radialGradient></defs><circle cx="24.42" cy="47.20" r="12.5" fill="url(#i70-iconlt1)"/><defs><radialGradient id="i70-iconlt2"><stop stop-color="#FFFEF6"/><stop offset=".15" stop-color="#FFFEF6"/><stop offset=".39" stop-color="#6556DB"/><stop offset=".60" stop-color="#6556DB"/><stop offset=".66" stop-color="#6556DB" stop-opacity=".34"/><stop offset="1" stop-color="#6556DB" stop-opacity="0"/></radialGradient></defs><circle cx="74.42" cy="94.26" r="11.4" fill="url(#i70-iconlt2)"/></g>
+<text x="536" y="255" font-size="38" font-weight="650" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">LuminPlanet</text>
+<path d="M672 146 H735 Q763 146 763 174 V399 Q763 431 795 431 H888" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
+<text x="708" y="118" font-size="29" font-weight="550" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">灯位</text>
 </g>
 <g id="apollo" data-label="02 · 物体、部位与材质"><title>02 · 物体、部位与材质</title>
-<g transform="translate(449.633 525) scale(0.617188)"><defs>
-<linearGradient id="i50-apolloInk" x1="15" y1="50" x2="252" y2="225" gradientUnits="userSpaceOnUse"><stop stop-color="#135BC0"/><stop offset=".53" stop-color="#315ACB"/><stop offset="1" stop-color="#6342C6"/></linearGradient>
-<linearGradient id="i50-apolloHead" x1="531" y1="141" x2="641" y2="53" gradientUnits="userSpaceOnUse"><stop stop-color="#6342C6"/><stop offset=".56" stop-color="#4658D6"/><stop offset="1" stop-color="#126ADB"/></linearGradient>
-<linearGradient id="i50-apolloGold" x1="510" y1="126" x2="602" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#F7840F"/><stop offset=".75" stop-color="#FFAE15"/><stop offset="1" stop-color="#FFC431"/></linearGradient></defs><defs><linearGradient id="i50-sun" x1="36" y1="220" x2="166" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#FC841C"/><stop offset="1" stop-color="#FFBD19"/></linearGradient><linearGradient id="i50-speed" x1="20" y1="188" x2="275" y2="119" gradientUnits="userSpaceOnUse"><stop stop-color="#7444CD"/><stop offset=".74" stop-color="#3E51CA"/><stop offset="1" stop-color="#1767D5"/></linearGradient></defs><g transform="translate(21 0) scale(.87 1)"><g transform="translate(5 -10) scale(.81 .90)" fill="none" stroke="url(#i50-apolloInk)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(444.809 387.5) scale(0.566406)"><defs>
+<linearGradient id="i76-apolloInk" x1="15" y1="50" x2="252" y2="225" gradientUnits="userSpaceOnUse"><stop stop-color="#135BC0"/><stop offset=".53" stop-color="#315ACB"/><stop offset="1" stop-color="#6342C6"/></linearGradient>
+<linearGradient id="i76-apolloHead" x1="531" y1="141" x2="641" y2="53" gradientUnits="userSpaceOnUse"><stop stop-color="#6342C6"/><stop offset=".56" stop-color="#4658D6"/><stop offset="1" stop-color="#126ADB"/></linearGradient>
+<linearGradient id="i76-apolloGold" x1="510" y1="126" x2="602" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#F7840F"/><stop offset=".75" stop-color="#FFAE15"/><stop offset="1" stop-color="#FFC431"/></linearGradient></defs><defs><linearGradient id="i76-sun" x1="36" y1="220" x2="166" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#FC841C"/><stop offset="1" stop-color="#FFBD19"/></linearGradient><linearGradient id="i76-speed" x1="20" y1="188" x2="275" y2="119" gradientUnits="userSpaceOnUse"><stop stop-color="#7444CD"/><stop offset=".74" stop-color="#3E51CA"/><stop offset="1" stop-color="#1767D5"/></linearGradient></defs><g transform="translate(21 0) scale(.87 1)"><g transform="translate(5 -10) scale(.81 .90)" fill="none" stroke="url(#i76-apolloInk)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
 <path d="M14 101L33 58Q35 54 37 58L55 101M23 85H46"/>
 <path d="M63 73H95M72 75V87Q72 97 67 101M88 75V92Q88 100 94 101"/><ellipse cx="117" cy="87" rx="14" ry="15"/>
 </g>
-<g transform="translate(-182 5) scale(.595)"><g fill="none" stroke="url(#i50-apolloHead)" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(-182 5) scale(.595)"><g fill="none" stroke="url(#i76-apolloHead)" stroke-linecap="round" stroke-linejoin="round">
 <path stroke-width="9.5" d="M572 168Q540 156 540 130C521 119 527 66 566 51C599 37 631 52 639 79L642 98Q641 102 653 116Q657 122 643 123L643 130L638 133L642 137L637 143Q640 158 630 158L606 155Q594 154 592 172"/>
 <path stroke-width="4.7" d="M610 99Q621 93 633 97M615 105L627 106L621 109M576 104Q580 104 579 109M610 155Q599 153 591 142"/>
 </g>
-<path fill="url(#i50-apolloHead)" d="M546 159C527 163 517 145 522 134C509 122 510 109 517 98C505 81 516 67 530 62C532 46 545 39 562 39Q571 26 587 32C600 23 617 29 624 39C636 37 650 49 647 62C653 78 638 91 628 83Q622 79 624 74Q614 84 600 80C601 95 593 103 583 112C583 89 562 95 569 111Q572 120 580 117C584 125 569 134 578 154Q562 170 546 159Z"/>
+<path fill="url(#i76-apolloHead)" d="M546 159C527 163 517 145 522 134C509 122 510 109 517 98C505 81 516 67 530 62C532 46 545 39 562 39Q571 26 587 32C600 23 617 29 624 39C636 37 650 49 647 62C653 78 638 91 628 83Q622 79 624 74Q614 84 600 80C601 95 593 103 583 112C583 89 562 95 569 111Q572 120 580 117C584 125 569 134 578 154Q562 170 546 159Z"/>
 <g fill="none" stroke="#fff" stroke-linecap="round">
 <path stroke-width="5" d="M620 54C627 47 640 55 636 64C633 72 622 71 622 64M614 61Q610 76 596 70M545 119C543 134 563 141 559 125M539 138Q545 157 558 147"/>
 </g>
-<g fill="url(#i50-apolloGold)">
+<g fill="url(#i76-apolloGold)">
 <path d="M523 148Q512 81 609 36C545 76 528 110 523 148Z"/>
 <path d="M535 108Q512 90 526 70Q545 84 535 108ZM550 84Q534 63 549 46Q562 62 550 84ZM569 66Q559 44 578 31Q588 52 569 66ZM588 50Q587 28 613 18Q612 39 588 50Z"/>
 <path d="M534 117Q539 94 560 96Q554 114 534 117ZM547 93Q560 71 580 77Q571 95 547 93ZM566 71Q584 55 602 64Q587 78 566 71Z"/>
 </g></g>
-<g fill="none" stroke="url(#i50-speed)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="url(#i76-speed)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
 <path d="M15 159Q59 154 84 116M56 105Q80 102 94 129L107 152M28 190Q80 184 126 116M100 99Q126 99 139 131L150 154"/>
 <path d="M127 116Q141 103 157 105L184 133L213 119"/>
 <path d="M168 166C172 242 243 228 203 155"/>
 <path d="M226 157Q238 163 245 204Q265 180 268 136L270 105"/>
 </g>
-<g transform="translate(-16 0) scale(1.13 1)"><circle cx="124" cy="188" r="38" fill="#fff" stroke="url(#i50-sun)" stroke-width="12"/>
-<path fill="none" stroke="url(#i50-sun)" stroke-width="6.5" d="M124 153V223M89 188H159M99 163L149 213M99 213L149 163"/>
-<circle cx="124" cy="188" r="11" fill="url(#i50-sun)"/></g>
+<g transform="translate(-16 0) scale(1.13 1)"><circle cx="124" cy="188" r="38" fill="#fff" stroke="url(#i76-sun)" stroke-width="12"/>
+<path fill="none" stroke="url(#i76-sun)" stroke-width="6.5" d="M124 153V223M89 188H159M99 163L149 213M99 213L149 163"/>
+<circle cx="124" cy="188" r="11" fill="url(#i76-sun)"/></g>
 <path d="M213 119Q258 155 294 114" stroke="#FFAC16" stroke-linecap="round" stroke-width="6" fill="none"/>
-<path fill="url(#i50-speed)" d="M223 104Q241 76 259 72L250 53Q267 55 277 71L285 60L287 79L309 107Q312 121 299 121L279 111L270 94Q268 117 258 124L256 93Q242 108 223 104Z"/>
-<path stroke="url(#i50-speed)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M248 65Q238 66 222 80M268 153L294 146L307 166M261 175L286 173L302 201"/>
+<path fill="url(#i76-speed)" d="M223 104Q241 76 259 72L250 53Q267 55 277 71L285 60L287 79L309 107Q312 121 299 121L279 111L270 94Q268 117 258 124L256 93Q242 108 223 104Z"/>
+<path stroke="url(#i76-speed)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M248 65Q238 66 222 80M268 153L294 146L307 166M261 175L286 173L302 201"/>
 <path fill="#fff" d="M279 84L289 89L282 94Z"/>
 <path d="M289 114L299 103" stroke="#FFA817" stroke-width="6"/></g></g>
-<text x="549" y="740" font-size="39" font-weight="650" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Apollo</text>
-<path d="M668 614 H698 Q723 614 723 589 V544 Q723 519 748 519 H888" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
-<text x="804" y="489" font-size="28" font-weight="550" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">区域与材质</text>
+<text x="536" y="582" font-size="39" font-weight="650" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Apollo</text>
+<path d="M660 519 H888" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
+<text x="774" y="490" font-size="29" font-weight="550" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">区域与材质</text>
 </g>
 <g id="study" data-label="03 · 光照与色彩参考"><title>03 · 光照与色彩参考</title>
-<g transform="translate(477 790) scale(1.125)"><defs><linearGradient id="i56-tree" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="68" y2="109"><stop stop-color="#05B798"/><stop offset=".53" stop-color="#038BBD"/><stop offset="1" stop-color="#144FC1"/></linearGradient></defs><path fill="url(#i56-tree)" d="M64 56 30 22v13q0 6 5 11l22 22v9L8 48q0 15 12 22l37 22v6l-23 13 13 7 17-10 17 10 13-7-23-13v-6l37-22q12-7 12-22L71 77v-9l22-22q5-5 5-11V22Z"/><g transform="translate(6.4 3) scale(.90)"><path fill="#FFA922" d="M62.8 4.9 Q64 0 65.2 4.9 C68.5 17.8 71 20.5 83.4 23.6 Q88.5 25 83.4 26.4 C71 29.5 68.5 32.2 65.2 45.1 Q64 50 62.8 45.1 C59.5 32.2 57 29.5 44.6 26.4 Q39.5 25 44.6 23.6 C57 20.5 59.5 17.8 62.8 4.9Z"/></g></g>
-<text x="549" y="989" font-size="39" font-weight="650" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Yggdrasil</text>
-<path d="M655 902 H735 Q763 902 763 874 V639 Q763 607 795 607 H888" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
-<text x="697" y="869" font-size="29" font-weight="550" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">光感参考</text>
+<g transform="translate(462.5 756.5) scale(1.14844)"><defs><linearGradient id="i82-tree" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="68" y2="109"><stop stop-color="#05B798"/><stop offset=".53" stop-color="#038BBD"/><stop offset="1" stop-color="#144FC1"/></linearGradient></defs><path fill="url(#i82-tree)" d="M64 56 30 22v13q0 6 5 11l22 22v9L8 48q0 15 12 22l37 22v6l-23 13 13 7 17-10 17 10 13-7-23-13v-6l37-22q12-7 12-22L71 77v-9l22-22q5-5 5-11V22Z"/><g transform="translate(6.4 3) scale(.90)"><path fill="#FFA922" d="M62.8 4.9 Q64 0 65.2 4.9 C68.5 17.8 71 20.5 83.4 23.6 Q88.5 25 83.4 26.4 C71 29.5 68.5 32.2 65.2 45.1 Q64 50 62.8 45.1 C59.5 32.2 57 29.5 44.6 26.4 Q39.5 25 44.6 23.6 C57 20.5 59.5 17.8 62.8 4.9Z"/></g></g>
+<text x="536" y="956" font-size="39" font-weight="650" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Yggdrasil</text>
+<path d="M650 849 H735 Q763 849 763 821 V639 Q763 607 795 607 H888" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
+<text x="689" y="818" font-size="29" font-weight="550" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">光感参考</text>
 </g>
 <g id="paint" data-label="04 · 组合要求并在本机预览"><title>04 · 组合要求并在本机预览</title>
-<g transform="translate(925.5 389.5) scale(1.52344)"><defs><linearGradient id="i62-icon" gradientUnits="userSpaceOnUse" x1="22" y1="101" x2="88" y2="22"><stop stop-color="#8A38C9"/><stop offset="1" stop-color="#336AEA"/></linearGradient></defs><path d="M94 115C66 110 50 75 28 83C8 90 20 115 37 104C57 91 13 73 24 40C33 11 74 6 82 29C89 48 65 57 51 49Q71 29 87 43Q91 52 105 64L91 70Q97 75 90 79C94 98 84 96 75 92" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="7.5" stroke="url(#i62-icon)"/><path transform="translate(104 19) scale(0.875)" fill="#FFAD19" d="M-1.3-18.1Q0-23 1.3-18.1C4-7.1 7.1-4 18.1-1.3Q23 0 18.1 1.3C7.1 4 4 7.1 1.3 18.1Q0 23-1.3 18.1C-4 7.1-7.1 4-18.1 1.3Q-23 0-18.1-1.3C-7.1-4-4-7.1-1.3-18.1Z"/></g>
+<g transform="translate(925.5 389.5) scale(1.52344)"><defs><linearGradient id="i88-icon" gradientUnits="userSpaceOnUse" x1="22" y1="101" x2="88" y2="22"><stop stop-color="#8A38C9"/><stop offset="1" stop-color="#336AEA"/></linearGradient></defs><path d="M94 115C66 110 50 75 28 83C8 90 20 115 37 104C57 91 13 73 24 40C33 11 74 6 82 29C89 48 65 57 51 49Q71 29 87 43Q91 52 105 64L91 70Q97 75 90 79C94 98 84 96 75 92" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="7.5" stroke="url(#i88-icon)"/><path transform="translate(104 19) scale(0.875)" fill="#FFAD19" d="M-1.3-18.1Q0-23 1.3-18.1C4-7.1 7.1-4 18.1-1.3Q23 0 18.1 1.3C7.1 4 4 7.1 1.3 18.1Q0 23-1.3 18.1C-4 7.1-7.1 4-18.1 1.3Q-23 0-18.1-1.3C-7.1-4-4-7.1-1.3-18.1Z"/></g>
 <text x="1023" y="657" font-size="46" font-weight="650" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Ag<tspan font-style="italic">Picasso</tspan></text>
 <text x="1023" y="709" font-size="29" font-weight="400" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">合成与预览</text>
 </g>

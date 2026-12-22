@@ -1,0 +1,31 @@
+[
+  {
+    "key": "field",
+    "name": "Odin",
+    "label": "全图光感",
+    "desc": "测量整张画面的亮度分布、反差与冷暖。",
+    "weights": "portrait-model.json"
+  },
+  {
+    "key": "light",
+    "name": "Sif",
+    "label": "人像受光",
+    "desc": "估计面颊、眼窝与头侧常见的光色范围。",
+    "weights": "portrait-model.json"
+  },
+  {
+    "key": "background",
+    "name": "Thor",
+    "label": "背景物体",
+    "desc": "结合原片明暗，估计各类物体与人物和环境的相对关系。",
+    "weights": "surface-model.json",
+    "conditional": "surface-conditional.json"
+  },
+  {
+    "key": "materials",
+    "name": "Loki",
+    "label": "材质响应",
+    "desc": "利用多光位实拍资料估计材质的亮部跨度和反光变化。",
+    "weights": "surface-model.json"
+  }
+]
