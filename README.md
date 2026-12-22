@@ -2,7 +2,7 @@
 
 **OysterLightLab** 让你用一句话或三维灯位为照片设计光影。在本机预览、微调，确认后再把可编辑的光层和蒙版写入 Photoshop。
 
-[![OysterLightLab 标志关系图。Gear、Cinema、Effects 属于 LuminPlanet，Eous、Aethon、Pyrois、Phlegon 的识别结果汇入 Apollo。LuminPlanet 的灯位、Apollo 的区域与材质、Yggdrasil 的光感参考汇入 AgPicasso。Astra 规划图层，确认后经 MCP 写入 Photoshop。](docs/architecture/01-logo-relations.png)](docs/architecture/01-logo-relations.svg)
+[![OysterLightLab 标志关系图。Gear、Cinema、Effects 属于 LuminPlanet，Eous、Aethon、Pyrois、Phlegon 的识别结果汇入 Apollo。LuminPlanet 的灯位、Apollo 的区域与材质、Yggdrasil 的光感参考汇入 AgPicasso。Astra 规划图层，确认后经 MCP 写入 Photoshop。](docs/architecture/01-logo-relations-69045096.png)](docs/architecture/01-logo-relations.svg)
 
 [安装与试用](#安装和第一次使用) · [技术路线图](#技术路线) · [语义绘光](#语义绘光) · [3D 打光教程](#3d-打光) · [直接跟练三灯](#三灯实操) · [导出给 Agent](#导出逻辑) · [接入 Agent](#接入-agent)
 
