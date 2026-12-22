@@ -213,6 +213,26 @@
   });
   render();
   if(location.protocol==='http:') {
+    // Only the LightPaint tab that opened this window can receive a user-triggered handoff.
+    const paintOrigin=location.hash==='#lightpaint'&&window.opener;
+    if(paintOrigin){
+      const handoff=e=>{
+        if(e.source!==paintOrigin||!/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(e.origin)||
+          e.data!=='OysterLightLab/LightPaint/ready')return;
+        window.removeEventListener('message',handoff);
+        const peer=e.origin,button=$('toPaint');
+        button.hidden=false;
+        button.onclick=()=>{
+          if(paintOrigin.closed)return notify('绘光面板已关闭，请先打开 LightPaint。');
+          paintOrigin.postMessage({type:'OysterLightLab/3DLight/scene',scene:M.clone(scene)},peer);
+          notify('已发送当前灯位，请回到绘光面板检查。');
+          paintOrigin.focus();
+        };
+      };
+      window.addEventListener('message',handoff);
+      paintOrigin.postMessage('OysterLightLab/3DLight/ready','*');
+      window.opener=null;
+    }
     const link=$('connection');
     const id=crypto.randomUUID(), stream=new EventSource('/api/events');
     let revision=-1,pending=null,sending=false;

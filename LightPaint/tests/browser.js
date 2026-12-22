@@ -1,0 +1,131 @@
+'use strict';
+// UI contract with a deterministic model response and an in-memory Photoshop document.
+const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
+const {chromium}=require('playwright');
+const {start}=require('../server'),demo=require('../assets/example.json');
+const stage=require('../../3DLight/server');
+const png=require('../lib/png');
+const pixels=fs.readFileSync(path.join(__dirname,'../assets/studio.png'));
+let sent=null,written=null;
+const stub={
+  client:{connect:async()=>({name:'photoshop-beta-control',version:'test'})},
+  async status(){return {count:1,version:'test'};},
+  async capture(sample){
+    assert.ok(sample===false||sample===undefined);
+    this.current={token:'synthetic',document:{id:1,name:'读取测试.png',width:1600,height:1240,selection:true},
+      image:png.decode(pixels),pixels,selected:pixels};
+    return this.current;
+  },
+  snapshot(id){assert.equal(id,this.current.token);return this.current;},
+  async apply(args){written=args;return {document:this.current.document,groupName:'练习',layers:args.plan.layers};},
+  close(){}
+};
+async function main(){
+  const link=await stage.start(0);
+  const server=await start(0,{stage:link,studio:stub,generate:async(input,{signal})=>{
+    sent=input;
+    if(input.message==='取消测试')await new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(Error('已取消')),{once:true}));
+    return {model:'gpt-6.3-astra',plan:demo.plan,provider:'fixture'};
+  }});
+  let browser;
+  try{
+    browser=await chromium.launch({executablePath:process.env.OYSTER_CHROME||undefined,headless:true,chromiumSandbox:true});
+    const page=await browser.newPage({locale:'zh-CN',viewport:{width:1400,height:950}});
+    page.setDefaultTimeout(6500);
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    const q=s=>page.locator(s).first(),click=s=>q(s).click({timeout:4000});
+    const closed=()=>q('#dialog').waitFor({state:'hidden'});
+    const button=label=>page.getByRole('button',{name:label,exact:true}).first().click({timeout:4500});
+    await page.goto(server.address);
+    await q('#loading').waitFor({state:'hidden',timeout:8000});
+    assert.equal(await page.locator('.layer').count(),7);
+    assert.equal(await q('#apply').isEnabled(),true);
+    const bar=await q('#divider').boundingBox();
+    await page.mouse.move(bar.x+14,bar.y+50);await page.mouse.down();await page.mouse.move(bar.x+130,bar.y+40);await page.mouse.up();
+    assert.ok(Number(await q('#divider').getAttribute('aria-valuenow'))>50);
+    await click('.layer.selected .choose');
+    await page.locator('#opacity').fill('66');
+    assert.equal(await q('.layer.selected .amount').innerText(),'66%');
+    await page.locator('#blend').selectOption('multiply');
+    await page.locator('#color').fill('#dd9900');
+    await page.locator('#tones').selectOption('lights');
+    await click('#backLayer');
+    await click('.layer.selected .icon');assert.equal(await page.locator('.layer.off').count(),1);
+    await click('#undo');assert.equal(await page.locator('.layer.off').count(),0);
+    await click('#addLayer');assert.equal(await page.locator('.layer').count(),8);
+    const photo=await q('#photo').boundingBox();
+    await page.mouse.move(photo.x+260,photo.y+280);await page.mouse.down();
+    await page.mouse.move(photo.x+295,photo.y+365,{steps:6});await page.mouse.up();
+    await click('#mask');
+    const painted=await q('#after').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===0&&v>50));
+    assert.ok(painted);
+    await click('[data-tool=erase]');await click('#deleteLayer');assert.equal(await page.locator('.layer').count(),7);
+    await click('#reset');await click('#files');
+    const [download]=await Promise.all([page.waitForEvent('download'),click('#dialogBody .entry')]);
+    const saved=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
+    assert.equal(saved.plan.layers.length,7);
+    assert.equal(saved.format,'OysterLightLab/LightPaint/1');assert.equal(saved.image,undefined);
+    await click('#files');
+    const [blueHour]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#dialogBody .entry').nth(2).click()]);
+    await blueHour.setFiles(path.join(__dirname,'../examples/blue-hour.lightpaint.json'));
+    await button('载入方案');await closed();
+    await page.waitForFunction(()=>document.querySelectorAll('.layer').length===3);
+    assert.ok((await q('#sceneTitle').innerText()).includes('蓝调暮光'));
+    assert.equal(await page.locator('.layer .details small').allTextContents().then(x=>x.join('/')),'柔光 · 光源3/柔光 · 光源2/柔光 · 光源1');
+    await q('#message').fill('改成新灯光');
+    assert.equal(await q('#notice').evaluate(x=>x.classList.contains('pending')),true);
+    await click('#apply');assert.equal(await q('#dialogButtons .primary').innerText(),'仅写入当前预览');
+    await button('取消');assert.equal(written,null);
+    await click('#read');await page.waitForFunction(()=>document.getElementById('fileTitle').textContent==='读取测试.png');
+    assert.equal(await page.locator('.layer').count(),0);
+    assert.ok(await q('#clip').isChecked());
+    assert.ok(await q('#apply').isDisabled());
+    await click('#files');
+    const [plans]=await Promise.all([page.waitForEvent('filechooser'),click('#dialogBody .entry')]);
+    await plans.setFiles({name:'proof.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved))});
+    await button('载入方案');await closed();await q('.layer').waitFor();
+    assert.equal(await page.locator('.layer').count(),7);
+    const [stagePage]=await Promise.all([page.waitForEvent('popup'),click('#openStage')]);
+    await stagePage.locator('#toPaint').waitFor({timeout:9000});
+    await stagePage.evaluate(()=>window.Oyster3D.command({op:'preset',id:'preset_multi_classic_three_point'}));
+    await stagePage.locator('#toPaint').click();
+    await page.waitForFunction(()=>document.getElementById('sceneTitle').textContent.includes('3 盏'));
+    assert.equal(sent,null);assert.equal(written,null);
+    await click('#clearPrompt');assert.ok(await q('#generate').isEnabled());
+    await stagePage.evaluate(()=>window.Oyster3D.command({op:'reset'}));
+    await stagePage.waitForFunction(async()=>((await (await fetch('/api/scene')).json()).scene.lights.length===1));
+    await stagePage.close();
+    await click('#pickScene');await click('#dialogBody .entry');await closed();
+    await page.waitForFunction(()=>document.getElementById('sceneTitle').textContent.includes('1 盏'));
+    await click('#pickScene');
+    const [scenes]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#dialogBody .entry').nth(1).click()]);
+    await scenes.setFiles(path.join(__dirname,'../../3DLight/examples/blue-hour.agent.json'));
+    await page.waitForFunction(()=>document.getElementById('sceneTitle').textContent.includes('蓝调暮光'));
+    assert.equal(await q('#refs').isChecked(),false);
+    await q('#message').fill('取消测试');await click('#generate');await click('#cancel');
+    await page.waitForFunction(()=>document.getElementById('progress').hidden);
+    await q('#message').fill('保留轮廓');await click('#generate');
+    await page.waitForFunction(()=>document.querySelector('#model i').className==='verified');
+    assert.equal(sent.message,'保留轮廓');assert.deepEqual(sent.pixels,pixels);assert.equal(sent.references.length,0);
+    assert.ok(!(await q('#notice').evaluate(x=>x.classList.contains('pending'))));
+    assert.equal(sent.scene.cinematicStyle,'蓝调暮光');assert.equal(written,null);
+    await page.locator('#gain').fill('81');await page.locator('#clip').check();
+    await click('#apply');await button('取消');assert.equal(written,null);
+    await click('#apply');await button('确认写入');
+    await button('完成');await closed();
+    assert.equal(written.gain,81);assert.equal(written.clip,true);assert.equal(written.plan.layers.length,7);
+    assert.ok(await q('#apply').isDisabled());
+    for(const [width,height] of [[1460,950],[1280,760],[820,750],[560,850],[390,780],[328,520]]){
+      await page.setViewportSize({width,height});
+      const layout=await page.evaluate(()=>({
+        overflow:document.documentElement.scrollWidth>innerWidth+1,
+        controls:[...document.querySelectorAll('.actions button,.tools,.switcher,.titlebar,.bottomline')].filter(t=>t.scrollWidth>t.clientWidth+1).map(t=>t.className)
+      }));
+      assert.deepEqual(layout,{overflow:false,controls:[]},JSON.stringify({width,layout}));
+    }
+    assert.deepEqual(errors,[]);
+    console.log('LightPaint browser checks OK (6 widths, edits, undo, import/export, scene, cancel, write confirmation)');
+  }finally{await browser?.close();await server.close();}
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

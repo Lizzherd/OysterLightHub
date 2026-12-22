@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>语义绘光 · OysterLightLab</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="paint.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="titlebar">
+    <img src="/logo.svg" alt="" class="logo">
+    <h1>OysterLightLab</h1><span class="divide"></span><span class="appTitle">语义绘光</span>
+    <div class="space"></div>
+    <button id="openStage" class="textButton" data-icon="orbit" title="打开联动版 3D 打光">3D 打光<span data-icon="out"></span></button>
+    <span class="divide"></span>
+    <button id="read" class="pill" title="通过 MCP 读取 Photoshop 当前文档"><span class="ps">Ps</span><span>读取 Photoshop</span></button>
+    <button data-icon="help" id="help" class="icon" aria-label="使用说明" title="使用说明"></button>
+    <button data-icon="tune" id="settings" class="icon" aria-label="连接设置" title="连接设置"></button>
+  </header>
+  <main id="workspace">
+    <section id="stage" aria-label="绘光预览">
+      <div class="topline">
+        <div class="nameGroup">
+          <span data-icon="photo"></span>
+          <b id="fileTitle">小牡蛎 · 练习图</b><span id="fileSize">1600 × 1240</span>
+        </div>
+        <div id="viewMode" class="switcher" role="group" aria-label="查看方式">
+          <button data-mode="before">原图</button>
+          <button data-mode="compare" data-icon="split" aria-pressed="true">对比</button>
+          <button data-mode="after">效果</button>
+        </div>
+        <div class="viewActions">
+          <button id="undo" class="icon" data-icon="undo" title="撤销面板调整 · Ctrl+Z" aria-label="撤销" disabled></button>
+          <button id="redo" class="icon" data-icon="redo" title="重做面板调整 · Ctrl+Y" aria-label="重做" disabled></button>
+          <button id="reset" class="icon" data-icon="reset" title="还原当前方案的调整" aria-label="还原当前方案"></button>
+        </div>
+      </div>
+      <div id="viewport" tabindex="0" aria-label="图像区域，滚轮缩放，空格拖动平移，双击复位">
+        <div id="photo">
+          <canvas id="before"></canvas>
+          <canvas id="after"></canvas>
+          <div id="tagBefore" class="tag">原图</div><div id="tagAfter" class="tag">绘光后</div>
+          <div id="divider" role="slider" aria-label="原图对比位置" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46">
+            <span data-icon="drag"></span>
+          </div>
+        </div>
+        <i id="cursor" hidden></i>
+        <div id="loading"><span class="spinner"></span>正在准备练习图</div>
+        <div class="progress" id="progress" hidden>
+          <span class="spinner"></span><span id="progressMessage"></span><span id="seconds"></span><button id="cancel">取消</button>
+        </div>
+      </div>
+      <div class="bottomline">
+        <div class="tools" aria-label="调整蒙版">
+          <button class="icon" data-tool="move" data-icon="hand" aria-label="移动画面" title="平移 · H" aria-pressed="true"></button>
+          <button class="icon" data-tool="paint" data-icon="brush" aria-label="涂抹选中图层的蒙版" title="增加蒙版 · B"></button>
+          <button class="icon" data-tool="erase" data-icon="erase" aria-label="擦除蒙版" title="擦除蒙版 · E"></button>
+          <span class="sep"></span>
+          <button id="mask" data-icon="mask" aria-pressed="false" title="查看当前图层蒙版 · M">蒙版</button>
+        </div>
+        <div class="brushTools" hidden>
+          <label for="radius">大小</label><input type="range" min="3" max="260" id="radius" value="56">
+          <label for="flow">流量</label><input type="range" min="1" max="100" id="flow" value="60"><output id="flowTag">60%</output>
+        </div>
+        <div id="zoomTools">
+          <button id="minus" data-icon="minus" class="icon" title="缩小" aria-label="缩小"></button>
+          <button id="zoom" title="切换到 100% 原始预览尺寸">100%</button>
+          <button id="plus" data-icon="plus" class="icon" title="放大" aria-label="放大"></button>
+          <button id="fit" data-icon="fit" class="icon" title="适应窗口" aria-label="适应窗口"></button>
+        </div>
+      </div>
+    </section>
+    <div id="splitter" role="separator" aria-orientation="vertical" aria-label="拖动调整右侧面板宽度" tabindex="0"></div>
+    <aside>
+      <div id="scroll">
+        <section class="section">
+          <div class="sectionTitle">
+            <button class="fold" data-icon="spark" aria-expanded="true" aria-controls="request">绘光指令</button>
+            <button class="model" id="model"><i></i>GPT-6.3 Astra<span data-icon="down"></span></button>
+          </div>
+          <div id="request">
+            <div class="promptBox">
+              <textarea id="message" placeholder="描述光从哪里来，照到哪里，想保留哪些细节…" maxlength="2200" rows="4" aria-label="绘光要求"></textarea>
+              <div class="promptLine">
+                <button id="prompts" data-icon="notes">指令示例</button>
+                <button id="clearPrompt" class="icon" data-icon="x" title="清空要求" aria-label="清空要求"></button>
+              </div>
+            </div>
+            <div id="sceneGroup">
+              <button id="pickScene" data-icon="light"><span id="sceneTitle">添加 3D 布光</span><span class="space"></span><span data-icon="plus" id="scenePlus"></span></button>
+              <button id="removeScene" class="icon" data-icon="x" title="移除布光" aria-label="移除布光" hidden></button>
+            </div>
+            <div id="refBlock" hidden><label><input type="checkbox" id="refs"><span id="refText"></span></label></div>
+            <button class="primary" id="generate" data-icon="spark">生成绘光预览</button>
+            <p class="muted" id="notice">生成时向 Astra 发送预览和指令，原始 PSD 留在本机。</p>
+          </div>
+        </section>
+        <section class="section layers">
+          <div class="sectionTitle">
+            <button class="fold" data-icon="layers" aria-expanded="true" aria-controls="layerPanel">绘光图层<span id="count"></span></button>
+            <button id="readPlan" class="subtle" data-icon="notes">方案说明</button>
+            <button id="addLayer" class="icon" data-icon="plus" title="新建绘光层" aria-label="新建绘光层"></button>
+          </div>
+          <div id="layerPanel">
+            <div id="layerList"></div>
+            <p id="empty" hidden>输入要求生成预览，或点 ＋ 新建图层并用画笔绘制。</p>
+            <div id="layerFields" hidden>
+              <div class="controlRow">
+                <button class="icon" id="backLayer" data-icon="back" aria-label="关闭图层调整" title="收起图层调整"></button>
+                <input id="layerName" maxlength="42" aria-label="图层名称">
+                <button id="upLayer" class="icon" data-icon="up" title="上移图层" aria-label="上移图层"></button>
+                <button id="downLayer" class="icon" data-icon="down" title="下移图层" aria-label="下移图层"></button>
+                <button id="deleteLayer" class="icon" data-icon="trash" title="删除图层" aria-label="删除图层"></button>
+              </div>
+              <p id="purpose"></p>
+              <div class="controlRow">
+                <label class="colorLabel" title="图层颜色"><input type="color" id="color" aria-label="图层颜色"><span></span></label>
+                <select id="blend" aria-label="混合模式"></select>
+                <select id="tones" aria-label="明度范围"></select>
+              </div>
+              <div class="controlRow">
+                <label for="opacity">不透明度</label>
+                <input type="range" id="opacity" min="0" max="100" step="1"><output for="opacity" id="opacityValue"></output>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <div class="controlRow"><label for="gain">整体强度</label><input type="range" id="gain" value="100" min="0" max="100"><output id="gainValue" for="gain">100%</output></div>
+        <label class="selection" hidden><input type="checkbox" id="clip" checked>仅在 Photoshop 选区内绘制</label>
+        <div class="actions">
+          <button id="files" class="secondary" data-icon="folder">方案</button>
+          <button class="primary" id="apply" data-icon="send">写入 Photoshop</button>
+        </div>
+      </footer>
+    </aside>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialogTitle">
+      <h2 id="dialogTitle"></h2><button class="icon" data-icon="x" id="close" aria-label="关闭"></button>
+    </div>
+    <div id="dialogBody"></div>
+    <div id="dialogButtons"></div>
+  </dialog>
+  <div id="toast" role="status" hidden><span></span><button id="dismiss" class="icon" data-icon="x" aria-label="关闭通知"></button></div>
+  <input type="file" id="inputFile" accept="application/json,.json" hidden>
+</body>
+</html>

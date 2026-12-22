@@ -5,5 +5,7 @@
 *.webp binary
 *.jpg binary
 3DLight/vendor/three.min.js -text
+LightPaint/vendor/photoshop-beta-control/scripts/* -text
+LightPaint/vendor/photoshop-beta-control/LICENSE -text
 3DLight/cinema-data.js linguist-generated=true
 3DLight/lighting-data.js linguist-generated=true

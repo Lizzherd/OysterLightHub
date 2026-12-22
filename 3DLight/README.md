@@ -1,6 +1,6 @@
 # OysterLightLab · 3DLight
 
-独立的 3D 布光面板。可以从桌面、浏览器脚本、本机 HTTP 或 MCP 设置灯位，输出供照片绘光使用的场景 JSON。当前模块负责布光与描述，尚未连接 Photoshop，也不会自动向外部会话发送内容。
+独立的 3D 布光面板。可以从桌面、浏览器脚本、本机 HTTP 或 MCP 设置灯位，输出供照片绘光使用的场景 JSON。需要向 Photoshop 写入图层时，打开 [LightPaint 语义绘光](../LightPaint/README.md)。从绘光面板的「3D 打光」入口进入时，可用「带回绘光」传回当前灯位。单独使用本模块时，点「导出示意 JSON」后在 LightPaint 中导入。两种方式均由用户在绘光面板点击生成并确认写入。
 
 第一次用面板可以先看[项目首页的 3D 打光图解教程](../README.md#3d-打光)。[主光](examples/tutorial/01-key.json)、[主光与轮廓光](examples/tutorial/02-rim.json)、[完整三灯](examples/tutorial/03-fill.json) 三份练习都能单独导入。运行 `node examples/export.js` 会从 `examples/portrait.json` 重新生成这些练习文件及两份 Agent 导出。
 

@@ -10,6 +10,10 @@ Thumbs.db
 desktop.ini
 *.zip
 
+# Layered practice files and local Photoshop documents.
+/LightPaint/**/*.psd
+/LightPaint/**/*.psb
+
 # Local, third-party reference libraries and screenshots containing their photos.
 /3DLight/cinema/*/*.jpg
 /3DLight/products/*.webp

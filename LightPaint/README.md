@@ -1,0 +1,145 @@
+# OysterLightLab · LightPaint 语义绘光
+
+在 Photoshop 打开照片，用中文描述光线，或带入 [3DLight 灯位](../3DLight/README.md)。GPT-6.3 Astra 根据照片和布光要求给出图层方案。先在左侧检查效果和蒙版，最后通过 Photoshop MCP 把可编辑图层写进目标文档。
+
+[安装与启动](#安装与启动) · [跟练七层绘光](#跟练七层绘光) · [用自己的照片](#用自己的照片) · [接入三维灯位](#接入三维灯位) · [微调蒙版](#微调蒙版) · [方案与导出](#方案与导出) · [给接手的-agent](#给接手的-agent)
+
+## 安装与启动
+
+1. **保留完整目录。** 解压项目，把 `LightPaint`、`3DLight` 两个文件夹并排放好。绘光会读取后者的光学计算、设备和电影光感目录。
+2. **在 Windows 双击 [Start.cmd](Start.cmd)。** 启动器会优先查找 Codex 桌面运行环境，也可使用本机 [Node.js](https://nodejs.org/zh-cn/download) 22.15 或更新版本。运行面板无需安装 npm 依赖。使用期间保留启动窗口。浏览器未自动打开时访问[本机面板](http://127.0.0.1:18464/)。不要直接双击 `index.html`。
+3. **先看内置练习图。** 练习、手绘、导入方案和查看蒙版都可以离线进行。调用 Photoshop 还需要 [Python](https://www.python.org/downloads/windows/) 3.10+、Windows PowerShell 和支持 COM 的桌面版 Photoshop。启动器会优先查找本机 Codex 自带的 Python。
+4. **连接 Photoshop。** 启动 Photoshop，在绘光面板点右上角设置，选择「测试 Photoshop 连接」。看到版本和文档数量即可。MCP 已随项目附带，无需编辑 Codex 或 ChatGPT 的全局 MCP 设置。
+5. **生成自己的新方案。** 登录有 `gpt-6.3-astra` 权限的 Codex，点「GPT-6.3 Astra」查看连接方式。检测到程序还需要通过实际生成确认模型权限。生成需联网，可能消耗账号额度。使用 API 的方式见[模型与环境](#模型与环境)。
+
+在 Photoshop 内也可以通过「文件 → 脚本 → 浏览」选择 [Open LightPaint.jsx](Open%20LightPaint.jsx) 打开同一启动器。用完先导出要保留的绘光方案，再在启动窗口按 `Ctrl+C` 停止。若已经有一个窗口在运行，重复启动会复用该服务。
+
+## 跟练七层绘光
+
+![绘光主界面，左侧对比原图和结果，右侧设置灯位与光层](guide/01-workspace.webp)
+
+1. 打开后左上角应为「小牡蛎 · 练习图」，右边共 7 层。这里载入的是项目样片与一次实际生成的方案，每次打开都能复现。
+2. 把中间白线从右拖到左。留意左侧壳沿的暖光、右侧细窄的蓝光和脚下投影。点上方「效果」可查看完整合成。
+3. 点右边「左脸暖柔光」旁边的眼睛，比较开关效果。再点亮眼睛，点图层名，把不透明度从 32% 调到 20%，看受光面怎样变化。按 `Ctrl+Z` 撤销，也可点上方「还原当前方案」。
+4. 点「写入 Photoshop」。确认出现的是「新建练习并写入」。它会新建独立文档，保留其他已打开的照片。等待进度结束，再切回 Photoshop。
+5. 按 `F7` 打开「图层」，展开 `OysterLight · 绘光` 组。左边的纯色缩略图双击可改色，右边的蒙版缩略图可用黑白画笔修正。隐藏整个组即可与原图对比。刚写完时，在 Photoshop 中按一次 `Ctrl+Z` 可撤销整个写入。
+6. 想保留所有图层时，使用「文件 → 另存为」保存 PSD。当前练习到这里为止，不需要重新请求模型。
+
+![左侧为原始练习图，右侧为 Photoshop 实际渲染的七层合成](guide/02-comparison.webp)
+
+## 用自己的照片
+
+**先选对目标。** 在 Photoshop 把目标照片切到最前面，建议先用副本试一次。支持 RGB 每通道 8 位或 16 位。需要只照亮人物或产品时，在 Photoshop 先创建选区，再点击面板右上角「读取 Photoshop」。确认左上角的文件名、尺寸和画面。面板显示的是当前可见图层的合成结果，原来的图层仍在 Photoshop。
+
+**把要求说具体。** 写清光源方向、色温倾向、发光面大小、照到哪里、避开哪里。可以点击「指令示例」选一条再编辑。
+
+> 从左前上方模拟一扇大窗，暖白色柔光落在脸颊和肩上，鼻翼下方保留阴影。右后方只勾亮头发外缘。不要提亮黑色衣服、眼白和背景，保留桌面接触影。
+
+**生成预览。** 点蓝色「生成绘光预览」或按 `Ctrl+Enter`。模型会收到长边最多 1800 像素的合成预览、文档尺寸、要求和选定的布光数据。原始 PSD、文件路径、分层数据和选区蒙版本身不会作为模型输入。即使勾选「仅在 Photoshop 选区内绘制」，模型看到的依然是整幅缩小的合成图，选区负责在本机限制实际范围。敏感照片可直接用「＋」手绘，或载入已有方案。
+
+**检查光向。** 点击「方案说明」，核对每层照到哪里，逐层开关眼睛，优先检查遮挡边缘、五官、反射和接触影。点「取消」可停止等待本次生成。生成或取消期间原照片保持不变。改动指令或灯位后，已有图层仍显示之前的结果，需要再次生成才会更新。
+
+**确认并写入。** 检查底部「整体强度」及选区开关，点「写入 Photoshop」，再次核对目标、层数与范围。完成后返回 Photoshop 检查高光有无剪裁、蒙版边缘是否合适。满意后自行保存。若在 Photoshop 改过画面、切换文档或改变选区，先导出绘光方案，再重新读取，以免写错位置。
+
+## 接入三维灯位
+
+三种方式任选一种。带回的灯位是点击那一刻的快照。灯位改变后要再次带回或读取。
+
+| 入口 | 步骤 |
+|---|---|
+| 在绘光面板里开灯光页 | 点顶栏「3D 打光」，在弹出的联动页调整灯位，再点预览区左下「带回绘光」。若浏览器拦截新窗口，请使用下一行 |
+| 两个本机面板已打开 | 在绘光面板点「添加 3D 布光 → 读取 3DLight 当前场景」。核对灯光页显示「已连接」。未启动联动服务时，首次打开的是默认场景 |
+| 离线版或以前保存的文件 | 在 3DLight 点「导出示意 JSON」，回到绘光面板点「添加 3D 布光 → 导入场景 JSON」。可试用[蓝调暮光场景](../3DLight/examples/blue-hour.agent.json) |
+
+右边会显示启用的灯数和电影光感。再点灯位条可查看光向、软硬和亮度。清空指令可以只用灯位生成，也可以加一句「只照产品，保护标签」。示例图自带练习指令，换灯后请检查或清空原文字。明确的文字要求优先于灯位建议。
+
+电影光感只指导光线、色温、明暗和打光方式。选中风格后默认只发送文字分析。安装了[本地参考图库](../3DLight/README.md#本地参考图)时才会出现可选的「同时发送 … 张本机电影光感参考图」。只在确认可用这些参考图时勾选。不会根据导入 JSON 指向的任意路径读取图片。
+
+![使用蓝调暮光三灯场景生成的结果，图层分别标有光源编号](guide/04-3dlight.webp)
+
+想直接复现上图，在练习图点「方案 → 载入绘光方案」，选择 [blue-hour.lightpaint.json](examples/blue-hour.lightpaint.json)。三层分别对应左前暖柔主光、右后壳缘亮带和右上冷日光。原灯位和可编辑蒙版都在文件中。
+
+## 微调蒙版
+
+![左脸暖柔光的蒙版，白色为受光区域，右侧调色和不透明度](guide/03-mask.webp)
+
+| 操作 | 作用 |
+|---|---|
+| 点击图层名 | 展开用途、图层名、颜色、混合模式、明度范围和不透明度。上下箭头改变叠放顺序 |
+| 「＋」或眼睛 | 新建一层手绘光，或暂时关闭一层。最多 12 层，隐藏和没有有效笔触的层不写入 |
+| `M` 查看蒙版 | 白色表示作用强，黑色表示保护，灰色表示部分生效。再按一次返回 |
+| `B` 画笔、`E` 橡皮 | 在选中图层增加或扣除范围。先调小「流量」反复叠加，避免突然出现光斑 |
+| `H` 或按住空格拖动 | 移动画面。滚轮或下方加减键缩放，双击复位。窄面板可使用 `Ctrl` 加滚轮 |
+| `Ctrl+Z`、`Ctrl+Y` | 撤销、重做面板的图层调整。写入后回到 Photoshop 撤销真正的图层操作 |
+| 仅在 Photoshop 选区内绘制 | 读取到选区后默认开启。保留选区原有羽化并为整个绘光组创建蒙版。取消勾选会允许在整张画布绘制 |
+
+「滤色」适合加亮，「正片叠底」适合投影，「柔光」适合保留纹理的明暗塑形，「线性减淡」适合细小高光。「亮部」「中间调」「暗部」按照原预览的亮度限制蒙版，可以减少溢光。总强度控制整组，单层不透明度控制局部。
+
+## 方案与导出
+
+| 文件或操作 | 包含什么 | 如何恢复 |
+|---|---|---|
+| 3DLight「导出示意 JSON」 | `OysterLightLab/3DLight/1`，灯位、光学分析、环境和电影光感 | 「添加 3D 布光 → 导入场景 JSON」，再生成 |
+| LightPaint「方案 → 导出绘光方案」 | `OysterLightLab/LightPaint/1`，尺寸、文字、灯位、图层和蒙版笔画。不含照片、参考图片或实际选区 | 在同一构图上「载入绘光方案」，不需要调用 Astra |
+| 「方案 → 下载效果图」 | 当前效果的合成 PNG，最大长边 1800 像素 | 用于快速比较和交流 |
+| 「写入 Photoshop」 | 原尺寸的组、纯色填充层、图层蒙版及可选的组蒙版 | 在 Photoshop 另存 PSD。以后打开 PSD 即可修改 |
+
+**注意配准。** 同一份方案会按新画幅缩放。换构图、裁剪或移动主体后，应重新生成。浏览器没有原始全分辨率图层，蒙版基于预览生成，写入大图时由 Photoshop 放大到文档尺寸。受色彩配置、位深和缩放影响，预览与实际结果可能有差别。发丝、透明物体、镜面反射和复杂遮挡要放大检查。最终建议在 Photoshop 中修正蒙版。
+
+## 模型与环境
+
+默认优先从本机 [Codex 非交互模式](https://developers.openai.com/codex/noninteractive/) 调用 [GPT-6.3 Astra](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md)，使用一次性任务、只读环境和结构化输出。模型仅需返回经过约束的图层数据。面板不会把模型输出当脚本运行。
+
+| 可选环境变量 | 用途 |
+|---|---|
+| `OYSTER_CODEX`、`OYSTER_PYTHON` | 指向可执行文件的完整路径。通常由启动器自动找到 |
+| `OYSTER_ASTRA_PROVIDER=api` | 使用 OpenAI Responses API。需在本机配置 `OPENAI_API_KEY`，不要写进项目、网页或方案 JSON |
+| `OYSTER_PAINT_PORT`、`OYSTER_LIGHT_PORT` | 本机绘光与布光端口，默认分别为 `18464` 和 `18463`。调整后请重启相关面板 |
+| `OYSTER_HEADLESS=1` | 启动服务时不自动打开浏览器 |
+
+可在项目根目录运行 `node LightPaint/server.js --open`。仅绑定本机回环地址。项目在临时目录处理预览和蒙版，在操作结束后清理。当前预览保留在内存供调整使用，成功写入、回到练习图或关闭服务会释放它。切换照片前先导出想保留的方案。
+
+### 可选的 Photoshop 停靠面板
+
+在支持面板 WebView 的 Photoshop 环境中，先启动本机服务，再在 Adobe UXP Developer Tool 用「Add Plugin」添加 [uxp/manifest.json](uxp/manifest.json)，点「Load」，在 Photoshop 的插件菜单打开「OysterLightLab · 语义绘光」。开发版面板仅加载 `http://127.0.0.1:18464`，不需要额外文件权限。修改端口时需同步更新清单与 [panel.js](uxp/panel.js)。详见 [Adobe WebView 文档](https://developer.adobe.com/photoshop/uxp/2022/uxp-api/reference-js/global-members/html-elements/html-web-view-element)。此入口仍需在安装开发工具的环境验证。浏览器版已经可以直接控制 Photoshop。
+
+### 常见问题
+
+| 现象 | 处理方式 |
+|---|---|
+| 页面提示连接已过期 | 保留必要方案。先启动服务，再刷新面板。若换了本机端口，按启动窗口给出的地址访问 |
+| 找不到 Photoshop 或无法响应 | 打开 Photoshop 并关闭「另存为」等对话框。在设置里测试连接，确认 Python 可用。写入超时后先检查图层组，再决定是否重试 |
+| 生成报模型权限或登录问题 | 检查本机 Codex 登录、CLI 版本和 Astra 访问权限。备用 API 使用独立的账号配置 |
+| 写入按钮是灰色 | 需要至少一层可见、非空、强度大于零且与选区相交的图层。写入成功后要重新读取，避免写重 |
+| 提示文档或选区改变 | 保留方案，重新读取 Photoshop，再核对构图并载入。多个窗口共用当前文档预览，后一次读取会让旧预览过期 |
+| 想保留原图 | 写入时新建独立绘光组，源文件不会自动保存。隐藏组可比较，撤销或删除该组可恢复原图 |
+
+## 给接手的 Agent
+
+优先阅读 [3DLight 的输入与导出说明](../3DLight/README.md#给接手的-agent)、[三灯绘光方案](examples/blue-hour.lightpaint.json)、[图层模型与蒙版渲染](paint.js)。原片是空间和材质依据，灯位定义照明意图。只把光照信息应用到原片，保留其内容、背景与固有色。
+
+| 阶段 | 代码 | 约定 |
+|---|---|---|
+| 本机 UI 和会话 | [app.js](app.js)、[server.js](server.js) | 本机页面通过 `GET /api/init` 获取本次连接信息。写操作仅接受本机同源 JSON 和 `X-Oyster-Paint` 请求头 |
+| 读图 | [lib/photoshop.js](lib/photoshop.js)、[lib/png.js](lib/png.js) | `POST /api/capture` 返回文档描述、快照标识、去除附带元数据的合成预览及可选的选区。单次服务仅保存最新快照 |
+| 读灯 | [3DLight/optics.js](../3DLight/optics.js) | `POST /api/scene` 可传 `scene` 或读取联动服务。重新计算所有派生字段。过滤关闭的灯，保留原来的光源编号 |
+| 模型 | [lib/astra.js](lib/astra.js) | `POST /api/generate` 使用 `token`、`id`、`message`、可选 `scene`、`clip`、`useReferences`。取消时向 `/api/cancel` 传相同的 `id`。模型不接收 Photoshop 执行接口 |
+| 图层 | [paint.js](paint.js) | `schema` 约束模型输出，`validate` 检查枚举、尺寸、笔画复杂度和颜色。预览及写入共享 `mask`。仅当图层与有效范围重叠时才写入 |
+| 写入 | [lib/ps-client.js](lib/ps-client.js)、[lib/photoshop.jsx](lib/photoshop.jsx) | 由用户明确确认后，`POST /api/apply` 携带 `confirm`、`token`、`plan`、`gain`、`clip`。核对文档 ID、历史记录、尺寸、位深和选区。整组共用一条历史操作，中途失败尝试回滚 |
+
+- `plan.layers` 从底到顶排列。UI 列表把最上方图层放在第一行。`source` 按原场景从 1 编号，0 表示独立效果。`selected` 只是 3DLight 的当前编辑索引，从 0 开始。
+- 每层的 `purpose` 描述受光范围或保护目的。`color` 为 `#RRGGBB`。`opacity`、`gain` 和区域 `flow` 都是百分数。`blend` 和 `tones` 使用 [paint.js](paint.js) 枚举。`pendingInput` 为真时说明最近修改的指令尚未用于当前预览。
+- `regions` 按顺序累积。`paint` 添加，`erase` 扣除。`ellipse` 用包围盒两角，`polygon` 用闭合轮廓，`stroke` 用连续笔触。`x`、`y` 分别按宽、高归一到 0 至 1000，原点为左上角。`radius`、`feather` 为图像短边的千分数。
+- 每次写入前用原始合成预览重算蒙版。颜色和强度留在 Photoshop 的填充层与组上。原始选区在文档原尺寸下用作组蒙版，避免重复套用羽化。
+- 本机的 Photoshop MCP 是 [kiki348/photoshop-beta-control](https://github.com/kiki348/photoshop-beta-control)，固定版本和 MIT 许可见[上游记录](vendor/photoshop-beta-control/UPSTREAM.md)。通过 stdio 调用 `photoshop_run_jsx`，只执行项目内固定模板。与负责摆灯的 [3DLight MCP](../3DLight/mcp.js) 各自独立。
+
+### 验证
+
+在项目根目录运行。第一行使用 Node.js 内置测试框架，第二行需要 Playwright 与 Chromium，可用 `OYSTER_CHROME` 指定浏览器路径。两项都无需请求真实模型或读写 Photoshop。
+
+```sh
+node --test LightPaint/tests/*.test.js 3DLight/tests/*.test.js
+node LightPaint/tests/browser.js
+```
+
+`node LightPaint/tests/ps-live.js` 是可选实机测试，会打开 Photoshop 并新建临时练习文档，覆盖 8 位整图、16 位选区、缩放、历史冲突和中途错误回滚。完成后关闭测试文档并恢复原来的活动文档。运行时请暂时不要切换文档。

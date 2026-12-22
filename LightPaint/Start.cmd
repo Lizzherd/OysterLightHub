@@ -1,0 +1,5 @@
+@echo off
+setlocal
+set "OYSTER_PAINT_HOME=%~dp0"
+powershell.exe -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop';$rt=Get-AppxPackage -Name 'OpenAI.CodexPrimaryRuntime*' | Sort-Object Version -Descending | Select-Object -First 1;$desktop=Get-AppxPackage -Name 'OpenAI.Codex' | Sort-Object Version -Descending | Select-Object -First 1;if($rt){$runtime=Join-Path $rt.InstallLocation 'dependencies';$node=Join-Path $runtime 'node\bin\node.exe';$python=Join-Path $runtime 'python\python.exe';if(!$env:OYSTER_PYTHON -and (Test-Path -LiteralPath $python)){$env:OYSTER_PYTHON=$python}};if(!$node -or !(Test-Path -LiteralPath $node)){$node=(Get-Command node.exe -ErrorAction Stop).Source};if(!$env:OYSTER_CODEX -and $desktop){$cli=Join-Path $desktop.InstallLocation 'app\resources\codex.exe';if(Test-Path -LiteralPath $cli){$env:OYSTER_CODEX=$cli}};if($env:OYSTER_HEADLESS -eq '1'){& $node (Join-Path $env:OYSTER_PAINT_HOME 'server.js')}else{& $node (Join-Path $env:OYSTER_PAINT_HOME 'server.js') --open};exit $LASTEXITCODE"
+if errorlevel 1 pause

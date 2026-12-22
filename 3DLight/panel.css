@@ -223,6 +223,9 @@ textarea { width:100%; height:clamp(120px,46vh,520px); resize:vertical; padding:
   #inspect { width:35px; padding:0; }
   .hud.bottom { right:10px; }
 }
+#toPaint { background:#0b57d0; color:white; }
+#toPaint:hover:not(:disabled) { background:#0842a0; }
+@container (max-width:500px) { .view-tools { flex-direction:column-reverse; align-items:flex-start; gap:5px; } }
 @media (max-width:760px) {
   :root { --side:clamp(266px,39vw,289px); }
   .titlebar { height:52px; padding:0 12px; gap:4px; }

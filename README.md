@@ -1,10 +1,19 @@
 # OysterLightHub
 
-用 **OysterLightLab** 在三维场景中摆灯，观察光影，再导出一份绘光 Agent 能读懂的布光方案。第一次使用时，跟着下面的教程从一盏灯开始，最后就能保存并重新打开自己的三灯人像方案。
+用 **OysterLightLab** 在三维场景中摆灯，或者直接描述希望光从哪里照来。**3DLight** 负责设计和导出布光，**LightPaint** 用 GPT-6.3 Astra 分析照片，通过 MCP 在 Photoshop 新建带蒙版的绘光图层。
 
-[安装与试用](#安装和第一次使用) · [3D 打光教程](#3d-打光) · [直接跟练三灯](#三灯实操) · [导出给 Agent](#导出逻辑) · [接入 Agent](#接入-agent)
+[安装与试用](#安装和第一次使用) · [语义绘光](#语义绘光) · [3D 打光教程](#3d-打光) · [直接跟练三灯](#三灯实操) · [导出给 Agent](#导出逻辑) · [接入 Agent](#接入-agent)
 
 ## 安装和第一次使用
+
+先把项目完整解压，保留 `3DLight` 和 `LightPaint` 两个并列文件夹。按想做的事选择入口。
+
+| 想做的事 | 打开哪个文件 | 需要什么 |
+|---|---|---|
+| 摆灯、看光向、导出场景 | [3DLight/index.html](3DLight/index.html) | Chrome 或 Edge |
+| 看七层绘光示例、修改蒙版 | [LightPaint/Start.cmd](LightPaint/Start.cmd) | Windows 和 Node.js 22.15+，优先自动查找本机 Codex 运行环境 |
+| 给自己的照片画光 | 同一个 [LightPaint/Start.cmd](LightPaint/Start.cmd) | 另需桌面 Photoshop 和 Python 3.10+。生成新方案还需有 Astra 权限的 Codex 登录或 API |
+| 让 Agent 联动调整灯位 | [3DLight/Start.cmd](3DLight/Start.cmd) | Node.js 20+，详见[接入 Agent](#接入-agent) |
 
 ### 只想先试一试
 
@@ -14,7 +23,7 @@
 4. 先体验现成方案。打开右下角「布光配置 → 请选择配置」，点「多灯｜经典三点布光」。右侧「当前光源」可切换三盏灯。点左下角「放大模型」，观察脸部和肩背的明暗，再点「返回布光」。
 5. 点底部蓝色「导出示意 JSON」。在浏览器下载列表里找到 `OysterLightLab-3DLight.json`，这就是第一份可以交给 Agent 的布光文件。
 
-> 当前模块负责演示、设置和导出。照片交给下游绘光工具处理，面板还不会直接向 Photoshop 写入图层。
+> 已有照片时，可以直接跳到[语义绘光](#语义绘光)。3DLight 导出的场景可直接添加到 LightPaint，两个面板也能在本机联动。
 
 <details>
 <summary><b>需要 Agent 与面板实时联动时，怎么启动？</b></summary>
@@ -39,6 +48,19 @@ node 3DLight/server.js --open
 已有图库时，将原来 `3DLight` 内的 `cinema` 和 `products` 两个目录复制到新版本的 `3DLight` 下，刷新页面。电影图按风格名存放，例如 `3DLight/cinema/蓝调暮光/01.jpg`。也可按[本地参考图安装说明](3DLight/README.md#本地参考图)只恢复一种光感，或检查缺少的文件。
 
 </details>
+
+## 语义绘光
+
+**第一次建议先试小牡蛎。** 双击 `LightPaint/Start.cmd`，保持启动窗口开启，等待[本机绘光面板](http://127.0.0.1:18464/)出现。练习图和七层方案已经随项目附带。拖动分隔线比较，点击右栏的眼睛开关单层，点图层名调整颜色和不透明度。此时不用登录，也不会调用模型。
+
+![语义绘光面板。左侧拖动查看前后效果，右侧设置 Astra 指令、3D 灯光和图层](LightPaint/guide/01-workspace.webp)
+
+1. **换成自己的照片。** 在 Windows 版 Photoshop 打开 RGB 8 位或 16 位文档。需要限定范围时，先建立选区。回到绘光面板点「读取 Photoshop」，确认文件名、尺寸和预览。
+2. **告诉 Astra 光怎么走。** 例如「左前窗光柔和地提亮脸颊，保留眼下结构。右后只在发梢留暖边，背景保持原亮度」。也可从顶栏打开「3D 打光」，调整后点「带回绘光」，或通过「添加 3D 布光」导入场景 JSON。
+3. **生成和检查。** 点「生成绘光预览」才会将缩小的合成图、要求及可选灯位发送给模型。电影参考图默认不发送。点图层名后按 `M` 看蒙版，`B` 补光、`E` 擦除、`Ctrl+Z` 撤销。
+4. **确认写入。** 点「写入 Photoshop」，核实目标和层数。练习图会单独新建文档，自己的照片会新增一个绘光组。每层的填充颜色、混合模式和蒙版还能继续改。原文件不会自动保存，满意后请另存为 PSD。
+
+[查看完整绘光教程、连接说明和 Agent 接口](LightPaint/README.md) · [试用蓝调暮光三灯方案](LightPaint/examples/blue-hour.lightpaint.json)
 
 ## 3D 打光
 
