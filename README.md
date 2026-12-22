@@ -1,8 +1,8 @@
 # OysterLightHub
 
-用 **OysterLightLab** 在三维场景中摆灯，或者直接描述希望光从哪里照来。**LuminPlanet** 负责设计和导出布光，**Ag*Picasso*** 用 GPT-6.3 Astra 分析照片，通过 MCP 在 Photoshop 新建带蒙版的绘光图层。
+**OysterLightLab** 让你用一句话或三维灯位为照片设计光影。在本机预览、微调，确认后再把可编辑的光层和蒙版写入 Photoshop。
 
-![LuminPlanet、AgPicasso 和 Yggdrasil](docs/architecture/identity.png)
+[![Eous、Aethon、Pyrois、Phlegon 的识别结果汇入 Apollo。LuminPlanet 的灯位、Apollo 的区域与材质、Yggdrasil 的光感参考汇入 AgPicasso。Astra 规划图层，确认后经 MCP 写入 Photoshop。](docs/architecture/01-system.png)](docs/architecture/01-system.svg)
 
 [安装与试用](#安装和第一次使用) · [技术路线图](#技术路线) · [语义绘光](#语义绘光) · [3D 打光教程](#3d-打光) · [直接跟练三灯](#三灯实操) · [导出给 Agent](#导出逻辑) · [接入 Agent](#接入-agent)
 
@@ -53,24 +53,22 @@ node 3DLight/server.js --open
 
 ## 技术路线
 
-![从 LuminPlanet 设计灯位、Astra 规划图层到 Photoshop 写入与复测](docs/architecture/01-system.png)
+以「只给发梢加一圈暖光」为例，**LuminPlanet** 定义灯从哪里照来，**Apollo** 帮你区分头发、皮肤和背景，**Yggdrasil** 提供明暗与冷暖的参考范围。可以只写文字，也可以把灯位和文字一起用。
 
-这张图从左到右读。先在 Photoshop 打开照片，给出文字或 LuminPlanet 灯位。AgPicasso 把本机光感参考和画面交给 Astra，得到每一层的颜色、笔触和遮挡。预览通过后，点「写入 Photoshop」才创建新图层组。下次生成前可在「复盘与经验」检查上一次的问题。
-
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="LightPaint/assets/yggdrasil-lockup-dark.svg"><img src="LightPaint/assets/yggdrasil-lockup.svg" width="210" alt="Yggdrasil"></picture></p>
+**Ag*Picasso*** 把照片和启用的参考交给 **GPT-6.3 Astra** 规划光层，在本机生成蒙版。你可以先检查暖光有没有越过发梢，再决定是否通过 MCP 写入 Photoshop。
 
 **Yggdrasil** 是项目内置的摄影光照先验模型。它从 COS 正片中学习光感的统计范围，提示哪些高光、肤色和阴影值得检查。随项目复制的数值模型、你自己的经验记录、Astra 的账号和调用权限分别管理。
 
-[图解与完整步骤](docs/architecture/README.md) · [训练复现](LightPaint/training/README.md) · [八份 COS 灯位跟练](LightPaint/examples/studies/README.md)
+[四匹日马与七个模型](docs/architecture/README.md#apollo-的四匹日马) · [图解与完整步骤](docs/architecture/README.md) · [训练复现](LightPaint/training/README.md) · [八份 COS 灯位跟练](LightPaint/examples/studies/README.md)
 
 <details>
 <summary>展开查看光感模型的训练方法和首轮对照实验</summary>
 
-![本地光感模型的样本筛选、作者分组、训练与验证](docs/architecture/02-training.png)
+[样本筛选、作者分组、训练与验证](docs/architecture/02-training.png)
 
-![首批 2701 张样本的模型比较及独立复测](docs/architecture/03-validation.png)
+[首批 2,701 张样本的模型比较及独立复测](docs/architecture/03-validation.png)
 
-模型对照图记录首批实验。现有模型的样本数由上面的训练图和[本次验证记录](LightPaint/training/portrait-validation.json)给出。这里的误差衡量亮度、色差等图像统计量的预测能力，绘光的自然程度仍需用同图对照和实拍检验。
+模型对照图记录首批实验。现有模型的样本数由训练图和[本次验证记录](LightPaint/training/portrait-validation.json)给出。这里的误差衡量亮度、色差等图像统计量的预测能力，绘光的自然程度仍需用同图对照和实拍检验。
 
 </details>
 

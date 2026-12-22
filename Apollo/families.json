@@ -1,0 +1,64 @@
+[
+  {
+    "id": "Eous",
+    "label": "场景与物体",
+    "icon": "eous.svg",
+    "motif": "山脊与日出",
+    "color": "#1470DE",
+    "net": [
+      "ade2",
+      "objects"
+    ],
+    "models": [
+      "SegFormer-B2 · ADE20K",
+      "RF-DETR Seg Nano"
+    ],
+    "summary": "区分天空、建筑、地面和植被，为可分开的主体和物体编号。"
+  },
+  {
+    "id": "Aethon",
+    "label": "人体与服饰",
+    "icon": "aethon.svg",
+    "motif": "衣褶与别针",
+    "color": "#8A42D4",
+    "net": [
+      "human",
+      "clothes"
+    ],
+    "models": [
+      "FASHN Human Parser",
+      "SegFormer-B2 · Clothes"
+    ],
+    "summary": "解析头发、手脚、四肢、上衣、裙裤、鞋与配饰。"
+  },
+  {
+    "id": "Pyrois",
+    "label": "面部与五官",
+    "icon": "pyrois.svg",
+    "motif": "侧脸与眼睛",
+    "color": "#DE4663",
+    "net": [
+      "locator",
+      "face"
+    ],
+    "models": [
+      "YuNet",
+      "BiSeNet · ResNet18 v2"
+    ],
+    "summary": "先定位可见人脸，再分出眉、眼、唇、鼻、耳与皮肤，不识别身份。"
+  },
+  {
+    "id": "Phlegon",
+    "label": "表面材质",
+    "icon": "phlegon.svg",
+    "motif": "切面与高光",
+    "color": "#00A689",
+    "net": [
+      "material"
+    ],
+    "models": [
+      "Apple DMS46"
+    ],
+    "summary": "给不同物体的表面标出布料、金属、玻璃等材质候选和可疑处。"
+  }
+]

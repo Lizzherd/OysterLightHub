@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 322 256" width="322" height="256" role="img" aria-label="Apollo"><title>Apollo</title><desc>希腊字母与驾乘日车的阿波罗</desc><defs>
+<linearGradient id="apolloInk" x1="15" y1="50" x2="252" y2="225" gradientUnits="userSpaceOnUse"><stop stop-color="#135BC0"/><stop offset=".53" stop-color="#315ACB"/><stop offset="1" stop-color="#6342C6"/></linearGradient>
+<linearGradient id="apolloHead" x1="531" y1="141" x2="641" y2="53" gradientUnits="userSpaceOnUse"><stop stop-color="#6342C6"/><stop offset=".56" stop-color="#4658D6"/><stop offset="1" stop-color="#126ADB"/></linearGradient>
+<linearGradient id="apolloGold" x1="510" y1="126" x2="602" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#F7840F"/><stop offset=".75" stop-color="#FFAE15"/><stop offset="1" stop-color="#FFC431"/></linearGradient></defs><defs><linearGradient id="sun" x1="36" y1="220" x2="166" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#FC841C"/><stop offset="1" stop-color="#FFBD19"/></linearGradient><linearGradient id="speed" x1="20" y1="188" x2="275" y2="119" gradientUnits="userSpaceOnUse"><stop stop-color="#7444CD"/><stop offset=".74" stop-color="#3E51CA"/><stop offset="1" stop-color="#1767D5"/></linearGradient></defs><g transform="translate(21 0) scale(.87 1)"><g transform="translate(5 -10) scale(.81 .90)" fill="none" stroke="url(#apolloInk)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 101L33 58Q35 54 37 58L55 101M23 85H46"/>
+<path d="M63 73H95M72 75V87Q72 97 67 101M88 75V92Q88 100 94 101"/><ellipse cx="117" cy="87" rx="14" ry="15"/>
+</g>
+<g transform="translate(-182 5) scale(.595)"><g fill="none" stroke="url(#apolloHead)" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="9.5" d="M572 168Q540 156 540 130C521 119 527 66 566 51C599 37 631 52 639 79L642 98Q641 102 653 116Q657 122 643 123L643 130L638 133L642 137L637 143Q640 158 630 158L606 155Q594 154 592 172"/>
+<path stroke-width="4.7" d="M610 99Q621 93 633 97M615 105L627 106L621 109M576 104Q580 104 579 109M610 155Q599 153 591 142"/>
+</g>
+<path fill="url(#apolloHead)" d="M546 159C527 163 517 145 522 134C509 122 510 109 517 98C505 81 516 67 530 62C532 46 545 39 562 39Q571 26 587 32C600 23 617 29 624 39C636 37 650 49 647 62C653 78 638 91 628 83Q622 79 624 74Q614 84 600 80C601 95 593 103 583 112C583 89 562 95 569 111Q572 120 580 117C584 125 569 134 578 154Q562 170 546 159Z"/>
+<g fill="none" stroke="#fff" stroke-linecap="round">
+<path stroke-width="5" d="M620 54C627 47 640 55 636 64C633 72 622 71 622 64M614 61Q610 76 596 70M545 119C543 134 563 141 559 125M539 138Q545 157 558 147"/>
+</g>
+<g fill="url(#apolloGold)">
+<path d="M523 148Q512 81 609 36C545 76 528 110 523 148Z"/>
+<path d="M535 108Q512 90 526 70Q545 84 535 108ZM550 84Q534 63 549 46Q562 62 550 84ZM569 66Q559 44 578 31Q588 52 569 66ZM588 50Q587 28 613 18Q612 39 588 50Z"/>
+<path d="M534 117Q539 94 560 96Q554 114 534 117ZM547 93Q560 71 580 77Q571 95 547 93ZM566 71Q584 55 602 64Q587 78 566 71Z"/>
+</g></g>
+<g fill="none" stroke="url(#speed)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 159Q59 154 84 116M56 105Q80 102 94 129L107 152M28 190Q80 184 126 116M100 99Q126 99 139 131L150 154"/>
+<path d="M127 116Q141 103 157 105L184 133L213 119"/>
+<path d="M168 166C172 242 243 228 203 155"/>
+<path d="M226 157Q238 163 245 204Q265 180 268 136L270 105"/>
+</g>
+<g transform="translate(-16 0) scale(1.13 1)"><circle cx="124" cy="188" r="38" fill="#fff" stroke="url(#sun)" stroke-width="12"/>
+<path fill="none" stroke="url(#sun)" stroke-width="6.5" d="M124 153V223M89 188H159M99 163L149 213M99 213L149 163"/>
+<circle cx="124" cy="188" r="11" fill="url(#sun)"/></g>
+<path d="M213 119Q258 155 294 114" stroke="#FFAC16" stroke-linecap="round" stroke-width="6" fill="none"/>
+<path fill="url(#speed)" d="M223 104Q241 76 259 72L250 53Q267 55 277 71L285 60L287 79L309 107Q312 121 299 121L279 111L270 94Q268 117 258 124L256 93Q242 108 223 104Z"/>
+<path stroke="url(#speed)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M248 65Q238 66 222 80M268 153L294 146L307 166M261 175L286 173L302 201"/>
+<path fill="#fff" d="M279 84L289 89L282 94Z"/>
+<path d="M289 114L299 103" stroke="#FFA817" stroke-width="6"/></g></svg>

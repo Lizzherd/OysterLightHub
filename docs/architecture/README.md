@@ -14,6 +14,21 @@
 4. **Astra 规划笔触。** 模型根据原片、指令和可选布光安排图层。比如让橱窗反光落在朝向窗户的一侧发束，遇到遮挡就停。它输出受约束的图层、颜色、混合模式、区域、笔触流量和取样点。相机视角的左上角为原点，坐标 0–1,000 对应画面宽高，半径与羽化按短边计算。
 5. **本机检查并由用户决定是否写入。** [paint.js](../../LightPaint/paint.js) 把笔触转为蒙版。用 [review.js](../../LightPaint/review.js) 比较绘制前后相同位置，按住分隔线观察。打开眼睛开关逐层看效果。用户确认后，本机再次检查文档并创建可调的填充层和蒙版。另存 PSD 才会把这些图层保存在文件中。
 
+## Apollo 的四匹日马
+
+[![Apollo 四匹日马各自的任务、模型和输出](04-apollo.png)](04-apollo.svg)
+
+四个名字来自[奥维德《变形记》第二卷](https://www.theoi.com/Text/OvidMetamorphoses2.html)中太阳神的车马。四组共享同一张照片的坐标，七个基础模型各司其职。
+
+| 任务组 | 在图中找什么 | 画光时怎样使用 |
+| --- | --- | --- |
+| [Eous](../../Apollo/assets/eous.svg) · 场景与物体 | 人物、地面、天空、窗户和物体实例 | 为不同物体分配编号，让窗外的光停在窗框边缘 |
+| [Aethon](../../Apollo/assets/aethon.svg) · 人体与服饰 | 头发、手脚、上衣、裙裤、鞋和配饰 | 给发梢加边光时排除手和衣物 |
+| [Pyrois](../../Apollo/assets/pyrois.svg) · 面部与五官 | 可见脸部、眼眉、鼻、嘴唇和皮肤 | 在面颊加光时保留眼窝阴影与唇色 |
+| [Phlegon](../../Apollo/assets/phlegon.svg) · 表面材质 | 物体内的布料、玻璃、金属等候选材质 | 检查反射范围和亮度，先核对不确定的材质 |
+
+人物和五官分析会按画面内容启用。图片看不见的表面、深度和实际灯位仍需要结合原片判断。四组的品牌名、标志和基础模型对应关系保存在 [families.json](../../Apollo/families.json)。
+
 ## 模型和个人复盘各自保存什么
 
 [![训练流程](02-training.png)](02-training.svg)
@@ -46,8 +61,6 @@
 
 ## 图标和出处
 
-![项目标志](identity.png)
-
 [LuminPlanet](../../3DLight/luminplanet.svg) 让三颗光源环绕同一个球体。[Ag*Picasso*](../../LightPaint/assets/agpicasso.svg) 用一笔线描表现人像，灵感来自 [Gjon Mili 拍摄的光绘](https://artsandculture.google.com/story/PgXRm8J028B8KQ)。[Yggdrasil](../../LightPaint/assets/yggdrasil.svg) 取意于[北欧神话的世界树](https://www.getty.edu/cona/CONAIconographyRecord.aspx?iconid=901000103)。项目小牡蛎沿用原有标志。
 
-流程图使用独立绘制的节点与连线。图形组织参考 [Exposure 的照片处理流程](https://people.csail.mit.edu/hehaodele/projects/TOG18-exposure/paper.pdf#page=4)和 [MapReduce 的分工示意](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/dean/dean.pdf#page=3)。图中的 Photoshop 和 scikit-learn 标志仅用于说明对应组件。
+流程图使用独立绘制的节点与连线。图形组织参考 [Exposure 的照片处理流程](https://people.csail.mit.edu/hehaodele/projects/TOG18-exposure/paper.pdf#page=4)和 [MapReduce 的分工示意](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/dean/dean.pdf#page=3)。训练图中的 scikit-learn 标志仅用于说明对应组件。

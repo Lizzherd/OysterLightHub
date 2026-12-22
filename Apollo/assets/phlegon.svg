@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144" role="img" aria-label="Phlegon"><title>Phlegon</title><desc>表面材质 · 切面与高光</desc><defs><linearGradient id="phlegonline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#086793"/><stop offset="1" stop-color="#00A689"/></linearGradient></defs><g fill="none" stroke="url(#phlegonline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 93Q32 68 37 51L67 31L66 12L83 32L99 18L98 41Q109 49 107 63L131 94Q134 106 121 112Q113 117 106 107L87 90L72 86L58 126"/>
+<path d="M15 111L52 56L70 48M35 125L56 90M70 48L59 69L72 86L82 64L70 48M116 98L120 96"/>
+<path d="M87 52Q96 46 102 53Q95 61 87 52Z" fill="#086793" stroke="none"/>
+<path class="light" fill="#FFAC16" stroke="none" d="M26 15Q27 11 28 15Q31 29 43 31Q47 32 43 33Q31 36 28 49Q27 53 26 49Q23 36 10 33Q6 32 10 31Q23 28 26 15Z"/></g></svg>

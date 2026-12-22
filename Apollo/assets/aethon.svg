@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144" role="img" aria-label="Aethon"><title>Aethon</title><desc>人体与服饰 · 衣褶与别针</desc><defs><linearGradient id="aethonline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#4448BA"/><stop offset="1" stop-color="#8A42D4"/></linearGradient></defs><g fill="none" stroke="url(#aethonline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 121Q35 94 35 75Q35 41 64 31Q58 24 60 10Q73 16 79 33L98 16L94 40Q108 49 104 62L126 93Q130 106 117 110Q109 112 103 104L86 89Q67 85 68 70Q69 61 77 67Q84 74 73 88Q66 96 70 108"/>
+<path d="M58 46C23 59 61 93 39 124M62 63Q53 75 58 89M114 96L116 94"/>
+<path d="M87 51Q94 46 100 52Q94 61 87 51Z" fill="#4448BA" stroke="none"/>
+<path d="M12 102Q21 92 21 81Q18 49 39 31M47 25L50 23"/>
+<path d="M67 105Q46 99 48 126Q66 122 70 109Q79 93 94 100Q96 110 92 122Q81 120 70 110"/>
+<circle class="light" cx="70" cy="109" r="8" fill="#FFAC16" stroke="none"/></g></svg>

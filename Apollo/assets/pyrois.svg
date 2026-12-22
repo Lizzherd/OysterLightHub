@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144" role="img" aria-label="Pyrois"><title>Pyrois</title><desc>面部与五官 · 侧脸与眼睛</desc><defs><linearGradient id="pyroisline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#AA2D7D"/><stop offset="1" stop-color="#DE4663"/></linearGradient></defs><g fill="none" stroke="url(#pyroisline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M34 123C66 104 20 87 39 61Q49 44 64 35Q56 25 57 12Q72 18 78 32L97 15L93 39Q106 45 104 61L127 92Q132 103 119 111Q108 115 102 104L84 89Q74 93 68 82"/>
+<path d="M56 128C51 110 57 90 74 68Q83 55 71 48Q52 38 35 47Q25 55 26 65L14 79L25 82L22 90Q25 95 31 95L32 103Q40 108 51 100"/>
+<path d="M43 68Q55 52 68 63Q61 77 43 68ZM85 50Q94 45 99 52M118 95L115 97"/>
+<circle class="light" cx="56" cy="65.5" r="4.8" fill="#FFAC16" stroke="none"/></g></svg>
