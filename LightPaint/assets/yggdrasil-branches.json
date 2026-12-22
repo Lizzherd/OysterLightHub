@@ -4,14 +4,28 @@
     "name": "Odin",
     "label": "全图光感",
     "desc": "测量整张画面的亮度分布、反差与冷暖。",
-    "weights": "portrait-model.json"
+    "weights": "portrait-model.json",
+    "icon": "odin.svg",
+    "palette": {
+      "light": "#5573D6",
+      "base": "#303E9C",
+      "dark": "#202458",
+      "spark": "#F1A428"
+    }
   },
   {
     "key": "light",
     "name": "Sif",
     "label": "人像受光",
     "desc": "估计面颊、眼窝与头侧常见的光色范围。",
-    "weights": "portrait-model.json"
+    "weights": "portrait-model.json",
+    "icon": "sif.svg",
+    "palette": {
+      "light": "#FFCE45",
+      "base": "#F29C08",
+      "dark": "#C4620F",
+      "spark": "#ED720F"
+    }
   },
   {
     "key": "background",
@@ -19,13 +33,27 @@
     "label": "背景物体",
     "desc": "结合原片明暗，估计各类物体与人物和环境的相对关系。",
     "weights": "surface-model.json",
-    "conditional": "surface-conditional.json"
+    "conditional": "surface-conditional.json",
+    "icon": "thor.svg",
+    "palette": {
+      "light": "#FA6050",
+      "base": "#D83341",
+      "dark": "#8D2142",
+      "spark": "#009EEA"
+    }
   },
   {
     "key": "materials",
     "name": "Loki",
     "label": "材质响应",
     "desc": "利用多光位实拍资料估计材质的亮部跨度和反光变化。",
-    "weights": "surface-model.json"
+    "weights": "surface-model.json",
+    "icon": "loki.svg",
+    "palette": {
+      "light": "#19C698",
+      "base": "#03966B",
+      "dark": "#005548",
+      "spark": "#F6A822"
+    }
   }
 ]

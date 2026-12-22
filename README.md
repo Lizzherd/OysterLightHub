@@ -64,6 +64,8 @@ node 3DLight/server.js --open
 <details>
 <summary>展开查看光感模型的训练方法和首轮对照实验</summary>
 
+[四个分支怎样参考光线与材质 · 含实拍对照](docs/architecture/05-light-study.png)
+
 [样本筛选、作者分组、训练与验证](docs/architecture/02-training.png)
 
 [首批 2,701 张样本的模型比较及独立复测](docs/architecture/03-validation.png)

@@ -31,6 +31,12 @@
 
 ## Yggdrasil 的四个分支
 
+[![世界树的四个分支及实拍光位对照](05-light-study.png)](05-light-study.svg)
+
+图上只计入拟合用的照片、区域或场景。Sif 使用了 4,213 张 COS 照片中的面部测量，另有 72 张艺术人像补充。Thor 按背景区域计数，一张照片可提供多种物体。Loki 使用 822 个训练场景，另留出 163 个验证场景和 30 个测试场景。
+
+下方示例取自 [MIT Multi-Illumination Dataset](https://projects.csail.mit.edu/illumination/)，作者为 Lukas Murmann、Michael Gharbi、Miika Aittala 和 Fredo Durand，ICCV 2019，CC BY。我们裁切了 `elm_1floor_bathroom6` 的第 08、22 号灯位，并把原材质标注重绘为金色的织物和蓝色的金属。算法对每个采样点先扣除该灯位的场景中位亮度，再计算 25 个灯位的第 90 与第 10 百分位之差，最后取同类材质所有采样点的中位数。图中的数字只描述这间房的这次测量。
+
 | 标志 | 工作 | 设计取意 |
 | --- | --- | --- |
 | [Odin](../../LightPaint/assets/yggdrasil/odin.svg) · 奥丁 | 全图光感 | 靛蓝的长矛穿过眼睛。汇总画面各处的明暗、反差和冷暖。 |
