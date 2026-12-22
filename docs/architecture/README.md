@@ -63,4 +63,4 @@
 
 [LuminPlanet](../../3DLight/luminplanet.svg) 让三颗光源环绕同一个球体。[Ag*Picasso*](../../LightPaint/assets/agpicasso.svg) 用一笔线描表现人像，灵感来自 [Gjon Mili 拍摄的光绘](https://artsandculture.google.com/story/PgXRm8J028B8KQ)。[Yggdrasil](../../LightPaint/assets/yggdrasil.svg) 取意于[北欧神话的世界树](https://www.getty.edu/cona/CONAIconographyRecord.aspx?iconid=901000103)。项目小牡蛎沿用原有标志。
 
-流程图使用独立绘制的节点与连线。图形组织参考 [Exposure 的照片处理流程](https://people.csail.mit.edu/hehaodele/projects/TOG18-exposure/paper.pdf#page=4)和 [MapReduce 的分工示意](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/dean/dean.pdf#page=3)。训练图中的 scikit-learn 标志仅用于说明对应组件。
+流程图使用独立绘制的节点与连线。图形组织参考 [Exposure 的照片处理流程](https://people.csail.mit.edu/hehaodele/projects/TOG18-exposure/paper.pdf#page=4)和 [MapReduce 的分工示意](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/dean/dean.pdf#page=3)。总图使用 [OpenAI 官方 Blossom 标志](https://openai.com/brand/)指明 [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) 的提供方。训练图中的 scikit-learn 标志仅用于说明对应组件。
