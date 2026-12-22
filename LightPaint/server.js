@@ -3,11 +3,12 @@
 const http=require('node:http'),path=require('node:path'),fs=require('node:fs/promises');
 const {randomUUID}=require('node:crypto'),{spawn}=require('node:child_process');
 const ps=require('./lib/photoshop'),A=require('./lib/astra');
+const {Experience}=require('./lib/experience');
 const optics=require('../3DLight/optics'),light=require('../3DLight/light'),stage=require('../3DLight/server');
-const app='OysterLightLab/LightPaint',version='1.0.0';
+const app='OysterLightLab/LightPaint',version='1.2.0-rc.1';
 const portNumber=()=>stage.portNumber(process.env.OYSTER_PAINT_PORT||18464);
 const root=path.join(__dirname,'..');
-const assets=new Map(['index.html','style.css','paint.js','app.js','assets/studio.png','assets/example.json'].map(f=>['/'+f,path.join(__dirname,f)]));
+const assets=new Map(['index.html','style.css','paint.js','review.js','review-panel.js','app.js','assets/studio.png','assets/example.json','assets/yggdrasil.svg','assets/agpicasso.svg'].map(f=>['/'+f,path.join(__dirname,f)]));
 assets.set('/logo.svg',path.join(root,'3DLight/icon.svg'));
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8',
   '.svg':'image/svg+xml','.png':'image/png','.json':'application/json; charset=utf-8'};
@@ -39,11 +40,12 @@ async function referenceFiles(scene){
   return images;
 }
 function normalize(scene){
-  if(!scene||!Array.isArray(scene.lights))throw problem('请选择 3DLight 导出的场景 JSON。');
+  if(!scene||!Array.isArray(scene.lights))throw problem('请选择 LuminPlanet 导出的场景 JSON。');
   return optics.exportScene(optics.importScene(scene));
 }
 async function start(port=portNumber(),options={}){
   const studio=options.studio||new ps.Studio(),key=randomUUID();
+  const memory=options.memory||new Experience(options.generate?null:undefined);
   let stageLink=options.stage||null,address,pending,modelJob;
   async function connect3d(){
     if(!stageLink){
@@ -58,9 +60,16 @@ async function start(port=portNumber(),options={}){
   });
   async function action(route,body,res){
     if(route==='status')return studio.status();
-    if(route==='capture')return preview(await studio.capture());
+    if(route==='experience')return memory.snapshot();
+    if(route==='experience/save'){
+      if(modelJob)throw problem('请先完成本轮绘光。',409);
+      return memory.save(body.profile,body.revision);
+    }
+    if(route==='capture'){
+      const src=await studio.capture();memory.clear();return preview(src);
+    }
     if(route==='clear'){
-      if(body.token&&body.token===studio.current?.token&&!studio.busy)studio.current=null;
+      if(body.token&&body.token===studio.current?.token&&!studio.busy){studio.current=null;memory.clear();}
       return {ok:true};
     }
     if(route==='stage')return {url:(await connect3d()).address};
@@ -99,9 +108,13 @@ async function start(port=portNumber(),options={}){
         const refs=scene&&body.useReferences===true?await referenceFiles(scene):[];
         const input={width:src.document.width,height:src.document.height,clip:!!(body.clip&&src.document.selection),
           message:body.message,pixels:src.pixels,scene,references:refs};
-        const result=await (options.generate||A.generate)(input,{signal:controller.signal});
+        const context=await memory.prepare(input,body.token,body,src);
+        let result;
+        try{result=await (options.generate||A.generate)(input,{signal:controller.signal});}
+        catch(e){if(!controller.signal.aborted)await memory.failed(context).catch(()=>{});throw e;}
         if(body.token!=='sample')studio.snapshot(body.token);
-        return {...result,referenceCount:refs.length};
+        const review=await memory.finish(context,src,input,result);
+        return {...result,...review,referenceCount:refs.length};
       }finally{modelJob=null;}
     }
     if(route==='apply'){
@@ -128,7 +141,7 @@ async function start(port=portNumber(),options={}){
       if(req.method==='GET'&&route==='/api/health')return send(res,{app,version});
       if(req.method==='GET'&&route==='/api/init'){
         const mcp=await studio.client.connect().catch(e=>({error:e.message}));
-        return send(res,{app,version,key,engine:A.engine(),model:A.model,mcp});
+        return send(res,{app,version,key,engine:options.generate?'fixture':A.engine(),model:A.model,mcp});
       }
       if(req.method!=='POST'||req.headers['x-oyster-paint']!==key)throw problem('连接已过期，请刷新页面。',403);
       return send(res,await action(route.slice(5),await json(req),res));
@@ -169,7 +182,7 @@ async function connect(port=portNumber()){
   }
 }
 if(require.main===module)connect().then(s=>{
-  console.log('OysterLightLab · LightPaint    '+s.address);
+  console.log('OysterLightLab · AgPicasso    '+s.address);
   if(process.argv.includes('--open')){
     const launcher=process.platform==='win32'?'explorer.exe':process.platform==='darwin'?'open':'xdg-open';
     const child=spawn(launcher,[s.address],{detached:true,stdio:'ignore',windowsHide:true});

@@ -4,18 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>语义绘光 · OysterLightLab</title>
-  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <title>AgPicasso · 语义绘光 · OysterLightLab</title>
+  <link rel="icon" href="/assets/agpicasso.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="paint.js"></script>
+  <script defer src="review.js"></script>
+  <script defer src="review-panel.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <header class="titlebar" inert>
     <img src="/logo.svg" alt="" class="logo">
-    <h1>OysterLightLab</h1><span class="divide"></span><span class="appTitle">语义绘光</span>
+    <h1>OysterLightLab</h1><span class="divide"></span><span class="appTitle" title="语义绘光"><img src="/assets/agpicasso.svg" width="29" height="29" alt=""><span>Ag<i>Picasso</i></span></span>
     <div class="space"></div>
-    <button id="openStage" class="textButton" data-icon="orbit" title="打开联动版 3D 打光">3D 打光<span data-icon="out"></span></button>
+    <button id="openStage" class="textButton" data-icon="orbit" title="打开 LuminPlanet 联动版 3D 打光">3D 打光<span data-icon="out"></span></button>
     <span class="divide"></span>
     <button id="read" class="pill" title="通过 MCP 读取 Photoshop 当前文档" disabled><span class="ps">Ps</span><span>读取 Photoshop</span></button>
     <button data-icon="help" id="help" class="icon" aria-label="使用说明" title="使用说明"></button>
@@ -63,8 +65,9 @@
           <button id="mask" data-icon="mask" aria-pressed="false" title="查看当前图层蒙版 · M">蒙版</button>
         </div>
         <div class="brushTools" hidden>
-          <label for="radius">大小</label><input type="range" min="3" max="260" id="radius" value="56">
-          <label for="flow">流量</label><input type="range" min="1" max="100" id="flow" value="60"><output id="flowTag">60%</output>
+          <label for="radius">大小</label><input type="range" min="1" max="260" id="radius" value="36">
+          <label for="flow">流量</label><input type="range" min="1" max="100" id="flow" value="25"><output id="flowTag" for="flow">25%</output>
+          <label for="softness" title="羽化半宽占笔刷半径的比例">柔边</label><input type="range" min="0" max="150" id="softness" value="95"><output id="softnessTag" for="softness">95%</output>
         </div>
         <div id="zoomTools">
           <button id="minus" data-icon="minus" class="icon" title="缩小" aria-label="缩小"></button>
@@ -104,8 +107,10 @@
             </div>
             <div id="refBlock" hidden><label><input type="checkbox" id="refs"><span id="refText"></span></label></div>
             <button class="primary" id="generate" data-icon="spark" disabled><span id="generateLabel">生成绘光预览</span></button>
-            <p class="muted" id="notice">生成时向 Astra 发送预览和指令，原始 PSD 留在本机。</p>
+            <div id="modelGuide" hidden><img src="/assets/yggdrasil.svg" width="19" height="19" alt=""><span lang="en">Guided by <strong>Yggdrasil</strong></span></div>
+            <p class="muted" id="notice">生成时发送预览、指令与已启用的参考，PSD 留在本机。</p>
             <p id="pendingInput" role="status" hidden>新指令或布光尚未生成。写入时只使用当前预览。</p>
+            <button id="openReview" data-icon="notes">复盘与经验<span id="reviewStatus">每轮检查</span><span data-icon="next"></span></button>
           </div>
         </section>
         <section class="section layers">
@@ -156,8 +161,19 @@
     <div id="dialogBody"></div>
     <div id="dialogButtons"></div>
   </dialog>
+  <dialog id="lab" aria-labelledby="labTitle">
+    <div class="labHead">
+      <div class="dialogTitle"><h2 id="labTitle">复盘与经验</h2><button class="icon" data-icon="x" id="closeLab" aria-label="关闭复盘"></button></div>
+      <div id="labTabs" role="group" aria-label="查看复盘内容">
+        <button data-panel="check">本轮检查</button><button data-panel="history">测试记录</button><button data-panel="library">经验库</button>
+      </div>
+      <p id="labMessage" role="status" hidden></p>
+    </div>
+    <div id="labBody"></div>
+    <input type="file" accept=".json,application/json" hidden id="experienceFile">
+  </dialog>
   <div id="toast" role="status" hidden><span></span><button id="dismiss" class="icon" data-icon="x" aria-label="关闭通知"></button></div>
-  <div id="dropHint" hidden><div><span data-icon="light"></span><strong>松开以导入 JSON</strong><span>3D 打光场景或 LightPaint 绘光方案</span></div></div>
+  <div id="dropHint" hidden><div><span data-icon="light"></span><strong>松开以导入 JSON</strong><span>3D 打光场景或 AgPicasso 绘光方案</span></div></div>
   <input type="file" id="inputFile" accept="application/json,.json" hidden>
 </body>
 </html>

@@ -1,12 +1,14 @@
 # OysterLightHub
 
-用 **OysterLightLab** 在三维场景中摆灯，或者直接描述希望光从哪里照来。**3DLight** 负责设计和导出布光，**LightPaint** 用 GPT-6.3 Astra 分析照片，通过 MCP 在 Photoshop 新建带蒙版的绘光图层。
+用 **OysterLightLab** 在三维场景中摆灯，或者直接描述希望光从哪里照来。**LuminPlanet** 负责设计和导出布光，**Ag*Picasso*** 用 GPT-6.3 Astra 分析照片，通过 MCP 在 Photoshop 新建带蒙版的绘光图层。
 
-[安装与试用](#安装和第一次使用) · [语义绘光](#语义绘光) · [3D 打光教程](#3d-打光) · [直接跟练三灯](#三灯实操) · [导出给 Agent](#导出逻辑) · [接入 Agent](#接入-agent)
+![LuminPlanet、AgPicasso 和 Yggdrasil](docs/architecture/identity.png)
+
+[安装与试用](#安装和第一次使用) · [技术路线图](#技术路线) · [语义绘光](#语义绘光) · [3D 打光教程](#3d-打光) · [直接跟练三灯](#三灯实操) · [导出给 Agent](#导出逻辑) · [接入 Agent](#接入-agent)
 
 ## 安装和第一次使用
 
-先把项目完整解压，保留 `3DLight` 和 `LightPaint` 两个并列文件夹。按想做的事选择入口。
+先把项目完整解压，保留 `3DLight` 和 `LightPaint` 两个并列文件夹。Windows 可直接双击根目录的 [LuminPlanet.cmd](LuminPlanet.cmd) 打开 3D 打光，或 [AgPicasso.cmd](AgPicasso.cmd) 打开语义绘光。按想做的事选择入口。
 
 | 想做的事 | 打开哪个文件 | 需要什么 |
 |---|---|---|
@@ -23,7 +25,7 @@
 4. 先体验现成方案。打开右下角「布光配置 → 请选择配置」，点「多灯｜经典三点布光」。右侧「当前光源」可切换三盏灯。点左下角「放大模型」，观察脸部和肩背的明暗，再点「返回布光」。
 5. 点底部蓝色「导出示意 JSON」。在浏览器下载列表里找到 `OysterLightLab-3DLight.json`，这就是第一份可以交给 Agent 的布光文件。
 
-> 已有照片时，可以直接跳到[语义绘光](#语义绘光)。3DLight 导出的场景可直接添加到 LightPaint，两个面板也能在本机联动。
+> 已有照片时，可以直接跳到[语义绘光](#语义绘光)。LuminPlanet 导出的场景可直接添加到 AgPicasso，两个面板也能在本机联动。
 
 <details>
 <summary><b>需要 Agent 与面板实时联动时，怎么启动？</b></summary>
@@ -49,6 +51,29 @@ node 3DLight/server.js --open
 
 </details>
 
+## 技术路线
+
+![从 LuminPlanet 设计灯位、Astra 规划图层到 Photoshop 写入与复测](docs/architecture/01-system.png)
+
+这张图从左到右读。先在 Photoshop 打开照片，给出文字或 LuminPlanet 灯位。AgPicasso 把本机光感参考和画面交给 Astra，得到每一层的颜色、笔触和遮挡。预览通过后，点「写入 Photoshop」才创建新图层组。下次生成前可在「复盘与经验」检查上一次的问题。
+
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="LightPaint/assets/yggdrasil-lockup-dark.svg"><img src="LightPaint/assets/yggdrasil-lockup.svg" width="210" alt="Yggdrasil"></picture></p>
+
+**Yggdrasil** 是项目内置的摄影光照先验模型。它从 COS 正片中学习光感的统计范围，提示哪些高光、肤色和阴影值得检查。随项目复制的数值模型、你自己的经验记录、Astra 的账号和调用权限分别管理。
+
+[图解与完整步骤](docs/architecture/README.md) · [训练复现](LightPaint/training/README.md) · [八份 COS 灯位跟练](LightPaint/examples/studies/README.md)
+
+<details>
+<summary>展开查看光感模型的训练方法和首轮对照实验</summary>
+
+![本地光感模型的样本筛选、作者分组、训练与验证](docs/architecture/02-training.png)
+
+![首批 2701 张样本的模型比较及独立复测](docs/architecture/03-validation.png)
+
+模型对照图记录首批实验。现有模型的样本数由上面的训练图和[本次验证记录](LightPaint/training/portrait-validation.json)给出。这里的误差衡量亮度、色差等图像统计量的预测能力，绘光的自然程度仍需用同图对照和实拍检验。
+
+</details>
+
 ## 语义绘光
 
 **第一次建议先试小牡蛎。** 双击 `LightPaint/Start.cmd`，保持启动窗口开启，等待[本机绘光面板](http://127.0.0.1:18464/)出现。练习图和七层方案已经随项目附带。拖动分隔线比较，点击右栏的眼睛开关单层，点图层名调整颜色和不透明度。此时不用登录，也不会调用模型。
@@ -57,7 +82,7 @@ node 3DLight/server.js --open
 
 1. **换成自己的照片。** 在 Windows 版 Photoshop 打开 RGB 8 位或 16 位文档。需要限定范围时，先建立选区。回到绘光面板点「读取 Photoshop」，确认文件名、尺寸和预览。
 2. **直接使用灯位或写一句要求。** 把 3D 打光导出的 `OysterLightLab-3DLight.json` 拖入绘光面板，文字留空也能生成。也可从顶栏打开「3D 打光」，调整后点「带回绘光」，勾选「跟随 3D 打光调整灯位」。只用文字时，可以写「左前窗光柔和地提亮脸颊，右后只在发梢留暖边，保持背景亮度」。
-3. **生成和检查。** 点「生成绘光预览」才会将缩小的合成图、要求及可选灯位发送给模型。电影参考图默认不发送。点图层名后按 `M` 看蒙版，`B` 补光、`E` 擦除、`Ctrl+Z` 撤销。
+3. **生成和检查。** 点「生成绘光预览」才会将缩小的合成图、要求、选定灯位、反馈和已启用的经验建议发送给模型。电影参考图默认不发送。点图层名后按 `M` 看蒙版，`B` 补光、`E` 擦除、`Ctrl+Z` 撤销。
 4. **确认写入。** 点「写入 Photoshop」，核实目标和层数。练习图会单独新建文档，自己的照片会新增一个绘光组。每层的填充颜色、混合模式和蒙版还能继续改。原文件不会自动保存，满意后请另存为 PSD。
 
 [完整绘光教程和 Agent 接口](LightPaint/README.md) · [如何用 JSON 联动](LightPaint/README.md#接入三维灯位) · [灯位输入](3DLight/examples/blue-hour.agent.json) · [三灯八层结果](LightPaint/examples/blue-hour-json-only.lightpaint.json)
@@ -331,6 +356,8 @@ JSON 里保存的是参数和参考图位置。**交给 Agent 时请另附原片
 | 换了页面找不到刚才的配置 | 离线页和本机服务页各自保存。回到原页面导出 JSON，再到新页面导入。停止本机服务前也请先导出 |
 
 ## 接入 Agent
+
+面板显示名为 LuminPlanet、AgPicasso，本地模型为 Yggdrasil。兼容已有工程，源目录、MCP 接口、导出文件名与格式标识仍使用 `3DLight` 和 `LightPaint`。不要用显示名覆盖 JSON 的 `format`。
 
 如果想让 Agent 直接调灯，按页首的联动版说明启动面板，再完成以下步骤。
 

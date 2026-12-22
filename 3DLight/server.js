@@ -10,7 +10,7 @@ const host='127.0.0.1';
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json; charset=utf-8',
   '.txt':'text/plain; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg'};
-const files=new Set(['index.html','panel.css','galaxy.webp','icon.svg','gear.css','lighting.json','lighting-data.js',
+const files=new Set(['index.html','panel.css','galaxy.webp','icon.svg','luminplanet.svg','gear.css','lighting.json','lighting-data.js',
   'vendor/three.min.js','vendor/three.LICENSE.txt','catalogue.js','light.js','optics.js','describe.js','stage.js',
   'atmosphere.js','textures.js','catalog-search.js','gear.js','controls.js','panel.js','oyster.js',
   'media.js','cinema-data.js','cinema.json','cinema.js','drawers.js','drawers.css']);

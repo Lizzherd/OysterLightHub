@@ -1,6 +1,8 @@
-# OysterLightLab · LightPaint 语义绘光
+# OysterLightLab · Ag*Picasso* 语义绘光
 
-在 Photoshop 打开照片，用中文描述光线，或带入 [3DLight 灯位](../3DLight/README.md)。GPT-6.3 Astra 根据照片和布光要求给出图层方案。先在左侧检查效果和蒙版，最后通过 Photoshop MCP 把可编辑图层写进目标文档。
+[AgPicasso.cmd](../AgPicasso.cmd) 与本目录的 `Start.cmd` 进入同一面板。源目录、接口与文件格式继续使用 `LightPaint`。
+
+在 Photoshop 打开照片，用中文描述光线，或带入 [LuminPlanet 灯位](../3DLight/README.md)。GPT-6.3 Astra 根据照片和布光要求给出图层方案。先在左侧检查效果和蒙版，最后通过 Photoshop MCP 把可编辑图层写进目标文档。
 
 [安装与启动](#安装与启动) · [跟练七层绘光](#跟练七层绘光) · [用自己的照片](#用自己的照片) · [接入三维灯位](#接入三维灯位) · [微调蒙版](#微调蒙版) · [方案与导出](#方案与导出) · [给接手的-agent](#给接手的-agent)
 
@@ -41,12 +43,33 @@
 
 **确认并写入。** 检查底部「整体强度」及选区开关，点「写入 Photoshop」，再次核对目标、层数与范围。完成后返回 Photoshop 检查高光有无剪裁、蒙版边缘是否合适。满意后自行保存。若在 Photoshop 改过画面、切换文档或改变选区，先导出绘光方案，再重新读取，以免写错位置。
 
+## 复盘与经验
+
+面板里的 **Yggdrasil** 是随项目安装的本地光照参考模型。当本轮生成实际采用模型建议时，按钮下方会出现 **Guided by Yggdrasil**。仅载入旧方案或跳过模型时不会显示。
+
+想测试一张 COS 正片，建议从[阴天外景与暖轮廓](examples/studies/01-overcast-rim.3dlight.json)开始。需要更多光位时查看[八份灯位练习](examples/studies/README.md)。
+
+1. **准备同一张原片。** 在 Photoshop 打开照片的副本，点「读取 Photoshop」。把练习 JSON 拖入画面。打开「复盘与经验 → 本轮检查」，在「下轮参考」选「人像」。自动选项根据指令、启用的灯名和已有面部取样点判断，只写灯位有时会进入通用模式。
+2. **说清该保住什么。** 例如“右后暖光只落在发梢和肩甲上，刘海挡住的地方留暗，草地只给颈侧很轻的反光”。点「生成绘光预览」。进入复盘查看当前画面的测量值。全图统计来自当前预览，面部参考区间来自训练样本。取样点由 Astra 随方案提供，可能偏离目标，先看点的位置。
+3. **按光路检查。** 比较受光处、被遮挡处和同材质较远处。检查皮肤与颈侧、发梢与窗框、手指与地面。面板会提示可能的过曝、肤色偏移、纹理损失、空蒙版、接触影压到物体或反射异常等。没有可信取样点时，相关检查会跳过。蒙版保护要在同一层擦除，单建一个擦除图层不会移除其他层的光。
+4. **复测。** 保持同一份读取结果、原指令、灯位、选区开关、参考图开关和下轮参考。把“手指变灰，请只在地砖上压接触影”写入「下轮反馈」，回到画布再次生成。服务会在上一轮的同一组点上比较原始生成方案。若重新读取、重启或载入另一个方案，配对失效。手动微调可以看实时读数，自动复测计数针对生成时的预览。
+5. **保留有用的修法。** 上轮风险消失且没有新增、残留或无法核验的风险，才累计一次改善。用过的修法仍然触发相同风险，累计一次未改善。改善多于未改善才会自动用于后续同类场景。你也可点「记为经验」保存问题、改法和验证结果，选择场景范围。主观效果要自己对照原片确认。最近记录最多显示 24 条。
+6. **换机。** 用「导出经验」保存开关、个人经验和复测计数，到另一台电脑导入。导入会替换目标电脑上的设置与经验，建议先导出备份。模型随项目的 [portrait-model.json](assets/portrait-model.json) 一起复制，载入新版本后重启绘光服务。复测记录不会修改 Astra 的权重。一次绘光方案请另行导出，Photoshop 原尺寸结果请另存 PSD。
+
+### 数据保存在什么地方
+
+默认本机路径为 `%LOCALAPPDATA%\OysterLightLab\LightPaint`，可设置 `OYSTER_EXPERIENCE_DIR`。个人经验在 `experience.json`，逐轮摘要在 `trials.ndjson`。摘要不保存照片、文件名、原始指令、取样坐标或单次反馈。个人填写的验证备注会出现在经验导出文件里。绘光方案 JSON 另含原始要求、场景和笔触坐标。
+
+生成时若开启经验，匹配的问题与改法、复测提示及启用的统计建议会发给模型。验证备注留在本机。一次性反馈即使关闭经验也会随下一次请求发送。「生成时参考经验」和「本机记录每轮指标与复测结果」分别控制引用和记录。关掉记录也会停止累积新计数。
+
+[技术路线图](../docs/architecture/README.md) · [训练集、复现和误差解释](training/README.md)
+
 ## 接入三维灯位
 
 ### 用导出的 JSON 直接画光
 
-1. 在 3DLight 摆好灯，点蓝色「导出示意 JSON」，找到下载的 `OysterLightLab-3DLight.json`。第一次练习可直接使用[蓝调暮光三灯场景](../3DLight/examples/blue-hour.agent.json)。
-2. 在 LightPaint 读取 Photoshop 照片，或先用内置小牡蛎。把这个 JSON 拖进面板任意位置。也可以点「添加 3D 布光 → 导入场景 JSON」选择文件。
+1. 在 LuminPlanet 摆好灯，点蓝色「导出示意 JSON」，找到下载的 `OysterLightLab-3DLight.json`。第一次练习可直接使用[蓝调暮光三灯场景](../3DLight/examples/blue-hour.agent.json)。
+2. 在 AgPicasso 读取 Photoshop 照片，或先用内置小牡蛎。把这个 JSON 拖进面板任意位置。也可以点「添加 3D 布光 → 导入场景 JSON」选择文件。
 3. 右栏出现「JSON」和灯光列表。每行显示原编号、入射方向、灯色、设备、尺寸、软硬和亮度。点某行可进一步看水平角、垂直角、距离、覆盖范围和光照说明。亮度为零的光源会被忽略，其余灯保留原编号。
 4. **不需要再粘贴提示词。** 文字框留空，点「按 3D 布光生成预览」即可。导入灯位时会清除初始练习指令，保留你写的要求。可以补充「只照产品，保护标签」等约束，明确的文字要求优先。
 5. 检查生成结果。用灯旁的眼睛一次开关该光源的全部图层，或在下面单独微调。更改要求或切换灯位后，面板会提示重新生成。核对效果后再点「写入 Photoshop」。
@@ -57,7 +80,7 @@
 
 ### 连续调整灯位
 
-从绘光面板顶栏打开「3D 打光」，调好后点灯光页左下角「带回绘光」。若两个面板已分别启动，在绘光面板点「添加 3D 布光 → 读取 3DLight 当前场景」，核对灯光页显示「已连接」。直接双击 `3DLight/index.html` 打开的离线版，使用上面的文件导入方式。
+从绘光面板顶栏打开「3D 打光」，调好后点灯光页左下角「带回绘光」。若两个面板已分别启动，在绘光面板点「添加 3D 布光 → 读取 LuminPlanet 当前场景」，核对灯光页显示「已连接」。直接双击 `3DLight/index.html` 打开的离线版，使用上面的文件导入方式。
 
 默认带回的是当时的灯位。需要边调边看参数时，勾选「跟随 3D 打光调整灯位」。此时会同步本机联动版的灯位与场景效果，回到绘光页后可以看到更新。**只有点生成才会调用模型，只有确认写入才会修改 Photoshop。** 取消勾选就固定当前参数。导入 JSON 或载入绘光方案也会退出跟随，防止本机灯位覆盖文件里的设置。
 
@@ -99,8 +122,8 @@
 
 | 文件或操作 | 包含什么 | 如何恢复 |
 |---|---|---|
-| 3DLight「导出示意 JSON」 | `OysterLightLab/3DLight/1`，灯位、光学分析、环境和电影光感 | 直接拖入或点「添加 3D 布光 → 导入场景 JSON」，再生成 |
-| LightPaint「方案 → 导出绘光方案」 | `OysterLightLab/LightPaint/1`，尺寸、文字、灯位、图层和蒙版笔画。不含照片、参考图片或实际选区 | 在同一构图上「载入绘光方案」，不需要调用 Astra |
+| LuminPlanet「导出示意 JSON」 | `OysterLightLab/3DLight/1`，灯位、光学分析、环境和电影光感 | 直接拖入或点「添加 3D 布光 → 导入场景 JSON」，再生成 |
+| AgPicasso「方案 → 导出绘光方案」 | `OysterLightLab/LightPaint/1`，尺寸、文字、灯位、图层和蒙版笔画。不含照片、参考图片或实际选区 | 在同一构图上「载入绘光方案」，不需要调用 Astra |
 | 「方案 → 下载效果图」 | 当前效果的合成 PNG，最大长边 1800 像素 | 用于快速比较和交流 |
 | 「写入 Photoshop」 | 原尺寸的组、纯色填充层、图层蒙版及可选的组蒙版 | 在 Photoshop 另存 PSD。以后打开 PSD 即可修改 |
 
@@ -136,7 +159,7 @@
 
 ## 给接手的 Agent
 
-优先阅读 [3DLight 的输入与导出说明](../3DLight/README.md#给接手的-agent)、[三灯绘光方案](examples/blue-hour.lightpaint.json)、[图层模型与蒙版渲染](paint.js)。原片是空间和材质依据，灯位定义照明意图。只把光照信息应用到原片，保留其内容、背景与固有色。
+优先阅读 [LuminPlanet 的输入与导出说明](../3DLight/README.md#给接手的-agent)、[三灯绘光方案](examples/blue-hour.lightpaint.json)、[图层模型与蒙版渲染](paint.js)。原片是空间和材质依据，灯位定义照明意图。只把光照信息应用到原片，保留其内容、背景与固有色。
 
 | 阶段 | 代码 | 约定 |
 |---|---|---|
@@ -145,14 +168,16 @@
 | 读灯 | [3DLight/optics.js](../3DLight/optics.js) | `POST /api/scene` 传入 `scene` 或读取联动服务。可传 `since` 复用未变化的场景。根据本地目录重建光学描述，过滤关闭的灯，保留原光源编号 |
 | 模型 | [lib/astra.js](lib/astra.js) | `POST /api/generate` 使用 `token`、`id`、`message`、可选 `scene`、`clip`、`useReferences`。取消时向 `/api/cancel` 传相同的 `id`。模型不接收 Photoshop 执行接口 |
 | 图层 | [paint.js](paint.js) | `schema` 约束模型输出，`validate` 检查枚举、尺寸、笔画复杂度和颜色。预览及写入共享 `mask`。仅当图层与有效范围重叠时才写入 |
+| 复盘 | [review.js](review.js)、[lib/experience.js](lib/experience.js)、[lib/portrait.js](lib/portrait.js) | 生成时可传 `scope`、`feedback`、同快照的 `previousTrial`。生成结果附 `trial`、`recorded`、`warning`、`portraitStudy`。`POST /api/experience` 读取本机经验，`POST /api/experience/save` 需携带读取的 `revision` 和待保存的 `profile`。两者都需 `X-Oyster-Paint` 请求头 |
 | 写入 | [lib/ps-client.js](lib/ps-client.js)、[lib/photoshop.jsx](lib/photoshop.jsx) | 由用户明确确认后，`POST /api/apply` 携带 `confirm`、`token`、`plan`、`gain`、`clip`。核对文档 ID、历史记录、尺寸、位深和选区。整组共用一条历史操作，中途失败尝试回滚 |
 
 - 传入灯位时，`message` 可以为空。Astra 会收到归一化后的设备设置、灯位、光距与单位、光源尺寸、软硬、光照效果描述、开启的环境参数和电影光感。照片用于定位实际场景。参考图默认不随 JSON 发送。
-- `plan.layers` 从底到顶排列。UI 列表把最上方图层放在第一行。`source` 按原场景从 1 编号，0 表示独立效果。写入 Photoshop 时带编号的图层名称会加上「光源N · 」前缀。`selected` 只是 3DLight 的当前编辑索引，从 0 开始。
+- `plan.layers` 从底到顶排列。UI 列表把最上方图层放在第一行。`source` 按原场景从 1 编号，0 表示独立效果。写入 Photoshop 时带编号的图层名称会加上「光源N · 」前缀。`selected` 只是 LuminPlanet 的当前编辑索引，从 0 开始。
+- `plan.probes` 是可选圆形取样点。每个 `role` 最多一个，位置与半径同笔触单位。可见接触处保留主体表面，近、远反射点只在同一朝向和材质的漫反射面上比较。取样点只作检查，不写入图片。旧版方案没有此字段仍可载入。
 - 每层的 `purpose` 描述受光范围或保护目的。`color` 为 `#RRGGBB`。`opacity`、`gain` 和区域 `flow` 都是百分数。`blend` 和 `tones` 使用 [paint.js](paint.js) 枚举。`pendingInput` 为真时说明最近修改的指令尚未用于当前预览。
 - `regions` 按顺序累积。`paint` 添加，`erase` 扣除。`ellipse` 用包围盒两角，`polygon` 用闭合轮廓，`stroke` 用连续笔触。`x`、`y` 分别按宽、高归一到 0 至 1000，原点为左上角。`radius`、`feather` 为图像短边的千分数。
 - 每次写入前用原始合成预览重算蒙版。颜色和强度留在 Photoshop 的填充层与组上。原始选区在文档原尺寸下用作组蒙版，避免重复套用羽化。
-- 本机的 Photoshop MCP 是 [kiki348/photoshop-beta-control](https://github.com/kiki348/photoshop-beta-control)，固定版本和 MIT 许可见[上游记录](vendor/photoshop-beta-control/UPSTREAM.md)。通过 stdio 调用 `photoshop_run_jsx`，只执行项目内固定模板。与负责摆灯的 [3DLight MCP](../3DLight/mcp.js) 各自独立。
+- 本机的 Photoshop MCP 是 [kiki348/photoshop-beta-control](https://github.com/kiki348/photoshop-beta-control)，固定版本和 MIT 许可见[上游记录](vendor/photoshop-beta-control/UPSTREAM.md)。通过 stdio 调用 `photoshop_run_jsx`，只执行项目内固定模板。与负责摆灯的 [LuminPlanet MCP](../3DLight/mcp.js) 各自独立。
 
 ### 验证
 

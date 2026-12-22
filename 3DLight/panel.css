@@ -280,3 +280,6 @@ textarea { width:100%; height:clamp(120px,46vh,520px); resize:vertical; padding:
   .actions button { min-height:30px; }
 }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+.titlebar .app-title{display:inline-flex;align-items:center;gap:5px;font:600 16px/1.2 "Segoe UI",sans-serif;letter-spacing:-.32px;color:#294462}
+@media(max-width:750px){.titlebar .divider,.titlebar h1,.titlebar .logo{display:none}.titlebar .app-title{font-size:15px}}
+@media(max-width:420px){.titlebar .app-title{font-size:13px;gap:3px}.titlebar .app-title img{width:25px;height:25px}}

@@ -27,3 +27,17 @@ desktop.ini
 !/3DLight/screenshots/17-drawers.png
 !/3DLight/screenshots/brand.png
 !/3DLight/screenshots/logo.png
+
+# Local experiments, photo manifests and optional training dependencies.
+**/experience.json
+**/trials.ndjson
+**/OysterLightLab-LightPaint.json
+**/OysterLightLab-Experience*.json
+**/OysterLightLab-LightPaint-Experience*.json
+/LightPaint/training/private/
+/LightPaint/training/runs/
+/LightPaint/training/.venv*/
+*.npz
+*.onnx
+*.pth
+*.ndjson

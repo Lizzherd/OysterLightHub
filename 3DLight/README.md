@@ -1,6 +1,8 @@
-# OysterLightLab · 3DLight
+# OysterLightLab · LuminPlanet
 
-独立的 3D 布光面板。可以从桌面、浏览器脚本、本机 HTTP 或 MCP 设置灯位，输出供照片绘光使用的场景 JSON。需要向 Photoshop 写入图层时，打开 [LightPaint 语义绘光](../LightPaint/README.md#接入三维灯位)。把蓝色「导出示意 JSON」保存的文件直接拖进绘光面板，文字留空也可以生成。若从绘光面板进入本页，点击「带回绘光」，还可以选择持续同步灯位。两种方式都由用户在绘光面板点击生成并确认写入。
+可双击根目录的 [LuminPlanet.cmd](../LuminPlanet.cmd)。原有 `3DLight` 目录、场景 JSON、MCP 接口及浏览器存储均沿用。
+
+独立的 3D 布光面板。可以从桌面、浏览器脚本、本机 HTTP 或 MCP 设置灯位，输出供照片绘光使用的场景 JSON。需要向 Photoshop 写入图层时，打开 [AgPicasso 语义绘光](../LightPaint/README.md#接入三维灯位)。把蓝色「导出示意 JSON」保存的文件直接拖进绘光面板，文字留空也可以生成。若从绘光面板进入本页，点击「带回绘光」，还可以选择持续同步灯位。两种方式都由用户在绘光面板点击生成并确认写入。
 
 第一次用面板可以先看[项目首页的 3D 打光图解教程](../README.md#3d-打光)。[主光](examples/tutorial/01-key.json)、[主光与轮廓光](examples/tutorial/02-rim.json)、[完整三灯](examples/tutorial/03-fill.json) 三份练习都能单独导入。运行 `node examples/export.js` 会从 `examples/portrait.json` 重新生成这些练习文件及两份 Agent 导出。
 
@@ -77,7 +79,7 @@
 
 公开仓库包含完整描述、来源、产品参数和光色示意。第三方图片单独保存在本机，未安装时仍可布光与导出，缩略图显示示意或型号。公开版不会在打开页面时自动从第三方网站取图。对应的剧照文件为 `cinema/<风格名>/01.jpg` 至 `04.jpg`，设备图为 `products/*.webp`。
 
-在 `3DLight` 目录中使用 Python 3.10 或更新版本运行下列命令。检查和从已有 3DLight 目录复制均不需要安装库。已有文件会跳过。
+在 `3DLight` 目录中使用 Python 3.10 或更新版本运行下列命令。检查和从已有 LuminPlanet 目录复制均不需要安装库。已有文件会跳过。
 
 ```powershell
 python install-references.py --check

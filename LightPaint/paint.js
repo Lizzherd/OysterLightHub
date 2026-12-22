@@ -30,8 +30,22 @@
     points:array(pointSchema),radius:num,feather:num,flow:num});
   const layerFields={name:text,source:{type:'integer'},purpose:text,color:text,blend:one(Object.keys(blends)),
     opacity:num,tones:one(Object.keys(tones)),regions:array(regionSchema)};
-  const schema=dict({summary:text,layers:array(dict(layerFields))});
-  const editableSchema=dict({summary:text,layers:array(dict({...layerFields,visible:{type:'boolean'}},Object.keys(layerFields)))});
+  const roles={lit:'目标受光面',shade:'背光面',protected:'遮挡保护区',cheek:'受光颊',cheek2:'另一侧面颊',
+    neck:'颈侧',eye:'眼部',lip:'唇部',highlight:'原有高光',texture:'纹理',neutral:'需保色区域',background:'背景',
+    contact:'接触处的物体表面',nearBounce:'近处反射面',farBounce:'同材质较远处'};
+  const probes=array(dict({role:one(Object.keys(roles)),x:num,y:num,radius:num}));
+  const schema=dict({summary:text,layers:array(dict(layerFields)),probes});
+  const editableSchema=dict({summary:text,layers:array(dict({...layerFields,visible:{type:'boolean'}},Object.keys(layerFields))),probes},['summary','layers']);
+  // Ignore a misplaced optional reading instead of losing an otherwise valid lighting plan.
+  function validProbes(items){
+    const seen=new Set(),out=[];
+    if(Array.isArray(items))for(const p of items.slice(0,32)){
+      if(!p||typeof p.role!=='string'||!Object.hasOwn(roles,p.role)||seen.has(p.role))continue;
+      if(![p.x,p.y,p.radius].every(Number.isFinite)||p.x<0||p.x>1000||p.y<0||p.y>1000||p.radius<=0||p.radius>50)continue;
+      out.push({role:p.role,x:p.x,y:p.y,radius:p.radius});seen.add(p.role);
+    }
+    return out;
+  }
   const clean=(v,max)=>typeof v==='string'?v.replace(/[\u0000-\u001F\u007F]/g,' ').trim().slice(0,max):'';
   const check=(ok,msg)=>{if(!ok)throw new Error(msg);};
   function range(v,min,max,key){
@@ -60,7 +74,9 @@
       return {name:clean(l.name,45),source:l.source,purpose:clean(l.purpose,240),
         color:l.color.toUpperCase(),blend:l.blend,opacity:range(l.opacity,0,100,'不透明度'),tones:l.tones,regions,visible:l.visible!==false};
     });
-    return {summary:clean(input.summary,700),layers};
+    const result={summary:clean(input.summary,700),layers};
+    if(Array.isArray(input.probes))result.probes=validProbes(input.probes);
+    return result;
   }
   // Signed-distance primitives in image space. Normalize each coordinate separately;
   // brush radius and feather use the short side so a dab is round on any canvas.
@@ -171,5 +187,5 @@
     }
     return out;
   }
-  return {model,blends,tones,clamp,schema,editableSchema,validate,region,mask,composite,remaining,limits,hasCoverage,sceneInstruction,photoshopName};
+  return {model,blends,tones,clamp,schema,editableSchema,roles,validProbes,validate,region,mask,composite,remaining,limits,hasCoverage,sceneInstruction,photoshopName};
 });

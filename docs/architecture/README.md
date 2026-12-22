@@ -1,0 +1,53 @@
+# OysterLightLab 技术路线图
+
+[返回安装教程](../../README.md) · [三维打光](../../3DLight/README.md) · [语义绘光](../../LightPaint/README.md) · [复现训练](../../LightPaint/training/README.md)
+
+## 一张照片如何得到可修改的光层
+
+[![项目流程](01-system.png)](01-system.svg)
+
+假设人物站在冷色街道上，身后有暖色橱窗。你希望金发边缘吃到一点暖光，手指仍然压在地面上。可以用[阴天外景示例](../../LightPaint/examples/studies/01-overcast-rim.3dlight.json)起步，再按实际光源调整方位。
+
+1. **LuminPlanet 定义光。** 选灯，给出水平角、垂直角、距离、强度与发光面。导出的 `OysterLightLab/3DLight/1` 还包括灯具的光照效果描述、光质、场景效果及可选电影光感。它描述摄影意图，仍需要结合照片确定具体受光位置。
+2. **Ag*Picasso* 读取画面。** 用户选择 Photoshop 文档，面板通过本机 MCP 得到合并预览，长边最多 1,800 像素。选区参与本地范围限制。文档身份和历史状态用于写入前确认。完整 PSD 留在本机。
+3. **Yggdrasil 提供检查依据。** 匹配人像模式时，本地模型读取画面分布，给出可参考的区间和注意事项。经验库另行提供已验证的问题与改法。有效建议随生成请求发送。面板标注 **Guided by Yggdrasil** 时，说明当前生成已获得本地模型参考。
+4. **Astra 规划笔触。** 模型根据原片、指令和可选布光安排图层。比如让橱窗反光落在朝向窗户的一侧发束，遇到遮挡就停。它输出受约束的图层、颜色、混合模式、区域、笔触流量和取样点。相机视角的左上角为原点，坐标 0–1,000 对应画面宽高，半径与羽化按短边计算。
+5. **本机检查并由用户决定是否写入。** [paint.js](../../LightPaint/paint.js) 把笔触转为蒙版。用 [review.js](../../LightPaint/review.js) 比较绘制前后相同位置，按住分隔线观察。打开眼睛开关逐层看效果。用户确认后，本机再次检查文档并创建可调的填充层和蒙版。另存 PSD 才会把这些图层保存在文件中。
+
+## 模型和个人复盘各自保存什么
+
+[![训练流程](02-training.png)](02-training.svg)
+
+训练图上的箭头分成两路。同一张照片能测到全图明暗，却可能因为头盔、遮脸或多人构图而缺少可用面部位置。图中面部样本包含在训练样本里，两组数量不能相加。
+
+| 数据 | 在哪一刻变化 | 换机要带的文件 |
+| --- | --- | --- |
+| 全图与面部统计参考 | 在本地重跑拟合、验证通过并替换模型后变化 | [portrait-model.json](../../LightPaint/assets/portrait-model.json) 随仓库提供 |
+| 自己保存的经验、自动复测计数和开关 | 点击保存或完成满足条件的下一轮复测 | 在「复盘与经验」中导出与导入经验 JSON |
+| 某一张照片的图层和蒙版参数 | 生成、调整后手动导出 | AgPicasso 方案 JSON 和同一构图的原图，或已经写入的 PSD |
+| 三维灯位 | 在 LuminPlanet 里调整并导出 | 3D 场景 JSON |
+
+**如何判断复测可信。** 同一面部高度对着一盏灯，换个姿势就可能被刘海挡住。复测要保持原片、灯位、选区和指令一致，先核对取样点再改一次性反馈。对局部火光，近端地面、稍远地面和被遮挡处要分别看。只读火心或一个远端区域容易误判。自动比较只给出风险变化，最终要看原尺寸结果。
+
+## 如何选出当前的两组模型
+
+[![最初的候选模型比较](03-validation.png)](03-validation.svg)
+
+这张图固定展示首批 **2,701 张**数据的实验。在同一作者划分下尝试随机森林、岭回归、冻结的视觉特征配合岭回归、极端随机树、多层感知机、LightGBM 和直方图梯度提升。全图参考采用梯度提升树，面部继续使用多输出随机森林。可查看[原始对照](../../LightPaint/training/benchmark-v1.json)和[首轮外部检查](../../LightPaint/training/validation-v11.json)。
+
+后续扩样增加了镜像和裁切近重复检查，并统一浏览器与 Python 的取样位置。新一轮报告单独记录[当前版本](../../LightPaint/training/portrait-validation.json)。同一批测试图被反复检查，不能当成每次都重新盲测。全图输入和目标还来自同一张照片，统计误差下降无法证明绘光更自然。尤其是脸、玻璃和盔甲，需要看不同照片下的原片对照。
+
+## 给接手的开发者
+
+- 改光照参数，先查 [light.js](../../3DLight/light.js) 与 [optics.js](../../3DLight/optics.js)。导出字段必须在导入后仍能解释。
+- 改笔触、混合模式或保护范围，优先使用 [paint.js](../../LightPaint/paint.js) 和 [Photoshop 写入端](../../LightPaint/lib/photoshop.jsx) 的同一套坐标约定。生成结果只作为数据处理。
+- 改复盘规则时，同步检查 [experience.js](../../LightPaint/lib/experience.js)、[取样测试](../../LightPaint/tests/review.test.js) 以及[无账号浏览器测试](../../LightPaint/tests/browser.js)。
+- 发布模型时，检查模型、向量测试、验证报告的版本一致，核对第二张图的训练、验证和测试数。首轮对照图保留历史数字。图片不应包含真实用户的照片或本机路径。
+
+## 图标和出处
+
+![项目标志](identity.png)
+
+[LuminPlanet](../../3DLight/luminplanet.svg) 让三颗光源环绕同一个球体。[Ag*Picasso*](../../LightPaint/assets/agpicasso.svg) 用一笔线描表现人像，灵感来自 [Gjon Mili 拍摄的光绘](https://artsandculture.google.com/story/PgXRm8J028B8KQ)。[Yggdrasil](../../LightPaint/assets/yggdrasil.svg) 取意于[北欧神话的世界树](https://www.getty.edu/cona/CONAIconographyRecord.aspx?iconid=901000103)。项目小牡蛎沿用原有标志。
+
+流程图使用独立绘制的节点与连线。图形组织参考 [Exposure 的照片处理流程](https://people.csail.mit.edu/hehaodele/projects/TOG18-exposure/paper.pdf#page=4)和 [MapReduce 的分工示意](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/dean/dean.pdf#page=3)。图中的 Photoshop 和 scikit-learn 标志仅用于说明对应组件。

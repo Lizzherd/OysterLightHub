@@ -1,0 +1,373 @@
+{
+  "format": "OysterLightLab/3DLight/1",
+  "lights": [
+    {
+      "name": "杂志人像，高位主光塑颧骨",
+      "horizontalAngle": 329,
+      "verticalAngle": 58,
+      "distance": 6,
+      "texture": "none",
+      "colorMode": "temperature",
+      "colorTemperature": 5300,
+      "lightColor": "#FFEAD8",
+      "intensity": 80,
+      "lightType": "ring_light",
+      "model": "BDR-W55",
+      "sizeCm": 54,
+      "fillPercent": 100,
+      "grid": true,
+      "diffusion": "open",
+      "group": "专业设备",
+      "typeName": "Beauty Dish",
+      "lightingEffectDescription": "Godox BDR-W55。直径 54 cm 的雷达罩，用中央挡片把光分配到反射面。白面分布较柔和，适合保留肤色和自然眼神光。使用尺寸 Ø 54 cm。无前布，直射或镜面反射的热点更明显。加格栅压制侧向溢光，保留发光面的柔度。白色内壁使反射更均匀。中心挡片将直射光反射到碟面，光区兼有方向和包裹感，适合刻画颧骨、鼻梁和下颌。从前左上入射，颜色 #FFEAD8（5300 K），相对亮度 80%。软光。假定出光面正对主体，按实际受照范围估算。光距约 1.8 m。有效宽度约 54 cm，视角 17.06°。遮挡物离承影面 10 cm 时，半影宽约 30 mm。中心为主要塑形区，侧面逐渐衰减，适合头肩及半身。构图估计全角 45.5°。在距离 1.8 m、垂直于光轴的平面上，光锥宽约 1.51 m。角度未作厂商标定。面光源的边缘会继续扩散，实际覆盖不受此圆斑硬性限制。近用有包裹感，同时保留鼻影和颌影。银面比白面更强调纹理与反差。眼神光接近圆碟，可能带中央暗区。高光随视线和皮肤法线分布，避免凭空画出完整光圈。",
+      "equipment": {
+        "manufacturer": "Godox",
+        "referenceModel": "BDR-W55",
+        "modelName": "BDR-W55",
+        "modifierShape": "beauty",
+        "shapeName": "人像雷达罩",
+        "customSize": false,
+        "nominalDimensions": {
+          "widthCm": 54,
+          "heightCm": 54,
+          "diameterCm": 54,
+          "label": "Ø 54 cm"
+        },
+        "activeDimensions": {
+          "widthCm": 54,
+          "heightCm": 54,
+          "diameterCm": 54,
+          "label": "Ø 54 cm"
+        },
+        "sizeBasis": "reference",
+        "specification": "直径 54 cm 的雷达罩，用中央挡片把光分配到反射面。白面分布较柔和，适合保留肤色和自然眼神光。",
+        "productImage": "products/BDR-55.webp",
+        "imageCaption": "BDR 55 系列通用图",
+        "sourceUrls": [
+          "https://www.godox.com/Downloads/Godox_Photography_Lighting_Catalogue_EN.pdf#page=94"
+        ]
+      },
+      "setupDescription": "使用尺寸 Ø 54 cm。无前布，直射或镜面反射的热点更明显。加格栅压制侧向溢光，保留发光面的柔度。白色内壁使反射更均匀。",
+      "characteristic": "中心挡片将直射光反射到碟面，光区兼有方向和包裹感，适合刻画颧骨、鼻梁和下颌。",
+      "textureDescription": "无遮挡图案",
+      "geometry": {
+        "position": {
+          "x": -2.620662,
+          "y": 5.179516,
+          "z": 4.361515
+        },
+        "direction": "front-left-upper",
+        "directionZh": "前左上",
+        "toTarget": {
+          "x": 0.436777,
+          "y": -0.529919,
+          "z": -0.726919
+        },
+        "penumbra": 0.85,
+        "distanceFactor": 0.75
+      },
+      "active": true,
+      "subjectDistanceM": 1.8,
+      "lightQuality": {
+        "classification": "软光",
+        "summary": "软光",
+        "transition": "偏软",
+        "anisotropic": false,
+        "method": "estimated-apparent-size",
+        "apparentAngleDeg": 17.062,
+        "effectiveWidthCm": 54,
+        "effectiveHeightCm": 54,
+        "longAxisAngleDeg": null,
+        "longAxisClassification": null,
+        "widthAxis": {
+          "angleDeg": 17.062,
+          "classification": "软光",
+          "penumbraAt10cmMm": 30
+        },
+        "heightAxis": {
+          "angleDeg": 17.062,
+          "classification": "软光",
+          "penumbraAt10cmMm": 30
+        },
+        "rotationDeg": 0,
+        "penumbraAt10cmMm": 30,
+        "reason": "假定出光面正对主体，按实际受照范围估算。光距约 1.8 m。有效宽度约 54 cm，视角 17.06°。遮挡物离承影面 10 cm 时，半影宽约 30 mm。"
+      },
+      "coverage": {
+        "beamAngleDeg": 45.5,
+        "angleBasis": "layout-estimate",
+        "normalPlaneWidthM": 1.51,
+        "description": "中心为主要塑形区，侧面逐渐衰减，适合头肩及半身。构图估计全角 45.5°。在距离 1.8 m、垂直于光轴的平面上，光锥宽约 1.51 m。角度未作厂商标定。面光源的边缘会继续扩散，实际覆盖不受此圆斑硬性限制。"
+      },
+      "shadowGuidance": "近用有包裹感，同时保留鼻影和颌影。银面比白面更强调纹理与反差。",
+      "reflectionGuidance": "眼神光接近圆碟，可能带中央暗区。高光随视线和皮肤法线分布，避免凭空画出完整光圈。",
+      "warnings": [],
+      "referenceUrls": [
+        "https://broncolor.swiss/news/famous-five-what-is-coverage-edge-transfer-shadow-definition-shadow-contrast-highlights",
+        "https://theasc.com/post/shot-craft/light-quality-101/"
+      ]
+    },
+    {
+      "name": "长条柔光勾轮廓，避开地面",
+      "horizontalAngle": 116,
+      "verticalAngle": 74,
+      "distance": 6,
+      "texture": "none",
+      "colorMode": "temperature",
+      "colorTemperature": 6300,
+      "lightColor": "#FFFBF5",
+      "intensity": 43,
+      "lightType": "softbox",
+      "model": "UL-BOX-30x120",
+      "sizeCm": 30,
+      "heightCm": 120,
+      "rotationDeg": 0,
+      "fillPercent": 100,
+      "grid": true,
+      "diffusion": "double",
+      "group": "专业设备",
+      "typeName": "条形柔光箱",
+      "lightingEffectDescription": "Godox UL-BOX 30×120。条形柔光箱，30 × 120 cm。保荣卡口，伞式快装结构带侧开口。可用柔光布、边缘遮片或格栅进一步调整光线，附件随规格而异。使用尺寸 30 × 120 cm。从主体看向灯面，绕光轴顺时针旋转 0°。宽轴水平，高轴竖直。双层扩散，内外两层使前布受光更均匀，中心热点减弱，亮度损失以实际曝光为准。加格栅压制侧向溢光，保留发光面的柔度。窄长出光面适合肩线、全身轮廓、瓶身和车身。沿长轴形成连贯亮带，短轴仍能塑造凹凸。从后右上入射，颜色 #FFFBF5（6300 K），相对亮度 43%。宽轴硬光 · 高轴软光。假定出光面正对主体，按实际受照范围估算。光距约 1.8 m。有效发光面约 30 × 120 cm，宽轴视角 9.527°（硬光），高轴视角 36.87°（软光）。遮挡物离承影面 10 cm 时，两轴半影约 16.667 和 66.667 mm。在长轴覆盖方向拉开光区，侧缘按离轴角渐暗。用遮旗或格栅约束背景杂光。构图估计全角 50°。在距离 1.8 m、垂直于光轴的平面上，光锥宽约 1.679 m。角度未作厂商标定。面光源的边缘会继续扩散，实际覆盖不受此圆斑硬性限制。沿短轴保持较清楚的明暗交界，沿长轴扩大半影。遮挡处中断亮带，肩颈背向灯的一侧不描线。在瓶身和金属曲面留下细长反射，亮带随曲率和视点收窄或消失。",
+      "equipment": {
+        "manufacturer": "Godox",
+        "referenceModel": "UL-BOX-30x120",
+        "modelName": "UL-BOX 30×120",
+        "modifierShape": "strip",
+        "shapeName": "条形柔光箱",
+        "customSize": false,
+        "nominalDimensions": {
+          "widthCm": 30,
+          "heightCm": 120,
+          "label": "30 × 120 cm"
+        },
+        "activeDimensions": {
+          "widthCm": 30,
+          "heightCm": 120,
+          "label": "30 × 120 cm"
+        },
+        "sizeBasis": "reference",
+        "specification": "条形柔光箱，30 × 120 cm。保荣卡口，伞式快装结构带侧开口。可用柔光布、边缘遮片或格栅进一步调整光线，附件随规格而异。",
+        "productImage": "products/UL-strip.webp",
+        "imageCaption": "UL 快装 · 同系列外观参考",
+        "sourceUrls": [
+          "https://www.godox.com/product-d/UL-Series.html",
+          "https://www.godox.com/Downloads/Godox_Photography_Lighting_Catalogue_EN.pdf#page=85"
+        ]
+      },
+      "setupDescription": "使用尺寸 30 × 120 cm。从主体看向灯面，绕光轴顺时针旋转 0°。宽轴水平，高轴竖直。双层扩散，内外两层使前布受光更均匀，中心热点减弱，亮度损失以实际曝光为准。加格栅压制侧向溢光，保留发光面的柔度。",
+      "characteristic": "窄长出光面适合肩线、全身轮廓、瓶身和车身。沿长轴形成连贯亮带，短轴仍能塑造凹凸。",
+      "textureDescription": "无遮挡图案",
+      "geometry": {
+        "position": {
+          "x": 5.183858,
+          "y": 3.653824,
+          "z": -2.528336
+        },
+        "direction": "back-right-upper",
+        "directionZh": "后右上",
+        "toTarget": {
+          "x": -0.863976,
+          "y": -0.275637,
+          "z": 0.421389
+        },
+        "penumbra": 0.75,
+        "distanceFactor": 0.75
+      },
+      "active": true,
+      "subjectDistanceM": 1.8,
+      "lightQuality": {
+        "classification": "硬光",
+        "summary": "宽轴硬光 · 高轴软光",
+        "transition": "偏硬",
+        "anisotropic": true,
+        "method": "estimated-apparent-size",
+        "apparentAngleDeg": 9.527,
+        "effectiveWidthCm": 30,
+        "effectiveHeightCm": 120,
+        "longAxisAngleDeg": 36.87,
+        "longAxisClassification": "软光",
+        "widthAxis": {
+          "angleDeg": 9.527,
+          "classification": "硬光",
+          "penumbraAt10cmMm": 16.667
+        },
+        "heightAxis": {
+          "angleDeg": 36.87,
+          "classification": "软光",
+          "penumbraAt10cmMm": 66.667
+        },
+        "rotationDeg": 0,
+        "penumbraAt10cmMm": 16.667,
+        "reason": "假定出光面正对主体，按实际受照范围估算。光距约 1.8 m。有效发光面约 30 × 120 cm，宽轴视角 9.527°（硬光），高轴视角 36.87°（软光）。遮挡物离承影面 10 cm 时，两轴半影约 16.667 和 66.667 mm。"
+      },
+      "coverage": {
+        "beamAngleDeg": 50,
+        "angleBasis": "layout-estimate",
+        "normalPlaneWidthM": 1.679,
+        "description": "在长轴覆盖方向拉开光区，侧缘按离轴角渐暗。用遮旗或格栅约束背景杂光。构图估计全角 50°。在距离 1.8 m、垂直于光轴的平面上，光锥宽约 1.679 m。角度未作厂商标定。面光源的边缘会继续扩散，实际覆盖不受此圆斑硬性限制。"
+      },
+      "shadowGuidance": "沿短轴保持较清楚的明暗交界，沿长轴扩大半影。遮挡处中断亮带，肩颈背向灯的一侧不描线。",
+      "reflectionGuidance": "在瓶身和金属曲面留下细长反射，亮带随曲率和视点收窄或消失。",
+      "warnings": [],
+      "referenceUrls": [
+        "https://www.pbr-book.org/4ed/Light_Sources/Area_Lights",
+        "https://theasc.com/post/shot-craft/light-quality-101/"
+      ]
+    },
+    {
+      "name": "后景光斑，主体遮挡处断开",
+      "horizontalAngle": 204,
+      "verticalAngle": 63,
+      "distance": 9,
+      "texture": "none",
+      "colorMode": "color",
+      "colorTemperature": 5600,
+      "lightColor": "#A0BBC5",
+      "intensity": 48,
+      "lightType": "spot_light",
+      "model": "FLS8",
+      "beamAngle": 30,
+      "group": "专业设备",
+      "typeName": "Fresnel Spot",
+      "lightingEffectDescription": "Godox FLS8。可调焦菲涅尔附件，保荣卡口，镜头内径 20.3 cm，光束角从 10° 调至 40°，可从聚光过渡到泛光，支持配套挡光叶。菲涅尔透镜控制中心光束及泛光范围，能把局部照明限制在主体或指定背景。从后左上入射，颜色 #A0BBC5，相对亮度 48%。硬光。假定出光面正对主体，按实际受照范围估算。光距约 2.7 m。有效宽度约 20.3 cm，视角 4.31°。遮挡物离承影面 10 cm 时，半影宽约 7.519 mm。依据当前调焦角计算名义光斑。聚光时直径缩小，泛光时扩大，挡光叶可再切边。当前设定全角 30°。在距离 2.7 m、垂直于光轴的平面上，光锥宽约 1.447 m。常用距离下阴影轮廓清楚，光斑外缘有过渡。需要锐利窗格边时另加遮片。小而集中的镜面高光，掠射可突出材质凹凸。控制中心过曝。",
+      "equipment": {
+        "manufacturer": "Godox",
+        "referenceModel": "FLS8",
+        "modelName": "FLS8",
+        "modifierShape": null,
+        "shapeName": null,
+        "customSize": false,
+        "nominalDimensions": null,
+        "activeDimensions": null,
+        "sizeBasis": null,
+        "specification": "可调焦菲涅尔附件，保荣卡口，镜头内径 20.3 cm，光束角从 10° 调至 40°，可从聚光过渡到泛光，支持配套挡光叶。",
+        "productImage": "products/FLS8.webp",
+        "imageCaption": "FLS8 · 产品参考图",
+        "sourceUrls": [
+          "https://www.godox.com/static/upload/file/20240730/1722325665894305.pdf#page=8",
+          "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf#page=59"
+        ]
+      },
+      "setupDescription": "",
+      "characteristic": "菲涅尔透镜控制中心光束及泛光范围，能把局部照明限制在主体或指定背景。",
+      "textureDescription": "无遮挡图案",
+      "geometry": {
+        "position": {
+          "x": -3.261645,
+          "y": 6.085914,
+          "z": -7.325775
+        },
+        "direction": "back-left-upper",
+        "directionZh": "后左上",
+        "toTarget": {
+          "x": 0.362405,
+          "y": -0.45399,
+          "z": 0.813975
+        },
+        "penumbra": 0.2,
+        "distanceFactor": 0.625
+      },
+      "active": true,
+      "subjectDistanceM": 2.7,
+      "lightQuality": {
+        "classification": "硬光",
+        "summary": "硬光",
+        "transition": "清晰",
+        "anisotropic": false,
+        "method": "estimated-apparent-size",
+        "apparentAngleDeg": 4.306,
+        "effectiveWidthCm": 20.3,
+        "effectiveHeightCm": 20.3,
+        "longAxisAngleDeg": null,
+        "longAxisClassification": null,
+        "widthAxis": {
+          "angleDeg": 4.306,
+          "classification": "硬光",
+          "penumbraAt10cmMm": 7.519
+        },
+        "heightAxis": {
+          "angleDeg": 4.306,
+          "classification": "硬光",
+          "penumbraAt10cmMm": 7.519
+        },
+        "rotationDeg": 0,
+        "penumbraAt10cmMm": 7.519,
+        "reason": "假定出光面正对主体，按实际受照范围估算。光距约 2.7 m。有效宽度约 20.3 cm，视角 4.31°。遮挡物离承影面 10 cm 时，半影宽约 7.519 mm。"
+      },
+      "coverage": {
+        "beamAngleDeg": 30,
+        "angleBasis": "within-manufacturer-range",
+        "normalPlaneWidthM": 1.447,
+        "description": "依据当前调焦角计算名义光斑。聚光时直径缩小，泛光时扩大，挡光叶可再切边。当前设定全角 30°。在距离 2.7 m、垂直于光轴的平面上，光锥宽约 1.447 m。"
+      },
+      "shadowGuidance": "常用距离下阴影轮廓清楚，光斑外缘有过渡。需要锐利窗格边时另加遮片。",
+      "reflectionGuidance": "小而集中的镜面高光，掠射可突出材质凹凸。控制中心过曝。",
+      "warnings": [],
+      "referenceUrls": [
+        "https://www.arri.com/resource/blob/127830/409091c612f371b0c68b41d9dcb636db/arri-lighting-handbook-english-data.pdf#page=6",
+        "https://docs.blender.org/manual/en/4.4/render/lights/light_object.html"
+      ]
+    }
+  ],
+  "selected": 0,
+  "metersPerUnit": 0.3,
+  "skylight": {
+    "enabled": false,
+    "preset": "noon_12"
+  },
+  "fog": {
+    "enabled": false,
+    "preset": "mist",
+    "color": "#DCE8FF",
+    "density": 24,
+    "range": 72,
+    "height": 30
+  },
+  "cloud": {
+    "enabled": false,
+    "preset": "soft",
+    "color": "#E8EEF8",
+    "amount": 32,
+    "range": 68,
+    "height": 76
+  },
+  "weather": {
+    "enabled": false,
+    "preset": "drizzle",
+    "color": "#DDE7F5",
+    "amount": 32,
+    "wind": 22,
+    "depth": 48
+  },
+  "dispersion": {
+    "enabled": false,
+    "preset": "prism",
+    "amount": 36,
+    "spread": 42,
+    "angle": 24
+  },
+  "darken": false,
+  "lossless": false,
+  "cinematicStyle": "无",
+  "cinematic": false,
+  "renderMode": "无",
+  "agentGuidance": {
+    "target": {
+      "x": 0,
+      "y": 2,
+      "z": 0
+    },
+    "sourceImage": "场景只定义布光意图。须另读原始照片和用户要求，识别主体、可见表面、遮挡和原有光影。禁止把预览中的模型、底座、银河背景或辅助线带入原图。",
+    "environment": [],
+    "outputRequirements": [],
+    "skylight": null,
+    "lightOrder": "逐盏处理 active 为 true 的灯。selected 仅表示面板当前选中的光源，不代表主光或唯一有效光。",
+    "coordinateFrame": "主体中心 (0,2,0)，+X 向画面右，+Y 向上，+Z 向相机。水平角从 +Z 向 +X 增加，垂直角从 +Y 起算。位置单位为场景单位。",
+    "scale": "metersPerUnit 是用户可校准的比例，默认每单位 0.30 m。自然光距离不参与物理衰减。亮度为相对创作值。",
+    "lightQuality": "以有效光源视角 12° 为软硬分界的绘光经验规则。主分类取较窄一轴。两轴不同时优先按 widthAxis 和 heightAxis 各自的视角与半影处理。rotationDeg 表示从主体看向灯面时顺时针角度，0° 时高轴向上。半影宽度是假设遮挡物与平行承影面相距 10 cm 的几何近似，须按真实间距调整。",
+    "modifiers": "配件、扩散与照满比例采用当前设定。activeDimensions 是实际设定的正面尺寸，nominalDimensions 和 specification 是参考产品信息。fillPercent 是每一轴的发光比例。自定义尺寸和组合不表示有同款成品。",
+    "coverage": "beamAngleDeg 是光束全角。layout-estimate 和 custom-reference-estimate 是布光假设。锥宽不等于阴影软硬，也不是实测照度边界。",
+    "masking": "依次检查每盏有效灯与表面之间的遮挡。用表面朝向决定明暗，沿 toTarget 方向投影。接触处最实，悬空处按距离过渡。按原图材质与观察方向安排高光，再合并各灯，避免叠加后剪裁。",
+    "preview": "geometry.penumbra 表示三维预览光束羽化，distanceFactor 是面板距离系数。二者不代表实物阴影宽度或能量衰减。"
+  }
+}

@@ -223,7 +223,7 @@
         const peer=e.origin,button=$('toPaint');
         button.hidden=false;
         button.onclick=()=>{
-          if(paintOrigin.closed)return notify('绘光面板已关闭，请先打开 LightPaint。');
+          if(paintOrigin.closed)return notify('绘光面板已关闭，请先打开 AgPicasso。');
           paintOrigin.postMessage({type:'OysterLightLab/3DLight/scene',scene:M.clone(scene)},peer);
           notify('已发送当前灯位，请回到绘光面板检查。');
           paintOrigin.focus();

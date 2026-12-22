@@ -53,6 +53,8 @@
   const placeholder=$('message').placeholder;
   const requestKey=()=>JSON.stringify([$('message').value.trim(),scene?{...scene.scene,selected:undefined}:null,$('refs').checked]);
   let plannedFor=null,initialPractice=false;
+  const review=window.OysterReviewPanel({call,download,context:()=>({img,plan,masks,gain,scene:scene?.scene,
+    clip:selectedOnly()?clip:null,message:$('message').value.trim(),applied})});
   const hasDraft=()=>!!current()&&plannedFor!==null&&plannedFor!==requestKey();
   const coverage=new WeakMap();
   function writable(l,i){
@@ -105,7 +107,7 @@
     $('reset').disabled=!!busy||!initial;
     $('read').lastElementChild.textContent=fromPS?'重新读取':'读取 Photoshop';
     $('read').disabled=!!busy;
-    for(const id of ['files','addLayer','pickScene','removeScene','followStage','gain','clip','refs','prompts','message','clearPrompt'])$(id).disabled=!!busy;
+    for(const id of ['files','addLayer','pickScene','removeScene','followStage','gain','clip','refs','prompts','message','clearPrompt','openReview'])$(id).disabled=!!busy;
     $('layerPanel').inert=!!busy;
     $('apply').lastChild.textContent=applied?'已写入 Photoshop':'写入 Photoshop';
     for(const b of all('[data-tool]'))b.disabled=b.dataset.tool!=='move'&&(!current()||!!busy);
@@ -135,7 +137,7 @@
     const pixels=await data(demo?'/assets/studio.png':url+next.image);
     clip=next.selection?(await data(url+next.selection)).data.filter((_,i)=>i%4===0):null;
     const keepPrompt=!demo&&source?.token==='sample'&&$('message').value!==sample.message;
-    source={token:next.token,document:next.document,version:next.version};img=pixels;
+    source={token:next.token,document:next.document,version:next.version};img=pixels;review.reset();
     applied=false;$('clip').checked=!!clip;$('clip').parentElement.hidden=!clip;
     $('fileTitle').textContent=source.document.name;$('fileTitle').title=source.document.name;
     $('fileSize').textContent=source.document.width+' × '+source.document.height;
@@ -257,7 +259,7 @@
       if(current().regions.length>=P.limits.perLayer){notice('本层笔画较多，请新建图层。');return;}
       const maxPoints=canPaint();if(!maxPoints)return;
       mark();
-      const line={op:tool,shape:'stroke',radius:+$('radius').value,feather:+$('radius').value*.69,flow:+$('flow').value,points:[locationOnPhoto(e)]};
+      const line={op:tool,shape:'stroke',radius:+$('radius').value,feather:+$('radius').value*+$('softness').value/100,flow:+$('flow').value,points:[locationOnPhoto(e)]};
       current().regions.push(line);drag={type:'draw',line,maxPoints};frame=requestAnimationFrame(paintFrame);
     }else return;
     view.setPointerCapture(e.pointerId);drag.id=e.pointerId;
@@ -477,7 +479,7 @@
       '电影光感 · '+scene.style+(scene.style!=='无'&&!scene.refs?'（仅使用文字分析）':''),
       ...(scene.environment||[])]:['从 3D 打光点「导出示意 JSON」，再选择下方「导入场景 JSON」，也可以直接把文件拖进绘光面板。'];
     const k=await dialog('添加 3D 布光',texts,[
-      ['live','orbit','读取 3DLight 当前场景','读取联动版的灯位、环境与电影光感，可勾选持续同步'],
+      ['live','orbit','读取 LuminPlanet 当前场景','读取联动版的灯位、环境与电影光感，可勾选持续同步'],
       ['file','folder','导入场景 JSON','使用 3D 打光导出的文件，指令留空也能生成']
     ]);
     if(k==='live')loadScene();
@@ -503,7 +505,7 @@
     if(linkJob)return linkJob;
     const target=scene;
     linkJob=call('scene',{since:target.revision}).then(next=>{
-      if(target!==scene||!$('followStage').checked||next.unchanged||busy||$('dialog').open)return;
+      if(target!==scene||!$('followStage').checked||next.unchanged||busy||$('dialog').open||$('lab').open)return;
       showScene(next,'联动',true);locks();
     }).catch(()=>{
       if(scene===target&&$('followStage').checked){
@@ -558,11 +560,12 @@
     cancelId=crypto.randomUUID();
     await task('Astra 正在分析光线',async()=>{
       const r=await call('generate',{token:source.token,id:cancelId,message:$('message').value.trim()||P.sceneInstruction,scene:scene?.scene,
-        useReferences:$('refs').checked,clip:selectedOnly()});
+        useReferences:$('refs').checked,clip:selectedOnly(),...review.request()});
       setPlan(P.validate(r.plan));setMode('compare');
+      review.receive(r);
       if(scene&&scene.lights.length>3)expandLights(false);
       $('model').querySelector('i').className='verified';
-      notice('已生成 '+plan.layers.length+' 个图层。点图层名可调色或编辑蒙版。');
+      notice(r.warning||('已生成 '+plan.layers.length+' 个图层。'+(r.trial?.reading?.flags.length?'点「复盘与经验」查看需要复核的区域。':'点图层名可调色或编辑蒙版。')),!!r.warning);
     },true);
   };
   $('apply').onclick=async()=>{
@@ -572,6 +575,7 @@
     const ok=await ask('写入 Photoshop',[
       demo?'将在 Photoshop 中新建「小牡蛎」练习文档，保留其他已打开的照片。':'目标文档 · '+source.document.name+'（'+source.document.width+' × '+source.document.height+'）',
       ...(pending?['指令或灯光设置已更改。当前预览尚未使用这些修改。要让新设置生效，请取消并生成绘光预览。']:[]),
+      ...review.applyNotes(),
       count+' 个可见填充层 · 整体强度 '+gain+'% · '+(selectedOnly()?'仅限当前选区':'整幅画布'),
       '写入独立的绘光组，每层都有可编辑蒙版。不会合并或保存原文件。完成后可以在 Photoshop 中按 Ctrl+Z 一次撤销。'
     ],pending?'仅写入当前预览':demo?'新建练习并写入':'确认写入');
@@ -600,7 +604,7 @@
         if(j?.format==='OysterLightLab/LightPaint/1'&&j.scene)return loadScene(j.scene);
         throw Error('请使用 3D 打光「导出示意 JSON」生成的场景文件。');
       }
-      if(j?.format!=='OysterLightLab/LightPaint/1')throw Error('请使用 3D 打光场景或 LightPaint 绘光方案。');
+      if(j?.format!=='OysterLightLab/LightPaint/1')throw Error('请使用 3D 打光场景或 AgPicasso 绘光方案。');
       const checked=P.validate(j.plan);
       if(!Number.isFinite(j.gain)||j.gain<0||j.gain>100)throw Error('整体强度无效');
       if(applied)throw Error('请重新读取 Photoshop 后再载入。');
@@ -609,7 +613,7 @@
         const nextScene=j.scene?await call('scene',{scene:j.scene}):null;
         showScene(nextScene);$('message').value=typeof j.message==='string'?j.message.slice(0,2200):'';
         if(clip)$('clip').checked=!!j.clip;
-        setPlan(checked,0,j.gain);if(j.pendingInput===true)plannedFor='';
+        setPlan(checked,0,j.gain);review.reset();if(j.pendingInput===true)plannedFor='';
         setMode('compare');locks();notice('绘光方案已载入。');
       });
     }catch(e){notice(e instanceof SyntaxError?'无效的 JSON 文件。':e.message,true);}
@@ -620,7 +624,7 @@
     input.click();
   }
   function dragging(e){
-    if(!e.dataTransfer?.types.includes('Files'))return;
+    if(!e.dataTransfer?.types.includes('Files')||$('lab').open)return;
     e.preventDefault();
     const blocked=!!busy||!source||$('dialog').open;
     e.dataTransfer.dropEffect=blocked?'none':'copy';
@@ -664,14 +668,15 @@
       '##1　选择画面','点「读取 Photoshop」读取当前照片的可见合成图。内置练习图可以直接试用，写入时会单独新建练习文档。',
       '##2　告诉 Astra 怎样打光','用文字描述光线，或直接拖入 3D 打光的「导出示意 JSON」文件。收到灯位后可留空文字，点单盏灯可查看详细参数。按 Ctrl+Enter 生成预览。',
       '##3　检查蒙版','拖动分隔线比较。点图层名调颜色、混合模式和不透明度。按 B 加笔触，E 擦除，M 查看蒙版，H 移动画面。滚轮缩放，按住空格拖动，Ctrl+Z 撤销面板操作。',
-      '##4　写入新图层组','点「写入 Photoshop」，核实文档和图层数。若已在 Photoshop 修改文档，请重新读取。支持 RGB 8 位和 16 位文档。'
+      '##4　复盘与经验','打开「复盘与经验」，检查取样点和提示。用「下轮参考」指定人像或场景。在「下轮反馈」写需要调整的细节。保留原图、灯位和指令，再次生成可对比相同位置。',
+      '##5　写入新图层组','点「写入 Photoshop」，核实文档和图层数。若已在 Photoshop 修改文档，请重新读取。支持 RGB 8 位和 16 位文档。'
     ]);
   }
   async function connection(){
     const engine=config.engine==='codex'?'本机 Codex 登录':config.engine==='api'?'OpenAI API':'未找到可用连接';
     const k=await dialog('连接与隐私',['##GPT-6.3 Astra','调用方式 · '+engine+'。模型 ID 为 gpt-6.3-astra。'+(config.engine==='missing'?'请登录 Codex 或设置 OPENAI_API_KEY 后重启服务。':'实际可用性以生成结果为准。'),
       '##Photoshop MCP',config.mcp?.error||('本机 '+config.mcp?.name+' '+config.mcp?.version+' 已加载。点下方按钮检查 Photoshop。'),
-      '##发送范围','只有生成预览时才会把合成图（长边最多 1800 像素）、绘光要求、选中的布光参数和勾选的参考图发送给模型服务。模型调用可能消耗账号额度。不会发送 PSD 文件。',
+      '##发送范围','生成预览时会发送合成图（长边最多 1800 像素）、绘光要求、布光、勾选的参考图和本轮反馈。开启经验后还会发送匹配的问题、改法、复测提示及启用的光感统计。经验验证备注、选区蒙版和 PSD 文件留在本机。模型调用可能消耗账号额度。',
       '预览由本机计算，色彩配置和蒙版缩放可能带来轻微差别。写入 Photoshop 后以实际图层为准。'
     ],[['check','check','测试 Photoshop 连接','必要时启动 Photoshop，只查看版本和文档数量。'],['help','help','查看操作说明','从读取原片到写入新图层组。']]);
     if(k==='check')task('正在连接 Photoshop',async()=>{
@@ -681,7 +686,7 @@
   }
   $('help').onclick=help;$('model').onclick=$('settings').onclick=connection;
   document.addEventListener('keydown',e=>{
-    if($('dialog').open||busy||drag||!source||e.isComposing)return;
+    if($('dialog').open||$('lab').open||busy||drag||!source||e.isComposing)return;
     const k=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey;
     if(ctrl&&k==='enter'){e.preventDefault();$('generate').click();return;}
     if(e.target.matches('textarea,input,select'))return;

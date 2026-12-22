@@ -67,8 +67,8 @@ h1{margin:0 0 2px 3px;font:600 20px/1.2 "Segoe UI",sans-serif;letter-spacing:-.6
 #zoomTools{gap:2px}
 #fit{margin-left:6px}
 .brushTools{gap:8px;font-size:12px;white-space:nowrap}
-.brushTools input{max-width:80px;min-width:42px}
-#flowTag{width:32px;color:#c1cce0}
+.brushTools input{max-width:70px;min-width:42px}
+.brushTools output{width:32px;color:#c1cce0}
 #splitter{width:7px;margin:0 -3.5px;position:relative;cursor:ew-resize;touch-action:none;z-index:3}
 #splitter:hover,#splitter:focus-visible{background:#5194eb7d}
 #loading,.progress{position:absolute;display:flex;align-items:center;justify-content:center;gap:11px}
@@ -222,13 +222,68 @@ h2{font-size:17px;font-weight:600}
   footer{padding-top:10px;padding-bottom:13px}
   .actions{margin-top:9px}
 }
+#openReview{display:flex;width:100%;margin-top:9px;padding:8px 10px;border-radius:12px;background:var(--subtle);color:#214b89;font-size:12.5px;font-weight:600}
+#openReview:hover{background:var(--soft)}
+#reviewStatus{margin-left:auto;color:#546b86;font-weight:400;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+#reviewStatus.caution{color:#954509}
+#lab{width:min(690px,calc(100% - 22px));padding:0;max-height:89vh;overscroll-behavior:contain}
+.labHead{position:sticky;top:0;z-index:2;background:white;padding:18px 21px 12px;border-bottom:1px solid var(--line)}
+.labHead .dialogTitle{margin:0 0 9px}
+#labTabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--subtle)}
+#labTabs button{flex:1;font-size:13px;padding:4px}
+#labTabs [aria-pressed=true]{background:white;color:var(--blue);font-weight:600;box-shadow:0 1px 4px #253e6520}
+#labMessage{padding:8px 4px 0;color:#735525}
+#labBody{display:grid;grid-template-columns:minmax(0,1fr);padding:17px 22px 23px;gap:12px;user-select:text;overflow-wrap:anywhere}
+#labBody h3{margin:4px 0;font-size:14px}
+#labBody p{line-height:1.65}
+#labBody .labNote{color:var(--muted);font-size:12px}
+.labCard,.labAlert{display:grid;gap:7px;padding:14px;border:1px solid var(--line);border-radius:13px}
+.labAlert{background:#fff7e7;color:#814309;border-color:#ffebbc}
+.labStats{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.labStats>div{padding:12px;background:#f0f5fe;border-radius:12px;color:#264d86}
+.labStats b,.labStats span{display:block}
+.labStats b{font-size:20px;font-weight:600}
+.labStats span{font-size:12px;color:#4b6284}
+.labLine,.labActions,.labToggle{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.labLine{justify-content:space-between}
+.labLine select{max-width:170px}
+.labActions{justify-content:flex-end}
+#labBody .labActions button{min-height:34px;padding:6px 13px;border-radius:20px;font-size:13px}
+.labToggle{flex-wrap:nowrap;cursor:pointer;color:#1f365a;font-weight:600}
+.labToggle input{flex:none}
+.labPreview{display:grid;grid-template-columns:1.15fr 1fr;align-items:start;gap:15px}
+.labImage{position:sticky;top:145px;display:grid;gap:9px}
+.labImage canvas{border-radius:10px;width:100%;max-height:290px;object-fit:contain;background:#111926}
+:is(.labPreview,#portraitReading) table{width:100%;border-collapse:collapse;font-size:12px}
+:is(.labPreview,#portraitReading) :is(td,th){text-align:right;padding:3px;border-bottom:1px solid #edf0f7}
+:is(.labPreview,#portraitReading) :is(td,th):first-child{text-align:left}
+#portraitReading table{margin:8px 0}
+#portraitReading :is(td,th){padding:7px 4px}
+.labPreview td button{font-size:12px;min-height:23px;color:var(--blue);padding:0 4px}
+.labPreview tr.chosen{background:var(--soft)}
+#labBody form{display:grid;gap:10px}
+#labBody textarea{min-height:64px;height:auto;width:100%;background:var(--subtle);border-radius:9px;padding:8px 10px;resize:vertical;user-select:text}
+#labBody summary{cursor:pointer;color:var(--blue)}
+#labBody details[open] summary{margin-bottom:7px}
+#labBody details[open] .labToggle{margin-top:9px}
+@media(max-width:650px){
+  .labPreview{grid-template-columns:1fr}
+  #labBody,.labHead{padding:12px}
+  .labImage{position:static}
+  .labStats>div{padding:9px}
+  .labStats b{font-size:16px}
+  .labStats span{font-size:10.5px}
+  #labBody .labActions button{font-size:12px;padding:6px 9px}
+}
+@media(max-width:1320px){
+  .brushTools{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:#11213ee8;padding:10px 16px;border-radius:14px}
+}
 @media(max-width:1160px){
   :root{--side:346px;--pad:17px}
   #fileSize{display:none}
   .switcher button{padding:4px 11px}
   .topline,.bottomline{padding:0 13px}
   #viewport{margin:0 10px}
-  .brushTools{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:#11213ee8;padding:10px 16px;border-radius:14px}
   .nameGroup>span[data-icon]{display:none}
   .nameGroup b{font-size:12px}
 }
@@ -306,4 +361,17 @@ h2{font-size:17px;font-weight:600}
   #readPlan{font-size:0;gap:0}
   .actions button{font-size:12px;padding:7px 12px}
 }
+@media(max-width:550px){
+  #stage .brushTools{width:calc(100% - 14px);padding:8px;gap:4px;font-size:11px}
+  #stage .brushTools input{max-width:none;min-width:18px}
+  .brushTools output{width:28px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#portraitReading summary img{vertical-align:middle;margin:0 7px 2px 2px}
+#modelGuide:not([hidden]){display:flex;align-items:center;justify-content:center;gap:5px;color:#536477;margin:8px auto 2px;font:500 12px/1.45 "Segoe UI",Arial,sans-serif}
+#modelGuide strong{color:#115496;font-weight:650;letter-spacing:.1px}
+#modelGuide:not([hidden])+#notice{margin-top:3px}
+.titlebar .appTitle{display:inline-flex;align-items:center;gap:6px;color:#294462;font:600 17px/1.2 "Segoe UI",sans-serif;letter-spacing:-.4px}
+.titlebar .appTitle i{font-style:italic}
+@media(max-width:960px){.titlebar .logo,.titlebar h1{display:none}.titlebar .appTitle{display:inline-flex!important;font-size:16px}}
+@media(max-width:400px){.titlebar .appTitle{font-size:14px;gap:3px}.titlebar .appTitle img{width:24px;height:24px}}
