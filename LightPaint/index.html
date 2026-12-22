@@ -11,17 +11,17 @@
   <script defer src="app.js"></script>
 </head>
 <body>
-  <header class="titlebar">
+  <header class="titlebar" inert>
     <img src="/logo.svg" alt="" class="logo">
     <h1>OysterLightLab</h1><span class="divide"></span><span class="appTitle">语义绘光</span>
     <div class="space"></div>
     <button id="openStage" class="textButton" data-icon="orbit" title="打开联动版 3D 打光">3D 打光<span data-icon="out"></span></button>
     <span class="divide"></span>
-    <button id="read" class="pill" title="通过 MCP 读取 Photoshop 当前文档"><span class="ps">Ps</span><span>读取 Photoshop</span></button>
+    <button id="read" class="pill" title="通过 MCP 读取 Photoshop 当前文档" disabled><span class="ps">Ps</span><span>读取 Photoshop</span></button>
     <button data-icon="help" id="help" class="icon" aria-label="使用说明" title="使用说明"></button>
     <button data-icon="tune" id="settings" class="icon" aria-label="连接设置" title="连接设置"></button>
   </header>
-  <main id="workspace">
+  <main id="workspace" inert>
     <section id="stage" aria-label="绘光预览">
       <div class="topline">
         <div class="nameGroup">
@@ -95,8 +95,9 @@
               <button id="removeScene" class="icon" data-icon="x" title="移除布光" aria-label="移除布光" hidden></button>
             </div>
             <div id="refBlock" hidden><label><input type="checkbox" id="refs"><span id="refText"></span></label></div>
-            <button class="primary" id="generate" data-icon="spark">生成绘光预览</button>
+            <button class="primary" id="generate" data-icon="spark" disabled>生成绘光预览</button>
             <p class="muted" id="notice">生成时向 Astra 发送预览和指令，原始 PSD 留在本机。</p>
+            <p id="pendingInput" role="status" hidden>新指令或布光尚未生成。写入时只使用当前预览。</p>
           </div>
         </section>
         <section class="section layers">
@@ -135,7 +136,7 @@
         <label class="selection" hidden><input type="checkbox" id="clip" checked>仅在 Photoshop 选区内绘制</label>
         <div class="actions">
           <button id="files" class="secondary" data-icon="folder">方案</button>
-          <button class="primary" id="apply" data-icon="send">写入 Photoshop</button>
+          <button class="primary" id="apply" data-icon="send" disabled>写入 Photoshop</button>
         </div>
       </footer>
     </aside>

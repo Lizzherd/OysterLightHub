@@ -50,10 +50,10 @@
   let busy='',applied=false,editing=false,undo=[],redo=[],gain=100,timer,cancelId='',toastTimer;
   const current=()=>plan.layers[at];
   const selectedOnly=()=>!!clip&&$('clip').checked;
-  const privacy=$('notice').textContent,placeholder=$('message').placeholder;
+  const placeholder=$('message').placeholder;
   const fromLights='按 3D 布光中的光源、环境及电影光感绘制，遵守照片的空间与遮挡，保留主体细节和原有材质。';
   const requestKey=()=>JSON.stringify([$('message').value.trim(),scene?.scene,$('refs').checked]);
-  let plannedFor=null;
+  let plannedFor=null,initialPractice=false;
   const hasDraft=()=>!!current()&&plannedFor!==null&&plannedFor!==requestKey();
   const coverage=new WeakMap();
   function writable(l,i){
@@ -96,8 +96,7 @@
   function locks(){
     const fromPS=!!source&&source.token!=='sample';
     const ink=plan.layers.some(writable),pending=hasDraft()&&!applied;
-    $('notice').textContent=pending?'新指令或布光尚未生成。写入时只使用当前预览。':privacy;
-    $('notice').classList.toggle('pending',pending);
+    $('pendingInput').hidden=!pending;
     $('apply').disabled=!!busy||applied||!gain||!current()||!ink;
     $('apply').title=applied?'继续绘光前，请重新读取照片。':!ink&&selectedOnly()?'可见光层与选区没有重叠。':pending?'新指令尚未应用，写入时只使用当前预览。':'';
     $('generate').disabled=!!busy||!source||(!scene&&!$('message').value.trim())||applied;
@@ -135,13 +134,14 @@
     const demo=next.token==='sample',url='data:image/png;base64,';
     const pixels=await data(demo?'/assets/studio.png':url+next.image);
     clip=next.selection?(await data(url+next.selection)).data.filter((_,i)=>i%4===0):null;
+    const keepPrompt=!demo&&source?.token==='sample'&&$('message').value!==sample.message;
     source={token:next.token,document:next.document,version:next.version};img=pixels;
     applied=false;$('clip').checked=!!clip;$('clip').parentElement.hidden=!clip;
     $('fileTitle').textContent=source.document.name;$('fileTitle').title=source.document.name;
     $('fileSize').textContent=source.document.width+' × '+source.document.height;
     before.width=after.width=img.width;before.height=after.height=img.height;
     before.getContext('2d').putImageData(img,0,0);
-    $('message').value=demo?sample.message:'';
+    if(!keepPrompt)$('message').value=demo?sample.message:'';
     setPlan(demo?sample.plan:{summary:'',layers:[]},demo?1:0);
     setMode(demo?'compare':'before');fit();
     $('loading').hidden=true;
@@ -149,6 +149,7 @@
   function setPlan(input,index=0,strength=100){
     plan=structuredClone(input);at=index;gain=strength;editing=false;maskMode=false;
     plannedFor=input.summary?requestKey():null;
+    initialPractice=input===sample.plan;
     undo=[];redo=[];initial=snapshot();setTool('move');render();
     if($('layerPanel').hidden)document.querySelector('[aria-controls="layerPanel"]').click();
   }
@@ -434,7 +435,7 @@
     }catch(e){tab?.close();notice(e.message,true);}
   };
   $('read').onclick=async()=>{
-    if(source?.token!=='sample'&&!applied&&current()&&
+    if((!initialPractice||undo.length)&&!applied&&current()&&
       !await ask('重新读取 Photoshop',['读取当前活动文档将替换面板里的方案。需要留存时，可先在「方案」中导出。'],'继续读取'))return;
     await task('正在读取 Photoshop',async()=>{
       await loadPhoto(await call('capture',{}));
@@ -570,6 +571,7 @@
       [config,sample]=await Promise.all([call('init'),fetch('/assets/example.json').then(r=>r.json())]);
       if(config.engine==='missing')$('model').querySelector('i').className='missing';
       await loadPhoto(demoSource());locks();
+      document.querySelector('.titlebar').inert=false;$('workspace').inert=false;
       if(location.hash==='#scene')await loadScene();
     }catch(e){$('loading').textContent='启动失败，请检查本机服务。';notice(e.message,true);}
   }

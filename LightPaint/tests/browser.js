@@ -37,7 +37,13 @@ async function main(){
     const q=s=>page.locator(s).first(),click=s=>q(s).click({timeout:4000});
     const closed=()=>q('#dialog').waitFor({state:'hidden'});
     const button=label=>page.getByRole('button',{name:label,exact:true}).first().click({timeout:4500});
-    await page.goto(server.address);
+    let finishBoot;
+    const ready=new Promise(resolve=>finishBoot=resolve);
+    await page.route('**/assets/example.json',async route=>{await ready;await route.continue();});
+    await page.goto(server.address,{waitUntil:'domcontentloaded'});
+    assert.ok(await q('#apply').isDisabled());assert.ok(await q('#generate').isDisabled());
+    assert.ok(await q('#read').isDisabled());assert.ok(await q('#workspace').evaluate(x=>x.inert));
+    finishBoot();
     await q('#loading').waitFor({state:'hidden',timeout:8000});
     assert.equal(await page.locator('.layer').count(),7);
     assert.equal(await q('#apply').isEnabled(),true);
@@ -74,11 +80,12 @@ async function main(){
     assert.ok((await q('#sceneTitle').innerText()).includes('蓝调暮光'));
     assert.equal(await page.locator('.layer .details small').allTextContents().then(x=>x.join('/')),'柔光 · 光源3/柔光 · 光源2/柔光 · 光源1');
     await q('#message').fill('改成新灯光');
-    assert.equal(await q('#notice').evaluate(x=>x.classList.contains('pending')),true);
+    assert.ok(await q('#pendingInput').isVisible());assert.ok(await q('#notice').isVisible());
     await click('#apply');assert.equal(await q('#dialogButtons .primary').innerText(),'仅写入当前预览');
     await button('取消');assert.equal(written,null);
-    await click('#read');await page.waitForFunction(()=>document.getElementById('fileTitle').textContent==='读取测试.png');
+    await click('#read');await button('继续读取');await page.waitForFunction(()=>document.getElementById('fileTitle').textContent==='读取测试.png');
     assert.equal(await page.locator('.layer').count(),0);
+    assert.equal(await q('#message').inputValue(),'改成新灯光');
     assert.ok(await q('#clip').isChecked());
     assert.ok(await q('#apply').isDisabled());
     await click('#files');
@@ -108,7 +115,7 @@ async function main(){
     await q('#message').fill('保留轮廓');await click('#generate');
     await page.waitForFunction(()=>document.querySelector('#model i').className==='verified');
     assert.equal(sent.message,'保留轮廓');assert.deepEqual(sent.pixels,pixels);assert.equal(sent.references.length,0);
-    assert.ok(!(await q('#notice').evaluate(x=>x.classList.contains('pending'))));
+    assert.ok(await q('#pendingInput').isHidden());
     assert.equal(sent.scene.cinematicStyle,'蓝调暮光');assert.equal(written,null);
     await page.locator('#gain').fill('81');await page.locator('#clip').check();
     await click('#apply');await button('取消');assert.equal(written,null);

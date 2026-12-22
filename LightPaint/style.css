@@ -117,7 +117,7 @@ button.secondary{color:var(--blue);background:var(--soft)}
 #generate svg{fill:#fff;stroke-width:1.2}
 #generate:disabled>svg{fill:none}
 #notice{margin:8px 0 0;text-align:center;font-size:11px}
-#notice.pending{color:#8a4800;font-weight:500}
+#pendingInput{margin:5px 0 0;text-align:center;font-size:11px;color:#8a4800;font-weight:500;line-height:1.5}
 .muted,#empty,#purpose{color:var(--muted);line-height:1.6}
 #empty{padding:16px 0}
 #count{font:600 11px/19px "Segoe UI",sans-serif;border-radius:11px;background:var(--soft);color:var(--blue);min-width:20px;padding:0 5px}
