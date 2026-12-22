@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="164" viewBox="0 0 156 164" role="img" aria-label="Effects"><title>Effects</title><desc>场景效果 · 浮云、日轮与云隙光</desc><g transform="translate(14 0)"><defs>
+<radialGradient id="effects-ball" cx=".74" cy=".18" r=".9"><stop stop-color="#F1E7FF"/><stop offset=".35" stop-color="#6556DB"/><stop offset=".78" stop-color="#4D39C4"/><stop offset="1" stop-color="#25227D"/></radialGradient>
+<linearGradient id="effects-ring" x1="1" x2="0" y1=".1" y2=".9"><stop stop-color="#6556DB"/><stop offset="1" stop-color="#4D39C4"/></linearGradient>
+<radialGradient id="effects-light"><stop stop-color="#FFFEF6"/><stop offset=".15" stop-color="#FFFEF6"/><stop offset=".39" stop-color="#6556DB"/><stop offset=".59" stop-color="#6556DB"/><stop offset=".66" stop-color="#6556DB" stop-opacity=".35"/><stop offset="1" stop-color="#6556DB" stop-opacity="0"/></radialGradient>
+<clipPath id="effects-edge"><circle cx="64" cy="64" r="42"/></clipPath></defs>
+<circle cx="64" cy="64" r="53" stroke="url(#effects-ring)" fill="none" stroke-width="3.9"/>
+<circle cx="81.26" cy="114.11" r="13.5" fill="url(#effects-light)"/>
+<circle cx="64" cy="64" r="42" fill="url(#effects-ball)"/>
+<g clip-path="url(#effects-edge)"><g stroke="white" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4.6">
+<path d="M64 39A14 14 0 1 1 85 55Q79 49 72 50Q69 43 64 39Z" fill="white" stroke="none"/>
+<path d="M44 72C29 72 29 52 43 52C47 39 66 40 69 56C82 53 88 72 73 72H66"/>
+<path d="M57 67L45 86M67 79L58 94M79 79L72 90"/>
+</g></g></g><text x="78" y="153" text-anchor="middle" font-family="Segoe UI,Arial,Microsoft YaHei,sans-serif" font-weight="600" font-size="29" letter-spacing="-.7" fill="#15233B">Effects</text></svg>

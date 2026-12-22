@@ -107,3 +107,13 @@
   .config-drawer { margin-bottom:7px; }
   .film-option img { aspect-ratio:2; }
 }
+
+/* Each satellite keeps its position and hue from the LuminPlanet mark. */
+.orbit-brand{display:inline-flex;flex:none;align-items:center;justify-content:center}
+.orbit-brand img{display:block;width:44px;height:44px}
+.drawer-toggle:has(.orbit-brand){min-height:56px;gap:9px}
+.picker-title .orbit-brand img{width:36px;height:36px}
+@media(max-height:820px),(max-width:460px){
+  .orbit-brand img{width:40px;height:40px}
+  .drawer-toggle:has(.orbit-brand){min-height:48px;gap:7px}
+}

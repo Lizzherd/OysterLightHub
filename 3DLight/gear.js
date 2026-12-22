@@ -89,6 +89,8 @@
       const head=el('div','picker-head'),titleBar=el('div','picker-title');
       const heading=el('h2',null,lightType==='softbox'?'柔光设备':lightType==='studio_fill'?'深抛设备':types[lightType].label.split(' ')[1]+' · 设备');
       const count=el('span'),exit=button('×',()=>close(true));exit.className='square';exit.setAttribute('aria-label','收起设备选择');
+      const mark=document.querySelector('#lightsDrawer .orbit-brand');
+      if(mark)heading.prepend(mark.cloneNode(true));
       titleBar.append(heading,count,exit);
       const search=el('input');search.type='search';search.maxLength=120;search.id='gearSearch';
       search.placeholder=available.length>1?'搜索尺寸或型号，如 30×120、P90L':'搜索型号、品牌或规格';

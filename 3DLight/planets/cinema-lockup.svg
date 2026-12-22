@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="164" viewBox="0 0 156 164" role="img" aria-label="Cinema"><title>Cinema</title><desc>电影光感 · 环抱星球的胶片与画幅内的光芒</desc><g transform="translate(14 0)"><defs>
+<radialGradient id="cinema-ball" cx=".74" cy=".18" r=".9"><stop stop-color="#CBFFFE"/><stop offset=".35" stop-color="#00AFB7"/><stop offset=".78" stop-color="#007DAD"/><stop offset="1" stop-color="#123E94"/></radialGradient>
+<linearGradient id="cinema-ring" x1="1" x2="0" y1=".1" y2=".9"><stop stop-color="#00AFB7"/><stop offset="1" stop-color="#007DAD"/></linearGradient>
+<radialGradient id="cinema-light"><stop stop-color="#FFFEF6"/><stop offset=".15" stop-color="#FFFEF6"/><stop offset=".39" stop-color="#00AFB7"/><stop offset=".59" stop-color="#00AFB7"/><stop offset=".66" stop-color="#00AFB7" stop-opacity=".35"/><stop offset="1" stop-color="#00AFB7" stop-opacity="0"/></radialGradient>
+<clipPath id="cinema-edge"><circle cx="64" cy="64" r="42"/></clipPath></defs>
+<circle cx="64" cy="64" r="53" stroke="url(#cinema-ring)" fill="none" stroke-width="3.9"/>
+<circle cx="15.21" cy="43.29" r="13.5" fill="url(#cinema-light)"/>
+<circle cx="64" cy="64" r="42" fill="url(#cinema-ball)"/>
+<g clip-path="url(#cinema-edge)"><g transform="rotate(-17 64 64)" fill="white">
+<path fill-rule="evenodd" d="M15 36 Q64 56 113 36 V45 Q64 65 15 45Z M15 69 Q64 89 113 69 V78 Q64 98 15 78Z M25.65 42.60h4.7v4.5h-4.7zM25.65 75.60h4.7v4.5h-4.7zM34.65 44.96h4.7v4.5h-4.7zM34.65 77.96h4.7v4.5h-4.7zM43.65 46.65h4.7v4.5h-4.7zM43.65 79.65h4.7v4.5h-4.7zM52.65 47.66h4.7v4.5h-4.7zM52.65 80.66h4.7v4.5h-4.7zM61.65 48.00h4.7v4.5h-4.7zM61.65 81.00h4.7v4.5h-4.7zM70.65 47.66h4.7v4.5h-4.7zM70.65 80.66h4.7v4.5h-4.7zM79.65 46.65h4.7v4.5h-4.7zM79.65 79.65h4.7v4.5h-4.7zM88.65 44.96h4.7v4.5h-4.7zM88.65 77.96h4.7v4.5h-4.7zM97.65 42.60h4.7v4.5h-4.7zM97.65 75.60h4.7v4.5h-4.7z"/>
+<path fill="none" stroke="white" stroke-width="4" d="M46 53V79M82 53V79"/>
+<path d="M64 56Q66 65 75 67Q66 69 64 78Q62 69 53 67Q62 65 64 56Z"/>
+</g></g></g><text x="78" y="153" text-anchor="middle" font-family="Segoe UI,Arial,Microsoft YaHei,sans-serif" font-weight="600" font-size="29" letter-spacing="-.7" fill="#15233B">Cinema</text></svg>

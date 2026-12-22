@@ -14,6 +14,7 @@ const files=new Set(['index.html','panel.css','galaxy.webp','icon.svg','luminpla
   'vendor/three.min.js','vendor/three.LICENSE.txt','catalogue.js','light.js','optics.js','describe.js','stage.js',
   'atmosphere.js','textures.js','catalog-search.js','gear.js','controls.js','panel.js','oyster.js',
   'media.js','cinema-data.js','cinema.json','cinema.js','drawers.js','drawers.css']);
+for(const mark of ['gear','cinema','effects'])files.add('planets/'+mark+'.svg');
 for(const item of M.cinema.styles){
   for(const ref of item.references)files.add(item.folder+ref.file);
 }

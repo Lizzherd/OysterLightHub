@@ -20,6 +20,11 @@ async function validate(page,address){
   assert.equal(await style(),'无');
   assert.equal(await page.locator('.titlebar #resetAll').count(),1);
   assert.equal(await page.locator('.drawer-toggle').count(),4);
+  const brands=page.locator('.drawer-toggle .orbit-brand');
+  assert.deepEqual(await brands.allTextContents(),['','','']);
+  assert.deepEqual(await brands.locator('img').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('src'))),
+    ['planets/gear.svg','planets/cinema.svg','planets/effects.svg']);
+  await page.waitForFunction(()=>[...document.querySelectorAll('.orbit-brand img')].every(img=>img.complete&&img.naturalWidth>0));
   // Every chapter in the beginner guide must be importable without earlier steps.
   for(const [index,step] of ['01-key','02-rim','03-fill'].entries()){
     const file=path.join(dir,'examples','tutorial',step+'.json');

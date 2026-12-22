@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Gear"><title>Gear</title><desc>灯具与附件 · 八角柔光箱、支架与出射光线</desc><defs>
+<radialGradient id="gear-ball" cx=".74" cy=".18" r=".9"><stop stop-color="#FFF8CE"/><stop offset=".35" stop-color="#FFAF16"/><stop offset=".78" stop-color="#F98400"/><stop offset="1" stop-color="#C04006"/></radialGradient>
+<linearGradient id="gear-ring" x1="1" x2="0" y1=".1" y2=".9"><stop stop-color="#FFAF16"/><stop offset="1" stop-color="#F98400"/></linearGradient>
+<radialGradient id="gear-light"><stop stop-color="#FFFEF6"/><stop offset=".15" stop-color="#FFFEF6"/><stop offset=".39" stop-color="#FFAF16"/><stop offset=".59" stop-color="#FFAF16"/><stop offset=".66" stop-color="#FFAF16" stop-opacity=".35"/><stop offset="1" stop-color="#FFAF16" stop-opacity="0"/></radialGradient>
+<clipPath id="gear-edge"><circle cx="64" cy="64" r="42"/></clipPath></defs>
+<circle cx="64" cy="64" r="53" stroke="url(#gear-ring)" fill="none" stroke-width="3.9"/>
+<circle cx="103.39" cy="28.54" r="13.5" fill="url(#gear-light)"/>
+<circle cx="64" cy="64" r="42" fill="url(#gear-ball)"/>
+<g clip-path="url(#gear-edge)"><g fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M48 66V84M39 90L48 82L57 90"/>
+<path d="M53 38L33 49V60L64 74" fill="white" fill-opacity=".13"/>
+<path d="M53 38L63 36L72 45L77 60L74 72L64 74L55 66L50 51Z" stroke-width="3.6" fill="#FFFDF2" fill-opacity=".72"/>
+<path d="M82 46L88 41M86 56L95 54M86 67L93 70"/>
+</g></g></svg>

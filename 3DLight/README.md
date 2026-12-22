@@ -230,6 +230,8 @@ toTarget = ((0,2,0) - (x,y,z)) / r
 
 ## 文件与维护
 
+[Gear、Cinema 与 Effects 图标文件](planets/README.md)分别用于灯具、电影光感与场景效果。
+
 | 文件 | 用途 |
 |---|---|
 | [lighting.json](lighting.json) | 权威设备目录。`profiles` 按光源类型，`shapes` 按形状，`products` 按型号 ID 索引。含产品、光学参考与本地图片路径 |
