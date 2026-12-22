@@ -90,12 +90,20 @@
                 <button id="clearPrompt" class="icon" data-icon="x" title="清空要求" aria-label="清空要求"></button>
               </div>
             </div>
-            <div id="sceneGroup">
-              <button id="pickScene" data-icon="light"><span id="sceneTitle">添加 3D 布光</span><span class="space"></span><span data-icon="plus" id="scenePlus"></span></button>
-              <button id="removeScene" class="icon" data-icon="x" title="移除布光" aria-label="移除布光" hidden></button>
+            <div id="sceneBox">
+              <div id="sceneGroup">
+                <button id="pickScene" data-icon="light" title="读取 3D 打光或导入 JSON，也可以把文件拖进来"><span id="sceneTitle">添加 3D 布光</span><span class="space"></span><span id="sceneKind">JSON</span><span data-icon="plus" id="scenePlus"></span></button>
+                <button id="toggleLights" class="icon" data-icon="down" aria-label="展开或收起灯位参数" aria-controls="lampPanel" aria-expanded="true" hidden></button>
+                <button id="removeScene" class="icon" data-icon="x" title="移除布光" aria-label="移除布光" hidden></button>
+              </div>
+              <div id="lampPanel" hidden>
+                <div id="lampList"></div>
+                <p id="sceneEffects" hidden></p>
+              </div>
+              <label id="followLine" hidden><input type="checkbox" id="followStage">跟随 3D 打光调整灯位<span>手动生成</span></label>
             </div>
             <div id="refBlock" hidden><label><input type="checkbox" id="refs"><span id="refText"></span></label></div>
-            <button class="primary" id="generate" data-icon="spark" disabled>生成绘光预览</button>
+            <button class="primary" id="generate" data-icon="spark" disabled><span id="generateLabel">生成绘光预览</span></button>
             <p class="muted" id="notice">生成时向 Astra 发送预览和指令，原始 PSD 留在本机。</p>
             <p id="pendingInput" role="status" hidden>新指令或布光尚未生成。写入时只使用当前预览。</p>
           </div>
@@ -149,6 +157,7 @@
     <div id="dialogButtons"></div>
   </dialog>
   <div id="toast" role="status" hidden><span></span><button id="dismiss" class="icon" data-icon="x" aria-label="关闭通知"></button></div>
+  <div id="dropHint" hidden><div><span data-icon="light"></span><strong>松开以导入 JSON</strong><span>3D 打光场景或 LightPaint 绘光方案</span></div></div>
   <input type="file" id="inputFile" accept="application/json,.json" hidden>
 </body>
 </html>

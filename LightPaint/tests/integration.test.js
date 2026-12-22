@@ -21,7 +21,25 @@ test('3DLight export and compact preset have the same lamp mapping and optical g
   assert.match(data.scene.lights[0].lightingEffectDescription,/QR-P90/);
   assert.equal(data.target.selectionOnly,true);
   assert.deepEqual(A.parsed(JSON.stringify(example.plan),scene),P.validate(example.plan));
-  assert.throws(()=>A.buildPrompt({...input,message:' '}),/绘光要求/);
+  const direct=require('../examples/blue-hour-json-only.lightpaint.json');
+  assert.equal(direct.message,'');assert.deepEqual(direct.scene,example.scene);
+  assert.deepEqual(A.parsed(JSON.stringify(direct.plan),scene),P.validate(direct.plan));
+  assert.deepEqual(direct.plan.layers.map(l=>l.source),[1,1,1,1,2,2,3,3]);
+  assert.equal(P.photoshopName(direct.plan.layers[0]),'光源1 · 主光正面柔塑');
+  assert.throws(()=>A.buildPrompt({...input,message:' ',scene:null}),/绘光要求/);
+  assert.equal(getBody({...input,message:''}).request,P.sceneInstruction);
+  assert.equal(data.scene.lights[0].settings.colorTemperature,5100);
+  assert.equal(data.scene.lights[1].settings.model,'SB-FW-35160');
+  assert.equal(data.scene.lights[1].dimensions.label,'30 × 145 cm');
+  assert.equal(data.scene.lights[0].settings.horizontalAngle,315);
+  assert.equal(data.scene.format,'OysterLightLab/3DLight/1');
+  assert.deepEqual(data.scene.effects,{});
+  const atmosphere=service.normalize({lights:[],fog:{enabled:true,density:38},skylight:{enabled:true}});
+  const sky=getBody({...input,message:'',scene:atmosphere});
+  assert.deepEqual(sky.scene.lights,[]);
+  assert.equal(sky.scene.effects.fog.density,38);
+  assert.equal(sky.scene.effects.skylight.enabled,true);
+  assert.ok(sky.scene.environment.some(s=>s.includes('38%')));
   assert.throws(()=>A.parsed('unreadable',null),/方案格式/);
 });
 test('disabled lamps preserve source IDs, scene data cannot override the local cinema catalogue',async()=>{

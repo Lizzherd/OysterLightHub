@@ -65,19 +65,24 @@ async function start(port=portNumber(),options={}){
     }
     if(route==='stage')return {url:(await connect3d()).address};
     if(route==='scene'){
-      let source=body.scene;
+      let source=body.scene,revision=null;
       if(!source){
         const link=await connect3d();
         const response=await fetch(link.address+'/api/scene',{redirect:'error',signal:AbortSignal.timeout(4500)}).catch(()=>{
           stageLink=null;throw problem('请先打开联动版 3D 打光，或导入本机 JSON。');
         });
         if(!response.ok)throw problem('读取 3D 打光失败。');
-        source=(await response.json()).scene;
+        const snapshot=await response.json();
+        revision=snapshot.revision;
+        if(Number.isInteger(body.since)&&body.since===revision)return {unchanged:true,revision};
+        source=snapshot.scene;
       }
       const exported=normalize(source);
-      return {scene:optics.importScene(exported),lights:exported.lights.filter(l=>l.active).map(l=>({
-        name:l.name,type:l.typeName,direction:l.geometry.directionZh,color:l.lightColor,intensity:l.intensity,quality:l.lightQuality.summary
-      })),style:exported.cinematicStyle,refs:(await referenceFiles(exported)).length};
+      return {revision,scene:optics.importScene(exported),lights:exported.lights.flatMap((l,i)=>l.active?[{
+        source:i+1,name:l.name,type:l.typeName,direction:l.geometry.directionZh,color:l.lightColor,
+        intensity:l.intensity,quality:l.lightQuality.summary,dimensions:l.equipment?.activeDimensions?.label,
+        description:l.lightingEffectDescription,subjectDistanceM:l.subjectDistanceM
+      }]:[]),environment:exported.agentGuidance.environment,style:exported.cinematicStyle,refs:(await referenceFiles(exported)).length};
     }
     if(route==='cancel'){
       if(modelJob&&modelJob.id===body.id)modelJob.controller.abort();

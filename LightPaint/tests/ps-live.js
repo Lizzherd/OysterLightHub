@@ -5,12 +5,13 @@ const fs=require('node:fs/promises'),path=require('node:path');
 const {PhotoshopMCP}=require('../lib/ps-client');
 const {temporary}=require('../lib/photoshop');
 const P=require('../paint'),png=require('../lib/png');
-const demo=P.validate(require('../assets/example.json').plan);
+const practice=P.validate(require('../assets/example.json').plan);
+const from3D=P.validate(require('../examples/blue-hour-json-only.lightpaint.json').plan);
 class Fixture extends PhotoshopMCP{
   script(job){
     const call=super.script(job).trim().replace(/;$/,'');
     const folder=path.dirname(job.preview).replaceAll('\\','/');
-    const saveProof=process.env.OYSTER_SAVE_TEST&&job.test==='full'?
+    const saveProof=process.env.OYSTER_SAVE_TEST&&['full','scene'].includes(job.test)?
       'var opts=new PhotoshopSaveOptions();opts.layers=true;opts.embedColorProfile=true;scratch.saveAs(new File(tmp+"/example.psd"),opts,true,Extension.LOWERCASE);':'';
     return '(function(){var preserved=app.documents.length?app.activeDocument:null;'+
       'var scratch,answer,mode='+JSON.stringify(job.test)+',before,after,guard,oldId,prev,output;'+
@@ -30,7 +31,9 @@ class Fixture extends PhotoshopMCP{
       'if(mode==="conflict"||mode==="rollback"){answer=encodeURIComponent(\'{"ok":true,"failed":\'+(decodeURIComponent(applied).indexOf(\'"ok":false\')>=0)+\',"changed":\'+changed+\',"count":\'+after+\'}\');}'+
       'else if(decodeURIComponent(applied).indexOf(\'"ok":true\')<0){answer=applied;}else{'+
       'var group=scratch.layerSets[0],n=group.layers.length,valid=true,selected=false;'+
-      'for(var k=0;k<n;k++){var l=group.layers[k];valid=valid&&(l.kind===LayerKind.SOLIDFILL);}'+
+      // Keep the wrapper ASCII like the production transport through Windows PowerShell 5.
+      'for(var k=0;k<n;k++){var l=group.layers[k];valid=valid&&(l.kind===LayerKind.SOLIDFILL);'+
+      'if(mode==="scene"&&l.name.indexOf(String.fromCharCode(0x5149,0x6e90))!==0)throw Error("source ID missing");}'+
       'try{selected=!!scratch.selection.bounds;}catch(ignored){}'+
       saveProof+'save(scratch,"after");scratch.activeHistoryState=scratch.historyStates[scratch.historyStates.length-2];'+
       'answer=encodeURIComponent(\'{"ok":true,"count":\'+n+\',"original":\'+before+\',"after":\'+after+\',"fill":\'+valid+\',"selection":\'+selected+\',"undo":\'+(scratch.layers.length===before&&hist()===oldId)+\'}\');}}'+
@@ -39,6 +42,7 @@ class Fixture extends PhotoshopMCP{
 }
 async function main(mode){
   const client=new Fixture();
+  const demo=mode==='scene'?from3D:practice;
   try{
     await temporary(async dir=>{
       const src=path.join(dir,'input.png');
@@ -54,13 +58,13 @@ async function main(mode){
       for(const l of demo.layers){
         const mask=P.mask(l,img),file=path.join(dir,'mask-'+masks.length+'.png');
         masks.push(mask);await fs.writeFile(file,png.encode(working,small?P.mask(l,working):mask));
-        layers.push({file,name:l.name,opacity:l.opacity,blend:l.blend,color:l.color});
+        layers.push({file,name:P.photoshopName(l),opacity:l.opacity,blend:l.blend,color:l.color});
       }
       if(mode==='rollback')layers[1].file=path.join(dir,'intentionally-missing.png');
       const preview=path.join(dir,'preview.png'),selectionFile=path.join(dir,'sel.png');
       const gain=small?63:100;
       const result=await client.run({action:'capture',test:mode,preview,selectionFile,document:null,edge:small?800:1800,
-        groupName:'OysterLight · 绘光练习',layers,gain,clip:mode==='selection'});
+        groupName:mode==='scene'?'OysterLight · 蓝调暮光三灯':'OysterLight · 绘光练习',layers,gain,clip:mode==='selection'});
       console.log(mode,result);
       if(mode==='conflict'||mode==='rollback'){
         assert.equal(result.failed,true);assert.equal(result.count,mode==='conflict'?2:1);
@@ -88,11 +92,12 @@ async function main(mode){
       assert.ok(original>100000&&delta<original*.42);
       if(process.env.OYSTER_SAVE_TEST){
         await fs.copyFile(path.join(dir,'after.png'),path.join(process.env.OYSTER_SAVE_TEST,'ps-'+mode+'.png'));
-        if(mode==='full')await fs.copyFile(path.join(dir,'example.psd'),path.join(process.env.OYSTER_SAVE_TEST,'OysterLightLab-LightPaint.psd'));
+        if(mode==='full'||mode==='scene')await fs.copyFile(path.join(dir,'example.psd'),
+          path.join(process.env.OYSTER_SAVE_TEST,mode==='scene'?'OysterLightLab-BlueHour.psd':'OysterLightLab-LightPaint.psd'));
       }
     });
   }finally{client.close();}
 }
 (async()=>{
-  for(const mode of process.argv.length>2?process.argv.slice(2):['full','selection','scaled','conflict','rollback'])await main(mode);
+  for(const mode of process.argv.length>2?process.argv.slice(2):['full','scene','selection','scaled','conflict','rollback'])await main(mode);
 })().catch(e=>{console.error(e);process.exitCode=1});

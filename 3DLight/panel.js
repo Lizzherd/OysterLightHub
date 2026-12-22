@@ -260,8 +260,11 @@
         if(res.status===409){pending=null;apply(M.scene(data.scene),{local:false});notify('场景已在另一端更新，已同步最新版本');}
         receive(data);
       }catch{status(false);}
-      finally{sending=false;if(pending)requestAnimationFrame(flush);}
+      finally{sending=false;if(pending)schedule();}
     }
-    push=next=>{pending=next;requestAnimationFrame(flush);};
+    // A hidden 3D tab can stop receiving animation frames when switching back to LightPaint.
+    function schedule(){if(document.hidden)queueMicrotask(flush);else requestAnimationFrame(flush);}
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&pending)flush();});
+    push=next=>{pending=next;schedule();};
   }
 })();

@@ -6,6 +6,8 @@
 })(globalThis,function(){
   'use strict';
   const model='gpt-6.3-astra';
+  const sceneInstruction='按 3D 布光场景逐盏绘制，遵守照片的空间、遮挡和原有材质。逐层标出对应的启用光源编号，保留接触影和主体细节。';
+  const photoshopName=l=>l.source?'光源'+l.source+' · '+l.name:l.name;
   const limits=Object.freeze({layers:12,regions:280,points:4608,perLayer:120,stroke:256});
   function remaining(plan){
     let regions=limits.regions,points=limits.points;
@@ -169,5 +171,5 @@
     }
     return out;
   }
-  return {model,blends,tones,clamp,schema,editableSchema,validate,region,mask,composite,remaining,limits,hasCoverage};
+  return {model,blends,tones,clamp,schema,editableSchema,validate,region,mask,composite,remaining,limits,hasCoverage,sceneInstruction,photoshopName};
 });

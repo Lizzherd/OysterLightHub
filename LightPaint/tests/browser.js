@@ -99,11 +99,47 @@ async function main(){
     await stagePage.locator('#toPaint').click();
     await page.waitForFunction(()=>document.getElementById('sceneTitle').textContent.includes('3 盏'));
     assert.equal(sent,null);assert.equal(written,null);
+    assert.equal(await q('#sceneKind').innerText(),'联动');
+    assert.ok(await q('#followStage').isVisible());await page.bringToFront();
+    await q('#followStage').check();
     await click('#clearPrompt');assert.ok(await q('#generate').isEnabled());
-    await stagePage.evaluate(()=>window.Oyster3D.command({op:'reset'}));
-    await stagePage.waitForFunction(async()=>((await (await fetch('/api/scene')).json()).scene.lights.length===1));
+    const changeStage=async change=>{
+      const [response]=await Promise.all([
+        stagePage.waitForResponse(r=>r.url().endsWith('/api/scene')&&r.request().method()==='PUT'),
+        stagePage.evaluate(arg=>arg?window.Oyster3D.setScene(arg):window.Oyster3D.command({op:'reset'}),change)
+      ]);
+      assert.equal(response.status(),200);
+      const saved=(await response.json()).scene;
+      assert.equal(saved.lights.length,change?change.lights.length:1);
+    };
+    await changeStage(null);
+    await page.waitForFunction(()=>document.querySelectorAll('.lamp').length===1);
+    assert.equal(sent,null);assert.equal(written,null);
+    await changeStage(require('../../3DLight/examples/blue-hour.agent.json'));
+    const [sceneDownload]=await Promise.all([stagePage.waitForEvent('download'),stagePage.locator('#exportJson').click()]);
+    const downloaded=fs.readFileSync(await sceneDownload.path(),'utf8');
+    assert.equal(sceneDownload.suggestedFilename(),'OysterLightLab-3DLight.json');
+    assert.equal(JSON.parse(downloaded).format,'OysterLightLab/3DLight/1');
+    const files=await page.evaluateHandle(text=>{
+      const data=new DataTransfer();
+      data.items.add(new File([text],'OysterLightLab-3DLight.json',{type:'application/json'}));return data;
+    },downloaded);
+    await page.locator('#photo').dispatchEvent('dragover',{dataTransfer:files});
+    assert.ok(await q('#dropHint').isVisible());
+    await page.locator('#photo').dispatchEvent('drop',{dataTransfer:files});
+    await page.waitForFunction(()=>document.getElementById('sceneKind').innerText==='JSON');
+    assert.equal(await page.locator('.lamp').count(),3);
+    assert.equal(await q('#followStage').isChecked(),false);
+    assert.ok(await q('#dropHint').isHidden());assert.ok(await q('#followLine').isHidden());
+    assert.match(await q('.lamp').innerText(),/QR-P90/);await click('.lamp');
+    assert.match(await q('#dialogBody').innerText(),/5100 K/);await click('#close');await closed();
+    await changeStage(null);
     await stagePage.close();
-    await click('#pickScene');await click('#dialogBody .entry');await closed();
+    assert.equal(await page.locator('.lamp').count(),3);
+    await click('#pickScene');
+    const [live]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/scene')),click('#dialogBody .entry')]);
+    await closed();
+    const current=await live.json();assert.equal(current.lights?.length,1,current.error||'expected reset stage');
     await page.waitForFunction(()=>document.getElementById('sceneTitle').textContent.includes('1 盏'));
     await click('#pickScene');
     const [scenes]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#dialogBody .entry').nth(1).click()]);
@@ -132,7 +168,37 @@ async function main(){
       assert.deepEqual(layout,{overflow:false,controls:[]},JSON.stringify({width,layout}));
     }
     assert.deepEqual(errors,[]);
-    console.log('LightPaint browser checks OK (6 widths, edits, undo, import/export, scene, cancel, write confirmation)');
+    await page.reload();
+    await q('#loading').waitFor({state:'hidden'});
+    await page.locator('#photo').dispatchEvent('drop',{dataTransfer:await page.evaluateHandle(text=>{
+      const data=new DataTransfer();data.items.add(new File([text],'light.json',{type:'application/json'}));return data;
+    },downloaded)});
+    await page.waitForFunction(()=>document.querySelectorAll('.lamp').length===3);
+    assert.equal(await q('#message').inputValue(),'');
+    assert.equal(await page.locator('.layer').count(),0);
+    assert.ok(await q('#apply').isDisabled());assert.ok(await q('#generate').isEnabled());
+    sent=null;await click('#generate');
+    await page.waitForFunction(()=>document.querySelector('#model i').className==='verified');
+    assert.equal(sent.message,require('../paint').sceneInstruction);
+    assert.equal(sent.scene.lights[1].model,'SB-FW-35160');
+    assert.deepEqual(sent.scene,JSON.parse(downloaded));
+    await click('#files');
+    const [from3D]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#dialogBody .entry').nth(2).click()]);
+    await from3D.setFiles(path.join(__dirname,'../examples/blue-hour-json-only.lightpaint.json'));
+    await button('载入方案');await closed();
+    await page.waitForFunction(()=>document.querySelectorAll('.layer').length===8);
+    assert.equal(await page.locator('.lampEye:visible').count(),3);
+    await click('.lampEye');assert.equal(await page.locator('.layer.off').count(),4);
+    await click('#undo');assert.equal(await page.locator('.layer.off').count(),0);
+    await q('#message').fill('光向微调');
+    assert.equal(await page.locator('.lampEye:visible').count(),0);
+    await q('#message').fill('');assert.equal(await page.locator('.lampEye:visible').count(),3);
+    for(const width of [328,390,750,1100]){
+      await page.setViewportSize({width,height:850});
+      assert.equal(await q('#lampList').evaluate(x=>x.scrollWidth>x.clientWidth+1),false);
+    }
+    assert.deepEqual(errors,[]);
+    console.log('LightPaint browser OK (6 widths, edits, undo, real 3D export, drop, live follow, scene-only input, cancel, write confirmation)');
   }finally{await browser?.close();await server.close();}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

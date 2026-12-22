@@ -61,7 +61,7 @@ class Studio {
         if(!Paint.hasCoverage(a,selection))continue;
         const file=path.join(dir,'mask-'+layers.length+'.png');
         await fs.writeFile(file,png.encode(image,a));
-        layers.push({file,name:l.name,opacity:l.opacity,blend:l.blend,color:l.color});
+        layers.push({file,name:Paint.photoshopName(l),opacity:l.opacity,blend:l.blend,color:l.color});
       }
       if(!layers.length)throw Error(clip?'可见光层与选区没有重叠。':'目前没有可见且有内容的绘光图层。');
       const groupName='OysterLight · 绘光 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});

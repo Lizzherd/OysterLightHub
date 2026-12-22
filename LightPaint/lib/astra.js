@@ -3,6 +3,7 @@
 const fs=require('node:fs/promises'),path=require('node:path');
 const {spawn,execFileSync}=require('node:child_process');
 const P=require('../paint');
+const {lightKeys,effectKeys}=require('../../3DLight/light');
 const {temporary}=require('./photoshop');
 const {model,schema}=P;
 function findCodex(){
@@ -31,12 +32,16 @@ const instruction=[
 function lighting(scene){
   if(!scene)return null;
   return {
+    format:scene.format,
     lights:scene.lights.flatMap((l,index)=>l.active?[{source:index+1,name:l.name,color:l.lightColor,
+      group:l.group,type:l.typeName,settings:Object.fromEntries(lightKeys.filter(k=>Object.hasOwn(l,k)).map(k=>[k,l[k]])),
+      dimensions:l.equipment?.activeDimensions,subjectDistanceM:l.subjectDistanceM,
       intensity:l.intensity,position:l.geometry,texture:l.textureDescription,quality:l.lightQuality,
       coverage:l.coverage,lightingEffectDescription:l.lightingEffectDescription,shadows:l.shadowGuidance,
       reflections:l.reflectionGuidance,warnings:l.warnings}]:[]),
     coordinateFrame:scene.agentGuidance.coordinateFrame,metersPerUnit:scene.metersPerUnit,
     masking:scene.agentGuidance.masking,qualityGuide:scene.agentGuidance.lightQuality,
+    effects:Object.fromEntries(effectKeys.filter(k=>scene[k].enabled).map(k=>[k,scene[k]])),
     environment:scene.agentGuidance.environment,renderMode:scene.renderMode,
     output:scene.agentGuidance.outputRequirements,
     cinematicStyle:scene.cinematicStyle,lighting:scene.cinematicReference?.lighting,
@@ -44,7 +49,8 @@ function lighting(scene){
   };
 }
 function buildPrompt({message,width,height,scene,clip,references=[]}){
-  if(typeof message!=='string'||!message.trim()||message.length>2200)throw Error('请填写 1 至 2200 字的绘光要求。');
+  if(scene&&(message==null||typeof message==='string'&&!message.trim()))message=P.sceneInstruction;
+  if(typeof message!=='string'||!message.trim()||message.length>2200)throw Error('请添加 3D 布光，或填写 1 至 2200 字的绘光要求。');
   return instruction+'\n请根据以下输入生成可直接渲染的图层数据。\n'+JSON.stringify({
     target:{width,height,selectionOnly:!!clip},request:message.trim(),scene:lighting(scene),
     referenceCues:references.map(x=>x.observe)

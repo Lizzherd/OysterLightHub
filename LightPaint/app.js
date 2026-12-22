@@ -51,8 +51,7 @@
   const current=()=>plan.layers[at];
   const selectedOnly=()=>!!clip&&$('clip').checked;
   const placeholder=$('message').placeholder;
-  const fromLights='按 3D 布光中的光源、环境及电影光感绘制，遵守照片的空间与遮挡，保留主体细节和原有材质。';
-  const requestKey=()=>JSON.stringify([$('message').value.trim(),scene?.scene,$('refs').checked]);
+  const requestKey=()=>JSON.stringify([$('message').value.trim(),scene?{...scene.scene,selected:undefined}:null,$('refs').checked]);
   let plannedFor=null,initialPractice=false;
   const hasDraft=()=>!!current()&&plannedFor!==null&&plannedFor!==requestKey();
   const coverage=new WeakMap();
@@ -97,6 +96,7 @@
     const fromPS=!!source&&source.token!=='sample';
     const ink=plan.layers.some(writable),pending=hasDraft()&&!applied;
     $('pendingInput').hidden=!pending;
+    refreshLampEyes();
     $('apply').disabled=!!busy||applied||!gain||!current()||!ink;
     $('apply').title=applied?'继续绘光前，请重新读取照片。':!ink&&selectedOnly()?'可见光层与选区没有重叠。':pending?'新指令尚未应用，写入时只使用当前预览。':'';
     $('generate').disabled=!!busy||!source||(!scene&&!$('message').value.trim())||applied;
@@ -105,7 +105,7 @@
     $('reset').disabled=!!busy||!initial;
     $('read').lastElementChild.textContent=fromPS?'重新读取':'读取 Photoshop';
     $('read').disabled=!!busy;
-    for(const id of ['files','addLayer','pickScene','removeScene','gain','clip','refs','prompts','message','clearPrompt'])$(id).disabled=!!busy;
+    for(const id of ['files','addLayer','pickScene','removeScene','followStage','gain','clip','refs','prompts','message','clearPrompt'])$(id).disabled=!!busy;
     $('layerPanel').inert=!!busy;
     $('apply').lastChild.textContent=applied?'已写入 Photoshop':'写入 Photoshop';
     for(const b of all('[data-tool]'))b.disabled=b.dataset.tool!=='move'&&(!current()||!!busy);
@@ -390,39 +390,145 @@
     const k=await dialog('指令示例',['选中一条后，可以继续修改。'],recipes.map(([t,s],i)=>[String(i),'light',t,s]));
     if(k){$('message').value=recipes[+k][1];locks();$('message').focus();}
   };
-  function showScene(next){
+  let linkTimer,linkJob;
+  const lampSettings=l=>scene.scene.lights[l.source-1];
+  function describeLamp(l){
+    const cfg=lampSettings(l),size=l.dimensions?' · '+l.dimensions:'';
+    const color=cfg.colorMode==='temperature'?cfg.colorTemperature+' K · '+l.color:l.color;
+    return dialog('光源 '+l.source+' · '+l.name,[
+      (cfg.model||l.type)+size+' · '+color+' · '+l.intensity+'%',
+      l.direction+' · 水平 '+cfg.horizontalAngle+'° · 垂直 '+cfg.verticalAngle+'° · 距离 '+cfg.distance,
+      '##'+l.quality,l.description
+    ]);
+  }
+  function lampRow(l){
+    const cfg=lampSettings(l),row=el('button','lamp'),badge=el('span','lampId',String(l.source));
+    const c=l.color.slice(1).match(/../g).map(x=>parseInt(x,16));
+    badge.style.background=l.color;badge.style.color=(c[0]*.21+c[1]*.72+c[2]*.07)>146?'#1e2d43':'white';
+    const info=el('span'),value=el('span','lightValue');
+    const equipment=(cfg.model||l.type)+(l.dimensions?' · '+l.dimensions:'');
+    info.append(el('strong','',l.name+' · '+l.direction),el('small','',equipment+' · '+l.quality));
+    value.append(el('strong','',l.intensity+'%'),el('small','',cfg.colorMode==='temperature'?cfg.colorTemperature+' K':l.color));
+    row.title=equipment+' · '+l.quality+'。点开查看光照范围与灯位。';
+    row.append(badge,info,value);row.onclick=()=>describeLamp(l);
+    const line=el('div','lampLine'),eye=el('button','icon lampEye');
+    eye.dataset.source=l.source;eye.hidden=true;
+    eye.onclick=()=>{
+      const related=plan.layers.filter(layer=>layer.source===l.source);
+      if(!related.length||busy||hasDraft())return;
+      mark();const turnOn=!related.some(layer=>layer.visible);
+      for(const layer of related)layer.visible=turnOn;
+      if(maskMode||mode==='before')setMode('after');
+      list();draw();
+      notice((turnOn?'已显示':'已隐藏')+'光源'+l.source+' 的 '+related.length+' 个图层。');
+    };
+    line.append(row,eye);return line;
+  }
+  function refreshLampEyes(){
+    const stale=hasDraft();
+    for(const eye of all('.lampEye')){
+      const id=+eye.dataset.source,layers=plan.layers.filter(l=>l.source===id);
+      eye.hidden=stale||!layers.length;
+      if(eye.hidden)continue;
+      const on=layers.some(l=>l.visible),label=(on?'隐藏':'显示')+'光源'+id+' 的 '+layers.length+' 个图层';
+      eye.disabled=!!busy;
+      if(eye.title!==label){
+        eye.title=label;eye.setAttribute('aria-label',label);eye.replaceChildren(icon(on?'eye':'off'));
+        eye.setAttribute('aria-pressed',String(on));
+      }
+    }
+  }
+  function expandLights(open){
+    $('lampPanel').hidden=!open;$('toggleLights').setAttribute('aria-expanded',String(open));
+  }
+  $('toggleLights').onclick=()=>expandLights($('lampPanel').hidden);
+  function showScene(next,kind='方案',follow=false){
+    const keepRefs=follow&&next?.style===scene?.style&&next?.refs===scene?.refs&&$('refs').checked;
+    const open=!follow||!$('lampPanel').hidden;
+    if(!follow){clearTimeout(linkTimer);$('followStage').checked=false;}
     scene=next;
     $('message').placeholder=scene?'留空将按 3D 布光绘制，也可以补充要保护的部位或光感…':placeholder;
+    $('sceneBox').classList.toggle('linked',!!scene);
     $('sceneTitle').textContent=scene?scene.lights.length+' 盏灯 · '+(scene.style==='无'?'3D 布光':scene.style):'添加 3D 布光';
-    $('scenePlus').hidden=!!scene;$('removeScene').hidden=!scene;
-    $('refBlock').hidden=!scene?.refs;$('refs').checked=false;
+    $('sceneKind').textContent=scene?kind:'JSON';
+    $('scenePlus').hidden=!!scene;$('removeScene').hidden=$('toggleLights').hidden=!scene;
+    $('followLine').hidden=!scene||kind!=='联动';
+    $('lampList').replaceChildren(...(scene?.lights||[]).map(lampRow));
+    const notes=[];
+    if(scene){
+      const off=scene.scene.lights.length-scene.lights.length;
+      if(off)notes.push(off+' 盏灯亮度为零，已忽略');
+      if(!scene.scene.lights.length)notes.push('场景中没有独立灯光');
+      for(const [k,name] of Object.entries({skylight:'环境光',fog:'雾效',cloud:'云层',weather:'雨雪沙',dispersion:'色散',darken:'画面压暗',lossless:'无损模式'})){
+        if(scene.scene[k]===true||scene.scene[k]?.enabled)notes.push(name);
+      }
+    }
+    $('sceneEffects').textContent=notes.join(' · ');$('sceneEffects').hidden=!notes.length;
+    expandLights(!!scene&&open);
+    $('refBlock').hidden=!scene?.refs;$('refs').checked=!!keepRefs;
     $('refText').textContent=scene?.refs?'同时发送 '+scene.refs+' 张本机电影光感参考图':'';
+    $('generateLabel').textContent=scene?'按 3D 布光生成预览':'生成绘光预览';
+    $('empty').textContent=scene?'灯位已就绪，点上方蓝色按钮生成图层。也可以点 ＋ 手绘。':'输入要求生成预览，或点 ＋ 新建图层并用画笔绘制。';
   }
   $('removeScene').onclick=()=>{showScene(null);locks();};
   $('refs').onchange=locks;
   $('pickScene').onclick=async()=>{
-    const texts=scene?[...scene.lights.map(l=>l.name+' · '+l.direction+' · '+l.quality+' · '+l.intensity+'%'),
-      '电影光感 · '+scene.style+(scene.style!=='无'&&!scene.refs?'（仅使用文字分析）':'')]:['可和文字指令一起发送给 Astra。读取的是当下的灯位快照，调整后请重新读取。'];
+    const texts=scene?['选择其他来源可以替换灯位。点任意一盏灯查看尺寸、光照特性与范围。',
+      '电影光感 · '+scene.style+(scene.style!=='无'&&!scene.refs?'（仅使用文字分析）':''),
+      ...(scene.environment||[])]:['从 3D 打光点「导出示意 JSON」，再选择下方「导入场景 JSON」，也可以直接把文件拖进绘光面板。'];
     const k=await dialog('添加 3D 布光',texts,[
-      ['live','orbit','读取 3DLight 当前场景','使用本机联动版的光源、环境与电影光感'],
-      ['file','folder','导入场景 JSON','支持蓝色「导出示意 JSON」按钮保存的文件']
+      ['live','orbit','读取 3DLight 当前场景','读取联动版的灯位、环境与电影光感，可勾选持续同步'],
+      ['file','folder','导入场景 JSON','使用 3D 打光导出的文件，指令留空也能生成']
     ]);
     if(k==='live')loadScene();
     if(k==='file')pickFile('scene');
   };
-  function loadScene(input){
+  function loadScene(input,kind=input?'JSON':'联动'){
     return task('正在读取 3D 布光',async()=>{
-      showScene(await call('scene',input?{scene:input}:{}));
-      notice('已添加 '+scene.lights.length+' 盏启用的光源，生成预览时生效。');
+      const newScene=await call('scene',input?{scene:input}:{});
+      if(initialPractice&&$('message').value===sample.message)$('message').value='';
+      if(initialPractice&&!undo.length&&!redo.length&&!applied){
+        setPlan({summary:'',layers:[]});setMode('before');
+      }
+      showScene(newScene,kind);
+      if($('request').hidden)document.querySelector('[aria-controls="request"]').click();
+      $('sceneBox').scrollIntoView({block:'nearest'});
+      notice('已读取 '+scene.lights.length+' 盏启用光源。可直接生成，或补充绘光要求。');
     });
   }
+  // Follow only when explicitly enabled. A file import always detaches from the live service.
+  function followLights(){
+    clearTimeout(linkTimer);
+    if(!scene||!$('followStage').checked||applied)return;
+    if(linkJob)return linkJob;
+    const target=scene;
+    linkJob=call('scene',{since:target.revision}).then(next=>{
+      if(target!==scene||!$('followStage').checked||next.unchanged||busy||$('dialog').open)return;
+      showScene(next,'联动',true);locks();
+    }).catch(()=>{
+      if(scene===target&&$('followStage').checked){
+        $('followStage').checked=false;notice('灯位同步已暂停，当前灯位保留。请检查 3D 打光后重新读取。',true);
+      }
+    }).finally(()=>{
+      linkJob=null;
+      if($('followStage').checked&&!applied)linkTimer=setTimeout(tick,1400);
+    });
+    return linkJob;
+  }
+  function tick(){
+    if(!$('followStage').checked)return;
+    if(busy||document.hidden||$('dialog').open){linkTimer=setTimeout(tick,1400);return;}
+    followLights();
+  }
+  $('followStage').onchange=()=>{clearTimeout(linkTimer);if($('followStage').checked)tick();};
+  window.addEventListener('focus',()=>{clearTimeout(linkTimer);tick();});
   let stageTab,stageOrigin;
   window.addEventListener('message',e=>{
     if(!stageTab||e.source!==stageTab||e.origin!==stageOrigin)return;
     if(e.data==='OysterLightLab/3DLight/ready')stageTab.postMessage('OysterLightLab/LightPaint/ready',stageOrigin);
     if(e.data?.type==='OysterLightLab/3DLight/scene'){
       if(busy||$('dialog').open)return notice('面板正在使用，请稍后再从 3D 打光带回灯位。');
-      loadScene(e.data.scene);
+      loadScene(e.data.scene,'联动');
     }
   });
   $('openStage').onclick=async()=>{
@@ -439,17 +545,22 @@
       !await ask('重新读取 Photoshop',['读取当前活动文档将替换面板里的方案。需要留存时，可先在「方案」中导出。'],'继续读取'))return;
     await task('正在读取 Photoshop',async()=>{
       await loadPhoto(await call('capture',{}));
-      notice(clip?'已读取 Photoshop 选区，默认只在选区内绘制。':'已读取合并预览。请描述希望添加的光线。');
+      notice(clip?'已读取 Photoshop 选区，默认只在选区内绘制。':scene?'已读取照片，可按当前 3D 布光生成预览。':'已读取合并预览。可描述光线或拖入 3D 打光 JSON。');
     });
   };
   $('generate').onclick=async()=>{
     if(config.engine==='missing')return connection();
+    if($('followStage').checked){
+      await followLights();
+      if(!$('followStage').checked||busy||$('dialog').open)return;
+    }
     if(undo.length&&!await ask('重新生成预览',['生成完成后将替换当前调整，Photoshop 文档保持不变。'],'继续生成'))return;
     cancelId=crypto.randomUUID();
     await task('Astra 正在分析光线',async()=>{
-      const r=await call('generate',{token:source.token,id:cancelId,message:$('message').value.trim()||fromLights,scene:scene?.scene,
+      const r=await call('generate',{token:source.token,id:cancelId,message:$('message').value.trim()||P.sceneInstruction,scene:scene?.scene,
         useReferences:$('refs').checked,clip:selectedOnly()});
       setPlan(P.validate(r.plan));setMode('compare');
+      if(scene&&scene.lights.length>3)expandLights(false);
       $('model').querySelector('i').className='verified';
       notice('已生成 '+plan.layers.length+' 个图层。点图层名可调色或编辑蒙版。');
     },true);
@@ -477,27 +588,55 @@
     a.href=url;a.download=obj.name;document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),30000);
   }
-  function pickFile(action){
-    const input=$('inputFile');input.value='';
-    input.onchange=async()=>{
-      const f=input.files[0];if(!f)return;
-      try{
-        if(f.size>2000000)throw Error('请使用小于 2 MB 的 JSON 文件。');
-        const j=JSON.parse(await f.text());
-        if(action==='scene')return loadScene(j);
-        if(j.format!=='OysterLightLab/LightPaint/1')throw Error('请载入绘光方案。3D 场景文件请从「添加 3D 布光」导入。');
-        const checked=P.validate(j.plan);
-        if(!Number.isFinite(j.gain)||j.gain<0||j.gain>100)throw Error('整体强度无效');
-        if(!await ask('载入绘光方案',['将按照当前画布大小调整蒙版，替换面板里的图层。','方案画布 '+j.width+' × '+j.height+'，当前画布 '+source.document.width+' × '+source.document.height+'。请确认画面内容和构图一致。'],'载入方案'))return;
-        if(applied)throw Error('请重新读取 Photoshop 后再载入。');
+  async function importJSON(f,action='auto'){
+    if(!f)return;
+    if(!source||busy||$('dialog').open)return notice('请等待当前操作结束，再导入文件。');
+    try{
+      if(f.size>2000000)throw Error('请使用小于 2 MB 的 JSON 文件。');
+      if(!/\.json$/i.test(f.name)&&f.type!=='application/json')throw Error('请拖入 3D 打光场景或绘光方案的 JSON 文件。');
+      const j=JSON.parse(await f.text());
+      if(Array.isArray(j?.lights))return loadScene(j);
+      if(action==='scene'){
+        if(j?.format==='OysterLightLab/LightPaint/1'&&j.scene)return loadScene(j.scene);
+        throw Error('请使用 3D 打光「导出示意 JSON」生成的场景文件。');
+      }
+      if(j?.format!=='OysterLightLab/LightPaint/1')throw Error('请使用 3D 打光场景或 LightPaint 绘光方案。');
+      const checked=P.validate(j.plan);
+      if(!Number.isFinite(j.gain)||j.gain<0||j.gain>100)throw Error('整体强度无效');
+      if(applied)throw Error('请重新读取 Photoshop 后再载入。');
+      if(!await ask('载入绘光方案',['将按照当前画布大小调整蒙版，替换面板里的图层。','方案画布 '+j.width+' × '+j.height+'，当前画布 '+source.document.width+' × '+source.document.height+'。请确认画面内容和构图一致。'],'载入方案'))return;
+      return task('正在载入绘光方案',async()=>{
         const nextScene=j.scene?await call('scene',{scene:j.scene}):null;
         showScene(nextScene);$('message').value=typeof j.message==='string'?j.message.slice(0,2200):'';
         if(clip)$('clip').checked=!!j.clip;
         setPlan(checked,0,j.gain);if(j.pendingInput===true)plannedFor='';
         setMode('compare');locks();notice('绘光方案已载入。');
-      }catch(e){notice(e instanceof SyntaxError?'无效的 JSON 文件。':e.message,true);}
-    };input.click();
+      });
+    }catch(e){notice(e instanceof SyntaxError?'无效的 JSON 文件。':e.message,true);}
   }
+  function pickFile(action){
+    const input=$('inputFile');input.value='';
+    input.onchange=()=>importJSON(input.files[0],action);
+    input.click();
+  }
+  function dragging(e){
+    if(!e.dataTransfer?.types.includes('Files'))return;
+    e.preventDefault();
+    const blocked=!!busy||!source||$('dialog').open;
+    e.dataTransfer.dropEffect=blocked?'none':'copy';
+    $('dropHint').hidden=blocked;
+  }
+  document.addEventListener('dragenter',dragging);
+  document.addEventListener('dragover',dragging);
+  document.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('dropHint').hidden=true;});
+  document.addEventListener('dragend',()=>$('dropHint').hidden=true);
+  document.addEventListener('drop',e=>{
+    $('dropHint').hidden=true;
+    if(!e.dataTransfer?.types.includes('Files'))return;
+    e.preventDefault();
+    if(e.dataTransfer.files.length!==1)return notice('请一次拖入一个 JSON 文件。');
+    importJSON(e.dataTransfer.files[0]);
+  });
   $('files').onclick=async()=>{
     const items=[['load','folder','载入绘光方案','在当前预览上恢复光层、颜色和蒙版。']];
     if(current())items.unshift(['save','save','导出绘光方案','保存指令、3D 布光参数和图层数据，不含照片。'],
@@ -523,7 +662,7 @@
   function help(){
     return dialog('使用语义绘光',[
       '##1　选择画面','点「读取 Photoshop」读取当前照片的可见合成图。内置练习图可以直接试用，写入时会单独新建练习文档。',
-      '##2　告诉 Astra 怎样打光','描述方向、颜色、软硬、范围和要保护的部位。需要精确灯位时，再点「添加 3D 布光」。按 Ctrl+Enter 生成预览。',
+      '##2　告诉 Astra 怎样打光','用文字描述光线，或直接拖入 3D 打光的「导出示意 JSON」文件。收到灯位后可留空文字，点单盏灯可查看详细参数。按 Ctrl+Enter 生成预览。',
       '##3　检查蒙版','拖动分隔线比较。点图层名调颜色、混合模式和不透明度。按 B 加笔触，E 擦除，M 查看蒙版，H 移动画面。滚轮缩放，按住空格拖动，Ctrl+Z 撤销面板操作。',
       '##4　写入新图层组','点「写入 Photoshop」，核实文档和图层数。若已在 Photoshop 修改文档，请重新读取。支持 RGB 8 位和 16 位文档。'
     ]);

@@ -56,11 +56,11 @@ node 3DLight/server.js --open
 ![语义绘光面板。左侧拖动查看前后效果，右侧设置 Astra 指令、3D 灯光和图层](LightPaint/guide/01-workspace.webp)
 
 1. **换成自己的照片。** 在 Windows 版 Photoshop 打开 RGB 8 位或 16 位文档。需要限定范围时，先建立选区。回到绘光面板点「读取 Photoshop」，确认文件名、尺寸和预览。
-2. **告诉 Astra 光怎么走。** 例如「左前窗光柔和地提亮脸颊，保留眼下结构。右后只在发梢留暖边，背景保持原亮度」。也可从顶栏打开「3D 打光」，调整后点「带回绘光」，或通过「添加 3D 布光」导入场景 JSON。
+2. **直接使用灯位或写一句要求。** 把 3D 打光导出的 `OysterLightLab-3DLight.json` 拖入绘光面板，文字留空也能生成。也可从顶栏打开「3D 打光」，调整后点「带回绘光」，勾选「跟随 3D 打光调整灯位」。只用文字时，可以写「左前窗光柔和地提亮脸颊，右后只在发梢留暖边，保持背景亮度」。
 3. **生成和检查。** 点「生成绘光预览」才会将缩小的合成图、要求及可选灯位发送给模型。电影参考图默认不发送。点图层名后按 `M` 看蒙版，`B` 补光、`E` 擦除、`Ctrl+Z` 撤销。
 4. **确认写入。** 点「写入 Photoshop」，核实目标和层数。练习图会单独新建文档，自己的照片会新增一个绘光组。每层的填充颜色、混合模式和蒙版还能继续改。原文件不会自动保存，满意后请另存为 PSD。
 
-[查看完整绘光教程、连接说明和 Agent 接口](LightPaint/README.md) · [试用蓝调暮光三灯方案](LightPaint/examples/blue-hour.lightpaint.json)
+[完整绘光教程和 Agent 接口](LightPaint/README.md) · [如何用 JSON 联动](LightPaint/README.md#接入三维灯位) · [灯位输入](3DLight/examples/blue-hour.agent.json) · [三灯八层结果](LightPaint/examples/blue-hour-json-only.lightpaint.json)
 
 ## 3D 打光
 
