@@ -4,7 +4,7 @@
 
 独立的 3D 布光面板。可以从桌面、浏览器脚本、本机 HTTP 或 MCP 设置灯位，输出供照片绘光使用的场景 JSON。需要向 Photoshop 写入图层时，打开 [AgPicasso 语义绘光](../LightPaint/README.md#接入三维灯位)。把蓝色「导出示意 JSON」保存的文件直接拖进绘光面板，文字留空也可以生成。若从绘光面板进入本页，点击「带回绘光」，还可以选择持续同步灯位。两种方式都由用户在绘光面板点击生成并确认写入。
 
-第一次用面板可以先看[项目首页的 3D 打光图解教程](../README.md#3d-打光)。[主光](examples/tutorial/01-key.json)、[主光与轮廓光](examples/tutorial/02-rim.json)、[完整三灯](examples/tutorial/03-fill.json) 三份练习都能单独导入。运行 `node examples/export.js` 会从 `examples/portrait.json` 重新生成这些练习文件及两份 Agent 导出。
+第一次用面板可以先看[项目首页的 3D 打光图解教程](../README.md#3d-打光)。[主光](examples/tutorial/01-key.json)、[主光与轮廓光](examples/tutorial/02-rim.json)、[完整三灯](examples/tutorial/03-fill.json) 三份练习都能单独导入。运行 `node examples/export.js` 会从 `examples/portrait.json` 重新生成这些练习文件及三份 Agent 导出。
 
 ## 给接手的 Agent
 
@@ -19,6 +19,36 @@
 | 讨论当前灯 | `oyster_export` 传 `{"format":"chat"}` | 当前所选灯和全局效果，省略其他灯 |
 
 [三灯输入示例](examples/portrait.json) 使用左前方 90 cm 深抛柔光箱、右后方 30 × 145 cm 自定义条形轮廓光和窗外柔日光。[对应的 Agent 导出](examples/portrait.agent.json) 展示了全部计算字段。两种文件均可在「导入提示词」对话框中点击「导入 JSON」打开。
+
+### 为单盏灯指定造光
+
+[下载可编辑的单灯示例](examples/right-spot.json) · [查看同一盏灯的完整导出](examples/right-spot.agent.json)
+
+在「灯光设置」选择当前光源，将「绘光方式」从「跟随绘光模式」改成「指定造光」。即使现场没有同方向的灯，也可以要求 Astra 给主体增加一束光。可以只填写「照向哪里」，也可以勾选「指定照片中的受光点」，按原片输入横向和纵向百分比。先导出、稍后在 [AgPicasso 原片上点选](../LightPaint/README.md#两种绘光模式)也可以。请避开被挡住的地方，换构图后重新核对落点。
+
+![在 LuminPlanet 为一盏灯设置受光对象和照片坐标](../LightPaint/guide/07-lamp-target.webp)
+
+调用 MCP 的 `oyster_command` 时，以下参数为第一盏灯设置目标。可先调用 `oyster_scene` 读取场景，再将返回的修订号作为 `expectedRevision` 一并提交。
+
+```json
+{
+  "op": "light",
+  "index": 0,
+  "patch": {
+    "relight": {
+      "mode": "create",
+      "subject": "右额迎光面和附近的起伏壳沿",
+      "target": { "x": 612, "y": 454 }
+    }
+  }
+}
+```
+
+- `relight` 整项替换。`subject` 为可选的 1 到 80 个字符的单行描述。`target` 可省略，提供时 X 和 Y 都必须是 0 至 1000 的数值。此例相当于画面自左向右 61.2%、自上向下 45.4%。比例始终相对整张原片，局部精修时要换算窗口坐标。
+- `target` 只标记受光部位。光向看 `paintIntent.towardLight`，范围看 `coverage`，软硬看 `lightQuality`。该标记不会移动灯球，也不会画出灯具或规定蒙版形状。
+- 用 `{"op":"light","index":0,"patch":{"relight":{"mode":"auto"}}}` 清除该灯的指定。默认省略 `relight`。亮度为零的灯保留设置，绘制时跳过。
+- `oyster_export` 会把指定目标保存在可编辑的 `lights[].relight` 和派生的 `lights[].paintIntent.relight` 里，附有 `agentGuidance.relight` 读取说明。导入时重新计算派生项。AgPicasso 另用 `paintMode` 控制整体策略。两种模式均执行有效的指定灯，若受遮挡、保护要求或选区限制，应解释冲突。
+- 这里的 `index` 从 0 开始。绘光层 `source` 和 `supports` 按原场景的灯号从 1 开始。可一灯多层，也能让多盏灯共同参与反射。开关共用层会同时改变多盏灯的贡献。
 
 ### 读取规则
 

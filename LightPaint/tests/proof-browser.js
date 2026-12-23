@@ -71,6 +71,7 @@ async function main(){
     await click('#proofRun');await proof();await click('#proofKeep');
     const file=await exported();
     assert.equal(file.layers.flatMap(l=>l.patches||[]).length,1);
+    assert.equal(file.layers.flatMap(l=>l.patches||[])[0].regions[0].brushVersion,2);
     await q('#fineMethod').selectOption('luma');
     assert.ok(await q('#curveFields').isVisible());
     await click('.fineSettings summary');

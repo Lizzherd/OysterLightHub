@@ -14,7 +14,11 @@ const num=(description,minimum,maximum)=>({type:'number',description,minimum,max
 const index={type:'integer',minimum:0,maximum:M.maxLights-1,description:'光源编号从 0 开始，省略表示当前选择'};
 const lightType=str('光源类型',Object.keys(types));
 const lightProps={
-  name:str('光源名称'),lightType,model:str('使用 oyster_products 返回的 id，必须与类型相配'),
+  name:str('光源名称'),
+  relight:{...dict({mode:str('create 在原片没有光源时也主动造光。auto 清除本灯的造光指定',['auto','create']),
+    subject:{...str('照片中的受光对象或部位'),minLength:1,maxLength:80},
+    target:dict({x:num('原片从左到右',0,1000),y:num('原片从上到下',0,1000)},['x','y'])},['mode']),
+    description:'整项替换。受光点可选，光源位置仍由三维角度和距离决定。'},lightType,model:str('使用 oyster_products 返回的 id，必须与类型相配'),
   lightColor:str('六位十六进制 RGB'),colorMode:str('色彩输入模式',['color','temperature']),
   colorTemperature:num('色温 K',2000,11000),intensity:num('相对亮度百分比',0,150),texture:str('投影纹理',Object.keys(textures)),
   horizontalAngle:num('水平角，从正前向右',0,360),verticalAngle:num('极角，从正上方向下',0,360),

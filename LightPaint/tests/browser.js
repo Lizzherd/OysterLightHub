@@ -69,6 +69,7 @@ async function main(){
     const [brushFile]=await Promise.all([page.waitForEvent('download'),click('#dialogBody .entry')]);
     const brush=JSON.parse(fs.readFileSync(await brushFile.path(),'utf8')).plan.layers.flatMap(l=>l.regions).find(r=>r.shape==='brush'&&r.points[0].flow===19);
     assert.ok(brush?.points.length>1,'A freehand brush keeps the sampled path');
+    assert.equal(brush.brushVersion,2);
     for(const point of brush.points){
       assert.equal(point.flow,19);
       assert.equal(point.feather,point.radius*1.25);

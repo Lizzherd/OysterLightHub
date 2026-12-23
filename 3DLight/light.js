@@ -93,7 +93,7 @@
     };
   }
   const modifiers=['model','sizeCm','heightCm','beamAngle','focus','rotationDeg','grid','diffusion','fillPercent'];
-  const lightKeys=['name','lightType','lightColor','texture','colorMode',...modifiers,...Object.keys(limits)];
+  const lightKeys=['name','relight','lightType','lightColor','texture','colorMode',...modifiers,...Object.keys(limits)];
   // sizeCm is the side, diameter or width. heightCm exists only for two-axis panels.
   const sizeLimits=[0.1,10000];
   function validDimension(value) {
@@ -110,6 +110,28 @@
       surface:!!s
     };
   }
+  // The photo aim is a receiver in image coordinates. It must never change
+  // the orbit, scene scale or the projection of a light in the 3D preview.
+  function relight(value) {
+    fields(value,['mode','subject','target'],'造光');
+    check(['auto','create'].includes(value.mode),'造光模式需要 auto 或 create');
+    if(value.mode==='auto'){
+      check(Object.keys(value).length===1,'自动模式无需指定造光目标');
+      return null;
+    }
+    const result={mode:'create'};
+    if(own(value,'subject')){
+      check(typeof value.subject==='string'&&/^[^\x00-\x1f\x7f]{1,80}$/u.test(value.subject)&&value.subject.trim(),'受光对象应为 1 到 80 个字符');
+      result.subject=value.subject.trim();
+    }
+    if(own(value,'target')){
+      fields(value.target,['x','y'],'受光点');
+      const {x,y}=value.target;
+      check([x,y].every(n=>Number.isFinite(n)&&n>=0&&n<=1000),'受光点的 X、Y 需要在 0 到 1000 之间');
+      result.target={x,y};
+    }
+    return result;
+  }
   function light(input={}, previous=null, number=1) {
     fields(input, [...lightKeys,'widthCm'],'光源');
     const lightType = choice(input.lightType ?? previous?.lightType ?? 'daylight', types, '光源类型');
@@ -121,6 +143,11 @@
     };
     if (changesType) Object.assign(base,{lightColor:t.color,intensity:t.intensity});
     const l = {...base,...input, lightType};
+    if(own(l,'relight')){
+      const intent=relight(l.relight);
+      if(intent)l.relight=intent;
+      else delete l.relight;
+    }
     const profile=equipment.profiles[lightType];
     const model = own(input,'model') ? input.model : (changesType ? profile.models[0] : previous.model);
     for(const k of [...modifiers,'widthCm']) delete l[k];

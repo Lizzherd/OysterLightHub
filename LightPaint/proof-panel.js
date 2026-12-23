@@ -234,7 +234,7 @@ window.OysterProofPanel=function({call,mark,render,setRange,notice,state,accept}
         (layer.patches??=[]).push({box:view.box,regions:structuredClone(pending),after:layer.regions.length});
         args.plan=P.validate(plan);
       }
-      if(refine)Object.assign(args,{scene:s.scene,message:s.message,detail:$('proofRequest').value,confirm:true});
+      if(refine)Object.assign(args,{scene:s.scene,paintMode:s.paintMode,message:s.message,detail:$('proofRequest').value,confirm:true});
       const out=await call(refine?'refine':'proof',args);
       if(job!==id||!edit.open)return;
       if(refine||manual){
@@ -317,7 +317,7 @@ window.OysterProofPanel=function({call,mark,render,setRange,notice,state,accept}
   overlay.onpointerdown=e=>{
     if(e.button!==0||stroke||job||!view||!tools.open)return;
     if(pending.length>=32){message('请先试画这 32 条笔触。');return;}
-    const line={shape:'brush',op:$('proofOperation').value,points:[position(e)]};
+    const line=F.currentStroke({shape:'brush',op:$('proofOperation').value,points:[position(e)]});
     pending.push(line);stroke={id:e.pointerId,line};overlay.setPointerCapture(e.pointerId);
     message('彩色线条表示笔触的位置。点击「试画手动笔触」查看实际效果。');
     overlayInk();lock();

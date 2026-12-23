@@ -164,7 +164,13 @@
     else if(p?.finish==='白面')setup.push('白色内壁使反射更均匀。');
     const setupDescription=setup.join('');
     const characteristic=meta.lightingEffectDescription;
+    const request=l.relight;
+    const aim=request?.target;
+    const creation=request&&l.intensity>0?'主动造光。即使照片中没有这盏灯，也要按灯位重塑'+
+      (request.subject?'「'+request.subject+'」':'可见受光面')+'的明暗与色温。'+
+      (aim?'原片受光点 ('+aim.x+', '+aim.y+')，左上为 (0,0)，右下为 (1000,1000)。来光方向另由三维灯位决定。':''):'';
     const description=[
+      creation,
       p?(custom?`自定义${meta.name}，外观参考 ${p.manufacturer} ${p.modelName}，以自定义尺寸计算。`:`${p.manufacturer} ${p.modelName}。${p.specification}`):'',
       setupDescription,characteristic,
       `从${geo.directionZh}入射，颜色 ${l.lightColor}${l.colorMode==='temperature'?`（${l.colorTemperature} K）`:''}，相对亮度 ${l.intensity}%。${q.summary||q.classification}。${q.reason}`,
@@ -184,6 +190,7 @@
       lightQuality:q,coverage:c,shadowGuidance:meta.shadows,reflectionGuidance:meta.reflection,
       // Direction in the photo frame, before considering surface orientation and occlusion.
       paintIntent:{
+        ...(request?{relight:request}:{}),
         towardLight:{right:round(-geo.toTarget.x,6)||0,down:round(geo.toTarget.y,6)||0,towardCamera:round(-geo.toTarget.z,6)||0},
         angularSizeDeg:[q.widthAxis?.angleDeg??q.apparentAngleDeg,q.heightAxis?.angleDeg??q.apparentAngleDeg],
         rotationDeg:q.rotationDeg??0,beamWidthAtSubjectM:c.normalPlaneWidthM??null,
@@ -202,7 +209,8 @@
         sourceImage:'场景只定义布光意图。须另读原始照片和用户要求，识别主体、可见表面、遮挡和原有光影。禁止把预览中的模型、底座、银河背景或辅助线带入原图。',
         environment:environment(s),outputRequirements:appearance(s),
         skylight:s.skylight.enabled?{...effects.skylight[s.skylight.preset]}:null,
-        lightOrder:'仅参考 active 为 true 的灯。selected 只代表面板选择。可按实际照片合并灯光、拆分反射与明暗层，或省略已满足、被遮挡的效果。',
+        lightOrder:'仅使用 active 为 true 的灯。selected 只代表面板选择。按灯位重塑受光，不要求照片已有同向光源。可合并或拆分光层。主动造光须保留相应灯号并核对实际贡献，不能因原片缺少光源而省略。',
+        relight:'relight.mode 为 create 时主动造光。subject 描述受光对象，target 是可选的原片受光点，左上 (0,0)，右下 (1000,1000)。它不表示发光体位置或蒙版边界。遵循灯位、光色、照射范围和软硬，重算遮挡、投影、反射与衰减。不要凭空画灯具。',
         paintIntent:'towardLight 是朝向灯的相机坐标单位向量，画面向右、向下、朝相机为正。两轴视角和格栅提示光质与范围。须根据局部法线、介质、材质和遮挡判断受光，不直接换算笔宽、流量或图层数量。',
         coordinateFrame:'主体中心 (0,2,0)，+X 向画面右，+Y 向上，+Z 向相机。水平角从 +Z 向 +X 增加，垂直角从 +Y 起算。位置单位为场景单位。',
         scale:'metersPerUnit 是用户可校准的比例，默认每单位 0.30 m。自然光距离不参与物理衰减。亮度为相对创作值。',

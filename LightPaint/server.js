@@ -8,7 +8,7 @@ const Apollo=require('../Apollo/bridge'),Paint=require('./paint'),png=require('.
 const optics=require('../3DLight/optics'),light=require('../3DLight/light'),stage=require('../3DLight/server');
 const Critique=require('./lib/critique');
 const Native=require('./lib/native'),Atlas=require('../Apollo/atlas');
-const app='OysterLightLab/LightPaint',version='1.4.0';
+const app='OysterLightLab/LightPaint',version='1.5.0';
 const portNumber=()=>stage.portNumber(process.env.OYSTER_PAINT_PORT||18464);
 const root=path.join(__dirname,'..');
 const assets=new Map(['index.html','style.css','precision.js','adjustments.js','proof-panel.js','paint.js','review.js','review-panel.js','app.js','assets/studio.png','assets/example.json','assets/yggdrasil.svg','assets/agpicasso.svg'].map(f=>['/'+f,path.join(__dirname,f)]));
@@ -245,7 +245,7 @@ async function start(port=portNumber(),options={}){
       res.once('close',()=>controller.abort());
       try{
         const src=await snapshot(body.token),plan=Paint.validate(body.plan);
-        const {gain,clip}=body,scene=body.scene?normalize(body.scene):null;
+        const {gain,clip}=body,scene=body.scene?normalize(body.scene):null,paintMode=Paint.paintMode(body.paintMode);
         if(!Number.isFinite(gain)||gain<=0||gain>100||typeof clip!=='boolean'||(clip&&!src.document.selection))
           throw problem('请检查整体强度与选区。');
         if(!src.image)src.image=png.decode(src.pixels);
@@ -257,17 +257,17 @@ async function start(port=portNumber(),options={}){
         };
         const before=await studio.overview({token:src.token,plan,gain,clip});
         await confirmCurrent();
-        const prior=Critique.readings(src,before,plan,{gain,clip});
+        const prior=Critique.readings(src,before,plan,{gain,clip,scene});
         await confirmCurrent();
         const answer=await (options.critique||A.critique)({pixels:src.pixels,after:prior.bytes,
-          reading:prior.reading,plan,scene,clip,gain,allowWindow:body.allowWindow===true,message:body.message,detail:body.detail},{signal});
+          reading:prior.reading,plan,scene,clip,gain,paintMode,allowWindow:body.allowWindow===true,message:body.message,detail:body.detail},{signal});
         await confirmCurrent();
         const result=Critique.revise(plan,answer,scene,{allowWindow:body.allowWindow===true,attenuation:prior.reading.attenuation});
         Paint.bindAreas(result.plan,src.image.apollo);
         const proof=result.changed?await studio.overview({token:src.token,plan:result.plan,gain,clip}):before;
         if(!result.changed&&studio.verify)await studio.verify(src.token);
         await confirmCurrent();
-        const reading=result.changed?Critique.readings(src,proof,result.plan).reading:prior.reading;
+        const reading=result.changed?Critique.readings(src,proof,result.plan,{gain,clip,scene,checksOnly:true}).reading:prior.reading;
         return {...result,previous:prior.reading,reading,before:before.pixels,after:result.changed?proof.pixels:null};
       }finally{modelJob=null;}
     }
@@ -290,6 +290,7 @@ async function start(port=portNumber(),options={}){
       try{
         const src=await snapshot(body.token);
         if(!src.image)src.image=png.decode(src.pixels);
+        const paintMode=Paint.paintMode(body.paintMode);
         const args=Proof.request(src,body);
         const view=await Proof.proof(studio,src,args);
         if(!await sameSource(src,body.token))throw problem('照片已切换，请重新试画。',409);
@@ -300,7 +301,7 @@ async function start(port=portNumber(),options={}){
         if(scene&&[layer.source,...(layer.supports||[])].some(k=>k&&!scene.lights[k-1]?.active))
           throw problem('所选图层的灯光已关闭，请更新绘光方案。');
         const edit=await (options.refine||A.refine)({pixels:src.pixels,scene,view,layer,
-          detail:body.detail,message:body.message},{signal});
+          detail:body.detail,message:body.message,paintMode},{signal});
         signal.throwIfAborted();
         if(!await sameSource(src,body.token))throw problem('照片已切换，已放弃精修。',409);
         const result=Proof.patch(args,view,edit);
@@ -318,9 +319,10 @@ async function start(port=portNumber(),options={}){
       try{
         const src=await snapshot(body.token);
         const scene=body.scene?normalize(body.scene):null;
+        const paintMode=Paint.paintMode(body.paintMode);
         const refs=scene&&body.useReferences===true?await referenceFiles(scene):[];
         const input={width:src.document.width,height:src.document.height,clip:!!(body.clip&&src.document.selection),
-          message:body.message,pixels:src.pixels,scene,references:refs};
+          message:body.message==null||typeof body.message==='string'&&!body.message.trim()?Paint.defaultRequest(paintMode,scene):body.message,paintMode,pixels:src.pixels,scene,references:refs};
         const useApollo=body.apollo?.enabled!==false&&(body.apollo?.enabled===true||body.token!=='sample'&&apollo.info().ready);
         if(useApollo){
           const report=await analyze(src,body.token,body.apollo?.mode);
@@ -335,7 +337,7 @@ async function start(port=portNumber(),options={}){
         if(!await sameSource(src,body.token))throw problem('照片已切换，请重新生成。',409);
         Paint.bindAreas(result.plan,input.apollo&&src.image?.apollo,true);
         const review=await memory.finish(context,src,input,result);
-        return {...result,...review,referenceCount:refs.length,apolloUsed:!!input.apollo};
+        return {...result,...review,paintMode,referenceCount:refs.length,apolloUsed:!!input.apollo};
       }finally{modelJob=null;}
     }
     if(route==='apply'){

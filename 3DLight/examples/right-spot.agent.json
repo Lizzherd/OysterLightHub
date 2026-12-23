@@ -1,0 +1,198 @@
+{
+  "format": "OysterLightLab/3DLight/1",
+  "lights": [
+    {
+      "name": "画面右前上方的暖色聚光",
+      "horizontalAngle": 48,
+      "verticalAngle": 57,
+      "distance": 7.4,
+      "texture": "none",
+      "colorMode": "color",
+      "colorTemperature": 5600,
+      "lightColor": "#FFCF83",
+      "intensity": 97,
+      "lightType": "spot_light",
+      "relight": {
+        "mode": "create",
+        "subject": "右额迎光面和附近的起伏壳沿",
+        "target": {
+          "x": 612,
+          "y": 454
+        }
+      },
+      "model": "FLS8",
+      "beamAngle": 31,
+      "group": "专业设备",
+      "typeName": "Fresnel Spot",
+      "lightingEffectDescription": "主动造光。即使照片中没有这盏灯，也要按灯位重塑「右额迎光面和附近的起伏壳沿」的明暗与色温。原片受光点 (612, 454)，左上为 (0,0)，右下为 (1000,1000)。来光方向另由三维灯位决定。Godox FLS8。可调焦菲涅尔附件，保荣卡口，镜头内径 20.3 cm，光束角从 10° 调至 40°，可从聚光过渡到泛光，支持配套挡光叶。菲涅尔透镜控制中心光束及泛光范围，能把局部照明限制在主体或指定背景。从前右上入射，颜色 #FFCF83，相对亮度 97%。硬光。假定出光面正对主体，按实际受照范围估算。光距约 2.22 m。有效宽度约 20.3 cm，视角 5.24°。遮挡物离承影面 10 cm 时，半影宽约 9.144 mm。依据当前调焦角计算名义光斑。聚光时直径缩小，泛光时扩大，挡光叶可再切边。当前设定全角 31°。在距离 2.22 m、垂直于光轴的平面上，光锥宽约 1.231 m。常用距离下阴影轮廓清楚，光斑外缘有过渡。需要锐利窗格边时另加遮片。小而集中的镜面高光，掠射可突出材质凹凸。控制中心过曝。",
+      "equipment": {
+        "manufacturer": "Godox",
+        "referenceModel": "FLS8",
+        "modelName": "FLS8",
+        "modifierShape": null,
+        "shapeName": null,
+        "customSize": false,
+        "nominalDimensions": null,
+        "activeDimensions": null,
+        "sizeBasis": null,
+        "specification": "可调焦菲涅尔附件，保荣卡口，镜头内径 20.3 cm，光束角从 10° 调至 40°，可从聚光过渡到泛光，支持配套挡光叶。",
+        "productImage": "products/FLS8.webp",
+        "imageCaption": "FLS8 · 产品参考图",
+        "sourceUrls": [
+          "https://www.godox.com/static/upload/file/20240730/1722325665894305.pdf#page=8",
+          "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf#page=59"
+        ]
+      },
+      "setupDescription": "",
+      "characteristic": "菲涅尔透镜控制中心光束及泛光范围，能把局部照明限制在主体或指定背景。",
+      "textureDescription": "无遮挡图案",
+      "geometry": {
+        "position": {
+          "x": 4.612077,
+          "y": 6.030329,
+          "z": 4.152733
+        },
+        "direction": "front-right-upper",
+        "directionZh": "前右上",
+        "toTarget": {
+          "x": -0.623254,
+          "y": -0.544639,
+          "z": -0.56118
+        },
+        "penumbra": 0.2,
+        "distanceFactor": 0.691667
+      },
+      "active": true,
+      "subjectDistanceM": 2.22,
+      "lightQuality": {
+        "classification": "硬光",
+        "summary": "硬光",
+        "transition": "清晰",
+        "anisotropic": false,
+        "method": "estimated-apparent-size",
+        "apparentAngleDeg": 5.236,
+        "effectiveWidthCm": 20.3,
+        "effectiveHeightCm": 20.3,
+        "longAxisAngleDeg": null,
+        "longAxisClassification": null,
+        "widthAxis": {
+          "angleDeg": 5.236,
+          "classification": "硬光",
+          "penumbraAt10cmMm": 9.144
+        },
+        "heightAxis": {
+          "angleDeg": 5.236,
+          "classification": "硬光",
+          "penumbraAt10cmMm": 9.144
+        },
+        "rotationDeg": 0,
+        "penumbraAt10cmMm": 9.144,
+        "reason": "假定出光面正对主体，按实际受照范围估算。光距约 2.22 m。有效宽度约 20.3 cm，视角 5.24°。遮挡物离承影面 10 cm 时，半影宽约 9.144 mm。"
+      },
+      "coverage": {
+        "beamAngleDeg": 31,
+        "angleBasis": "within-manufacturer-range",
+        "normalPlaneWidthM": 1.231,
+        "description": "依据当前调焦角计算名义光斑。聚光时直径缩小，泛光时扩大，挡光叶可再切边。当前设定全角 31°。在距离 2.22 m、垂直于光轴的平面上，光锥宽约 1.231 m。"
+      },
+      "shadowGuidance": "常用距离下阴影轮廓清楚，光斑外缘有过渡。需要锐利窗格边时另加遮片。",
+      "reflectionGuidance": "小而集中的镜面高光，掠射可突出材质凹凸。控制中心过曝。",
+      "paintIntent": {
+        "relight": {
+          "mode": "create",
+          "subject": "右额迎光面和附近的起伏壳沿",
+          "target": {
+            "x": 612,
+            "y": 454
+          }
+        },
+        "towardLight": {
+          "right": 0.623254,
+          "down": -0.544639,
+          "towardCamera": 0.56118
+        },
+        "angularSizeDeg": [
+          5.236,
+          5.236
+        ],
+        "rotationDeg": 0,
+        "beamWidthAtSubjectM": 1.231,
+        "diffusion": null,
+        "grid": null,
+        "texture": "none",
+        "edgeCue": "清晰",
+        "active": true
+      },
+      "warnings": [],
+      "referenceUrls": [
+        "https://www.arri.com/resource/blob/127830/409091c612f371b0c68b41d9dcb636db/arri-lighting-handbook-english-data.pdf#page=6",
+        "https://docs.blender.org/manual/en/4.4/render/lights/light_object.html"
+      ]
+    }
+  ],
+  "selected": 0,
+  "metersPerUnit": 0.3,
+  "skylight": {
+    "enabled": false,
+    "preset": "noon_12"
+  },
+  "fog": {
+    "enabled": false,
+    "preset": "mist",
+    "color": "#DCE8FF",
+    "density": 24,
+    "range": 72,
+    "height": 30
+  },
+  "cloud": {
+    "enabled": false,
+    "preset": "soft",
+    "color": "#E8EEF8",
+    "amount": 32,
+    "range": 68,
+    "height": 76
+  },
+  "weather": {
+    "enabled": false,
+    "preset": "drizzle",
+    "color": "#DDE7F5",
+    "amount": 32,
+    "wind": 22,
+    "depth": 48
+  },
+  "dispersion": {
+    "enabled": false,
+    "preset": "prism",
+    "amount": 36,
+    "spread": 42,
+    "angle": 24
+  },
+  "darken": true,
+  "lossless": false,
+  "cinematicStyle": "无",
+  "cinematic": false,
+  "renderMode": "无",
+  "agentGuidance": {
+    "target": {
+      "x": 0,
+      "y": 2,
+      "z": 0
+    },
+    "sourceImage": "场景只定义布光意图。须另读原始照片和用户要求，识别主体、可见表面、遮挡和原有光影。禁止把预览中的模型、底座、银河背景或辅助线带入原图。",
+    "environment": [],
+    "outputRequirements": [
+      "先压低原画面亮度，再以指定光源塑造主体，避免阴影死黑。"
+    ],
+    "skylight": null,
+    "lightOrder": "仅使用 active 为 true 的灯。selected 只代表面板选择。按灯位重塑受光，不要求照片已有同向光源。可合并或拆分光层。主动造光须保留相应灯号并核对实际贡献，不能因原片缺少光源而省略。",
+    "relight": "relight.mode 为 create 时主动造光。subject 描述受光对象，target 是可选的原片受光点，左上 (0,0)，右下 (1000,1000)。它不表示发光体位置或蒙版边界。遵循灯位、光色、照射范围和软硬，重算遮挡、投影、反射与衰减。不要凭空画灯具。",
+    "paintIntent": "towardLight 是朝向灯的相机坐标单位向量，画面向右、向下、朝相机为正。两轴视角和格栅提示光质与范围。须根据局部法线、介质、材质和遮挡判断受光，不直接换算笔宽、流量或图层数量。",
+    "coordinateFrame": "主体中心 (0,2,0)，+X 向画面右，+Y 向上，+Z 向相机。水平角从 +Z 向 +X 增加，垂直角从 +Y 起算。位置单位为场景单位。",
+    "scale": "metersPerUnit 是用户可校准的比例，默认每单位 0.30 m。自然光距离不参与物理衰减。亮度为相对创作值。",
+    "lightQuality": "以有效光源视角 12° 为软硬分界的绘光经验规则。主分类取较窄一轴。两轴不同时优先按 widthAxis 和 heightAxis 各自的视角与半影处理。rotationDeg 表示从主体看向灯面时顺时针角度，0° 时高轴向上。半影宽度是假设遮挡物与平行承影面相距 10 cm 的几何近似，须按真实间距调整。",
+    "modifiers": "配件、扩散与照满比例采用当前设定。activeDimensions 是实际设定的正面尺寸，nominalDimensions 和 specification 是参考产品信息。fillPercent 是每一轴的发光比例。自定义尺寸和组合不表示有同款成品。",
+    "coverage": "beamAngleDeg 是光束全角。layout-estimate 和 custom-reference-estimate 是布光假设。锥宽不等于阴影软硬，也不是实测照度边界。",
+    "masking": "依次检查每盏有效灯与表面之间的遮挡。用表面朝向决定明暗，沿 toTarget 方向投影。接触处最实，悬空处按距离过渡。按原图材质与观察方向安排高光，再合并各灯，避免叠加后剪裁。",
+    "preview": "geometry.penumbra 表示三维预览光束羽化，distanceFactor 是面板距离系数。二者不代表实物阴影宽度或能量衰减。"
+  }
+}

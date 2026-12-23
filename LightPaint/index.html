@@ -99,6 +99,11 @@
             <button class="model" id="model"><i></i>GPT-6.3 Astra<span data-icon="down"></span></button>
           </div>
           <div id="request">
+            <div id="paintModes" role="radiogroup" aria-label="绘光模式" aria-describedby="modeHint">
+              <label><input type="radio" id="modeEnhance" name="paintMode" value="enhance" checked><span data-icon="tune">增强原光</span></label>
+              <label><input type="radio" id="modeCreate" name="paintMode" value="create"><span data-icon="spark">主动造光</span></label>
+            </div>
+            <p id="modeHint" aria-live="polite"></p>
             <div class="promptBox">
               <textarea id="message" placeholder="描述光从哪里来，照到哪里，想保留哪些细节…" maxlength="2200" rows="4" aria-label="绘光要求"></textarea>
               <div class="promptLine">
@@ -134,7 +139,7 @@
             <button class="primary" id="generate" data-icon="spark" disabled><span id="generateLabel">生成绘光预览</span></button>
             <div id="modelGuide" hidden><img src="/assets/yggdrasil.svg" width="19" height="19" alt=""><span lang="en">Guided by <strong>Yggdrasil</strong></span></div>
             <p class="muted" id="notice">生成时发送预览、指令与已启用的参考，PSD 留在本机。</p>
-            <p id="pendingInput" role="status" hidden>指令、灯位或标注有变动。写入时只使用当前预览。</p>
+            <p id="pendingInput" role="status" hidden>模式、指令、灯位或标注有变动。写入时只使用当前预览。</p>
             <button id="openReview" data-icon="notes">复盘与经验<span id="reviewStatus">每轮检查</span><span data-icon="next"></span></button>
           </div>
         </section>
@@ -314,6 +319,21 @@
     </div>
     <div id="dialogBody"></div>
     <div id="dialogButtons"></div>
+  </dialog>
+  <dialog id="aimDialog" aria-labelledby="aimTitle">
+    <div class="dialogTitle"><h2 id="aimTitle"></h2><button id="aimClose" class="icon" data-icon="x" aria-label="取消选点"></button></div>
+    <p id="aimLabel"></p>
+    <button id="aimPhoto" aria-label="在原片上选受光点，可用方向键微调">
+      <canvas id="aimImage"></canvas><i id="aimDot" hidden></i>
+    </button>
+    <div id="aimReadout"><output id="aimCoords"></output><button id="aimClear">清除落点</button></div>
+    <label class="aimMode"><input id="aimCreate" type="checkbox">指定这盏灯主动造光</label>
+    <input id="aimSubject" type="text" maxlength="80" placeholder="受光对象，例如左肩的银甲（可选）" aria-label="受光对象">
+    <p>点选原片上想照亮的位置。方向和光质沿用三维灯位。方向键微调，按住 Shift 可加大步幅。</p>
+    <p id="aimFollow" hidden>修改将暂停跟随。设置仅用于当前方案，LuminPlanet 中的灯位保持不变。</p>
+    <form method="dialog" class="critiqueFoot">
+      <button value="cancel">取消</button><button class="primary" value="ok">保存设置</button>
+    </form>
   </dialog>
   <dialog id="lab" aria-labelledby="labTitle">
     <div class="labHead">

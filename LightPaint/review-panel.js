@@ -3,7 +3,7 @@
 window.OysterReviewPanel=function({call,download,context}){
   const P=window.OysterPaint,R=window.OysterReview,$=id=>document.getElementById(id);
   const dialog=$('lab'),body=$('labBody');
-  let current=null,study=null,surface=null,source=null,feedback='',choice='auto',tab='check',busy=false;
+  let current=null,study=null,surface=null,design=null,source=null,feedback='',choice='auto',tab='check',busy=false;
   function tag(t,s='',cls=''){const n=document.createElement(t);n.textContent=s;if(cls)n.className=cls;return n;}
   function button(text,fn,cls=''){const b=tag('button',text,cls);b.type='button';b.onclick=fn;return b;}
   function pack(cls,...children){const b=tag('div','',cls);b.append(...children);return b;}
@@ -31,9 +31,9 @@ window.OysterReviewPanel=function({call,download,context}){
     b.textContent=feedback.trim()?'已附反馈':current?(c?c+' 项待复核':'已检查 · '+current.reading.values.length+' 个取样点'):'每轮检查';
     b.classList.toggle('caution',c>0);
   }
-  function reset(){feedback='';current=null;study=null;surface=null;choice='auto';status();}
+  function reset(){feedback='';current=null;study=null;surface=null;design=null;choice='auto';status();}
   function request(){return {scope:choice,previousTrial:current?.id||null,feedback:feedback.trim()};}
-  function receive(result){current=result.trial;study=result.portraitStudy;surface=result.surfaceStudy;feedback='';status();}
+  function receive(result){current=result.trial;study=result.portraitStudy;surface=result.surfaceStudy;design=result.design;feedback='';status();}
   function inspect(){
     const {plan,img,masks,gain,clip,proof,native}=context();
     if(!plan.layers.length)return null;
@@ -42,7 +42,11 @@ window.OysterReviewPanel=function({call,download,context}){
   }
   function applyNotes(){
     const list=inspect()?.report.flags||[];
-    return list.length?['建议复核 · '+flags(list)+'。仍可按当前预览写入。']:[];
+    const {img,plan,scene,masks,gain,clip,draft}=context();
+    const issue=!draft&&scene&&R.lampWarning(R.relightChecks(img,scene,plan,masks,gain,clip));
+    const notes=list.length?['建议复核 · '+flags(list)+'。仍可按当前预览写入。']:[];
+    if(issue)notes.push(issue+'。请核对造光范围。');
+    return notes;
   }
   function stage(pixels,report){
     const {img,plan}=context(),canvas=tag('canvas'),c=canvas.getContext('2d');
@@ -96,6 +100,14 @@ window.OysterReviewPanel=function({call,download,context}){
     mark.src='/assets/yggdrasil.svg';mark.width=24;mark.height=24;mark.alt='';
     heading.append(mark,document.createTextNode('Yggdrasil · '+(versionText(study.versions)||'人像光感参考 · v'+study.version)));
     card.append(heading,info(study.interpretation));
+    if(design?.observations?.length){
+      card.append(tag('strong','本轮发给 Astra 的造光参考'));
+      for(const cue of design.observations){
+        const label=study.bands.find(b=>b.key===cue.metric)?.label;
+        if(label)card.append(info(label+' '+cue.observed+'，样本范围 '+numeric(cue.reference)+'。'+cue.prompt+'。'));
+      }
+      card.append(info('这些读数提示哪些位置值得检查。实际采用的光向与处理请看「方案说明」。'));
+    }
     for(const text of study.notes)card.append(info(text));
     if(study.practice?.length){
       card.append(tag('strong','按灯位和文字匹配的摄影经验'));
@@ -153,13 +165,28 @@ window.OysterReviewPanel=function({call,download,context}){
     return card;
   }
   function showCheck(){
-    const {img,plan,message,scene,applied}=context();
+    const {img,plan,message,scene,applied,paintMode,masks,gain,clip,draft,ap}=context();
     const scope=choose('reviewScope',choice,true);scope.onchange=()=>{choice=scope.value;show('check');};
-    const picked=R.scopeFor(choice,message,scene,plan.probes);
-    const rules=R.select(source.profile,picked);
+    const subject=R.subjectFor(choice,paintMode,ap?.enabled?img?.apollo?.nodes:[],ap?.edits);
+    const picked=R.scopeFor(subject,message||P.defaultRequest(paintMode,scene),scene,draft?[]:plan.probes);
+    const rules=R.select(source.profile,picked,null,paintMode);
     const top=pack('labLine',tag('strong','下轮参考'),scope,info(source.profile.enabled?
-      (rules.principles.length+rules.lessons.length+rules.patterns.length)+' 条经验 · '+R.scopes[picked]:'已暂停使用经验'));
+      (rules.principles.length+rules.lessons.length+rules.patterns.length)+' 条规则 · '+R.scopes[picked]:'已暂停使用经验'));
     body.append(top);
+    if(scene&&!draft&&img&&plan.layers.length){
+      const checks=R.relightChecks(img,scene,plan,masks,gain,clip);
+      if(checks.length){
+        const card=pack('labCard',tag('strong','指定造光 · '+P.modeNames[paintMode]));
+        for(const c of checks){
+          const issue=R.lampWarning([c]);
+          card.append(info(issue||'光源 '+c.source+' · '+c.layers+' 层'+(c.shared?'（含共用图层）':'')+
+            (c.target?' · 落点附近亮度 '+signed(c.delta)+' · 最大通道变化均值 '+c.meanChannelShift:
+              ' · 影响 '+c.changedPixels.toLocaleString()+' 个预览像素')));
+        }
+        card.append(info('在快速预览上单独开关关联层，受光点取样半径为照片短边的 1%。共用层的影响包含其他灯。此处只检查有无变化，方向和遮挡仍需看图。'));
+        body.append(card);
+      }
+    }
     const removed=current?.reading?.tests?.emptyMask;
     if(removed)body.append(pack('labAlert',tag('strong','已跳过 '+removed+' 个空蒙版'),info(R.guides.emptyMask[1])));
     if(study)body.append(studyDetails());
@@ -197,7 +224,7 @@ window.OysterReviewPanel=function({call,download,context}){
     f.placeholder='例如，金属边过亮，保留暗槽，减少连续的白色描边。';
     f.oninput=()=>{feedback=f.value;status();};
     const label=tag('label','下轮反馈');label.htmlFor=f.id;
-    body.append(label,f,info('仅在下次生成时发送反馈。使用相同照片、灯位和指令复测时，自动带入上一轮的风险，沿用同一组取样位置。'),
+    body.append(label,f,info('仅在下次生成时发送反馈。模式、照片、灯位、标注和指令等条件一致时，自动带入上轮风险，沿用同一组取样位置。'),
       pack('labActions',button('记为经验',()=>edit(-1,picked),'secondary'),button('返回画布',()=>dialog.close(),'primary')));
   }
   function resultText(t){
@@ -211,7 +238,7 @@ window.OysterReviewPanel=function({call,download,context}){
     if(!source.trials.length)body.append(info('尚无记录。生成一次新方案后会出现在这里。'));
     for(const t of source.trials.slice().reverse()){
       if(!t||!Object.hasOwn(R.scopes,t.scope))continue;
-      const card=pack('labCard',tag('strong',R.scopes[t.scope]+'　'+when(t)));
+      const card=pack('labCard',tag('strong',R.scopes[t.scope]+(Object.hasOwn(P.modeNames,t.paintMode)?' · '+P.modeNames[t.paintMode]:'')+'　'+when(t)));
       if(t.status==='failed'){card.append(info('未生成方案，没有像素读数。'));body.append(card);continue;}
       const m=t.parameters,r=t.reading;if(!m||!r||!Array.isArray(r.flags))continue;
       card.append(info((t.lighting?.length||0)+' 盏灯 · '+m.layers+' 层 · 流量 '+numeric(m.flow)+'% · 羽化 '+numeric(m.feather)+' ‰'),

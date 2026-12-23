@@ -69,7 +69,7 @@ function patch(args,view,edit){
   const plan=P.validate(args.plan);
   if(edit.regions.length){
     const layer=plan.layers[args.index];
-    layer.patches=[...(layer.patches||[]),{box:view.box,regions:edit.regions,after:layer.regions.length}];
+    layer.patches=[...(layer.patches||[]),{box:view.box,regions:edit.regions.map(P.precision.currentStroke),after:layer.regions.length}];
   }
   return {plan:P.validate(plan),changed:edit.regions.length>0,summary:edit.summary.trim().slice(0,500)};
 }

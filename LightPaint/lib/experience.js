@@ -7,6 +7,7 @@ const R=require('../review'),P=require('../paint'),png=require('./png');
 const Portrait=require('./portrait'),Surfaces=require('./surfaces');
 const {forPortrait}=require('./sif-edits');
 const branches=require('../assets/yggdrasil-branches.json');
+const Relight=require('./relight');
 const directory=()=>process.env.OYSTER_EXPERIENCE_DIR||path.join(process.env.LOCALAPPDATA||path.join(os.homedir(),'.local','share'),'OysterLightLab','LightPaint');
 const digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 function fileError(){return Error('经验库无法读写，已保留原文件。请检查本机的 experience.json 与目录权限。');}
@@ -70,10 +71,12 @@ class Experience {
     try{profile=await this.read();}
     catch(e){warning=e.message;profile=R.empty();profile.record=false;}
     const choice=Object.hasOwn(R.scopes,body.scope)&&typeof body.scope==='string'?body.scope:'auto';
-    const match=digest([token,input.message,input.scene?{...input.scene,selected:undefined}:null,input.clip,!!input.references.length,choice,input.apollo||null]);
+    const mode=P.paintMode(input.paintMode);
+    const match=digest([token,mode,input.message,input.scene?{...input.scene,selected:undefined}:null,input.clip,!!input.references.length,choice,input.apollo||null]);
     const prior=this.last?.key===match&&body.previousTrial===this.last.id?this.last:null;
-    const scope=R.scopeFor(choice,input.message,input.scene,prior?.points);
-    const experience=R.select(profile,scope,prior?.reading);
+    const subject=Relight.scope(choice,input,mode);
+    const scope=R.scopeFor(subject,input.message,input.scene,prior?.points);
+    const experience=R.select(profile,scope,prior?.reading,mode);
     if(profile.enabled&&profile.study&&scope==='portrait'&&src){
       const image=forPortrait(src.image||png.decode(src.pixels),input.apollo,body.apollo);
       const advice=Portrait.guidance(image,input.message,input.scene,!!input.apollo);
@@ -83,14 +86,15 @@ class Experience {
       const fromMap=Surfaces.guidance(src.image||png.decode(src.pixels),input.apollo,scope);
       if(fromMap)experience.surfaceStudy=fromMap;
     }
+    if(mode==='create'&&profile.enabled&&profile.study)experience.design=Relight.design(experience,input);
     const feedback=typeof body.feedback==='string'?body.feedback.trim().slice(0,480):'';
     input.experience=experience;
     if(feedback)input.feedback=feedback;
-    return {id:randomUUID(),key:match,prior,scope,choice,profile,warning,experience,feedback:!!feedback};
+    return {id:randomUUID(),key:match,prior,scope,choice:subject,mode,profile,warning,experience,feedback:!!feedback};
   }
   async failed(ctx){
     if(!ctx.profile.record)return;
-    await this.serial(()=>this.append({id:ctx.id,time:new Date().toISOString(),scope:ctx.scope,status:'failed'}));
+    await this.serial(()=>this.append({id:ctx.id,time:new Date().toISOString(),scope:ctx.scope,paintMode:ctx.mode,status:'failed'}));
   }
   async finish(ctx,src,input,result){
     const plan=P.validate(result.plan);
@@ -110,13 +114,16 @@ class Experience {
       await this.failed(ctx).catch(()=>{});
       throw Error('生成的蒙版全部为空。请重新绘光，每层先绘制受光面，再在同层擦除遮挡。');
     }
-    const reading=R.evaluate(img,P.composite(img,plan.layers,masks,100,clip),points);
+    const rendered=P.composite(img,plan.layers,masks,100,clip);
+    const reading=R.evaluate(img,rendered,points);
+    // Lamp coordinates and descriptions stay out of the persistent trial log.
+    const lightChecks=R.relightChecks(img,input.scene,plan,masks,100,clip,rendered);
     reading.tests.emptyMask=requested-masks.length;
     if(reading.tests.emptyMask)reading.flags.push('emptyMask');
     const comparison=R.compare(ctx.prior?.reading,reading),used=ctx.experience.retry.map(x=>x.code);
     const scope=R.scopeFor(ctx.choice,input.message,input.scene,points);
     const row={
-      id:ctx.id,time:new Date().toISOString(),scope,status:'reviewed',
+      id:ctx.id,time:new Date().toISOString(),scope,paintMode:ctx.mode,status:'reviewed',
       previous:ctx.prior?.id||null,lighting:input.scene?.lights.filter(l=>l.active).map(l=>l.lightType)||[],
       selection:input.clip,referenceCount:input.references.length,feedback:ctx.feedback,
       parameters:R.parameters(plan),reading,comparison,retry:used,
@@ -137,7 +144,9 @@ class Experience {
         if(before!==digest(latest))await this.write(latest);
       });
     }catch(e){warning=e.message;}
-    return {plan,trial:row,recorded,warning,portraitStudy:ctx.experience.portraitStudy||null,surfaceStudy:ctx.experience.surfaceStudy||null};
+    const issue=R.lampWarning(lightChecks);
+    if(issue)warning=[warning,issue+'。请核对落点和遮挡，必要时重新生成。'].filter(Boolean).join(' ');
+    return {plan,trial:row,recorded,warning,lightChecks,design:ctx.experience.design||null,portraitStudy:ctx.experience.portraitStudy||null,surfaceStudy:ctx.experience.surfaceStudy||null};
   }
 }
 module.exports={Experience,directory};

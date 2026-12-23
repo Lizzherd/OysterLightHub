@@ -1,0 +1,2274 @@
+{
+  "format": "OysterLightLab/LightPaint/1",
+  "width": 1600,
+  "height": 1240,
+  "message": "让小牡蛎成为视觉中心。用右前上方的暖光雕刻右侧的额头和壳沿，保持两只眼圈清楚，保留原有的蓝色背景。按光位处理台面的明暗，留出底部接触影，别勾整圈白边。",
+  "model": "gpt-6.3-astra",
+  "paintMode": "create",
+  "scene": {
+    "lights": [
+      {
+        "name": "画面右前上方的暖色聚光",
+        "horizontalAngle": 48,
+        "verticalAngle": 57,
+        "distance": 7.4,
+        "texture": "none",
+        "colorMode": "color",
+        "colorTemperature": 5600,
+        "lightColor": "#FFCF83",
+        "intensity": 97,
+        "lightType": "spot_light",
+        "relight": {
+          "mode": "create",
+          "subject": "右额迎光面和附近的起伏壳沿",
+          "target": {
+            "x": 612,
+            "y": 454
+          }
+        },
+        "model": "FLS8",
+        "beamAngle": 31
+      }
+    ],
+    "selected": 0,
+    "metersPerUnit": 0.3,
+    "skylight": {
+      "enabled": false,
+      "preset": "noon_12"
+    },
+    "fog": {
+      "enabled": false,
+      "preset": "mist",
+      "color": "#DCE8FF",
+      "density": 24,
+      "range": 72,
+      "height": 30
+    },
+    "cloud": {
+      "enabled": false,
+      "preset": "soft",
+      "color": "#E8EEF8",
+      "amount": 32,
+      "range": 68,
+      "height": 76
+    },
+    "weather": {
+      "enabled": false,
+      "preset": "drizzle",
+      "color": "#DDE7F5",
+      "amount": 32,
+      "wind": 22,
+      "depth": 48
+    },
+    "dispersion": {
+      "enabled": false,
+      "preset": "prism",
+      "amount": 36,
+      "spread": 42,
+      "angle": 24
+    },
+    "darken": true,
+    "lossless": false,
+    "cinematicStyle": "无",
+    "cinematic": false,
+    "renderMode": "无"
+  },
+  "gain": 100,
+  "clip": false,
+  "plan": {
+    "summary": "保留左上方原有的柔光和右侧蓝色环境反射，适度压低旧亮面与台面亮度，让右前上方的暖色聚光成为主光。暖光集中在右额和朝上的波浪形壳沿，避开两只眼圈与壳内凹槽，台面右侧承接余光，向左后方延伸投影并保留底部接触影。 复查后收回部分现场压光和右额叠色，保留眼圈与额头的过渡。",
+    "layers": [
+      {
+        "name": "现场光收暗",
+        "source": 0,
+        "finish": {
+          "curve": [
+            -10,
+            -23,
+            -25
+          ],
+          "luminosity": true,
+          "range": [
+            13,
+            53,
+            229,
+            253
+          ],
+          "shadowGuard": true,
+          "edgeAware": 76,
+          "protectHighlights": 12
+        },
+        "supports": [],
+        "purpose": "压低主体和台面的原有曝光，保留蓝色背景、暗部层次及底部接触影。",
+        "color": "#FFFFFF",
+        "blend": "normal",
+        "opacity": 23,
+        "tones": "all",
+        "regions": [
+          {
+            "shape": "polygon",
+            "op": "paint",
+            "points": [
+              {
+                "x": 314,
+                "y": 547
+              },
+              {
+                "x": 320,
+                "y": 504
+              },
+              {
+                "x": 335,
+                "y": 470
+              },
+              {
+                "x": 335,
+                "y": 423
+              },
+              {
+                "x": 345,
+                "y": 366
+              },
+              {
+                "x": 357,
+                "y": 338
+              },
+              {
+                "x": 400,
+                "y": 294
+              },
+              {
+                "x": 431,
+                "y": 223
+              },
+              {
+                "x": 459,
+                "y": 192
+              },
+              {
+                "x": 492,
+                "y": 171
+              },
+              {
+                "x": 528,
+                "y": 159
+              },
+              {
+                "x": 555,
+                "y": 163
+              },
+              {
+                "x": 595,
+                "y": 181
+              },
+              {
+                "x": 624,
+                "y": 211
+              },
+              {
+                "x": 636,
+                "y": 240
+              },
+              {
+                "x": 644,
+                "y": 286
+              },
+              {
+                "x": 678,
+                "y": 326
+              },
+              {
+                "x": 701,
+                "y": 367
+              },
+              {
+                "x": 713,
+                "y": 411
+              },
+              {
+                "x": 704,
+                "y": 479
+              },
+              {
+                "x": 716,
+                "y": 535
+              },
+              {
+                "x": 710,
+                "y": 574
+              },
+              {
+                "x": 693,
+                "y": 625
+              },
+              {
+                "x": 682,
+                "y": 642
+              },
+              {
+                "x": 664,
+                "y": 699
+              },
+              {
+                "x": 635,
+                "y": 751
+              },
+              {
+                "x": 607,
+                "y": 779
+              },
+              {
+                "x": 552,
+                "y": 765
+              },
+              {
+                "x": 478,
+                "y": 797
+              },
+              {
+                "x": 433,
+                "y": 791
+              },
+              {
+                "x": 398,
+                "y": 743
+              },
+              {
+                "x": 357,
+                "y": 724
+              },
+              {
+                "x": 334,
+                "y": 690
+              },
+              {
+                "x": 319,
+                "y": 633
+              }
+            ],
+            "radius": 0,
+            "feather": 3,
+            "flow": 100
+          },
+          {
+            "shape": "ellipse",
+            "op": "paint",
+            "points": [
+              {
+                "x": 128,
+                "y": 666
+              },
+              {
+                "x": 872,
+                "y": 925
+              }
+            ],
+            "radius": 0,
+            "feather": 4,
+            "flow": 91
+          },
+          {
+            "shape": "polygon",
+            "op": "paint",
+            "points": [
+              {
+                "x": 129,
+                "y": 800
+              },
+              {
+                "x": 153,
+                "y": 850
+              },
+              {
+                "x": 204,
+                "y": 882
+              },
+              {
+                "x": 287,
+                "y": 908
+              },
+              {
+                "x": 389,
+                "y": 924
+              },
+              {
+                "x": 508,
+                "y": 928
+              },
+              {
+                "x": 626,
+                "y": 919
+              },
+              {
+                "x": 732,
+                "y": 899
+              },
+              {
+                "x": 818,
+                "y": 861
+              },
+              {
+                "x": 870,
+                "y": 805
+              },
+              {
+                "x": 867,
+                "y": 1000
+              },
+              {
+                "x": 133,
+                "y": 1000
+              }
+            ],
+            "radius": 0,
+            "feather": 5,
+            "flow": 52
+          }
+        ],
+        "visible": true
+      },
+      {
+        "name": "左侧旧光回收",
+        "source": 0,
+        "finish": {
+          "curve": [
+            -9,
+            -25,
+            -30
+          ],
+          "luminosity": true,
+          "range": [
+            22,
+            67,
+            225,
+            250
+          ],
+          "shadowGuard": true,
+          "edgeAware": 71,
+          "protectHighlights": 5
+        },
+        "supports": [],
+        "purpose": "收敛左额、左壳峰和后侧鼓面原有的亮光，使左侧成为有细节的次受光面。",
+        "color": "#FFFFFF",
+        "blend": "normal",
+        "opacity": 67,
+        "tones": "all",
+        "regions": [
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 493,
+                "y": 324,
+                "radius": 35,
+                "flow": 32,
+                "feather": 31,
+                "featherLeft": 32
+              },
+              {
+                "x": 463,
+                "y": 378,
+                "radius": 70,
+                "flow": 76,
+                "feather": 44,
+                "featherLeft": 58
+              },
+              {
+                "x": 438,
+                "y": 451,
+                "radius": 83,
+                "flow": 87,
+                "feather": 46,
+                "featherLeft": 73
+              },
+              {
+                "x": 427,
+                "y": 533,
+                "radius": 77,
+                "flow": 76,
+                "feather": 40,
+                "featherLeft": 71
+              },
+              {
+                "x": 432,
+                "y": 613,
+                "radius": 65,
+                "flow": 54,
+                "feather": 41,
+                "featherLeft": 60
+              },
+              {
+                "x": 451,
+                "y": 696,
+                "radius": 39,
+                "flow": 21,
+                "feather": 34,
+                "featherLeft": 37
+              }
+            ]
+          },
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 547,
+                "y": 172,
+                "radius": 8,
+                "flow": 12,
+                "feather": 7,
+                "featherLeft": 5
+              },
+              {
+                "x": 511,
+                "y": 178,
+                "radius": 17,
+                "flow": 54,
+                "feather": 7,
+                "featherLeft": 16
+              },
+              {
+                "x": 464,
+                "y": 208,
+                "radius": 23,
+                "flow": 84,
+                "feather": 7,
+                "featherLeft": 21
+              },
+              {
+                "x": 433,
+                "y": 248,
+                "radius": 24,
+                "flow": 90,
+                "feather": 7,
+                "featherLeft": 21
+              },
+              {
+                "x": 408,
+                "y": 304,
+                "radius": 25,
+                "flow": 91,
+                "feather": 6,
+                "featherLeft": 23
+              },
+              {
+                "x": 367,
+                "y": 350,
+                "radius": 24,
+                "flow": 90,
+                "feather": 6,
+                "featherLeft": 22
+              },
+              {
+                "x": 348,
+                "y": 414,
+                "radius": 21,
+                "flow": 82,
+                "feather": 5,
+                "featherLeft": 20
+              },
+              {
+                "x": 347,
+                "y": 485,
+                "radius": 19,
+                "flow": 65,
+                "feather": 6,
+                "featherLeft": 17
+              },
+              {
+                "x": 339,
+                "y": 556,
+                "radius": 14,
+                "flow": 38,
+                "feather": 5,
+                "featherLeft": 13
+              },
+              {
+                "x": 351,
+                "y": 607,
+                "radius": 8,
+                "flow": 12,
+                "feather": 5,
+                "featherLeft": 8
+              }
+            ]
+          },
+          {
+            "shape": "polygon",
+            "op": "paint",
+            "points": [
+              {
+                "x": 334,
+                "y": 486
+              },
+              {
+                "x": 323,
+                "y": 519
+              },
+              {
+                "x": 314,
+                "y": 555
+              },
+              {
+                "x": 318,
+                "y": 620
+              },
+              {
+                "x": 333,
+                "y": 676
+              },
+              {
+                "x": 355,
+                "y": 711
+              },
+              {
+                "x": 389,
+                "y": 734
+              },
+              {
+                "x": 392,
+                "y": 688
+              },
+              {
+                "x": 381,
+                "y": 649
+              },
+              {
+                "x": 349,
+                "y": 624
+              },
+              {
+                "x": 331,
+                "y": 591
+              }
+            ],
+            "radius": 0,
+            "feather": 9,
+            "flow": 60
+          }
+        ],
+        "visible": true
+      },
+      {
+        "name": "左后台面投影",
+        "source": 1,
+        "finish": {
+          "curve": [],
+          "luminosity": false,
+          "range": [
+            5,
+            34,
+            201,
+            250
+          ],
+          "shadowGuard": true,
+          "edgeAware": 65,
+          "protectHighlights": 0
+        },
+        "supports": [],
+        "purpose": "从主体底部向台面左后方铺出收实的投影，远端逐渐变软，避开牡蛎本体。",
+        "color": "#29354B",
+        "blend": "multiply",
+        "opacity": 54,
+        "tones": "all",
+        "regions": [
+          {
+            "shape": "polygon",
+            "op": "paint",
+            "points": [
+              {
+                "x": 408,
+                "y": 757
+              },
+              {
+                "x": 375,
+                "y": 741
+              },
+              {
+                "x": 355,
+                "y": 722
+              },
+              {
+                "x": 337,
+                "y": 695
+              },
+              {
+                "x": 312,
+                "y": 690
+              },
+              {
+                "x": 279,
+                "y": 699
+              },
+              {
+                "x": 248,
+                "y": 712
+              },
+              {
+                "x": 224,
+                "y": 733
+              },
+              {
+                "x": 224,
+                "y": 750
+              },
+              {
+                "x": 252,
+                "y": 767
+              },
+              {
+                "x": 295,
+                "y": 775
+              },
+              {
+                "x": 351,
+                "y": 782
+              },
+              {
+                "x": 410,
+                "y": 796
+              },
+              {
+                "x": 467,
+                "y": 807
+              },
+              {
+                "x": 516,
+                "y": 811
+              },
+              {
+                "x": 552,
+                "y": 797
+              },
+              {
+                "x": 569,
+                "y": 780
+              },
+              {
+                "x": 508,
+                "y": 767
+              }
+            ],
+            "radius": 0,
+            "feather": 14,
+            "flow": 73
+          },
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 327,
+                "y": 720,
+                "radius": 13,
+                "flow": 12,
+                "feather": 12,
+                "featherLeft": 12
+              },
+              {
+                "x": 369,
+                "y": 744,
+                "radius": 15,
+                "flow": 49,
+                "feather": 13,
+                "featherLeft": 8
+              },
+              {
+                "x": 408,
+                "y": 765,
+                "radius": 12,
+                "flow": 69,
+                "feather": 10,
+                "featherLeft": 5
+              },
+              {
+                "x": 442,
+                "y": 792,
+                "radius": 9,
+                "flow": 68,
+                "feather": 8,
+                "featherLeft": 3
+              },
+              {
+                "x": 488,
+                "y": 796,
+                "radius": 9,
+                "flow": 45,
+                "feather": 8,
+                "featherLeft": 3
+              },
+              {
+                "x": 532,
+                "y": 783,
+                "radius": 6,
+                "flow": 17,
+                "feather": 5,
+                "featherLeft": 3
+              }
+            ]
+          },
+          {
+            "shape": "polygon",
+            "op": "erase",
+            "points": [
+              {
+                "x": 312,
+                "y": 603
+              },
+              {
+                "x": 323,
+                "y": 652
+              },
+              {
+                "x": 336,
+                "y": 687
+              },
+              {
+                "x": 352,
+                "y": 710
+              },
+              {
+                "x": 372,
+                "y": 729
+              },
+              {
+                "x": 399,
+                "y": 742
+              },
+              {
+                "x": 415,
+                "y": 769
+              },
+              {
+                "x": 429,
+                "y": 786
+              },
+              {
+                "x": 448,
+                "y": 794
+              },
+              {
+                "x": 465,
+                "y": 795
+              },
+              {
+                "x": 483,
+                "y": 791
+              },
+              {
+                "x": 508,
+                "y": 780
+              },
+              {
+                "x": 531,
+                "y": 769
+              },
+              {
+                "x": 550,
+                "y": 765
+              },
+              {
+                "x": 576,
+                "y": 774
+              },
+              {
+                "x": 598,
+                "y": 778
+              },
+              {
+                "x": 620,
+                "y": 765
+              },
+              {
+                "x": 657,
+                "y": 708
+              },
+              {
+                "x": 653,
+                "y": 598
+              }
+            ],
+            "radius": 0,
+            "feather": 1.8,
+            "flow": 100
+          }
+        ],
+        "visible": true
+      },
+      {
+        "name": "右侧台面余光",
+        "source": 1,
+        "finish": {
+          "curve": [],
+          "luminosity": false,
+          "range": [
+            23,
+            57,
+            186,
+            232
+          ],
+          "clipGuard": true,
+          "edgeAware": 64,
+          "protectHighlights": 20
+        },
+        "supports": [],
+        "purpose": "在右侧可见台面铺开透视压扁的暖光，向台沿和前方渐弱，并扣除主体及其接触暗区。",
+        "color": "#FFD395",
+        "blend": "screen",
+        "opacity": 39,
+        "tones": "all",
+        "regions": [
+          {
+            "shape": "polygon",
+            "op": "paint",
+            "points": [
+              {
+                "x": 659,
+                "y": 683
+              },
+              {
+                "x": 700,
+                "y": 687
+              },
+              {
+                "x": 742,
+                "y": 701
+              },
+              {
+                "x": 784,
+                "y": 716
+              },
+              {
+                "x": 819,
+                "y": 737
+              },
+              {
+                "x": 844,
+                "y": 762
+              },
+              {
+                "x": 856,
+                "y": 787
+              },
+              {
+                "x": 849,
+                "y": 810
+              },
+              {
+                "x": 821,
+                "y": 832
+              },
+              {
+                "x": 781,
+                "y": 847
+              },
+              {
+                "x": 728,
+                "y": 855
+              },
+              {
+                "x": 668,
+                "y": 851
+              },
+              {
+                "x": 618,
+                "y": 836
+              },
+              {
+                "x": 587,
+                "y": 813
+              },
+              {
+                "x": 615,
+                "y": 796
+              },
+              {
+                "x": 644,
+                "y": 754
+              }
+            ],
+            "radius": 0,
+            "feather": 23,
+            "flow": 65
+          },
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 628,
+                "y": 784,
+                "radius": 12,
+                "flow": 9,
+                "feather": 11,
+                "featherLeft": 10
+              },
+              {
+                "x": 674,
+                "y": 764,
+                "radius": 34,
+                "flow": 45,
+                "feather": 32,
+                "featherLeft": 27
+              },
+              {
+                "x": 723,
+                "y": 761,
+                "radius": 41,
+                "flow": 47,
+                "feather": 39,
+                "featherLeft": 35
+              },
+              {
+                "x": 769,
+                "y": 772,
+                "radius": 32,
+                "flow": 30,
+                "feather": 31,
+                "featherLeft": 28
+              },
+              {
+                "x": 809,
+                "y": 791,
+                "radius": 12,
+                "flow": 7,
+                "feather": 11,
+                "featherLeft": 11
+              }
+            ]
+          },
+          {
+            "shape": "polygon",
+            "op": "erase",
+            "points": [
+              {
+                "x": 531,
+                "y": 632
+              },
+              {
+                "x": 699,
+                "y": 612
+              },
+              {
+                "x": 684,
+                "y": 644
+              },
+              {
+                "x": 671,
+                "y": 686
+              },
+              {
+                "x": 654,
+                "y": 725
+              },
+              {
+                "x": 636,
+                "y": 753
+              },
+              {
+                "x": 617,
+                "y": 772
+              },
+              {
+                "x": 599,
+                "y": 780
+              },
+              {
+                "x": 578,
+                "y": 776
+              },
+              {
+                "x": 549,
+                "y": 768
+              },
+              {
+                "x": 518,
+                "y": 779
+              }
+            ],
+            "radius": 0,
+            "feather": 2,
+            "flow": 100
+          },
+          {
+            "shape": "ellipse",
+            "op": "erase",
+            "points": [
+              {
+                "x": 422,
+                "y": 750
+              },
+              {
+                "x": 639,
+                "y": 828
+              }
+            ],
+            "radius": 0,
+            "feather": 17,
+            "flow": 100
+          },
+          {
+            "shape": "polygon",
+            "op": "erase",
+            "points": [
+              {
+                "x": 650,
+                "y": 678
+              },
+              {
+                "x": 695,
+                "y": 684
+              },
+              {
+                "x": 740,
+                "y": 695
+              },
+              {
+                "x": 788,
+                "y": 714
+              },
+              {
+                "x": 826,
+                "y": 735
+              },
+              {
+                "x": 852,
+                "y": 756
+              },
+              {
+                "x": 872,
+                "y": 787
+              },
+              {
+                "x": 910,
+                "y": 778
+              },
+              {
+                "x": 902,
+                "y": 611
+              },
+              {
+                "x": 656,
+                "y": 618
+              }
+            ],
+            "radius": 0,
+            "feather": 2,
+            "flow": 100
+          }
+        ],
+        "visible": true
+      },
+      {
+        "name": "右额主光塑形",
+        "source": 1,
+        "finish": {
+          "curve": [
+            12,
+            31,
+            22
+          ],
+          "luminosity": true,
+          "range": [
+            28,
+            66,
+            216,
+            248
+          ],
+          "clipGuard": true,
+          "edgeAware": 68,
+          "protectHighlights": 12
+        },
+        "supports": [],
+        "purpose": "沿额顶至右额的凸面提升明度，在眼圈上方收束并向左下方形成渐暗的转折。",
+        "color": "#FFFFFF",
+        "blend": "normal",
+        "opacity": 100,
+        "tones": "all",
+        "regions": [
+          {
+            "shape": "polygon",
+            "op": "paint",
+            "points": [
+              {
+                "x": 466,
+                "y": 351
+              },
+              {
+                "x": 489,
+                "y": 324
+              },
+              {
+                "x": 514,
+                "y": 305
+              },
+              {
+                "x": 541,
+                "y": 295
+              },
+              {
+                "x": 564,
+                "y": 299
+              },
+              {
+                "x": 588,
+                "y": 306
+              },
+              {
+                "x": 613,
+                "y": 323
+              },
+              {
+                "x": 637,
+                "y": 348
+              },
+              {
+                "x": 656,
+                "y": 383
+              },
+              {
+                "x": 672,
+                "y": 425
+              },
+              {
+                "x": 685,
+                "y": 477
+              },
+              {
+                "x": 690,
+                "y": 522
+              },
+              {
+                "x": 686,
+                "y": 551
+              },
+              {
+                "x": 663,
+                "y": 573
+              },
+              {
+                "x": 638,
+                "y": 591
+              },
+              {
+                "x": 603,
+                "y": 591
+              },
+              {
+                "x": 568,
+                "y": 566
+              },
+              {
+                "x": 537,
+                "y": 527
+              },
+              {
+                "x": 501,
+                "y": 483
+              },
+              {
+                "x": 479,
+                "y": 439
+              },
+              {
+                "x": 463,
+                "y": 393
+              }
+            ],
+            "radius": 0,
+            "feather": 20,
+            "flow": 77
+          },
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 524,
+                "y": 329,
+                "radius": 22,
+                "flow": 19,
+                "feather": 20,
+                "featherLeft": 14
+              },
+              {
+                "x": 558,
+                "y": 341,
+                "radius": 45,
+                "flow": 56,
+                "feather": 43,
+                "featherLeft": 23
+              },
+              {
+                "x": 591,
+                "y": 374,
+                "radius": 65,
+                "flow": 78,
+                "feather": 62,
+                "featherLeft": 29
+              },
+              {
+                "x": 612,
+                "y": 426,
+                "radius": 73,
+                "flow": 94,
+                "feather": 67,
+                "featherLeft": 38
+              },
+              {
+                "x": 628,
+                "y": 466,
+                "radius": 61,
+                "flow": 87,
+                "feather": 58,
+                "featherLeft": 34
+              },
+              {
+                "x": 642,
+                "y": 507,
+                "radius": 44,
+                "flow": 57,
+                "feather": 43,
+                "featherLeft": 25
+              },
+              {
+                "x": 650,
+                "y": 537,
+                "radius": 22,
+                "flow": 17,
+                "feather": 20,
+                "featherLeft": 17
+              }
+            ]
+          },
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 560,
+                "y": 451,
+                "radius": 39,
+                "flow": 18,
+                "feather": 38,
+                "featherLeft": 38
+              },
+              {
+                "x": 590,
+                "y": 496,
+                "radius": 46,
+                "flow": 42,
+                "feather": 45,
+                "featherLeft": 39
+              },
+              {
+                "x": 609,
+                "y": 537,
+                "radius": 36,
+                "flow": 31,
+                "feather": 35,
+                "featherLeft": 32
+              },
+              {
+                "x": 615,
+                "y": 585,
+                "radius": 24,
+                "flow": 14,
+                "feather": 23,
+                "featherLeft": 23
+              },
+              {
+                "x": 620,
+                "y": 623,
+                "radius": 15,
+                "flow": 3,
+                "feather": 14,
+                "featherLeft": 14
+              }
+            ]
+          },
+          {
+            "shape": "polygon",
+            "op": "erase",
+            "points": [
+              {
+                "x": 443,
+                "y": 391
+              },
+              {
+                "x": 455,
+                "y": 363
+              },
+              {
+                "x": 473,
+                "y": 341
+              },
+              {
+                "x": 493,
+                "y": 323
+              },
+              {
+                "x": 514,
+                "y": 308
+              },
+              {
+                "x": 534,
+                "y": 298
+              },
+              {
+                "x": 550,
+                "y": 296
+              },
+              {
+                "x": 569,
+                "y": 299
+              },
+              {
+                "x": 588,
+                "y": 306
+              },
+              {
+                "x": 607,
+                "y": 317
+              },
+              {
+                "x": 624,
+                "y": 330
+              },
+              {
+                "x": 640,
+                "y": 349
+              },
+              {
+                "x": 655,
+                "y": 373
+              },
+              {
+                "x": 668,
+                "y": 403
+              },
+              {
+                "x": 679,
+                "y": 439
+              },
+              {
+                "x": 687,
+                "y": 477
+              },
+              {
+                "x": 693,
+                "y": 522
+              },
+              {
+                "x": 693,
+                "y": 568
+              },
+              {
+                "x": 690,
+                "y": 600
+              },
+              {
+                "x": 735,
+                "y": 601
+              },
+              {
+                "x": 741,
+                "y": 261
+              },
+              {
+                "x": 446,
+                "y": 256
+              }
+            ],
+            "radius": 0,
+            "feather": 2.2,
+            "flow": 100
+          },
+          {
+            "shape": "ellipse",
+            "op": "erase",
+            "points": [
+              {
+                "x": 549,
+                "y": 553
+              },
+              {
+                "x": 582,
+                "y": 593
+              }
+            ],
+            "radius": 0,
+            "feather": 4,
+            "flow": 97
+          },
+          {
+            "shape": "ellipse",
+            "op": "erase",
+            "points": [
+              {
+                "x": 617,
+                "y": 548
+              },
+              {
+                "x": 644,
+                "y": 588
+              }
+            ],
+            "radius": 0,
+            "feather": 4,
+            "flow": 97
+          }
+        ],
+        "visible": true
+      },
+      {
+        "name": "右额琥珀暖光",
+        "source": 1,
+        "finish": {
+          "curve": [],
+          "luminosity": false,
+          "range": [
+            34,
+            75,
+            212,
+            246
+          ],
+          "clipGuard": true,
+          "edgeAware": 72,
+          "protectHighlights": 17
+        },
+        "supports": [],
+        "purpose": "让暖色聚光落在右额中心和上部弧面，削弱局部蓝反射，同时保留眼圈与下半部的冷灰色。",
+        "color": "#FFCF83",
+        "blend": "screen",
+        "opacity": 56,
+        "tones": "all",
+        "regions": [
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 503,
+                "y": 327,
+                "radius": 15,
+                "flow": 11,
+                "feather": 14,
+                "featherLeft": 10
+              },
+              {
+                "x": 535,
+                "y": 337,
+                "radius": 38,
+                "flow": 42,
+                "feather": 36,
+                "featherLeft": 19
+              },
+              {
+                "x": 571,
+                "y": 358,
+                "radius": 58,
+                "flow": 72,
+                "feather": 55,
+                "featherLeft": 26
+              },
+              {
+                "x": 599,
+                "y": 397,
+                "radius": 78,
+                "flow": 91,
+                "feather": 74,
+                "featherLeft": 32
+              },
+              {
+                "x": 612,
+                "y": 454,
+                "radius": 76,
+                "flow": 96,
+                "feather": 72,
+                "featherLeft": 38
+              },
+              {
+                "x": 632,
+                "y": 491,
+                "radius": 54,
+                "flow": 76,
+                "feather": 52,
+                "featherLeft": 28
+              },
+              {
+                "x": 645,
+                "y": 522,
+                "radius": 32,
+                "flow": 41,
+                "feather": 30,
+                "featherLeft": 22
+              },
+              {
+                "x": 650,
+                "y": 551,
+                "radius": 15,
+                "flow": 8,
+                "feather": 14,
+                "featherLeft": 13
+              }
+            ]
+          },
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 478,
+                "y": 360,
+                "radius": 18,
+                "flow": 8,
+                "feather": 17,
+                "featherLeft": 14
+              },
+              {
+                "x": 520,
+                "y": 392,
+                "radius": 47,
+                "flow": 29,
+                "feather": 46,
+                "featherLeft": 40
+              },
+              {
+                "x": 552,
+                "y": 437,
+                "radius": 58,
+                "flow": 44,
+                "feather": 57,
+                "featherLeft": 48
+              },
+              {
+                "x": 576,
+                "y": 479,
+                "radius": 53,
+                "flow": 42,
+                "feather": 51,
+                "featherLeft": 45
+              },
+              {
+                "x": 603,
+                "y": 524,
+                "radius": 40,
+                "flow": 32,
+                "feather": 39,
+                "featherLeft": 34
+              },
+              {
+                "x": 615,
+                "y": 560,
+                "radius": 21,
+                "flow": 12,
+                "feather": 20,
+                "featherLeft": 19
+              }
+            ]
+          },
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 571,
+                "y": 315,
+                "radius": 6,
+                "flow": 9,
+                "feather": 6,
+                "featherLeft": 3
+              },
+              {
+                "x": 603,
+                "y": 332,
+                "radius": 17,
+                "flow": 38,
+                "feather": 16,
+                "featherLeft": 6
+              },
+              {
+                "x": 632,
+                "y": 360,
+                "radius": 24,
+                "flow": 64,
+                "feather": 23,
+                "featherLeft": 9
+              },
+              {
+                "x": 652,
+                "y": 399,
+                "radius": 27,
+                "flow": 71,
+                "feather": 26,
+                "featherLeft": 10
+              },
+              {
+                "x": 670,
+                "y": 451,
+                "radius": 23,
+                "flow": 49,
+                "feather": 22,
+                "featherLeft": 8
+              },
+              {
+                "x": 682,
+                "y": 511,
+                "radius": 12,
+                "flow": 14,
+                "feather": 11,
+                "featherLeft": 5
+              }
+            ]
+          },
+          {
+            "shape": "polygon",
+            "op": "erase",
+            "points": [
+              {
+                "x": 443,
+                "y": 391
+              },
+              {
+                "x": 455,
+                "y": 363
+              },
+              {
+                "x": 473,
+                "y": 341
+              },
+              {
+                "x": 493,
+                "y": 323
+              },
+              {
+                "x": 514,
+                "y": 308
+              },
+              {
+                "x": 534,
+                "y": 298
+              },
+              {
+                "x": 550,
+                "y": 296
+              },
+              {
+                "x": 569,
+                "y": 299
+              },
+              {
+                "x": 588,
+                "y": 306
+              },
+              {
+                "x": 607,
+                "y": 317
+              },
+              {
+                "x": 624,
+                "y": 330
+              },
+              {
+                "x": 640,
+                "y": 349
+              },
+              {
+                "x": 655,
+                "y": 373
+              },
+              {
+                "x": 668,
+                "y": 403
+              },
+              {
+                "x": 679,
+                "y": 439
+              },
+              {
+                "x": 687,
+                "y": 477
+              },
+              {
+                "x": 693,
+                "y": 522
+              },
+              {
+                "x": 693,
+                "y": 568
+              },
+              {
+                "x": 690,
+                "y": 600
+              },
+              {
+                "x": 735,
+                "y": 601
+              },
+              {
+                "x": 741,
+                "y": 261
+              },
+              {
+                "x": 446,
+                "y": 256
+              }
+            ],
+            "radius": 0,
+            "feather": 2,
+            "flow": 100
+          },
+          {
+            "shape": "ellipse",
+            "op": "erase",
+            "points": [
+              {
+                "x": 549,
+                "y": 553
+              },
+              {
+                "x": 582,
+                "y": 593
+              }
+            ],
+            "radius": 0,
+            "feather": 4,
+            "flow": 100
+          },
+          {
+            "shape": "ellipse",
+            "op": "erase",
+            "points": [
+              {
+                "x": 617,
+                "y": 548
+              },
+              {
+                "x": 644,
+                "y": 588
+              }
+            ],
+            "radius": 0,
+            "feather": 4,
+            "flow": 100
+          }
+        ],
+        "visible": true
+      },
+      {
+        "name": "壳峰分段暖光",
+        "source": 1,
+        "finish": {
+          "curve": [],
+          "luminosity": false,
+          "range": [
+            39,
+            83,
+            210,
+            244
+          ],
+          "clipGuard": true,
+          "edgeAware": 90,
+          "protectHighlights": 19
+        },
+        "supports": [],
+        "purpose": "在顶部朝右的壳峰和右侧两处外翻壳沿分段受光，保留凹槽阴影和轮廓间的暗断点。",
+        "color": "#FFD18B",
+        "blend": "screen",
+        "opacity": 73,
+        "tones": "all",
+        "regions": [
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 514,
+                "y": 169,
+                "radius": 3,
+                "flow": 9,
+                "feather": 3,
+                "featherLeft": 1.5
+              },
+              {
+                "x": 535,
+                "y": 170,
+                "radius": 9,
+                "flow": 43,
+                "feather": 8,
+                "featherLeft": 2
+              },
+              {
+                "x": 558,
+                "y": 175,
+                "radius": 12,
+                "flow": 66,
+                "feather": 11,
+                "featherLeft": 2.5
+              },
+              {
+                "x": 581,
+                "y": 185,
+                "radius": 13,
+                "flow": 85,
+                "feather": 12,
+                "featherLeft": 2.5
+              },
+              {
+                "x": 602,
+                "y": 200,
+                "radius": 13,
+                "flow": 92,
+                "feather": 12,
+                "featherLeft": 2
+              },
+              {
+                "x": 618,
+                "y": 218,
+                "radius": 11,
+                "flow": 88,
+                "feather": 10,
+                "featherLeft": 2
+              },
+              {
+                "x": 628,
+                "y": 240,
+                "radius": 8,
+                "flow": 61,
+                "feather": 7,
+                "featherLeft": 2
+              },
+              {
+                "x": 635,
+                "y": 265,
+                "radius": 5,
+                "flow": 27,
+                "feather": 4,
+                "featherLeft": 1.5
+              },
+              {
+                "x": 640,
+                "y": 285,
+                "radius": 2,
+                "flow": 5,
+                "feather": 2,
+                "featherLeft": 1
+              }
+            ]
+          },
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 643,
+                "y": 295,
+                "radius": 2,
+                "flow": 7,
+                "feather": 2,
+                "featherLeft": 1
+              },
+              {
+                "x": 654,
+                "y": 311,
+                "radius": 7,
+                "flow": 45,
+                "feather": 6,
+                "featherLeft": 2
+              },
+              {
+                "x": 669,
+                "y": 325,
+                "radius": 10,
+                "flow": 80,
+                "feather": 9,
+                "featherLeft": 2
+              },
+              {
+                "x": 684,
+                "y": 344,
+                "radius": 11,
+                "flow": 94,
+                "feather": 10,
+                "featherLeft": 2
+              },
+              {
+                "x": 697,
+                "y": 370,
+                "radius": 10,
+                "flow": 86,
+                "feather": 9,
+                "featherLeft": 2
+              },
+              {
+                "x": 706,
+                "y": 398,
+                "radius": 7,
+                "flow": 59,
+                "feather": 6,
+                "featherLeft": 1.7
+              },
+              {
+                "x": 709,
+                "y": 421,
+                "radius": 4,
+                "flow": 24,
+                "feather": 3.5,
+                "featherLeft": 1
+              },
+              {
+                "x": 705,
+                "y": 445,
+                "radius": 2,
+                "flow": 4,
+                "feather": 2,
+                "featherLeft": 1
+              }
+            ]
+          },
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 705,
+                "y": 486,
+                "radius": 1.5,
+                "flow": 5,
+                "feather": 1.5,
+                "featherLeft": 1
+              },
+              {
+                "x": 707,
+                "y": 501,
+                "radius": 4,
+                "flow": 29,
+                "feather": 3.5,
+                "featherLeft": 1
+              },
+              {
+                "x": 711,
+                "y": 521,
+                "radius": 5,
+                "flow": 47,
+                "feather": 4.5,
+                "featherLeft": 1.5
+              },
+              {
+                "x": 712,
+                "y": 540,
+                "radius": 4,
+                "flow": 30,
+                "feather": 3.5,
+                "featherLeft": 1
+              },
+              {
+                "x": 709,
+                "y": 556,
+                "radius": 2,
+                "flow": 7,
+                "feather": 2,
+                "featherLeft": 1
+              }
+            ]
+          },
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 536,
+                "y": 216,
+                "radius": 5,
+                "flow": 5,
+                "feather": 5,
+                "featherLeft": 4
+              },
+              {
+                "x": 563,
+                "y": 224,
+                "radius": 14,
+                "flow": 22,
+                "feather": 13,
+                "featherLeft": 9
+              },
+              {
+                "x": 589,
+                "y": 239,
+                "radius": 18,
+                "flow": 36,
+                "feather": 17,
+                "featherLeft": 10
+              },
+              {
+                "x": 606,
+                "y": 261,
+                "radius": 16,
+                "flow": 39,
+                "feather": 15,
+                "featherLeft": 8
+              },
+              {
+                "x": 616,
+                "y": 284,
+                "radius": 10,
+                "flow": 26,
+                "feather": 9,
+                "featherLeft": 5
+              },
+              {
+                "x": 622,
+                "y": 309,
+                "radius": 4,
+                "flow": 4,
+                "feather": 4,
+                "featherLeft": 3
+              }
+            ]
+          }
+        ],
+        "visible": true
+      },
+      {
+        "name": "额顶掠光",
+        "source": 1,
+        "finish": {
+          "curve": [],
+          "luminosity": false,
+          "range": [
+            73,
+            116,
+            211,
+            243
+          ],
+          "clipGuard": true,
+          "edgeAware": 81,
+          "protectHighlights": 27
+        },
+        "supports": [],
+        "purpose": "在右额偏上的迎光弧面与两段壳脊加强局部暖亮反射，保持哑光颗粒和断续的边缘。",
+        "color": "#FFE1AE",
+        "blend": "screen",
+        "opacity": 32,
+        "tones": "all",
+        "regions": [
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 554,
+                "y": 337,
+                "radius": 8,
+                "flow": 6,
+                "feather": 7,
+                "featherLeft": 7
+              },
+              {
+                "x": 575,
+                "y": 352,
+                "radius": 23,
+                "flow": 30,
+                "feather": 22,
+                "featherLeft": 19
+              },
+              {
+                "x": 597,
+                "y": 377,
+                "radius": 33,
+                "flow": 59,
+                "feather": 32,
+                "featherLeft": 26
+              },
+              {
+                "x": 613,
+                "y": 406,
+                "radius": 36,
+                "flow": 71,
+                "feather": 35,
+                "featherLeft": 28
+              },
+              {
+                "x": 624,
+                "y": 436,
+                "radius": 27,
+                "flow": 45,
+                "feather": 26,
+                "featherLeft": 23
+              },
+              {
+                "x": 630,
+                "y": 462,
+                "radius": 12,
+                "flow": 8,
+                "feather": 11,
+                "featherLeft": 11
+              }
+            ]
+          },
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 570,
+                "y": 176,
+                "radius": 1.5,
+                "flow": 6,
+                "feather": 1.5,
+                "featherLeft": 1
+              },
+              {
+                "x": 588,
+                "y": 186,
+                "radius": 3.5,
+                "flow": 42,
+                "feather": 3,
+                "featherLeft": 1
+              },
+              {
+                "x": 605,
+                "y": 199,
+                "radius": 4,
+                "flow": 59,
+                "feather": 3.5,
+                "featherLeft": 1
+              },
+              {
+                "x": 619,
+                "y": 217,
+                "radius": 3,
+                "flow": 36,
+                "feather": 2.5,
+                "featherLeft": 1
+              },
+              {
+                "x": 626,
+                "y": 231,
+                "radius": 1.4,
+                "flow": 5,
+                "feather": 1.3,
+                "featherLeft": 0.8
+              }
+            ]
+          },
+          {
+            "shape": "brush",
+            "op": "paint",
+            "brushVersion": 2,
+            "points": [
+              {
+                "x": 660,
+                "y": 313,
+                "radius": 1.6,
+                "flow": 7,
+                "feather": 1.5,
+                "featherLeft": 0.8
+              },
+              {
+                "x": 676,
+                "y": 329,
+                "radius": 3.2,
+                "flow": 39,
+                "feather": 3,
+                "featherLeft": 1
+              },
+              {
+                "x": 689,
+                "y": 348,
+                "radius": 4,
+                "flow": 61,
+                "feather": 3.5,
+                "featherLeft": 1
+              },
+              {
+                "x": 700,
+                "y": 372,
+                "radius": 3,
+                "flow": 37,
+                "feather": 2.5,
+                "featherLeft": 1
+              },
+              {
+                "x": 707,
+                "y": 394,
+                "radius": 1.5,
+                "flow": 6,
+                "feather": 1.4,
+                "featherLeft": 0.8
+              }
+            ]
+          }
+        ],
+        "visible": true
+      }
+    ],
+    "probes": [
+      {
+        "role": "lit",
+        "x": 612,
+        "y": 454,
+        "radius": 10
+      },
+      {
+        "role": "shade",
+        "x": 444,
+        "y": 482,
+        "radius": 10
+      },
+      {
+        "role": "protected",
+        "x": 565,
+        "y": 573,
+        "radius": 7
+      },
+      {
+        "role": "highlight",
+        "x": 603,
+        "y": 202,
+        "radius": 4
+      },
+      {
+        "role": "texture",
+        "x": 630,
+        "y": 568,
+        "radius": 7
+      },
+      {
+        "role": "neutral",
+        "x": 527,
+        "y": 679,
+        "radius": 10
+      },
+      {
+        "role": "background",
+        "x": 790,
+        "y": 381,
+        "radius": 12
+      },
+      {
+        "role": "contact",
+        "x": 460,
+        "y": 782,
+        "radius": 6
+      }
+    ]
+  }
+}

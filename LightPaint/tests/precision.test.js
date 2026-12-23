@@ -425,3 +425,44 @@ test('Texture attribution detects contrast loss with unchanged mean, but decline
   stack.probes[0].radius=50;stack.probes[0].role='cheek';
   assert.deepEqual(Impact.estimate({image:im},proof,stack,100,false),[]);
 });
+
+test('New asymmetric tips keep side contrast but join continuously across the ends',()=>{
+  const im=image(500,500,[152,152,152,255]);
+  const old=brush('paint',[{x:200,y:500,feather:100,featherLeft:2},{x:600,y:500,feather:100,featherLeft:2}]);
+  const fresh=F.currentStroke(old);
+  const render=r=>P.mask(plan(layer({regions:[r]})).layers[0],im);
+  const a=render(old),b=render(fresh),get=(d,x,y)=>d[500*y+x];
+  assert.ok(!('brushVersion' in old));assert.equal(fresh.brushVersion,2);
+  assert.ok(get(a,372,250)-get(a,372,249)>50);
+  assert.ok(Math.abs(get(b,372,250)-get(b,372,249))<5);
+  assert.ok(get(b,225,322)-get(b,225,177)>50);
+  assert.equal(get(a,225,322),get(b,225,322));assert.equal(get(a,225,177),get(b,225,177));
+  assert.equal(get(b,225,250),get(a,225,250));
+  const reverse={...fresh,points:[...old.points].reverse().map(p=>({...p,feather:p.featherLeft,featherLeft:p.feather}))};
+  assert.deepEqual(render(reverse),b);
+  const sym={...old,points:old.points.map(p=>({...p,feather:p.featherLeft}))};
+  assert.deepEqual(render(sym),render(F.currentStroke(sym)));
+  for(const version of [0,'2',3,null,{},true])assert.throws(()=>F.validBrush({...old,brushVersion:version}),/画笔版本/);
+  assert.deepEqual(render(F.validBrush(old)),a);assert.deepEqual(render(F.validBrush(fresh)),b);
+  const wide=render({...fresh,points:fresh.points.map(p=>({...p,radius:16}))});
+  assert.ok(Math.abs(get(wide,225,250)-get(wide,225,249))<8);
+});
+test('New brush versions survive 16-bit tiling and patches without reinterpreting earlier marks',()=>{
+  const im=image(323,207),original=brush('paint',[xy(69,671),xy(709,614)]);
+  const draft=plan(layer({regions:[original]}));
+  const result=require('../lib/proof').patch({plan:draft,index:0},{box:[28,81,930,903]},
+    {summary:'压住溢光',regions:[brush('erase',[xy(112,211),xy(670,824),xy(918,512)])]});
+  const raw=JSON.parse(JSON.stringify(result.plan)),l=P.validate(raw).layers[0];
+  assert.ok(!l.regions[0].brushVersion);assert.equal(l.patches[0].regions[0].brushVersion,2);
+  const part=F.currentStroke(brush('paint',[xy(74,81),xy(411,455),xy(752,931)]));
+  P.appendStroke(l,part);l.finish.edgeAware=88;
+  const all=P.mask(l,im,null,{depth:16});
+  for(let top=0;top<im.height;top+=67)for(let left=0;left<im.width;left+=83){
+    const width=Math.min(im.width-left,83),height=Math.min(im.height-top,67);
+    const tile=P.mask(l,im,null,{depth:16,top,left,width,height});
+    for(let y=0;y<height;y++){
+      const s=(top+y)*im.width+left;
+      assert.deepEqual(tile.subarray(y*width,(y+1)*width),all.subarray(s,s+width));
+    }
+  }
+});

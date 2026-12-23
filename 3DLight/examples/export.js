@@ -25,3 +25,5 @@ for(const [file,style] of [['portrait.agent.json','无'],['blue-hour.agent.json'
   const result=exportScene({...scene,cinematicStyle:style});
   fs.writeFileSync(path.join(__dirname,file),JSON.stringify(result,null,2)+'\n');
 }
+const spot=exportScene(require('./right-spot.json'));
+fs.writeFileSync(path.join(__dirname,'right-spot.agent.json'),JSON.stringify(spot,null,2)+'\n');

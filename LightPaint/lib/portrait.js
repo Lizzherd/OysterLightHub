@@ -64,7 +64,7 @@ const summary={name:'Yggdrasil',odinVersion:Odin.summary.version,sifVersion:Sif.
 // Match only the requested setting and active lamps. Keep all reference text and pixels local.
 function practice(message,rig){
   const lamps=(rig?.lights||[]).filter(l=>l.active!==false&&l.intensity!==0);
-  const cue=[message,...lamps.map(l=>l.name)].join(' ');
+  const cue=[message,...lamps.flatMap(l=>[l.name,l.relight?.subject])].join(' ');
   const out=[];
   if(/逆光|轮廓|侧后|发梢|发丝|rim light|backlit/i.test(cue)||
       lamps.some(l=>l.horizontalAngle>100&&l.horizontalAngle<260))
@@ -109,7 +109,7 @@ function guidance(img,message='',rig=null,useGeometry=true){
     ['亮部面积占比 %（亮度 ≥ 240）','brightPercent',2],['亮部与暗部的红蓝差变化','warmSplit'],
     ['暗部通道极差','shadowChroma'],['左右亮部差值','sideHighlights'],
     ['上部与下部亮度 P90 之差','verticalHighlights'],['相邻网格亮度差 P80','localContrast']
-  ].map(([label,key,d=0])=>({label,observed:observed[key],reference:range(ref[key],d)}));
+  ].map(([label,key,d=0])=>({key,label,observed:observed[key],reference:range(ref[key],d)}));
   const faceReferences=[
     ['双颊亮度差的绝对值','cheekGap'],['头侧亮部与两侧亮度中值的差','edgeRange'],
     ['面颊与头侧的相对冷暖差（R−B）','faceWarmth'],['面颊与头侧的相对明度差','faceSeparation'],

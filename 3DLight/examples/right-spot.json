@@ -1,0 +1,27 @@
+{
+  "metersPerUnit": 0.3,
+  "lights": [
+    {
+      "name": "画面右前上方的暖色聚光",
+      "lightType": "spot_light",
+      "model": "FLS8",
+      "horizontalAngle": 48,
+      "verticalAngle": 57,
+      "beamAngle": 31,
+      "distance": 7.4,
+      "colorMode": "color",
+      "lightColor": "#FFCF83",
+      "intensity": 97,
+      "relight": {
+        "mode": "create",
+        "subject": "右额迎光面和附近的起伏壳沿",
+        "target": {
+          "x": 612,
+          "y": 454
+        }
+      }
+    }
+  ],
+  "darken": true,
+  "lossless": false
+}

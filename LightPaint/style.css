@@ -540,3 +540,33 @@ h2{font-size:17px;font-weight:600}
 
 #critiqueRequest .permitWindow{display:flex;gap:8px;align-items:center;margin:14px 0 0;font-size:13px}
 #critiqueRequest .permitWindow input{width:16px;height:16px;accent-color:#1764d1}
+
+#paintModes{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#f0f4fa;border-radius:22px;padding:4px;margin:11px 0 7px}
+#paintModes label{position:relative;cursor:pointer;min-width:0}
+#paintModes label>span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:33px;line-height:20px;font-weight:600;border-radius:18px;color:var(--muted);transition:background-color .15s}
+#paintModes label svg{width:16px;height:16px}
+#paintModes input{position:absolute;margin:0;inset:0;width:100%;height:100%;opacity:0;cursor:inherit}
+#paintModes input:checked+span{color:var(--blue);background:white;box-shadow:0 1px 4px #2c456b28}
+#paintModes input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px}
+#paintModes label:hover span{color:var(--blue)}
+#paintModes input:disabled+span{opacity:.67}
+#modeHint{font-size:12px;line-height:1.55;color:var(--muted);margin:0 3px 9px}
+#modeHint+.promptBox{margin-top:0}
+.lamp.creating .lampId{outline:1px solid var(--blue);outline-offset:2px}
+.lamp.creating small:first-of-type{color:var(--blue)}
+
+#aimDialog{width:min(748px,calc(100% - 24px));overflow:auto}
+#aimTitle{overflow-wrap:anywhere}
+#aimDialog .dialogTitle{margin:0}
+#aimDialog p,#aimReadout{color:var(--muted);font-size:12px;line-height:1.6;margin:6px 0 10px}
+#aimPhoto{margin:0 auto;display:block;position:relative;padding:0;max-width:100%;border:none;border-radius:10px;cursor:crosshair;line-height:0;min-height:0}
+#aimPhoto:active{transform:none}
+#aimImage{display:block;max-width:100%;max-height:45vh;height:auto;object-fit:contain;border-radius:10px}
+#aimDot{pointer-events:none;position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:24px;height:24px;background:#13181f44;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #10153066,0 2px 8px #0005}
+#aimDot::after{content:'';height:8px;width:8px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 1px #0004}
+#aimReadout,.aimMode{display:flex;align-items:center;gap:8px}
+#aimReadout{justify-content:space-between;margin:4px 0}
+#aimReadout button{color:var(--blue)}
+.aimMode{font-weight:600;cursor:pointer}
+#aimSubject{background:var(--subtle);border-color:var(--line);width:100%;margin-top:10px;padding:10px}
+#aimSubject:disabled{opacity:.65}

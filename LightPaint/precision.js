@@ -126,10 +126,14 @@
       edgeAware:bounded(v.edgeAware,0,100,'沿边强度'),
       protectHighlights:bounded(v.protectHighlights,0,100,'高光保护')};
   }
+  // Stamp only newly drawn strokes. Saved strokes without a version replay
+  // with the original tip, even when the user adds new strokes to the layer.
+  const currentStroke=r=>r?.shape==='brush'?{...r,brushVersion:2}:r;
   function validBrush(r){
     if(!Array.isArray(r.points)||!r.points.length||r.points.length>256||!['paint','erase'].includes(r.op))
       throw Error('精细笔触需要 1 至 256 个控制点。');
-    return {shape:'brush',op:r.op,points:r.points.map(p=>({
+    if(r.brushVersion!==undefined&&r.brushVersion!==2)throw Error('不支持的画笔版本。');
+    return {shape:'brush',op:r.op,...(r.brushVersion===2?{brushVersion:2}:{}),points:r.points.map(p=>({
       x:coord(p?.x),y:coord(p?.y),radius:bounded(p.radius,0,1500,'半径'),
       flow:bounded(p.flow,0,100,'流量'),feather:bounded(p.feather,0,1500,'右侧羽化'),
       featherLeft:bounded(p.featherLeft,0,1500,'左侧羽化')
@@ -245,13 +249,15 @@
     x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));
     x1=Math.min(w,Math.ceil(x1));y1=Math.min(h,Math.ceil(y1));
     if(x1<=x0||y1<=y0)return;
-    const sw=x1-x0,ink=new Float32Array(sw*(y1-y0));
+    const sw=x1-x0,ink=new Float32Array(sw*(y1-y0)),v2=r.brushVersion===2;
     const guided=r.op==='paint'&&edgeAware>0&&image?.data,guide=edgeAware/100;
     const ox=frame.tileX||0,oy=frame.tileY||0;
     for(let k=Math.min(1,pts.length-1);k<pts.length;k++){
       const a=pts[k?k-1:0],b=pts[k],dx=b.x-a.x,dy=b.y-a.y;
       if(!a.flow&&!b.flow)continue;
       const len2=dx*dx+dy*dy;
+      const softenTip=v2&&len2>0&&(a.lt!==a.rt||b.lt!==b.rt);
+      const scale=softenTip?1/Math.sqrt(len2):0;
       const pad=Math.max(a.r,b.r)+Math.max(a.lt,b.lt,a.rt,b.rt)+1;
       const start=Math.max(x0,Math.floor(Math.min(a.x,b.x)-pad));
       const end=Math.min(x1,Math.ceil(Math.max(a.x,b.x)+pad));
@@ -263,10 +269,21 @@
           const t=len2?clamp((rx*dx+ry*dy)/len2):0;
           const px=rx-dx*t,py=ry-dy*t;
           const radius=mix(a.r,b.r,t);
-          const leftOfPath=dx*ry-dy*rx<0;
-          const falloff=leftOfPath?mix(a.lt,b.lt,t):mix(a.rt,b.rt,t);
+          const cross=dx*ry-dy*rx,dist=Math.sqrt(px*px+py*py);
+          let falloff=cross<0?mix(a.lt,b.lt,t):mix(a.rt,b.rt,t);
+          if(softenTip){
+            // Each half of an asymmetric tip used to extend its own softness
+            // past the path endpoint. That draws a seam along the extended
+            // axis at every joint. Blend by angle on the cap, leaving the
+            // two perpendicular edges alone. Also soften the centre when
+            // a feather is wider than the brush radius.
+            const lt=mix(a.lt,b.lt,t),rt=mix(a.rt,b.rt,t);
+            const band=Math.max(.52,Math.max(lt,rt)-radius,
+              (t===0||t===1)?dist:0);
+            const side=cross*scale/band;
+            if(side>-1&&side<1)falloff=mix(lt,rt,smooth(.5+side*.5));
+          }
           const soft=Math.max(.52,falloff);
-          const dist=Math.sqrt(px*px+py*py);
           if(dist>=radius+soft||radius<=0)continue;
           const alpha=mix(a.flow,b.flow,t);
           // Preserve fractional-pixel opacity with an analytic antialiased edge.
@@ -377,6 +394,6 @@
     }
   }
   return {gradient,gradientSchema,validGradient,gradientStyles,colorRangeSchema,validColorRange,colorGate,
-    simplify,smoothStroke,brushSchema,finishSchema,defaultFinish,validFinish,validBrush,validBox,boxAt,
+    simplify,smoothStroke,currentStroke,brushSchema,finishSchema,defaultFinish,validFinish,validBrush,validBox,boxAt,
     validSources,brush,toneWeight,underlyingRange,blendMask,curvePoints,curveTable,applyCurve};
 });

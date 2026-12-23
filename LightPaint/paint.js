@@ -7,7 +7,18 @@
 })(globalThis,function(F,A){
   'use strict';
   const model='gpt-6.3-astra';
-  const sceneInstruction='参考 3D 布光意图，根据照片原有受光和材质自主选择绘制范围与笔触。允许多灯共同作用、局部省略和拆层，注明实际参考的灯，保留接触影和主体细节。';
+  const sceneInstruction='使用 3D 布光指定的方向、光色和光质。根据受光面与遮挡自主分配笔触、反射和投影，保留主体细节。';
+  const modeNames=Object.freeze({enhance:'增强原光',create:'主动造光'});
+  function paintMode(value='enhance'){
+    if(typeof value!=='string'||!Object.hasOwn(modeNames,value))throw Error('绘光模式需要 enhance 或 create。');
+    return value;
+  }
+  function defaultRequest(mode,scene){
+    if(paintMode(mode)==='create')return scene?.lights?.some(l=>l.active!==false&&l.intensity!==0)?
+      '以有效的 3D 布光为设计依据，结合光影经验重新组织画面光感。':
+      '观察照片的主体与空间，结合光影经验自主设计更适合这张照片的光线。';
+    return scene?sceneInstruction:'';
+  }
   const photoshopName=l=>{
     const ids=[l.source,...(l.supports||[])].filter(Boolean);
     return ids.length?'光源'+ids.join('+')+' · '+l.name:l.name;
@@ -218,10 +229,14 @@
     }
     return d;
   }
-  const editableSchema=dict({summary:text,layers:array(dict({...layerFields,
+  // The model emits geometry only. The panel attaches the renderer
+  // version on creation so users can mix legacy and new strokes.
+  const editableBrush=dict({...F.brushSchema.properties,brushVersion:{const:2}},F.brushSchema.required);
+  const editableDrawing={anyOf:[regionSchema,editableBrush,F.gradientSchema]};
+  const editableSchema=dict({summary:text,layers:array(dict({...layerFields,regions:array(editableDrawing),
     finish:dict(F.finishSchema.properties,F.finishSchema.required.filter(k=>k!=='rangeSource'&&k!=='clipGuard'&&k!=='shadowGuard')),
     areas:dict(zoneFields,[...zoneKeys,'signature']),
-    patches:array(dict({box:array(num),regions:array(drawingSchema),after:{type:'integer'}},['box','regions'])),visible:{type:'boolean'}},
+    patches:array(dict({box:array(num),regions:array(editableDrawing),after:{type:'integer'}},['box','regions'])),visible:{type:'boolean'}},
     Object.keys(layerFields).filter(k=>!['finish','supports','adjustment','colorRange'].includes(k)))),probes},['summary','layers']);
   // Ignore a misplaced optional reading instead of losing an otherwise valid lighting plan.
   function validProbes(items){
@@ -579,5 +594,5 @@
     if(wide&&!working)toDisplay(out,start,img.data);
     return out;
   }
-  return {model,blends,tones,clamp,schema,apolloSchema,refineSchema,precision:F,adjustments:A,areaGate,gapLimits,bindAreas,editableSchema,roles,validProbes,validate,region,mask,traceMask,composite,remaining,limits,strokeCount,appendStroke,hasCoverage,sceneInstruction,photoshopName};
+  return {model,blends,tones,clamp,schema,apolloSchema,refineSchema,precision:F,adjustments:A,areaGate,gapLimits,bindAreas,editableSchema,roles,validProbes,validate,region,mask,traceMask,composite,remaining,limits,strokeCount,appendStroke,hasCoverage,sceneInstruction,modeNames,paintMode,defaultRequest,photoshopName};
 });

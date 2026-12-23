@@ -25,9 +25,18 @@
     bounce:['局部反光的远处增亮更强','检查近处和远处是否确为同材质、同朝向且无遮挡。核实后再按距离、遮挡和面朝向调整范围，保留原有纹理和镜面高光。'],
     still:['几乎看不到变化','先核对蒙版与选区交集、灯位和目标，确认有效覆盖后再调整强度。']
   };
+  // Apollo reports in the browser and the smaller guidance sent to Astra
+  // use different field names for the same uncertainty flag.
+  function subjectFor(choice,mode,regions=[],edits={}){
+    if(choice!=='auto'||mode!=='create')return choice;
+    const person=regions.some(n=>n.kind==='person'&&n.coverage>=1&&
+      !(n.review??(n.needsReview&&!edits?.[n.id]?.name?.trim())));
+    return person?'portrait':choice;
+  }
   function scopeFor(choice,message,scene,probes=[]){
     if(Object.hasOwn(scopes,choice))return choice;
-    const s=(message||'')+' '+(scene?.lights||[]).filter(l=>l.active!==false).map(l=>l.name).join(' ');
+    const s=(message||'')+' '+(scene?.lights||[]).filter(l=>l.active!==false&&l.intensity!==0)
+      .flatMap(l=>[l.name,l.relight?.subject]).join(' ');
     if(/人像|肖像|人物|模特|写真|面部|五官|皮肤|肤色|脸|颊|刘海|颈部|眼神|\bcosplay\b|cos正片|\b(?:portrait|skin|face)\b/i.test(s))return 'portrait';
     if(/商品|静物|产品|瓶身|包装|珠宝|金属件|product|still life/i.test(s))return 'product';
     if(probes.some(p=>['cheek','cheek2','neck','eye','lip'].includes(p.role)))return 'portrait';
@@ -189,6 +198,50 @@
     const flags=Object.keys(tests).filter(k=>k==='still'?tests[k]<.005:tests[k]>limits[k]&&(k!=='nearwhite'||near>=4));
     return {values,tests,flags,brighter:pct(brighter),darker:pct(darker),newClips:clipped,newChannelFloors:floor,newNearWhites:near};
   }
+  // Compare two local renders on the same grid. Leave all other layers
+  // in place, including nonlinear adjustments above this light.
+  function relightChecks(img,scene,plan,masks,gain=100,clip=null,full=null){
+    const {width:w,height:h}=img,out=[];
+    for(const [i,lamp] of (scene?.lights||[]).entries()){
+      if(lamp.intensity===0||lamp.active===false||lamp.relight?.mode!=='create')continue;
+      const source=i+1,target=lamp.relight.target;
+      const linked=l=>l.source===source||l.supports?.includes(source);
+      const active=plan.layers.filter(l=>linked(l)&&l.visible!==false&&l.opacity>0);
+      const result={source,layers:active.length,shared:active.some(l=>l.supports?.length>0),target:!!target};
+      out.push(result);
+      if(!active.length){result.status=plan.layers.some(linked)?'muted':'unlinked';continue;}
+      full??=P.composite(img,plan.layers,masks,gain,clip);
+      const off=P.composite(img,plan.layers.map(l=>linked(l)?{...l,visible:false}:l),masks,gain,clip);
+      const x=target&&target.x*w/1000,y=target&&target.y*h/1000,r=Math.max(1.5,Math.min(w,h)*.01);
+      let changed=0,count=0,signed=0,abs=0,hit=0,valid=0;
+      for(let j=0;j<w*h;j++){
+        const k=j*4;
+        if(!img.data[k+3])continue;
+        const v=Math.max(Math.abs(full[k]-off[k]),Math.abs(full[k+1]-off[k+1]),Math.abs(full[k+2]-off[k+2]));
+        if(v)changed++;
+        if(!target||(j%w+.5-x)**2+(Math.floor(j/w)+.5-y)**2>r*r)continue;
+        count++;
+        if(clip&&!clip[j])continue;
+        valid++;if(v)hit++;
+        signed+=luma(full,k)-luma(off,k);abs+=v;
+      }
+      result.changedPixels=changed;
+      if(target&&valid){
+        result.delta=round(signed/valid);
+        result.meanChannelShift=round(abs/valid);
+        result.targetChangedPct=round(hit/valid*100);
+      }
+      result.status=!count&&target?'transparent':target&&!valid?'outside':!changed?'unchanged':
+        target&&!hit?'miss':target&&abs/valid<1?'weak':result.shared?'shared':'changed';
+    }
+    return out;
+  }
+  const lampIssues={muted:'关联图层已隐藏或强度为零',unlinked:'没有可追踪的关联图层',transparent:'落点附近缺少有效像素',
+    outside:'落点在选区外',unchanged:'开关关联图层没有可见差异',miss:'关联层有变化，但受光点周围没有变化',
+    weak:'受光点附近的变化很弱'};
+  function lampWarning(checks){
+    return checks.filter(c=>Object.hasOwn(lampIssues,c.status)).map(c=>'光源 '+c.source+' · '+lampIssues[c.status]).join('。');
+  }
   function inspect(img,plan,gain=100,clip=null){
     const masks=plan.layers.map(l=>P.mask(l,img));
     return evaluate(img,P.composite(img,plan.layers,masks,gain,clip),plan.probes);
@@ -248,11 +301,12 @@
       if(entry.enabled&&entry[counter]<1000000000)entry[counter]++;
     }
   }
-  function select(profile,scope,previous){
+  function select(profile,scope,previous,mode='enhance'){
     const data=validate(profile);
     const disabled=code=>data.patterns.some(p=>p.scope===scope&&p.code===code&&!p.enabled);
     if(!data.enabled)return {scope,principles:[],lessons:[],patterns:[],retry:[]};
-    const principles=data.builtin&&['portrait','general'].includes(scope)?[portrait]:[];
+    // The low-key fill recipe assumes the existing key remains in place.
+    const principles=mode==='enhance'&&data.builtin&&['portrait','general'].includes(scope)?[portrait]:[];
     const lessons=data.lessons.filter(l=>l.enabled&&(l.scope===scope||l.scope==='general'))
       .sort((a,b)=>Number(a.scope==='general')-Number(b.scope==='general')).slice(0,6)
       .map(l=>({scope:l.scope,problem:l.problem,action:l.action}));
@@ -291,5 +345,5 @@
     return {layers:visible.length,blends,methods,strokes,erasers,gradients,local,colors,
       flow:range(flow),feather:range(feather),localFeather:range(localFeather)};
   }
-  return {format,empty,validate,portrait,scopes,scopeFor,guides,inspect,evaluate,collector,compare,update,select,activePattern,parameters};
+  return {format,empty,validate,portrait,scopes,subjectFor,scopeFor,guides,relightChecks,lampWarning,inspect,evaluate,collector,compare,update,select,activePattern,parameters};
 });

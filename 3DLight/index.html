@@ -89,6 +89,25 @@
           </div>
         </div>
         <fieldset id="controls">
+          <div class="aimSettings">
+            <div class="bar">
+              <label for="relightMode">绘光方式</label>
+              <select id="relightMode" aria-label="当前光源的绘光方式">
+                <option value="auto">跟随绘光模式</option>
+                <option value="create">指定造光</option>
+              </select>
+            </div>
+            <div id="relightBody" hidden>
+              <label for="lightSubject">照向哪里</label>
+              <input id="lightSubject" type="text" maxlength="80" placeholder="例如人物左肩和身后石阶（可选）" autocomplete="off">
+              <label class="bar aimCheck"><input type="checkbox" id="aimFixed">指定照片中的受光点</label>
+              <div id="aimFields" hidden>
+                <label>X <input type="number" aria-label="受光点横向百分比" min="0" max="100" step="0.1" id="aimX">%</label>
+                <label>Y <input type="number" aria-label="受光点纵向百分比" min="0" max="100" step="0.1" id="aimY">%</label>
+              </div>
+              <p id="aimHelp">即使原片没有这盏灯也按灯位造光。可在 AgPicasso 的照片上选点。</p>
+            </div>
+          </div>
           <label class="caption" for="typeButton">光源类型</label>
           <select id="lightType" hidden aria-label="光源类型"></select>
           <button class="chooser" type="button" id="typeButton" aria-haspopup="listbox" aria-expanded="false"></button>

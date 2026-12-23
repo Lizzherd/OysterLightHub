@@ -142,6 +142,30 @@
         input.value=key==='distance'?current.lights[current.selected][key].toFixed(1):current.lights[current.selected][key];
       });
     };
+    const currentIntent=()=>current.lights[current.selected]?.relight;
+    bind('relightMode','change',mode=>light({relight:{mode}}));
+    bind('lightSubject','change',v=>{
+      if(!currentIntent())return;
+      const relight={...currentIntent()};
+      if(v.trim())relight.subject=v.trim();else delete relight.subject;
+      light({relight});
+      $('lightSubject').value=currentIntent()?.subject||'';
+    });
+    bind('aimFixed','change',(_,el)=>{
+      const relight={...currentIntent()};
+      if(el.checked)relight.target={x:500,y:500};else delete relight.target;
+      light({relight});
+    });
+    for(const axis of ['x','y']){
+      const id='aim'+axis.toUpperCase();
+      bind(id,'change',(_,el)=>{
+        const r=currentIntent(),n=el.valueAsNumber;
+        if(!r?.target)return;
+        const v=Number.isFinite(n)?Math.round(M.clamp(n,0,100)*10):r.target[axis];
+        light({relight:{...r,target:{...r.target,[axis]:v}}});
+        el.value=v/10;
+      });
+    }
     bind('lightSelect','change',v=>change({op:'select',index:+v}));
     bind('addLight','click',()=>change({op:'add'}));
     bind('removeLight','click',()=>change({op:'remove'}));
@@ -205,6 +229,18 @@
         distanceName:l.distance.toFixed(2),angleXName:Math.round(l.horizontalAngle)+'°',angleYName:Math.round(l.verticalAngle)+'°'};
       if(type.name.length>15)hud.typeName=type.label.split(' ')[1];
       for(const [id,value] of Object.entries(hud)) text(id,selected?value:'—');
+      const aim=l.relight?.target;
+      $('relightMode').value=l.relight?.mode||'auto';
+      $('relightBody').hidden=!l.relight;
+      if(document.activeElement!==$('lightSubject'))$('lightSubject').value=l.relight?.subject||'';
+      $('aimFixed').checked=!!aim;$('aimFields').hidden=!aim;
+      if(aim)for(const axis of ['x','y']){
+        const field=$('aim'+axis.toUpperCase());
+        if(document.activeElement!==field)field.value=aim[axis]/10;
+      }
+      text('aimHelp',!l.intensity?'亮度为零，这盏灯不会参与绘光。':aim?
+        '位置从照片左上角向右、向下计算。光向和光距仍用下方三维参数。':
+        '即使原片没有这盏灯也按灯位造光。可在 AgPicasso 的照片上选点。');
       $('lightType').value=l.lightType;$('lightType').title=type.label;
       $('lightDot').style.background=selected?l.lightColor:'transparent';
       const temp=l.colorMode==='temperature';
