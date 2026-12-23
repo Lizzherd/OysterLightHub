@@ -54,12 +54,16 @@ function nativeGate(layer,preview,image,rect){
   const map=preview.apollo,raw=map?.native;
   if(!raw||raw.width!==image.width||raw.height!==image.height||raw.data.length!==raw.width*raw.height*4)
     throw Error('Apollo 原图标注与当前文档不一致，请重新读取照片。');
-  const feather=Math.min(image.width,image.height)*(layer.areas?.protectFeather||0)/1000;
-  const margin=Math.ceil(feather)+2,l=Math.max(0,rect.left-margin),t=Math.max(0,rect.top-margin);
+  const short=Math.min(image.width,image.height);
+  const feather=short*(layer.areas?.protectFeather||0)/1000;
+  const gap=layer.areas?.fillGaps?P.gapLimits(short).extent:0;
+  // The threshold must refer to the whole photo, even at strip seams.
+  const margin=gap+Math.ceil(Math.max(feather,short*(layer.areas?.targetFeather||0)/1000))+2,l=Math.max(0,rect.left-margin),t=Math.max(0,rect.top-margin);
   const width=Math.min(image.width,rect.left+rect.width+margin)-l;
   const height=Math.min(image.height,rect.top+rect.height+margin)-t;
   const local=crop(raw,{left:l,top:t,width,height});
-  const gate=P.areaGate(layer,{width,height,apollo:{nodes:map.nodes,signature:map.signature,data:local.data}},feather);
+  const data=gap?crop(image,{left:l,top:t,width,height}).data:null;
+  const gate=P.areaGate(layer,{width,height,data,apollo:{nodes:map.nodes,signature:map.signature,data:local.data}},feather,short);
   if(!gate)return null;
   const result=new gate.constructor(rect.width*rect.height);
   for(let y=0;y<rect.height;y++){
@@ -101,8 +105,10 @@ function* strips(layer,image,frame,box,depth,stats,selection,block=512){
 
 function spec(layer,file){
   const curve=layer.finish?.curve;
+  const dynamic=P.precision.underlyingRange(layer.finish);
   return {file,name:P.photoshopName(layer),opacity:layer.opacity,blend:layer.blend,color:layer.color,nativeSize:true,
     ...(layer.adjustment?{adjustment:P.adjustments.valid(layer.adjustment)}:{}),
+    ...(dynamic?{blendIf:[...dynamic]}:{}),
     ...(curve?.length?{curve:P.precision.curvePoints(curve),luminosity:layer.finish.luminosity}:{})};
 }
 async function renderFiles(src,original,plan,dir,clip,rect=null){
@@ -122,6 +128,8 @@ async function renderFiles(src,original,plan,dir,clip,rect=null){
 }
 function localRender(src,original,plan,rect,index,gain,clip){
   const before=crop(original.image,rect),{width,height}=rect;
+  before.depth=src.document?.depth??src.image.depth;
+  before.profile=src.document?.profile??src.image.profile;
   const masks=plan.layers.map(layer=>P.mask(layer,original.image,null,{...rect,...frameFor(layer,src.image,original.image)}));
   let selection=null;
   if(clip){

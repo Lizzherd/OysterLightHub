@@ -15,8 +15,9 @@
     contrast:['背光面比目标提亮更多','重新核对相机方向与灯光入射方向，在受光面塑形，让背面保留接触阴影。'],
     white:['原高光继续变亮','抑制明亮区域的滤色与线性减淡，让白纱、云层或反光仍有纹理。'],
     clip:['新增通道饱和','将高亮反射限制在必要的切面，减弱已有亮点的增亮幅度。'],
+    channelFloor:['颜色通道降到零','深色衣料或高饱和颜色可能出现色块。请检查 PS 校样中的暗端通道，先减弱局部减光和偏色，必要时打开「保护接近归零的通道」。'],
     nearwhite:['接近纯白的面积增加','先看白纱、浅发与灯罩的纹理。把已有亮部从增亮蒙版柔和扣回，保留有方向的小面积反光。'],
-    detail:['局部纹理反差下降','优先用柔光保留局部反差，避免大面积高流量覆盖材质。'],
+    detail:['局部纹理反差下降','先检查环境压光与局部曲线有没有重复覆盖。比较开关图层的局部反差，保护织物或发束，再调整流量。'],
     tint:['保护色偏移','分离染色光与亮度层，减弱保护区内的有色漫反射，避免全局串色。'],
     emptyMask:['生成了空蒙版','每层先画出受光面，再在这一层扣除遮挡。不要将擦除笔触单独放在新图层。'],
     contactEdge:['接触边缘出现较强暗带','放大核对接触点附近的指尖、鞋面或物体轮廓。如果阴影越界，保护主体并提高「保护区羽化」，或用低流量橡皮擦修正。保留合理的贴地投影。'],
@@ -35,62 +36,104 @@
   }
   const round=n=>Math.round(n*10)/10;
   const luma=(a,i)=>a[i]*.2126+a[i+1]*.7152+a[i+2]*.0722;
-  function sample(img,out,p){
-    const {width:w,height:h,data}=img,cx=p.x*w/1000,cy=p.y*h/1000,r=Math.max(1,p.radius*Math.min(w,h)/1000);
-    let a=0,b=0,u=0,v=0,rg=0,bg=0,n=0;
-    for(let y=Math.max(0,Math.floor(cy-r));y<Math.min(h,cy+r);y++)
-      for(let x=Math.max(0,Math.floor(cx-r));x<Math.min(w,cx+r);x++){
-        const i=(y*w+x)*4;
-        if(!data[i+3]||(y+.5-cy)**2+(x+.5-cx)**2>r*r)continue;
-        const l=luma(data,i),m=luma(out,i);
-        n++;a+=l;b+=m;u+=l*l;v+=m*m;
-        rg+=out[i]-out[i+1]-data[i]+data[i+1];
-        bg+=out[i+2]-out[i+1]-data[i+2]+data[i+1];
+  function sampleArea(w,h,p){
+    const cx=p.x*w/1000,cy=p.y*h/1000,r=Math.max(1,p.radius*Math.min(w,h)/1000);
+    return {role:p.role,cx,cy,r2:r*r,x0:Math.max(0,Math.floor(cx-r)),x1:Math.min(w,Math.ceil(cx+r)),
+      y0:Math.max(0,Math.floor(cy-r)),y1:Math.min(h,Math.ceil(cy+r)),
+      a:0,b:0,u:0,v:0,rg:0,bg:0,n:0};
+  }
+  function sampleStrip(g,w,data,out,top,bottom){
+    const {cx,cy,x0,x1,r2}=g;
+    for(let y=Math.max(top,g.y0);y<Math.min(bottom,g.y1);y++){
+      for(let x=x0;x<x1;x++){
+        const i=(y*w+x)*4,j=i-4*w*top;
+        if(!data[i+3]||(y+.5-cy)**2+(x+.5-cx)**2>r2)continue;
+        const a=luma(data,i),b=luma(out,j);
+        g.n++;g.a+=a;g.b+=b;g.u+=a*a;g.v+=b*b;
+        g.rg+=out[j]-out[j+1]-data[i]+data[i+1];
+        g.bg+=out[j+2]-out[j+1]-data[i+2]+data[i+1];
       }
+    }
+  }
+  function sampled({a,b,u,v,rg,bg,n,role}){
     if(!n)return null;
     const sd=(sum,q)=>round(Math.sqrt(Math.max(0,q/n-(sum/n)**2)));
-    return {role:p.role,n,before:round(a/n),after:round(b/n),delta:round((b-a)/n),
+    return {role,n,before:round(a/n),after:round(b/n),delta:round((b-a)/n),
       sdBefore:sd(a,u),sdAfter:sd(b,v),cast:round(Math.max(Math.abs(rg),Math.abs(bg))/n)};
   }
   // A single well-preserved contact probe can miss an adjacent finger.
-  // Measure the 90th percentile of darkening just outside the same object.
-  // This is a review hint; a real cast shadow can legitimately be dark.
-  function contactEdge(img,out,p){
-    const {width:w,height:h,apollo,data}=img;
-    if(!apollo||!p||apollo.data?.length!==w*h*4)return;
+  // Take the 90th percentile just outside the same object. This is a hint:
+  // a real contact shadow can legitimately be dark.
+  function contactArea({width:w,height:h,apollo},p){
+    if(!apollo||!p||apollo.data?.length!==w*h*4)return null;
     const ox=Math.min(w-1,Math.floor(p.x*w/1000)),oy=Math.min(h-1,Math.floor(p.y*h/1000));
     const raw=apollo.data,id=raw[4*(oy*w+ox)];
-    if(!id)return;
-    const unit=Math.min(w,h)/1000,r=Math.max(5,Math.ceil(Math.max(14,3*p.radius)*unit));
-    const drops=[];
-    for(let y=Math.max(1,oy-r);y<=Math.min(h-2,oy+r);y++){
+    if(!id)return null;
+    const r=Math.max(5,Math.ceil(Math.max(14,3*p.radius)*(Math.min(w,h)/1000)));
+    return {ox,oy,raw,id,r,drops:[]};
+  }
+  function contactStrip(g,{width:w,height:h,data},out,top,bottom){
+    const {ox,oy,raw,id,r,drops}=g;
+    for(let y=Math.max(1,oy-r,top);y<=Math.min(h-2,oy+r,bottom-1);y++){
       for(let x=Math.max(1,ox-r);x<=Math.min(w-2,ox+r);x++){
         if((x-ox)**2+(y-oy)**2>r*r)continue;
         const j=4*(y*w+x);
         if(!data[j+3]||raw[j]===id)continue;
         if(raw[j-4]!==id&&raw[j+4]!==id&&raw[j-w*4]!==id&&raw[j+w*4]!==id)continue;
-        drops.push(luma(data,j)-luma(out,j));
+        drops.push(luma(data,j)-luma(out,j-4*w*top));
       }
     }
-    if(drops.length<5)return;
-    drops.sort((a,b)=>a-b);
-    return round(drops[Math.floor((drops.length-1)*.9)]);
+  }
+  // One reducer for the canvas and Photoshop's streamed original-size proof.
+  // Only the reference, a bounded output strip and a few scalar statistics
+  // have to coexist. Pixel coordinates always refer to the complete image.
+  function collector(img,points){
+    const {width:w,height:h,data:a}=img,probes=P.validProbes(points);
+    if(!w||!h||a?.length!==w*h*4)throw Error('校样原片尺寸不符。');
+    const areas=probes.map(p=>sampleArea(w,h,p));
+    const edge=contactArea(img,probes.find(p=>p.role==='contact'));
+    let top=0;
+    const totals={count:0,changed:0,clipped:0,floor:0,near:0,brighter:0,darker:0};
+    function add(out){
+      const bottom=top+out.length/(w*4);
+      if(!Number.isInteger(bottom)||bottom<=top||bottom>h||out.BYTES_PER_ELEMENT!==1)
+        throw Error('校样像素行数不符。');
+      for(let i=top*w*4,j=0;j<out.length;i+=4,j+=4){
+        if(!a[i+3])continue;
+        totals.count++;
+        if(a[i]===out[j]&&a[i+1]===out[j+1]&&a[i+2]===out[j+2])continue;
+        const z=luma(out,j)-luma(a,i);
+        if(Math.abs(z)>=2){totals.changed++;if(z>0)totals.brighter++;else totals.darker++;}
+        // A pre-existing blue limit must not hide a new limit on red.
+        if(a[i]<255&&out[j]===255||a[i+1]<255&&out[j+1]===255||a[i+2]<255&&out[j+2]===255)totals.clipped++;
+        if(a[i]>0&&out[j]===0||a[i+1]>0&&out[j+1]===0||a[i+2]>0&&out[j+2]===0)totals.floor++;
+        if(Math.min(a[i],a[i+1],a[i+2])<250&&Math.min(out[j],out[j+1],out[j+2])>=250)totals.near++;
+      }
+      for(const area of areas)if(area.y0<bottom&&area.y1>top)sampleStrip(area,w,a,out,top,bottom);
+      if(edge)contactStrip(edge,img,out,top,bottom);
+      top=bottom;
+    }
+    function finish(){
+      if(top!==h)throw Error('校样尚未读取完毕。');
+      const drops=edge?.drops;
+      let drop;
+      if(drops?.length>=5){
+        drops.sort((a,b)=>a-b);
+        drop=round(drops[Math.floor((drops.length-1)*.9)]);
+      }
+      return result(totals,areas.map(sampled).filter(Boolean),drop);
+    }
+    return {add,finish};
   }
   function evaluate(img,out,points){
-    const probes=P.validProbes(points),values=probes.map(p=>sample(img,out,p)).filter(Boolean);
+    const scan=collector(img,points);
+    scan.add(out);
+    return scan.finish();
+  }
+  function result({count,changed,clipped,floor,near,brighter,darker},values,drop){
     const d=Object.fromEntries(values.map(s=>[s.role,s]));
-    let count=0,changed=0,clipped=0,near=0,brighter=0,darker=0;
-    for(let i=0;i<img.data.length;i+=4){
-      const a=img.data;if(!a[i+3])continue;
-      count++;
-      if(a[i]===out[i]&&a[i+1]===out[i+1]&&a[i+2]===out[i+2])continue;
-      const z=luma(out,i)-luma(a,i);
-      if(Math.abs(z)>=2){changed++;if(z>0)brighter++;else darker++;}
-      if(Math.max(a[i],a[i+1],a[i+2])<255&&Math.max(out[i],out[i+1],out[i+2])===255)clipped++;
-      if(Math.min(a[i],a[i+1],a[i+2])<250&&Math.min(out[i],out[i+1],out[i+2])>=250)near++;
-    }
     const pct=z=>Math.round(100000*z/Math.max(1,count))/1000;
-    const tests={clip:pct(clipped),nearwhite:pct(near),still:pct(changed)};
+    const tests={clip:pct(clipped),channelFloor:pct(floor),nearwhite:pct(near),still:pct(changed)};
     const cheeks=[d.cheek,d.cheek2].filter(Boolean);
     if(cheeks.length){
       tests.skin=round(cheeks.reduce((z,s)=>z+s.delta,0)/cheeks.length);
@@ -105,13 +148,12 @@
     if(d.neutral)tests.tint=d.neutral.cast;
     if(d.contact){
       tests.contact=-d.contact.delta;
-      const drop=contactEdge(img,out,probes.find(p=>p.role==='contact'));
       if(drop!==undefined)tests.contactEdge=drop;
     }
     if(d.nearBounce&&d.farBounce)tests.bounce=round(d.farBounce.delta-d.nearBounce.delta);
-    const limits={clip:.05,nearwhite:.01,face:16,skin:28,eye:12,lip:16,spill:6,contrast:6,white:3,detail:24,tint:10,contact:12,contactEdge:20,bounce:8};
+    const limits={clip:.05,channelFloor:.10,nearwhite:.01,face:16,skin:28,eye:12,lip:16,spill:6,contrast:6,white:3,detail:24,tint:10,contact:12,contactEdge:20,bounce:8};
     const flags=Object.keys(tests).filter(k=>k==='still'?tests[k]<.005:tests[k]>limits[k]&&(k!=='nearwhite'||near>=4));
-    return {values,tests,flags,brighter:pct(brighter),darker:pct(darker),newClips:clipped,newNearWhites:near};
+    return {values,tests,flags,brighter:pct(brighter),darker:pct(darker),newClips:clipped,newChannelFloors:floor,newNearWhites:near};
   }
   function inspect(img,plan,gain=100,clip=null){
     const masks=plan.layers.map(l=>P.mask(l,img));
@@ -215,5 +257,5 @@
     return {layers:visible.length,blends,methods,strokes,erasers,gradients,local,colors,
       flow:range(flow),feather:range(feather),localFeather:range(localFeather)};
   }
-  return {format,empty,validate,portrait,scopes,scopeFor,guides,inspect,evaluate,compare,update,select,activePattern,parameters};
+  return {format,empty,validate,portrait,scopes,scopeFor,guides,inspect,evaluate,collector,compare,update,select,activePattern,parameters};
 });

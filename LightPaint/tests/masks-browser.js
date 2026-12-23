@@ -70,6 +70,23 @@ const P=require('../paint');
     assert.equal(layer.colorRange.tolerance,6.5);
     const g=layer.regions.filter(r=>r.shape==='gradient');
     assert.equal(g.length,1);assert.equal(g[0].midpoint,68);assert.equal(g[0].flow,51);
+    await click('#tracePanel summary');
+    await click('#tracePick');
+    await page.mouse.click(x,y);
+    await q('#traceRows>div').waitFor();
+    assert.match(await q('#traceRows').innerText(),/颜色范围/);
+    assert.match(await q('#traceTotal').innerText(),/0%/);
+    assert.ok(await q('#traceMarker').isVisible());
+    await click('#tracePick');await page.keyboard.press('Escape');
+    assert.equal(await q('#tracePick').getAttribute('aria-pressed'),'false');
+    if(process.env.OYSTER_UI_CAPTURE){
+      await q('#tracePanel').scrollIntoViewIfNeeded();
+      await page.screenshot({path:path.join(process.env.OYSTER_UI_CAPTURE,'trace.png')});
+    }
+    const again=await savePlan();
+    assert.deepEqual(again,plan);
+    await click('#tracePanel summary');
+    await q('#traceMarker').waitFor({state:'hidden'});
     await click('[data-tool=erase]');
     await q('#brushKind').selectOption('radial');
     for(const width of [1670,1510,1376,1200,910,815,768,400,360]){

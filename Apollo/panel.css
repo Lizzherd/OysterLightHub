@@ -46,10 +46,12 @@
 #apAck{color:#147358;margin-top:4px}
 .apBtns{display:flex;align-items:center;gap:6px;margin:10px 0 4px;flex-wrap:wrap}
 #apDetail .apBtns{justify-content:flex-end}
-#apGuard{margin:11px 0}
-#apGuard label{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:13px}
-#apFeather{width:100%;margin:6px 0}
-#apWidth{font-weight:500;font-variant-numeric:tabular-nums;color:var(--blue)}
+#apGuard,#apInterior{margin:11px 0}
+#apInterior .apHole{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;margin-top:9px}
+#apHole{accent-color:var(--blue);width:16px;height:16px}
+#apGuard label,#apInterior label[for=apInside]{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:13px}
+#apFeather,#apInside{width:100%;margin:6px 0}
+#apWidth,#apInsideWidth{font-weight:500;font-variant-numeric:tabular-nums;color:var(--blue)}
 #apLayerName{font-weight:600;overflow-wrap:anywhere}
 #apLayerInfo{margin-top:5px;overflow-wrap:anywhere}
 #apLayer button{border:1px solid var(--line);font-size:12px;color:var(--blue)}

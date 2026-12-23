@@ -35,10 +35,10 @@ window.OysterReviewPanel=function({call,download,context}){
   function request(){return {scope:choice,previousTrial:current?.id||null,feedback:feedback.trim()};}
   function receive(result){current=result.trial;study=result.portraitStudy;surface=result.surfaceStudy;feedback='';status();}
   function inspect(){
-    const {plan,img,masks,gain,clip,proof}=context();
+    const {plan,img,masks,gain,clip,proof,native}=context();
     if(!plan.layers.length)return null;
     const pixels=proof||P.composite(img,plan.layers,masks,gain,clip);
-    return {pixels,proof:!!proof,report:R.evaluate(img,pixels,plan.probes)};
+    return {pixels,proof:!!proof,report:proof&&native?native:R.evaluate(img,pixels,plan.probes)};
   }
   function applyNotes(){
     const list=inspect()?.report.flags||[];
@@ -69,7 +69,7 @@ window.OysterReviewPanel=function({call,download,context}){
     });
     select(0);
     canvas.setAttribute('aria-label','当前效果与取样位置');
-    return pack('labPreview',pack('labImage',canvas,info('点表中位置核对圆圈。读数是预览亮度，范围 0–255。取样点可能偏移，需目测确认。')),t);
+    return pack('labPreview',pack('labImage',canvas,info('点表中位置核对圆圈。读数为亮度级，范围 0–255。取样点可能偏移，需目测确认。')),t);
   }
   function branch(key,stack=false){
     const b=source.study.branches.find(item=>item.key===key);
@@ -168,13 +168,15 @@ window.OysterReviewPanel=function({call,download,context}){
     const active=img&&inspect();
     if(active){
       const {report:r,pixels}=active;
-      body.append(info(active.proof?'本次读数来自 Photoshop 全图校样的合成概览。':'本次读数来自快速预览，调整层和混合模式为近似值。'));
+      body.append(info(r.grid?'Photoshop 原尺寸测量 · '+r.grid.width+' × '+r.grid.height+' · 8 位。下图为缩放概览。':
+        active.proof?'本次读数来自 Photoshop 全图校样的合成概览。':'本次读数来自快速预览，调整层和混合模式为近似值。'));
       const stats=pack('labStats');
-      for(const [k,v] of [['提亮区域',r.brighter+'%'],['压暗区域',r.darker+'%'],['新增饱和像素',r.newClips.toLocaleString()]]){
+      for(const [k,v] of [['提亮区域',r.brighter+'%'],['压暗区域',r.darker+'%'],['新增亮端饱和',r.newClips.toLocaleString()]]){
         stats.append(pack('',tag('b',v),tag('span',k)));
       }
       body.append(stats);
-      if(r.newNearWhites)body.append(info('新增近白 '+r.newNearWhites.toLocaleString()+' 像素 · 占预览 '+r.tests.nearwhite+'%（红、绿、蓝均达到 250）'));
+      if(r.newChannelFloors)body.append(info('新增暗端归零 '+r.newChannelFloors.toLocaleString()+' 像素 · 占比 '+r.tests.channelFloor+'%（至少一个颜色通道从非零降到零）'));
+      if(r.newNearWhites)body.append(info('新增近白 '+r.newNearWhites.toLocaleString()+' 像素 · 占比 '+r.tests.nearwhite+'%（红、绿、蓝均达到 250）'));
       if(r.flags.length)for(const code of r.flags)body.append(pack('labAlert',tag('strong',R.guides[code][0]),info(R.guides[code][1])));
       else body.append(info('当前测量没有触发提醒。还要检查光向、遮挡边界、材质和整体观感。'));
       if(r.values.length)body.append(stage(pixels,r));
@@ -214,7 +216,7 @@ window.OysterReviewPanel=function({call,download,context}){
       const m=t.parameters,r=t.reading;if(!m||!r||!Array.isArray(r.flags))continue;
       card.append(info((t.lighting?.length||0)+' 盏灯 · '+m.layers+' 层 · 流量 '+numeric(m.flow)+'% · 羽化 '+numeric(m.feather)+' ‰'),
         tag('p',r.flags.length?'需复核 · '+flags(r.flags):'实测未触发提醒'),
-        info('提亮 '+r.brighter+'%　压暗 '+r.darker+'%　新增饱和 '+r.newClips+' 像素'));
+        info('提亮 '+r.brighter+'%　压暗 '+r.darker+'%　新增通道触顶 '+r.newClips+'　归零 '+(r.newChannelFloors??'未记录')+' 像素'));
       if(t.previous)card.append(info(resultText(t)));
       const details=tag('details');details.append(tag('summary','测量与改进建议'));
       for(const a of r.values||[])details.append(info(P.roles[a.role]+'　'+a.before+' → '+a.after+'　'+signed(a.delta)));

@@ -104,7 +104,7 @@
   const brushSchema=dict({shape:{...string,enum:['brush']},op:{...string,enum:['paint','erase']},points:array(point)});
   const finishSchema=dict({
     curve:array(integer),luminosity:{type:'boolean'},range:array(integer),
-    edgeAware:num,protectHighlights:num
+    edgeAware:num,protectHighlights:num,clipGuard:{type:'boolean'},shadowGuard:{type:'boolean'},rangeSource:{...string,enum:['original','underlying']}
   });
   const defaultFinish=()=>({curve:[],luminosity:false,range:[0,0,255,255],edgeAware:0,protectHighlights:0});
   function validFinish(v){
@@ -116,7 +116,13 @@
     const curve=vector(v.curve,v.curve?.length===0?0:3,-31,31,'曲线');
     const range=vector(v.range,4,0,255,'明度过渡');
     if(range.some((n,i)=>i&&n<range[i-1]))throw Error('明度过渡需要从低到高排列。');
+    if(v.shadowGuard!==undefined&&typeof v.shadowGuard!=='boolean')throw Error('暗端通道保护选项无效');
+    if(v.clipGuard!==undefined&&typeof v.clipGuard!=='boolean')throw Error('通道保护选项无效');
+    if(v.rangeSource!==undefined&&!['original','underlying'].includes(v.rangeSource))throw Error('明度来源无效');
     return {curve,luminosity:curve.length>0&&v.luminosity,range,
+      ...(v.shadowGuard?{shadowGuard:true}:{}),
+      ...(v.clipGuard?{clipGuard:true}:{}),
+      ...(v.rangeSource==='underlying'?{rangeSource:'underlying'}:{}),
       edgeAware:bounded(v.edgeAware,0,100,'沿边强度'),
       protectHighlights:bounded(v.protectHighlights,0,100,'高光保护')};
   }
@@ -285,12 +291,47 @@
       if(a)mask[k]=r.op==='erase'?mask[k]*(1-a):mask[k]+(1-mask[k])*a;
     }
   }
-  function toneWeight(luma,peak,finish){
+  function underlyingRange(finish){
+    if(finish?.rangeSource!=='underlying')return null;
+    const r=finish.range;
+    return r[0]||r[1]||r[2]!==255||r[3]!==255?r:null;
+  }
+  // The bottom-to-top preview reads the stack immediately before this layer.
+  // Never bake its moving gate into the original mask or reuse it twice.
+  // Approximate Photoshop's gray test with fixed-point channel weights. Keeping
+  // fractional precision before rounding matters at hard, unsplit cutoffs.
+  const wideGray=Uint16Array.from({length:256},(_,i)=>Math.round(i*32768/255));
+  function blendMask(out,mask,finish,depth=8){
+    const r=underlyingRange(finish);
+    if(!r)return mask;
+    // Measurements with a gray ramp and a color grid in Photoshop 26.7.
+    // 8-bit split sliders count both end levels. A 16-bit document has a
+    // continuous transition to preview precision, even with our 8-bit proxy.
+    const step=depth===16?0:1,[a,b,c,d]=step?r:r.map(x=>wideGray[x]),effective=new Float32Array(mask.length);
+    for(let i=0;i<mask.length;i++){
+      const alpha=mask[i];
+      if(!alpha)continue;
+      const j=i*4,R=out[j],G=out[j+1],B=out[j+2];
+      const gray=step?4915*R+9667*G+1802*B:4915*wideGray[R]+9667*wideGray[G]+1802*wideGray[B];
+      const t=(gray+8192)>>14;
+      if(t<a||t>d)continue;
+      effective[i]=alpha*(t<b?(t-a+step)/(b-a+step):t>c?(d-t+step)/(d-c+step):1);
+    }
+    return effective;
+  }
+  function toneWeight(luma,peak,finish,low=255){
     if(!finish)return 1;
-    const [a,b,c,d]=finish.range;
-    if(luma<a||luma>d)return 0;
-    let weight=luma<b?smooth((luma-a)/(b-a)):luma>c?smooth((d-luma)/(d-c)):1;
+    let weight=1;
+    if(finish.rangeSource!=='underlying'){
+      const [a,b,c,d]=finish.range;
+      if(luma<a||luma>d)return 0;
+      weight=luma<b?smooth((luma-a)/(b-a)):luma>c?smooth((d-luma)/(d-c)):1;
+    }
     if(finish.protectHighlights)weight*=1-finish.protectHighlights*.01*smooth((peak-186)/63);
+    // A nearly full single channel can clip in a warm or saturated midtone.
+    // Keep this gate independent from both overall luminance and Blend If.
+    if(finish.shadowGuard&&low<96)weight*=smooth((low-8)/88);
+    if(finish.clipGuard&&peak>242)weight*=1-smooth((peak-242)/11);
     return weight;
   }
   function curvePoints(delta){
@@ -337,5 +378,5 @@
   }
   return {gradient,gradientSchema,validGradient,gradientStyles,colorRangeSchema,validColorRange,colorGate,
     simplify,smoothStroke,brushSchema,finishSchema,defaultFinish,validFinish,validBrush,validBox,boxAt,
-    validSources,brush,toneWeight,curvePoints,curveTable,applyCurve};
+    validSources,brush,toneWeight,underlyingRange,blendMask,curvePoints,curveTable,applyCurve};
 });

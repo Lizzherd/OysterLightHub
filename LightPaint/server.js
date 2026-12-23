@@ -257,11 +257,12 @@ async function start(port=portNumber(),options={}){
         };
         const before=await studio.overview({token:src.token,plan,gain,clip});
         await confirmCurrent();
-        const prior=Critique.readings(src,before,plan);
-        const answer=await (options.critique||A.critique)({pixels:src.pixels,after:prior.bytes,
-          reading:prior.reading,plan,scene,clip,gain,message:body.message,detail:body.detail},{signal});
+        const prior=Critique.readings(src,before,plan,{gain,clip});
         await confirmCurrent();
-        const result=Critique.revise(plan,answer,scene);
+        const answer=await (options.critique||A.critique)({pixels:src.pixels,after:prior.bytes,
+          reading:prior.reading,plan,scene,clip,gain,allowWindow:body.allowWindow===true,message:body.message,detail:body.detail},{signal});
+        await confirmCurrent();
+        const result=Critique.revise(plan,answer,scene,{allowWindow:body.allowWindow===true,attenuation:prior.reading.attenuation});
         Paint.bindAreas(result.plan,src.image.apollo);
         const proof=result.changed?await studio.overview({token:src.token,plan:result.plan,gain,clip}):before;
         if(!result.changed&&studio.verify)await studio.verify(src.token);

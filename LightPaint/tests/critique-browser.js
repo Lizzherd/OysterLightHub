@@ -20,6 +20,7 @@ const studio={
     proofs++;
     const data=P.composite(image,plan.layers,plan.layers.map(l=>P.mask(l,image)),gain);
     return {engine:'photoshop',pixels:png.encode({...image,data}).toString('base64'),
+      native:{...require('../review').evaluate(image,data,plan.probes),grid:{width:image.width,height:image.height,bits:8}},
       layers:plan.layers.length,width:image.width,height:image.height};
   }
 };
@@ -27,9 +28,13 @@ async function run(){
   const root=process.env.OYSTER_UI_CAPTURE;
   let browser;
   const server=await start(0,{studio,
-    generate:async()=>({model:'fixture',plan:structuredClone(demo.plan)}),
+    generate:async()=>({model:'fixture',plan:{...structuredClone(demo.plan),
+       probes:[{role:'lit',x:406,y:510,radius:21},{role:'background',x:586,y:779,radius:19}]}}),
     critique:async input=>{
       checked++;
+      assert.equal(input.reading.grid.width,image.width);
+      assert.ok(input.reading.localImpact.some(r=>r.role==='lit'));
+      assert.equal(input.allowWindow,checked===1);
       assert.ok(input.after.length>0&&input.pixels.length>0);
       assert.equal(input.detail,'保留眼睛和投影');
       if(checked===3)return {summary:'当前色温已经合适。',edits:[]};
@@ -53,6 +58,10 @@ async function run(){
     await click('generate');await page.locator('.layer.selected').first().waitFor();await idle();
     assert.ok(await q('openCritique').isEnabled());
     await click('verifyPS');await idle();
+    assert.match(await q('proofQuality').innerText(),/原尺寸已校样/);
+    await click('openReview');
+    assert.match(await q('labBody').innerText(),/Photoshop 原尺寸测量/);
+    await click('closeLab');
     assert.match(await q('proofQuality').innerText(),/已校样/);
     await click('openCritique');await q('critiqueDetail').fill('保留眼睛和投影');
     await page.keyboard.press('Escape');
@@ -62,9 +71,17 @@ async function run(){
       await click('openCritique');await page.locator('#critiqueRequest [value="ok"]').click();
       await q('critiqueDialog').waitFor({state:'visible'});
     }
+    assert.equal(await q('critiqueWindow').isChecked(),false);
+    await q('critiqueWindow').evaluate(c=>{c.checked=true;});
     await request();
     assert.equal(await page.locator('#critiqueLog section').count(),2);
+    await q('critiqueWindow').evaluate(c=>{c.checked=false;});
     await q('critiqueSplit').fill('36');await capture('critique');
+    assert.ok(await q('critiqueImpact').isVisible());
+    assert.match(await q('critiqueStats').innerText(),/按原尺寸合成测量/);
+    await page.locator('#critiqueImpact summary').click();
+    assert.match(await q('impactList').innerText(),/目标受光面/);
+    await capture('impact');
     for(const width of [790,640,390,320,1440]){
       await page.setViewportSize({width,height:900});
       const over=await page.evaluate(()=>['critiqueDialog','critiqueLog','critiqueCompare'].filter(id=>{
@@ -77,7 +94,7 @@ async function run(){
     await request();await click('takeCritique');await idle();
     assert.equal(await page.locator('.layer').count(),initial+1);
     assert.match(await q('proofQuality').innerText(),/已校样/);
-    await click('openReview');await page.locator('#labBody').getByText('读数来自 Photoshop 全图校样',{exact:false}).waitFor();
+    await click('openReview');await page.locator('#labBody').getByText('Photoshop 原尺寸测量',{exact:false}).waitFor();
     await click('closeLab');
     await click('undo');assert.equal(await page.locator('.layer').count(),initial);
     assert.match(await q('proofQuality').innerText(),/快速/);

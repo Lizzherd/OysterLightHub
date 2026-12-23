@@ -51,6 +51,7 @@
         <div id="photo">
           <canvas id="before"></canvas>
           <canvas id="after"></canvas>
+          <i id="traceMarker" hidden aria-hidden="true"></i>
           <div id="tagBefore" class="tag">原图</div><div id="tagAfter" class="tag">绘光后</div>
           <div id="divider" role="slider" aria-label="原图对比位置" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46">
             <span data-icon="drag"></span>
@@ -170,13 +171,35 @@
                 <summary>蒙版精调<span id="fineNote"></span></summary>
                 <div class="controlRow"><label for="fineEdge">沿边收敛</label><input type="range" id="fineEdge" min="0" max="100" step="1"><output for="fineEdge" id="fineEdgeTag"></output></div>
                 <div class="controlRow"><label for="fineLight">高光保护</label><input type="range" id="fineLight" min="0" max="100" step="1"><output for="fineLight" id="fineLightTag"></output></div>
+                <label class="fineRow" title="原片任一颜色通道超过 242 时，逐渐减弱这层调整。达到 253 后不再施加。">
+                  <input type="checkbox" id="fineClip">保护接近饱和的通道
+                </label>
+                <label class="fineRow" title="原片最暗通道从 96 至 8 时逐步减弱本层，避免减光或染色损伤暗部及鲜色。">
+                  <input type="checkbox" id="fineShadow">保护接近归零的通道
+                </label>
+                <div class="fineRow">
+                  <label for="fineSource">明度来源</label>
+                  <select id="fineSource" aria-describedby="rangeHint">
+                    <option value="original">原片 · 固定蒙版</option>
+                    <option value="underlying">下方合成 · 混合颜色带</option>
+                  </select>
+                </div>
                 <div class="fineNumbers" id="fineWindow">
                   <label>暗端<input type="number" min="0" max="255" id="fineBlack"></label>
                   <label>渐入<input type="number" min="0" max="255" id="fineIn"></label>
                   <label>渐出<input type="number" min="0" max="255" id="fineOut"></label>
                   <label>亮端<input type="number" min="0" max="255" id="fineWhite"></label>
                 </div>
-                <p>沿边收敛适用于精细笔触。四个数值按原图亮度从暗到亮排列，控制蒙版两端的过渡。</p>
+                <p id="rangeHint"></p>
+              </details>
+              <details class="fineSettings" id="tracePanel">
+                <summary>实际生效范围<span id="traceTotal"></span></summary>
+                <div class="fineRow">
+                  <select id="traceRole" aria-label="选择取样位置"></select>
+                  <button id="tracePick" type="button" class="secondary" aria-pressed="false">画面取点</button>
+                </div>
+                <div id="traceRows" aria-live="polite"></div>
+                <p id="traceNote"></p>
               </details>
               <details class="fineSettings" id="rangePanel">
                 <summary>颜色范围<span id="colorSummary"></span></summary>
@@ -266,6 +289,13 @@
             <button id="apProtect" aria-pressed="false">保护</button>
             <button id="apClear">清除限制</button>
           </div>
+          <div id="apInterior" hidden>
+            <label for="apInside">绘制区内羽化 <output id="apInsideWidth" for="apInside"></output></label>
+            <input type="range" id="apInside" min="0" max="25" step="1" value="0" aria-describedby="apInsideUnits">
+            <p id="apInsideUnits">只在已选目标内向边缘减弱。大光面可先试 4‰，细发丝和饰品宜更小。</p>
+            <label class="apHole"><input type="checkbox" id="apHole" aria-describedby="apHoleHint">补齐部位内的小空洞</label>
+            <p id="apHoleHint">仅补同一物体、同一材质且被单个已选部位完全包围的未标注区域。保护区仍保留，请放大检查。</p>
+          </div>
           <div id="apGuard" hidden>
             <label for="apFeather">保护区羽化 <output id="apWidth" for="apFeather"></output></label>
             <input type="range" id="apFeather" min="0" max="25" step="1" value="0" aria-describedby="apUnits">
@@ -301,10 +331,11 @@
   <input type="file" id="inputFile" accept="application/json,.json" hidden>
   <dialog id="critiqueRequest" aria-labelledby="critiqueTitle">
     <div class="dialogTitle"><h2 id="critiqueTitle">让 Astra 复核全图</h2></div>
-    <p>将原片预览、当前 Photoshop 试画、图层参数、布光和取样结果交给 Astra。完整 PSD 和原图分割快照保留在本机。</p>
+    <p>将原片与 Photoshop 合成概览、原尺寸测量摘要、图层参数、布光和取样结果交给 Astra。完整 PSD 和原图分割快照保留在本机。</p>
     <label for="critiqueDetail">希望重点检查哪里（可选）</label>
     <textarea id="critiqueDetail" maxlength="500" rows="3" placeholder="例如，别再提亮脸部。检查右侧发光是不是太白，尝试暖一些的反射。"></textarea>
-    <p>这会使用一次模型调用。建议只调整现有工具的参数，或沿用现有蒙版新增光层。两次校样均在临时副本中完成。</p>
+    <label class="permitWindow"><input type="checkbox" id="critiqueWindow">允许微调明度范围与高光保护</label>
+    <p>这会使用一次模型调用。建议可调整同一工具或复用蒙版新增光层。勾选后还可以微调重叠的明度限制。原有笔触和区域保护保持不变，采纳前可对比实际校样。</p>
     <form method="dialog" class="critiqueFoot">
       <button value="cancel">取消</button><button class="primary" value="ok" data-icon="spark">发送并复核</button>
     </form>
@@ -320,6 +351,11 @@
         <h3 id="critiqueHeading">复核建议</h3>
         <p id="critiqueSummary"></p><div id="critiqueLog"></div>
         <p id="critiqueStats"></p><p id="critiqueRisks"></p>
+        <details id="critiqueImpact" hidden>
+          <summary>哪些层影响了取样点</summary>
+          <p>以下为当前方案的预览估计。逐层临时关闭再比较，最多列两层，变化值不能相加。纹理反差按原片局部亮度标准差计算，负数表示反差降低。请以 PS 校样为准。</p>
+          <div id="impactList"></div>
+        </details>
       </div>
     </div>
     <form method="dialog" class="critiqueFoot">

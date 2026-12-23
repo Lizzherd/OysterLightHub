@@ -80,6 +80,15 @@ node 3DLight/server.js --open
 </details>
 
 <details>
+<summary>查看原尺寸校样与蒙版微调</summary>
+
+[![Photoshop 原尺寸读数和缩放概览怎样帮助复核](docs/architecture/08-native-proof.png)](docs/architecture/08-native-proof.svg)
+
+[原尺寸测量与逐层复核](docs/architecture/README.md#原尺寸测量与逐层复核) · [通道保护与受光范围](LightPaint/guide/lighting-workflow.md)
+
+</details>
+
+<details>
 <summary>展开查看光感模型的训练方法和首轮对照实验</summary>
 
 [四个分支怎样参考光线与材质 · 含实拍对照](docs/architecture/05-light-study.png)
@@ -102,7 +111,7 @@ node 3DLight/server.js --open
 2. **直接使用灯位或写一句要求。** 把 3D 打光导出的 `OysterLightLab-3DLight.json` 拖入绘光面板，文字留空也能生成。也可从顶栏打开「3D 打光」，调整后点「带回绘光」，勾选「跟随 3D 打光调整灯位」。只用文字时，可以写「左前窗光柔和地提亮脸颊，右后只在发梢留暖边，保持背景亮度」。
 3. **核对标注。** 需要分清人物、五官、头饰和背景时，先按 [Apollo 安装说明](Apollo/README.md) 准备模型。精度默认自动。长边超过 1800 像素时会基于整图判断分块细化。放大检查手指挡脸、发梢、玻璃和小道具。
 4. **生成和检查。** 点「生成绘光预览」会发送合成概览、指令与启用的参考内容。电影图默认不发送。点图层名，按 `M` 看蒙版、`B` 补光、`E` 擦除、`G` 画渐变、`I` 取色、`Ctrl+Z` 撤销。
-5. **看实际合成。** 点「PS 全图校样」，再点一层打开「精修」检查原图像素。可调整曲线、曝光、色彩平衡等工具。手动试画留在本机。「Astra 复核」会提交原片与校样概览。「让 Astra 精修此处」会提交这一处的原片、合成和蒙版。采用前可对比。
+5. **看实际合成。** 点「PS 全图校样」，在「复盘与经验」看原尺寸的通道变化。再选中图层，打开「精修」检查原图像素。可调整曲线、曝光、色彩平衡等工具。手动试画留在本机。「Astra 复核」会提交原片与校样概览、原尺寸读数摘要及图层信息。「让 Astra 精修此处」会提交这一处的原片、合成和蒙版。采用前可对比。
 6. **确认写入。** 点「写入 Photoshop」，核实目标和层数。练习图会单独新建文档，自己的照片会新增一个绘光组。填充层、调整层、混合模式和原尺寸蒙版还能继续改。原文件不会自动保存，满意后请另存为 PSD。
 
 [人像绘光手把手教程](LightPaint/guide/lighting-workflow.md) · [绘光教程和 Agent 接口](LightPaint/README.md) · [如何用 JSON 联动](LightPaint/README.md#接入三维灯位) · [灯位输入](3DLight/examples/blue-hour.agent.json) · [三灯八层结果](LightPaint/examples/blue-hour-json-only.lightpaint.json)

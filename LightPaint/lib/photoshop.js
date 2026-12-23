@@ -3,7 +3,7 @@ const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:pa
 const {randomUUID}=require('node:crypto');
 const {PhotoshopMCP}=require('./ps-client');
 const png=require('./png');
-const Paint=require('../paint'),Native=require('./native');
+const Paint=require('../paint'),Native=require('./native'),Review=require('../review');
 async function temporary(task){
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'OysterLight-'));
   try{return await task(dir);}
@@ -32,6 +32,7 @@ class Studio {
       }
       const {document,version}=await this.client.run(job);
       const image=png.decode(await fs.readFile(preview));
+      image.depth=document.depth;image.profile=document.profile;
       const pixels=png.encode(image);
       let selected=null;
       if(document.selection){
@@ -59,7 +60,7 @@ class Studio {
     return this.run(()=>temporary(async dir=>{
       const src=this.snapshot(token),{document,image}=src;
       Paint.bindAreas(clean,src.image.apollo);
-      const key=JSON.stringify([clean.layers,gain,clip,src.image.apollo?.signature]);
+      const key=JSON.stringify([clean.layers,clean.probes,gain,clip,src.image.apollo?.signature]);
       if(src.overview?.key===key){
         await this.client.run({action:'verify',document});
         return {...src.overview.result};
@@ -68,10 +69,19 @@ class Studio {
       const layers=await Native.renderFiles(src,original,clean,dir,clip);
       if(!layers.length)throw Error('当前范围没有可见的绘光效果。');
       const output=path.join(dir,'proof-all.png'),rect={left:0,top:0,width:document.width,height:document.height};
-      await this.client.run({action:'proof',document,rect,output,layers,gain,clip,
-        groupName:'OysterLight · 全图校样',resize:{width:image.width,height:image.height}});
+      const nativeOutput=document.width!==image.width||document.height!==image.height?
+        path.join(dir,'proof-native.png'):undefined;
+      await this.client.run({action:'proof',document,rect,output,layers,gain,clip,nativeOutput,
+        groupName:'OysterLight · 全图校样',resize:nativeOutput?{width:image.width,height:image.height}:undefined});
       const after=png.decode(await fs.readFile(output),image);
-      const result={engine:'photoshop',width:after.width,height:after.height,
+      // A thumbnail can conceal thin clipping or produce false clipping
+      // through interpolation. The report always measures the 1:1 pair.
+      const ref={...original.image,apollo:image.apollo?.native??(nativeOutput?null:image.apollo)};
+      const scan=Review.collector(ref,clean.probes);
+      if(nativeOutput)await png.scanProof(nativeOutput,ref,scan.add);
+      else scan.add(after.data);
+      const native={...scan.finish(),grid:{width:ref.width,height:ref.height,bits:8}};
+      const result={engine:'photoshop',width:after.width,height:after.height,native,
         pixels:png.encode(after).toString('base64'),layers:layers.length};
       src.overview={key,result};
       return {...result};

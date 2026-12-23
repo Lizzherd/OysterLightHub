@@ -122,6 +122,12 @@ window.OysterProofPanel=function({call,mark,render,setRange,notice,state,accept}
     $('blend').hidden=curve;$('color').parentElement.hidden=curve||!!(layer.adjustment&&layer.adjustment.kind!=='photoFilter');
     tones.forEach((id,i)=>{$(id).value=curve?opt.curve[i]:0;});
     controls.forEach((id,i)=>{$(id).value=opt.range[i];});
+    $('fineClip').checked=!!opt.clipGuard;
+    $('fineShadow').checked=!!opt.shadowGuard;
+    $('fineSource').value=opt.rangeSource||'original';
+    $('rangeHint').textContent=opt.rangeSource==='underlying'?
+      (F.underlyingRange(opt)?'随下方合成变化，可在 PS「混合颜色带」中再调。蒙版视图保留完整范围。':'当前覆盖全部明度。缩小范围后，PS 会按下方图层的明暗动态混合。'):
+      '按原图明暗控制蒙版。暗端至渐入逐渐显现，渐出至亮端逐渐消失。沿边收敛只影响精细笔触。';
     setRange('fineLight',opt.protectHighlights);setRange('fineEdge',opt.edgeAware);
     const n=layer.regions.filter(r=>r.shape==='brush').length,k=layer.patches?.length;
     $('fineNote').textContent=(n?n+' 条精细笔触':'')+(k?' · '+k+' 处精修':'');
@@ -134,6 +140,9 @@ window.OysterProofPanel=function({call,mark,render,setRange,notice,state,accept}
     const advanced=Object.hasOwn(A.kinds,method);
     opt.curve=method==='color'||advanced?[]:opening?[0,10,0]:tones.map(id=>$(id).valueAsNumber);
     opt.range=controls.map(id=>$(id).valueAsNumber);
+    opt.clipGuard=$('fineClip').checked;
+    opt.shadowGuard=$('fineShadow').checked;
+    opt.rangeSource=$('fineSource').value;
     opt.luminosity=method==='luma';opt.protectHighlights=+$('fineLight').value;opt.edgeAware=+$('fineEdge').value;
     try{
       const result=F.validFinish(opt);
@@ -151,7 +160,7 @@ window.OysterProofPanel=function({call,mark,render,setRange,notice,state,accept}
       render();
     }catch(e){notice(e.message,true);fields(l);}
   }
-  for(const id of [...controls,...tones,'fineLight','fineEdge','fineMethod'])$(id).onchange=update;
+  for(const id of [...controls,...tones,'fineLight','fineEdge','fineMethod','fineSource','fineClip','fineShadow'])$(id).onchange=update;
   const message=text=>{$('proofMessage').textContent=text;};
   const asUrl=bytes=>'data:image/png;base64,'+bytes;
   function lock(){

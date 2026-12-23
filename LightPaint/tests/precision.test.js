@@ -163,3 +163,265 @@ test('Trial metadata includes pressure and patch strokes while omitting geometry
   assert.deepEqual(fields.flow,[9,100]);assert.deepEqual(fields.feather,[3,40]);assert.deepEqual(fields.localFeather,[2,40]);
   assert.doesNotMatch(JSON.stringify(fields),/#B62C72|points|\bNaN\b/);
 });
+
+test('Dynamic Blend If splits the gray range on the current composite, not the stored mask',()=>{
+  const opt={...F.defaultFinish(),range:[40,80,180,220],rangeSource:'underlying'};
+  const fin=plan(layer({finish:opt})).layers[0].finish;
+  assert.deepEqual(fin,opt);
+  for(const value of ['unknown',null,[],0])assert.throws(()=>plan(layer({finish:{...opt,rangeSource:value}})));
+  const grays=[0,40,60,80,127,180,200,220,255];
+  const buffer=Uint8ClampedArray.from(grays.flatMap(x=>[x,x,x,255]));
+  const mask=new Uint8Array(grays.length).fill(230);
+  const eight=F.blendMask(buffer,mask,fin,8);
+  assert.deepEqual([...eight].map(Math.round),[0,6,118,230,230,230,118,6,0]);
+  assert.deepEqual(F.blendMask(buffer,mask,fin),eight);
+  const result=F.blendMask(buffer,mask,fin,16);
+  assert.deepEqual([...result].map(Math.round),[0,0,115,230,230,230,115,0,0]);
+  const colors=Uint8Array.from([90,0,250,255,10,72,82,255,32,240,80,255,150,169,139,255]);
+  const ramp={...fin,range:[55,55,160,160]},solid=new Uint8Array(4).fill(255);
+  assert.deepEqual([...F.blendMask(colors,solid,ramp,8)],[0,255,255,255]);
+  assert.deepEqual([...F.blendMask(colors,solid,ramp,16)],[0,0,0,255]);
+  assert.ok(mask.every(v=>v===230));
+  assert.equal(F.blendMask(buffer,mask,F.defaultFinish()),mask);
+  assert.equal(F.blendMask(buffer,mask,{...F.defaultFinish(),rangeSource:'underlying'}),mask);
+  const hard=F.blendMask(buffer,mask,{...fin,range:[80,80,180,180]});
+  assert.deepEqual([...hard],[0,0,0,230,230,230,0,0,0]);
+  const im=image(31,23,[10,10,10,255]);
+  assert.deepEqual(P.mask(layer({finish:fin}),im),P.mask(layer(),im));
+  assert.ok(P.mask(layer({finish:{...fin,rangeSource:'original'}}),im).every(v=>v===0));
+  assert.equal(F.toneWeight(245,255,{...fin,protectHighlights:100}),0);
+  const guard=F.validFinish({...fin,clipGuard:true});
+  assert.equal(F.toneWeight(95,253,guard),0);
+  assert.equal(F.toneWeight(95,255,fin),1);
+  assert.equal(F.toneWeight(212,242,guard),1);
+  assert.ok(F.toneWeight(184,247,guard)>.5&&F.toneWeight(184,247,guard)<.6);
+  for(const clipGuard of [1,null,'yes'])assert.throws(()=>F.validFinish({...fin,clipGuard}));
+});
+
+test('Earlier fills can open a dynamic gate for a later adjustment, fill or curve',()=>{
+  const im=image(1,1,[20,20,20,255]),mask=Uint8Array.of(255);
+  const lower=layer({color:'#808080',opacity:100});
+  for(const spec of [{},{curve:[8,19,8]},{adjustment:{...A.create('levels'),gamma:1.4}}]){
+    const finish={...F.defaultFinish(),rangeSource:'underlying',range:[70,110,180,215],curve:spec.curve||[]};
+    const top=plan(layer({opacity:100,finish,...(spec.adjustment?{adjustment:spec.adjustment}:{})})).layers[0];
+    assert.deepEqual(P.composite(im,[top],[mask]),im.data);
+    const after=P.composite(im,[lower,top],[mask,mask]);
+    assert.ok(after[0]>128&&after[3]===255);
+    assert.deepEqual(P.composite(im,[{...lower,visible:false},top],[mask,mask]),im.data);
+    assert.deepEqual(P.composite(im,[lower,top],[mask,mask],100,Uint8Array.of(0)),im.data);
+  }
+});
+
+test('Native production jobs keep gray splits separate for 8- and 16-bit masks',async t=>{
+  const fs=require('node:fs/promises'),path=require('node:path'),N=require('../lib/native');
+  const dir=await fs.mkdtemp(path.join(require('node:os').tmpdir(),'oyster-tone-'));
+  t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+  const im=image(63,37,[24,24,24,255]);
+  const range=[100,128,188,232];
+  const d=layer({finish:{...F.defaultFinish(),rangeSource:'underlying',range}});
+  const source={summary:'开启下方混合',layers:[d,layer(),layer({finish:{...F.defaultFinish(),range}})]};
+  for(const depth of [8,16]){
+    const sub=path.join(dir,String(depth));await fs.mkdir(sub);
+    const rendered=await N.renderFiles({image:im,document:{depth}},{image:im},P.validate(source),sub,false);
+    assert.equal(rendered.length,2);
+    assert.deepEqual(rendered[0].blendIf,range);
+    assert.equal(Object.hasOwn(rendered[1],'blendIf'),false);
+    assert.deepEqual(await fs.readFile(rendered[0].file),await fs.readFile(rendered[1].file));
+  }
+});
+
+test('Local attribution follows layer order and omits a covered or ineffective layer',()=>{
+  const Impact=require('../lib/layer-impact'),im=image(110,130,[64,64,64,255]);
+  const probes=[{role:'lit',x:500,y:500,radius:50}];
+  const fill=color=>layer({opacity:100,color,regions:[brush('paint',[{x:500,y:500,radius:110,flow:100}])]});
+  const stack=P.validate({summary:'上层遮盖',layers:[fill('#777777'),fill('#ACACAC'),{...fill('#010101'),visible:false}],probes});
+  const masks=stack.layers.map(l=>P.mask(l,im));
+  const proof={...im,data:P.composite(im,stack.layers,masks,80)};
+  const [row]=Impact.estimate({image:im},proof,stack,80,false);
+  assert.equal(row.previewMAE,0);
+  assert.equal(row.role,'lit');
+  assert.ok(row.samples<=256&&row.samples>=4);
+  assert.equal(row.contributions.length,1);
+  assert.equal(row.contributions[0].layer,2);
+  assert.equal(row.contributions[0].redMinusBlue,0);
+  assert.ok(row.contributions[0].delta>=41&&row.contributions[0].delta<=44);
+  // A real proof inconsistent with the approximation cannot identify the layer.
+  assert.deepEqual(Impact.estimate({image:im},im,stack,80,false),[]);
+  assert.deepEqual(Impact.estimate({image:im},proof,stack,80,true),[]);
+  assert.throws(()=>Impact.estimate({image:im},{...im,width:1},stack,80,false));
+});
+
+test('Selection, source alpha, weak evidence and sampling bounds gate the model hint',()=>{
+  const Impact=require('../lib/layer-impact'),png=require('../lib/png'),im=image(64,48,[60,86,110,255]);
+  const stack=plan(layer({color:'#DA7038',regions:[brush()]}));
+  const shape=P.mask(stack.layers[0],im);
+  const selected=png.encode(image(64,48,[110,110,110,255]));
+  const data=P.composite(im,stack.layers,[shape],100,shape.map(()=>110));
+  const src={image:im,selected},proof={...im,data};
+  assert.deepEqual(Impact.estimate(src,proof,stack,100,true),[]);
+  stack.probes=[{role:'lit',x:500,y:500,radius:45},{role:'bad',x:0,y:0,radius:40}];
+  const rows=Impact.estimate(src,proof,stack,100,true);
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].previewMAE,0);
+  assert.ok(rows[0].contributions[0].redMinusBlue>35);
+  assert.deepEqual(Impact.estimate({...src,selected:png.encode(image(64,48,[0,0,0,255]))},im,stack,100,true),[]);
+  im.data[(24*64+32)*4+3]=100;
+  assert.deepEqual(Impact.estimate(src,proof,stack,100,true),[]);
+});
+
+test('Probe inspection separates tone, color, channel protection, opacity and selection',()=>{
+  const im=image(180,90,[230,208,206,255]);
+  const l=plan(layer({opacity:72,finish:{...F.defaultFinish(),range:[35,85,193,227],protectHighlights:88},
+    colorRange:colors({mode:'include',colors:['#E6D0CE']}),
+    regions:[brush('paint',[{x:500,y:500,radius:200,flow:52}])]})).layers[0];
+  const m=P.mask(l,im),point={x:500,y:500,radius:50};
+  const read=P.traceMask(im,[l],[m],0,point,70,m.map(()=>118));
+  assert.deepEqual(read.steps.map(s=>s.key),['stroke','tone','highlight','color','selection','opacity','gain']);
+  assert.ok(Math.abs(read.steps[0].value-52)<.3&&read.steps[2].value<read.steps[1].value);
+  assert.ok(Math.abs(read.total-m[0+45*180+90]/255*72*.7*118/255)<=.1);
+  assert.throws(()=>P.traceMask(im,[l],[m],0,{...point,x:-1}));
+  assert.equal(P.traceMask(im,[{...l,visible:false}],[m],0,point).total,0);
+  assert.equal(P.traceMask(image(180,90,[0,0,0,0]),[l],[m],0,point),null);
+});
+
+test('Explanation distinguishes a blocked region from a Photoshop underlying range',()=>{
+  const im=image(100,100,[30,30,30,255]),point={x:500,y:500,radius:30};
+  const sig='8'.repeat(64),data=new Uint8Array(40000);
+  for(let i=0;i<data.length;i+=4)data[i]=7;
+  im.apollo={nodes:[{id:7},{id:8}],data,signature:sig};
+  const f=plan(layer({areas:{targets:[8],protect:[],signature:sig},
+      finish:{...F.defaultFinish(),rangeSource:'underlying',range:[95,119,225,250]},regions:[brush()]})).layers[0];
+  const probe=l=>P.traceMask(im,[l],[P.mask(l,im)],0,point);
+  assert.equal(probe(f).steps.find(r=>r.key==='area').value,0);
+  f.areas.targets=[7];
+  assert.ok(probe(f).steps.find(r=>r.key==='area').value>80);
+  assert.equal(probe(f).steps.find(r=>r.key==='dynamic').value,0);
+  const base={...f,color:'#999999',opacity:100,finish:F.defaultFinish()};
+  const list=[base,f];
+  assert.ok(P.traceMask(im,list,list.map(l=>P.mask(l,im)),1,point).total>50);
+});
+
+test('Screen direction checks distinguish a forward source, a rim, overhead and inactive lamps',()=>{
+  const {checkLight}=require('../lib/light-response');
+  const lamp=(x,y,z,active=true)=>({active,paintIntent:{towardLight:{right:x,down:y,towardCamera:z}}});
+  const left=checkLight(lamp(-.6,-.48,.64));
+  assert.match(left.cheekCheck,/画面左/);
+  assert.ok(left.shadowCheck.right>0&&left.shadowCheck.down>0);
+  const back=checkLight(lamp(.6,0,-.8));
+  assert.ok(back.backlight&&!back.cheekCheck&&!back.shadowCheck);
+  assert.ok(checkLight(lamp(0,-1,0)).vertical);
+  assert.ok(checkLight(lamp(0,0,1)).frontal);
+  assert.equal(checkLight(lamp(0,0,1,false)),null);
+  assert.equal(checkLight(lamp(0,3,4)),null);
+  assert.equal(checkLight({}),null);
+});
+
+test('Window tuning uses verified attenuation and separate consent, preserving all segmentation and stroke constraints',()=>{
+  const Impact=require('../lib/layer-impact');
+  const im=image(140,100,[230,208,206,255]);
+  const before=plan(layer({opacity:72.4,finish:{...F.defaultFinish(),curve:[5,16,6],range:[35,85,193,227],
+    protectHighlights:88},regions:[brush('paint',[{x:500,y:500,radius:200,flow:52}])]}));
+  before.probes=[{role:'lit',x:500,y:500,radius:48}];
+  const attenuation=Impact.limits({image:im},before,100,false);
+  assert.equal(attenuation.length,1);
+  assert.ok(attenuation[0].steps.opacity<9);
+  const settings={range:[35,85,200,238],protectHighlights:70};
+  const edit={action:'window',name:'颧骨',layer:1,opacity:72,purpose:'不改变眼睛，稍微打开颧骨高光',settings};
+  const answer={summary:'白发附近的脸颊偏平',edits:[edit]};
+  const options={allowWindow:true,attenuation};
+  const ok=C.revise(before,answer,null,options),fresh=ok.plan.layers[0];
+  assert.deepEqual(fresh.finish,{...before.layers[0].finish,...settings});
+  assert.equal(fresh.opacity,before.layers[0].opacity);
+  assert.deepEqual(fresh.regions,before.layers[0].regions);
+  assert.equal(ok.log[0].window.length,2);assert.equal(ok.changed,true);
+  assert.throws(()=>C.revise(before,answer,null));
+  assert.throws(()=>C.revise(before,answer,null,{...options,attenuation:[]}));
+  assert.throws(()=>C.revise(before,answer,{lights:[{active:true}],lossless:true},options));
+  for(const s of [{range:[35,95,170,222]},{range:[35,85,246,243]},{range:[35,85,195,226.5]},
+    {protectHighlights:0},{colorRange:null},{protectHighlights:102},{edgeAware:0}]){
+    assert.throws(()=>C.revise(before,{...answer,edits:[{...edit,settings:{...settings,...s}}]},null,options));
+  }
+  assert.throws(()=>C.revise(before,{...answer,edits:[{...edit,opacity:99}]},null,options));
+  assert.equal(before.layers[0].finish.protectHighlights,88);
+});
+
+test('The shadow guard is soft per channel, independent of the highlights and optional on old plans',()=>{
+  const finish={...F.defaultFinish(),shadowGuard:true};
+  const l=plan(layer({finish})).layers[0];
+  assert.equal(l.finish.shadowGuard,true);
+  assert.equal(plan(layer()).layers[0].finish.shadowGuard,undefined);
+  assert.throws(()=>plan(layer({finish:{...finish,shadowGuard:1}})),/暗端/);
+  const values=Array.from({length:256},(_,i)=>F.toneWeight(126,252,l.finish,i));
+  assert.equal(values[8],0);
+  assert.equal(values[52],.5);
+  assert.equal(values[96],1);
+  assert.ok(values.every((v,i)=>v>=0&&v<=1&&(!i||v>=values[i-1])));
+  const f={...finish,clipGuard:true};
+  assert.equal(F.toneWeight(126,253,f,96),0);
+  assert.equal(F.toneWeight(126,242,f,52),.5);
+  for(const rgb of [[2,173,205,255],[173,2,205,255],[173,205,2,255]]){
+    const im=image(90,80,rgb);
+    assert.ok(P.mask(l,im).every(m=>!m));
+    assert.ok(P.mask(layer(),im).some(m=>m>0));
+  }
+});
+test('Proof counts any newly saturated channel once per pixel and direction, omitting transparent areas',()=>{
+  const R=require('../review');
+  const img=image(5,1);img.data.set([
+    1,2,0,255,255,212,65,255,18,128,231,255,0,255,0,255,2,4,128,0]);
+  const out=Uint8ClampedArray.from([
+    0,0,0,255,255,255,255,255,0,255,255,255,0,255,0,255,0,255,255,0]);
+  const r=R.evaluate(img,out,[]);
+  assert.equal(r.newClips,2);assert.equal(r.newChannelFloors,2);assert.equal(r.newNearWhites,1);
+  assert.equal(r.tests.channelFloor,50);assert.equal(r.tests.clip,50);
+  assert.ok(r.flags.includes('channelFloor'));
+  assert.equal(R.evaluate(img,img.data,[]).newChannelFloors,0);
+});
+test('Wide-gamut preview anchors unchanged pixels, preserves alpha and evaluates underlying values in working space',()=>{
+  const im={...image(256,2),profile:'a98',depth:8};
+  for(let i=0;i<256;i++){
+    im.data.set([i,i,i,255-i],i*4);
+    im.data.set([i,255-i,(i*3)%255,128],(256+i)*4);
+  }
+  const original=im.data.slice(),solid=layer({color:'#BB5A29',opacity:69});
+  const full=new Uint8Array(512).fill(255),zero=new Uint8Array(512);
+  for(const out of [P.composite(im,[],[]),P.composite(im,[solid],[zero]),P.composite(im,[solid],[full],0),
+    P.composite(im,[solid],[full],100,zero)])assert.deepEqual(out,original);
+  const work=P.composite(im,[],[],100,null,true);
+  for(let i=0;i<256;i++){
+    assert.equal(work[4*i],work[4*i+1]);assert.equal(work[4*i],work[4*i+2]);
+    if(i)assert.ok(work[4*i]>=work[4*i-4]);
+  }
+  assert.notDeepEqual(work,original);
+  const a=P.composite(im,[solid],[full]);
+  const unknown=P.composite({...im,profile:'unknown'},[solid],[full]);
+  assert.notDeepEqual(a,unknown);
+  assert.deepEqual(unknown,P.composite({...im,profile:'srgb'},[solid],[full]));
+  for(let i=3;i<original.length;i+=4)assert.equal(a[i],original[i]);
+  assert.deepEqual(im.data,original);
+  const gray={...solid,finish:{...F.defaultFinish(),range:[50,90,160,190],rangeSource:'underlying'}};
+  const computed=P.composite(im,[gray],[full],100,null,true);
+  assert.deepEqual(computed,P.composite({...im,profile:'srgb',data:work},[gray],[full]));
+});
+test('Texture attribution detects contrast loss with unchanged mean, but declines weak or contradictory evidence',()=>{
+  const Impact=require('../lib/layer-impact'),im=image(160,160);
+  for(let i=0;i<im.data.length;i+=4){
+    const lum=(i&4)?96:160;
+    im.data.set([lum,lum,lum,255],i);
+  }
+  const fill=layer({color:'#808080',opacity:50,regions:[brush('paint',[{x:500,y:500,radius:130,flow:100}])]});
+  const probes=[{role:'texture',x:500,y:500,radius:50}];
+  const stack=P.validate({summary:'局部反差',layers:[fill],probes});
+  const masks=stack.layers.map(l=>P.mask(l,im));
+  const proof={...im,data:P.composite(im,stack.layers,masks,100)};
+  const [rec]=Impact.estimate({image:im},proof,stack,100,false);
+  assert.ok(rec.samples>24);
+  const [part]=rec.contributions;
+  assert.ok(Math.abs(part.delta)<.1);
+  assert.equal(part.contrastPoints,-50);
+  assert.deepEqual(Impact.estimate({image:im},im,stack,100,false),[]);
+  stack.probes[0].radius=9;
+  assert.deepEqual(Impact.estimate({image:im},proof,stack,100,false),[]);
+  stack.probes[0].radius=50;stack.probes[0].role='cheek';
+  assert.deepEqual(Impact.estimate({image:im},proof,stack,100,false),[]);
+});

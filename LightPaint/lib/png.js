@@ -95,4 +95,83 @@ async function writeMask(file,width,height,depth,strips){
   await pipeline(rows,createDeflate({level:2}),chunks,createWriteStream(file,{flags:'wx'}));
 }
 
-module.exports={decode,encode,writeMask};
+// The native Photoshop proof is converted to RGB 8-bit sRGB on a temporary
+// merged duplicate. Stream its IDAT chunks and undo PNG prediction a row at
+// a time, retaining the previous reconstructed scanline even across strips.
+async function scanProof(file,{width,height},consume){
+  if(![width,height].every(v=>Number.isInteger(v)&&v>0&&v<=30000)||width*height>120000000)
+    throw Error('原尺寸校样大小无效。');
+  const {open}=require('node:fs/promises');
+  const {createInflate}=require('node:zlib');
+  const {pipeline}=require('node:stream/promises');
+  const check=ok=>{if(!ok)throw Error('原尺寸校样 PNG 不完整或格式不符。');};
+  const handle=await open(file,'r');
+  let channels,stride;
+  async function read(n){
+    const b=Buffer.allocUnsafe(n);
+    for(let pos=0;pos<n;){
+      const {bytesRead}=await handle.read(b,pos,n-pos,null);
+      check(bytesRead);pos+=bytesRead;
+    }
+    return b;
+  }
+  async function* compressed(){
+    check((await read(8)).equals(signature));
+    let seenData=false,chunkNo=0;
+    for(;;){
+      const head=await read(8),n=head.readUInt32BE(0),type=head.toString('ascii',4,8);
+      if(!chunkNo++)check(type==='IHDR');
+      if(type==='IHDR')check(n===13&&chunkNo===1);
+      if(type==='IEND')check(n===0&&seenData);
+      let crc=crc32(head.subarray(4));
+      for(let rest=n;rest>0;){
+        const block=await read(Math.min(262144,rest));
+        rest-=block.length;crc=crc32(block,crc);
+        if(type==='IHDR'){
+          check(block.readUInt32BE(0)===width&&block.readUInt32BE(4)===height&&block[8]===8&&
+            [2,6].includes(block[9])&&!block[10]&&!block[11]&&!block[12]);
+          channels=block[9]===2?3:4;
+          stride=width*channels+1;
+        }else if(type==='IDAT'){
+          seenData=true;
+          yield block;
+        }
+      }
+      check(crc===(await read(4)).readUInt32BE(0));
+      if(type==='IEND')return;
+    }
+  }
+  async function rows(source){
+    const rowPixels=width*4;
+    const capacity=rowPixels*Math.min(height,128,Math.max(1,Math.floor(1048576/rowPixels)));
+    const strip=Buffer.allocUnsafe(capacity);
+    let next,prev,size=0,produced=0,y=0;
+    for await(const bytes of source){
+      if(!next){next=Buffer.allocUnsafe(stride);prev=Buffer.alloc(stride);}
+      for(let i=0;i<bytes.length;){
+        const n=Math.min(stride-size,bytes.length-i);
+        bytes.copy(next,size,i,i+n);size+=n;i+=n;
+        if(size<stride)continue;
+        const filter=next[0];check(filter<=4&&y<height);
+        if(filter)for(let j=1;j<stride;j++){
+          const a=j>channels?next[j-channels]:0,b=prev[j],c=j>channels?prev[j-channels]:0;
+          next[j]+=filter===1?a:filter===2?b:filter===3?(a+b)>>1:paeth(a,b,c);
+        }
+        if(channels===4){
+          next.copy(strip,produced,1);produced+=rowPixels;
+        }else for(let j=1;j<stride;j+=3){
+          strip[produced++]=next[j];strip[produced++]=next[j+1];strip[produced++]=next[j+2];strip[produced++]=255;
+        }
+        [prev,next]=[next,prev];size=0;y++;
+        // The callback consumes this view synchronously before we reuse it.
+        if(produced===capacity||y===height){consume(strip.subarray(0,produced));produced=0;}
+      }
+    }
+    check(size===0&&y===height);
+  }
+  try{
+    await pipeline(compressed,createInflate({chunkSize:131072}),rows);
+  }finally{await handle.close();}
+}
+
+module.exports={decode,encode,writeMask,scanProof};

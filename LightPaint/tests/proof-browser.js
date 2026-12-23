@@ -12,12 +12,14 @@ function detect(bytes,native){
   counts.push(native?[native.width,native.height]:[width,height]);
   function labels(w,h){
     const data=Buffer.alloc(w*h*4);
-    for(let i=0;i<data.length;i+=4){data[i]=1;data[i+3]=255;}
+    for(let i=0;i<data.length;i+=4){data[i]=1;data[i+1]=(i/4)%w<w*.62?2:0;data[i+3]=255;}
     return png.encode({width:w,height:h,data}).toString('base64');
   }
   return {format:'OysterLightLab/Apollo/1',version:'1.0.0',signature:'a'.repeat(64),width,height,
-    nodes:[{id:1,label:'墙面',kind:'scene',name:'墙面',parent:0,confidence:.7,needsReview:false,materials:[],
-       box:[0,0,1000,1000],anchor:[400,400],coverage:100,luma:[35,95,150]}],
+    nodes:[{id:1,label:'人物',kind:'person',name:'人物',parent:0,confidence:.7,needsReview:false,materials:[],
+       box:[0,0,1000,1000],anchor:[400,400],coverage:100,luma:[35,95,150]},
+       {id:2,label:'面部',kind:'part',name:'面部',parent:1,confidence:.8,needsReview:false,materials:[],
+       box:[0,0,620,1000],anchor:[300,400],coverage:62,luma:[70,129,200]}],
     mask:labels(width,height),coverage:100,materials:[{id:0,key:'unknown',label:'待确认'}],seconds:1,
     ...(native?{native:{width:native.width,height:native.height,mask:labels(native.width,native.height)},
       refinement:{mode:'global+tiles',width:native.width,height:native.height,pixels:native.width*native.height,
@@ -76,6 +78,18 @@ async function main(){
     const fin=(await exported()).layers.find(l=>l.finish?.curve?.length);
     assert.ok(fin?.finish.luminosity);
     assert.equal(fin.finish.protectHighlights,81);
+    await q('#fineClip').check();await q('#fineShadow').check();
+    await q('#fineSource').selectOption('underlying');
+    assert.match(await q('#rangeHint').textContent(),/全部明度/);
+    await q('#fineOut').fill('195');await q('#fineOut').blur();
+    assert.match(await q('#rangeHint').textContent(),/混合颜色带/);
+    const live=(await exported()).layers.find(l=>l.finish?.curve?.length);
+    assert.equal(live.finish.rangeSource,'underlying');
+    assert.equal(live.finish.clipGuard,true);
+    assert.equal(live.finish.shadowGuard,true);
+    assert.deepEqual(live.finish.range,[0,0,195,255]);
+    await q('#fineSource').selectOption('original');
+    assert.match(await q('#rangeHint').textContent(),/原图/);
     // Use the image-input route, including its orientation and native frame transfer.
     await page.evaluate(async()=>{
       const c=document.createElement('canvas');c.width=2400;c.height=1860;
@@ -94,7 +108,18 @@ async function main(){
     await q('#apPrecision').selectOption('full');await idle();
     assert.deepEqual(counts.at(-1),[2400,1860]);assert.match(await q('#apResolution').textContent(),/2400 × 1860/);
     await click('#apOpen');assert.match(await q('#apReviewNote').textContent(),/6 块/);await click('#apClose');
-    await click('#addLayer');await click('#openProof');await proof();
+    await click('#addLayer');await click('#apOpen');
+    await q('#apRegions').selectOption('2');await click('#apTarget');
+    await q('#apInside').fill('6');await q('#apInside').blur();
+    await q('#apHole').check();
+    assert.match(await q('#apInsideWidth').textContent(),/6‰/);
+    assert.equal(await q('#apHole').isChecked(),true);
+    await snap(page,'apollo-feather');
+    await click('#apClose');await click('#apOpen');
+    assert.equal(await q('#apInside').inputValue(),'6');
+    assert.equal(await q('#apHole').isChecked(),true);
+    await click('#apClear');assert.equal(await q('#apInterior').isVisible(),false);
+    await click('#apClose');await click('#openProof');await proof();
     for(const width of [1450,850,390,328]){
       await page.setViewportSize({width,height:885});
       const bad=await page.evaluate(()=>['proofDialog','proofLayer','proofManual','proofRequest']

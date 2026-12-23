@@ -21,9 +21,17 @@
   function selected(d){
     try{var b=d.selection.bounds;return !!(b&&b.length===4);}catch(e){return false;}
   }
+  function profile(d){
+    try{
+      var key=String(d.colorProfileName);
+      if(key==='Adobe RGB (1998)')return 'a98';
+      if(key==='sRGB IEC61966-2.1')return 'srgb';
+    }catch(ignore){}
+    return 'other';
+  }
   function describe(d){
     return {id:d.id,name:d.name,width:Math.round(d.width.as('px')),height:Math.round(d.height.as('px')),
-      depth:d.bitsPerChannel===BitsPerChannelType.EIGHT?8:16,
+      depth:d.bitsPerChannel===BitsPerChannelType.EIGHT?8:16,profile:profile(d),
       rgb:d.mode===DocumentMode.RGB,selection:selected(d),history:historyId()};
   }
   function active(){
@@ -122,6 +130,30 @@
     if(layer.kind!==LayerKind.CURVES)fail('曲线图层创建失败。');
     return layer;
   }
+  // Gray Blend If, Underlying Layer. Photoshop names the high split
+  // endpoint 'desaturate' in this descriptor. Preserve This Layer.
+  function underlying(range) {
+    var s=stringIDToTypeID,command=new ActionDescriptor(),target=new ActionReference();
+    var scope=new ActionDescriptor(),items=new ActionList(),row=new ActionDescriptor(),channel=new ActionReference();
+    target.putEnumerated(s('layer'),s('ordinal'),s('targetEnum'));
+    command.putReference(s('null'),target);
+    channel.putEnumerated(s('channel'),s('channel'),s('gray'));
+    row.putReference(s('channel'),channel);
+    var keys=['srcBlackMin','srcBlackMax','srcWhiteMin','srcWhiteMax',
+              'destBlackMin','destBlackMax','destWhiteMin','desaturate'];
+    var vals=[0,0,255,255].concat(range);
+    if(range.length!==4)fail('明度范围无效。');
+    for(var k=0;k<keys.length;k++){
+      var n=vals[k];
+      if(typeof n!=='number'||!isFinite(n)||n<0||n>255||Math.floor(n)!==n||
+         (k>4&&n<vals[k-1]))fail('明度范围无效。');
+      row.putInteger(s(keys[k]),n);
+    }
+    items.putObject(s('blendRange'),row);
+    scope.putList(s('blendRange'),items);
+    command.putObject(s('to'),s('layer'),scope);
+    executeAction(s('set'),command,DialogModes.NO);
+  }
   function layerHasMask() {
     var r=new ActionReference();
     r.putEnumerated(charIDToTypeID('Lyr '),charIDToTypeID('Ordn'),charIDToTypeID('Trgt'));
@@ -130,7 +162,7 @@
   function verify(info){
     var ref=job.document;
     if(info.id!==ref.id||info.history!==ref.history||info.width!==ref.width||info.height!==ref.height||
-      info.depth!==ref.depth||info.selection!==ref.selection)fail('文档或选区已改变，请重新读取 Photoshop，确认画面后再写入。');
+      info.depth!==ref.depth||info.selection!==ref.selection||(ref.profile&&info.profile!==ref.profile))fail('文档或选区已改变，请重新读取 Photoshop，确认画面后再写入。');
   }
   function apply(d,info,onCopy){
     if(!onCopy)verify(info);
@@ -177,6 +209,7 @@
           if(spec.curve)layer.blendMode=spec.luminosity?BlendMode.LUMINOSITY:BlendMode.NORMAL;
           else layer.blendMode=blend[spec.blend];
           layer.opacity=spec.opacity;
+          if(spec.blendIf)underlying(spec.blendIf);
           var method=spec.curve?'curves':'solid';
           if(spec.adjustment)method=spec.adjustment.kind;
           ids.push({id:layer.id,name:layer.name,opacity:layer.opacity,mask:true,
@@ -235,6 +268,9 @@
       render=temp.duplicate('OysterLight • Render',true);
       if(render.bitsPerChannel!==BitsPerChannelType.EIGHT)render.bitsPerChannel=BitsPerChannelType.EIGHT;
       try{render.convertProfile('sRGB IEC61966-2.1',Intent.RELATIVECOLORIMETRIC,true,false);}catch(ignore){}
+      // Capture the unscaled merged duplicate first. Only the local service
+      // reads this optional file. It never becomes a model attachment.
+      if(job.nativeOutput)savePNG(render,job.nativeOutput);
       if(job.resize)render.resizeImage(UnitValue(job.resize.width,'px'),UnitValue(job.resize.height,'px'),null,ResampleMethod.BICUBIC);
       savePNG(render,job.output);
       return {ok:true,proof:true};

@@ -486,6 +486,13 @@ h2{font-size:17px;font-weight:600}
 #critiqueLog p{margin:5px 0 0}
 #critiqueStats{font-variant-numeric:tabular-nums;background:var(--subtle);border-radius:10px;padding:10px;margin:7px 0 0}
 #critiqueRisks{color:#914701;margin:7px 0}
+#critiqueImpact{margin:10px 0;font-size:12px}
+#critiqueImpact summary{cursor:pointer;color:#1558bb;font-weight:600;padding:7px 0}
+#critiqueImpact p{font-size:12px;color:#525d6d;margin:0 0 8px}
+#impactList section{border-top:1px solid var(--line);padding:8px 0}
+#impactList section div{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+#impactList div span:first-child{overflow-wrap:anywhere}
+#impactList div span+span{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:780px){
   #critiqueDialog{padding:14px}
   .critiqueBody{display:flex;flex-direction:column;gap:14px}
@@ -520,3 +527,16 @@ h2{font-size:17px;font-weight:600}
   #stage .brushTools input{max-width:60px}
   #brushKind{padding:3px 1px;max-width:74px}
 }
+
+#traceMarker{pointer-events:none;position:absolute;min-width:13px;min-height:13px;transform:translate(-50%,-50%);border:1.5px solid white;border-radius:50%;box-shadow:0 0 0 1.5px #164c99,inset 0 0 0 1px #164c99}
+#traceMarker:after{content:"";position:absolute;inset:50% auto auto 50%;width:3px;height:3px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 1px #164c99}
+#tracePick[aria-pressed=true]{color:#fff;background:#125dc1}
+#traceRows>div{display:grid;grid-template-columns:6.3em 1fr 3.8em;align-items:center;gap:8px;margin:7px 0;color:#465168}
+#traceRows i,#traceRows b{display:block;background:#e7eef9;border-radius:6px;height:6px}
+#traceRows b{background:#3483ea}
+#traceRows span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#traceRows div:last-child{font-weight:600;color:#1755ad}
+#traceNote{margin:9px 0 0}
+
+#critiqueRequest .permitWindow{display:flex;gap:8px;align-items:center;margin:14px 0 0;font-size:13px}
+#critiqueRequest .permitWindow input{width:16px;height:16px;accent-color:#1764d1}

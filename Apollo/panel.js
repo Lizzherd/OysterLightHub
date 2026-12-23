@@ -257,14 +257,31 @@ window.OysterApollo=function({context,call,notice,dialog,data,download,task,mark
       $(id).disabled=!picked;press($(id),a[k].includes(picked));
     }
     $('apClear').disabled=!layer.areas;
+    $('apInterior').hidden=!a.targets.length;
+    $('apInside').value=a.targetFeather||0;
+    $('apHole').checked=!!a.fillGaps;
+    $('apHole').disabled=!a.targets.some(id=>node(id)?.kind==='part');
     $('apGuard').hidden=!a.protect.length;
     $('apFeather').value=a.protectFeather||0;
     featherWidth();
   }
   function featherWidth(){
     const n=+$('apFeather').value,{img}=context();
+    const width=+$('apInside').value;
+    $('apInsideWidth').textContent=width+'‰ · 预览 '+(width*Math.min(img.width,img.height)/1000).toFixed(1)+' px';
     $('apWidth').textContent=n+'‰ · 预览 '+(n*Math.min(img.width,img.height)/1000).toFixed(1)+' px';
   }
+  $('apInside').oninput=featherWidth;
+  function updateInterior(key,value){
+    const {layer,applied}=context();
+    if(applied||!layer?.areas?.targets.length||(layer.areas[key]||0)===(value||0))return;
+    mark();
+    if(value)layer.areas[key]=value;
+    else delete layer.areas[key];
+    render();layerView();draw();
+  }
+  $('apInside').onchange=()=>updateInterior('targetFeather',+$('apInside').value);
+  $('apHole').onchange=()=>updateInterior('fillGaps',$('apHole').checked);
   $('apFeather').oninput=featherWidth;
   $('apFeather').onchange=()=>{
     const {layer,applied}=context(),value=+$('apFeather').value;
@@ -288,6 +305,8 @@ window.OysterApollo=function({context,call,notice,dialog,data,download,task,mark
     }
     mark();
     if(!a.protect.length)delete a.protectFeather;
+    if(!a.targets.length)delete a.targetFeather;
+    if(!a.targets.some(id=>node(id)?.kind==='part'))delete a.fillGaps;
     if(key&&(a.targets.length||a.protect.length))layer.areas=a;
     else delete layer.areas;
     render();layerView();draw();

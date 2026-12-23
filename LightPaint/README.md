@@ -107,9 +107,9 @@
 ## 分割与原尺寸精修
 
 1. 读取原图前，启用「Apollo 区域标注」。分割精度默认「自动」，长边超过 1800 像素时会读取完整照片，先看整图，再分块细化人物和背景。「全图精细」要求原图，「快速预览」只在概览上解析。详见 [全图分割技术图](../docs/architecture/06-apollo-detail.png)。
-2. 点区域标注，核对人物、背景和材质。逐层选择「仅绘制」和「保护」。保护区内不绘制，羽化向外过渡。透明物体、反光眼镜、手指和发丝需特别复核。
-3. 生成后点「PS 全图校样」。AgPicasso 在副本中按原尺寸重放蒙版和原生图层，回读 Photoshop 的合成概览。调整参数会使旧校样失效。需要复核肤色和遮挡时，点图层名后打开「精修」，选一个原片局部检查 100% 细节。
-4. 局部可以手动试画，或点「让 Astra 精修此处」提供该局部的原片、合成和蒙版。点「采用到预览」才纳入方案。点「Astra 复核」则提供整图的原片与 Photoshop 校样，模型可调整原层或借用相同蒙版增加最多两层。建议可放弃、可采用、可撤销。
+2. 点区域标注，核对人物、背景和材质。逐层选择「仅绘制」和「保护」。绘制区向内羽化，保护区保持不画并向外过渡。补小空洞前，先放大确认它是漏标。透明物体、反光眼镜、手指和发丝需特别复核。
+3. 生成后点「PS 全图校样」。AgPicasso 在副本中按原尺寸重放蒙版和原生图层，先统计原尺寸合成的通道触顶、归零、近白和取样变化，再返回概览。打开「复盘与经验」确认测量尺寸。读数统一使用 8 位 RGB。调整参数会使旧校样失效。需要复核肤色和遮挡时，点图层名后打开「精修」，选一个原片局部检查 100% 细节。
+4. 局部可以手动试画，或点「让 Astra 精修此处」提供该局部的原片、合成和蒙版。点「采用到预览」才纳入方案。点「Astra 复核」则提供原片与 Photoshop 合成概览、原尺寸测量摘要和图层信息，模型可调整原层或借用相同蒙版增加最多两层。明度窗口的微调需另外勾选，默认关闭。建议可放弃、可采用、可撤销。
 5. 仅在完成最终确认后「写入 Photoshop」。校样和复核不会替代这一步。
 
 ## 微调蒙版
@@ -123,6 +123,8 @@
 | `M` 查看蒙版 | 白色表示作用强，黑色表示保护，灰色表示部分生效。再按一次返回 |
 | `B` 画笔、`E` 橡皮 | 在选中图层增加或扣除范围。先调小「流量」反复叠加，避免突然出现光斑 |
 | `G` 渐变 | 从作用最强处拖到消失处。可选线性、径向、对称或菱形。中点控制半强位置。切换画入和擦除可以叠加与扣回 |
+| 蒙版精调 | 「原片」会把四段明度限制固定到蒙版。「下方合成」在 PS 用混合颜色带动态跟随下层。两项通道保护都从原片取值 |
+| 实际生效范围 | 点「画面取点」，单击预览，查看笔触到整组强度的逐步衰减。数值表示当前层的估计权重 |
 | `I` 原图取色 | 在选中层的「颜色范围」里限制或保护相似颜色。可采 6 色，调明度权重、色差容差和过渡 |
 | `H` 或按住空格拖动 | 移动画面。滚轮或下方加减键缩放，双击复位。窄面板可使用 `Ctrl` 加滚轮 |
 | `Ctrl+Z`、`Ctrl+Y` | 撤销、重做面板的图层调整。写入后回到 Photoshop 撤销真正的图层操作 |
@@ -186,6 +188,8 @@
 | 复盘 | [review.js](review.js)、[lib/experience.js](lib/experience.js)、[lib/portrait.js](lib/portrait.js) | 生成时可传 `scope`、`feedback`、同快照的 `previousTrial`。生成结果附 `trial`、`recorded`、`warning`、`portraitStudy`。`POST /api/experience` 读取本机经验，`POST /api/experience/save` 需携带读取的 `revision` 和待保存的 `profile`。两者都需 `X-Oyster-Paint` 请求头 |
 | 原尺寸蒙版 | [precision.js](precision.js)、[lib/native.js](lib/native.js)、[adjustments.js](adjustments.js) | 在同一个文档坐标系分块计算笔触、曝光保护、色域、局部补画和 Apollo 限制。选区独立用作组蒙版 |
 | 区域标注 | [Apollo/bridge.js](../Apollo/bridge.js)、[Apollo/atlas.js](../Apollo/atlas.js) | `POST /api/segment` 接收快照与精度。归档与还原使用 `/api/archive` 和 `/api/restore` |
+| 取样与逐层分析 | [review.js](review.js)、[lib/png.js](lib/png.js)、[lib/layer-impact.js](lib/layer-impact.js) | 原尺寸统计由 PS 合成计算。单独去掉一层的影响由快速预览估计，只在取样与 PS 足够接近时提供参考 |
+| 灯位解读 | [lib/light-response.js](lib/light-response.js) | 结合相机方向核对受光、遮挡和材料反应 |
 | 校样与复核 | [lib/proof.js](lib/proof.js)、[lib/critique.js](lib/critique.js)、[lib/techniques.js](lib/techniques.js) | `/api/proof` 局部校样，`/api/overview` 整图校样。模型请求使用 `/api/refine` 和 `/api/critique`，都需要明确确认 |
 | 写入 | [lib/ps-client.js](lib/ps-client.js)、[lib/photoshop.jsx](lib/photoshop.jsx) | 由用户明确确认后，`POST /api/apply` 携带 `confirm`、`token`、`plan`、`gain`、`clip`。核对文档 ID、历史记录、尺寸、位深和选区。整组共用一条历史操作，中途失败尝试回滚 |
 
@@ -196,20 +200,22 @@
 - `regions` 按顺序累积。`paint` 添加，`erase` 扣除。`ellipse` 用包围盒两角，`polygon` 用闭合轮廓，`stroke` 用连续笔触。`x`、`y` 分别按宽、高归一到 0 至 1000，原点为左上角。`radius`、`feather` 为图像短边的千分数。
 - `brush` 逐点给 `radius`、`flow`、右侧 `feather` 和左侧 `featherLeft`。局部修正记录在 `patches`，`box` 是原图窗口，笔触坐标相对该窗口，`after` 是在第几条整图笔触之后插入。旧存档省略时排在当时所有常规笔触之后。
 - `gradient` 仅有两个端点和 `style`、`flow`、`midpoint`、`smoothness`。可选 `colorRange` 将原片色差转成选色或保护系数。所有限制只能收窄已画蒙版。
-- `finish` 定义曲线、亮度范围、沿边收敛和亮部保护。`adjustment` 定义额外原生调整工具，同一层不能同时有非空曲线和第二种调整。图层的 `supports` 可列出共同参与照明的其他有效光源。
+- `finish` 定义曲线、亮度范围、沿边收敛和亮部保护。`rangeSource` 省略时为 `original`，设成 `underlying` 仅让四个端点动态跟随下层。`clipGuard` 和 `shadowGuard` 为可选布尔值。`areas` 里的 `targetFeather` 与 `fillGaps` 控制绘制区内羽化和小空洞。`adjustment` 定义额外原生调整工具，同一层不能同时有非空曲线和第二种调整。图层的 `supports` 可列出共同参与照明的其他有效光源。
 - 写入前按文档原始像素尺寸重新计算蒙版。图层可以在 Photoshop 里继续调节。选区保持原尺寸并用作组蒙版，只应用一次。
 - 本机的 Photoshop MCP 是 [kiki348/photoshop-beta-control](https://github.com/kiki348/photoshop-beta-control)，固定版本和 MIT 许可见[上游记录](vendor/photoshop-beta-control/UPSTREAM.md)。通过 stdio 调用 `photoshop_run_jsx`，只执行项目内固定模板。与负责摆灯的 [LuminPlanet MCP](../3DLight/mcp.js) 各自独立。
 
 ### 验证
 
-在项目根目录运行 `node --test LightPaint/tests/*.test.js Apollo/tests/*.test.js 3DLight/tests/*.test.js`。浏览器需要 Playwright 和 Chromium。用 `node LightPaint/tests/masks-browser.js` 验证渐变和取色，`proof-browser.js` 与 `critique-browser.js` 分别检查两种复核。它们均使用本机测试数据和模拟服务。
-
-
-在项目根目录运行。第一行使用 Node.js 内置测试框架，第二行需要 Playwright 与 Chromium，可用 `OYSTER_CHROME` 指定浏览器路径。两项都无需请求真实模型或读写 Photoshop。
+以下命令在项目根目录运行。前五条使用本地测试数据和模拟服务。浏览器测试需要 Playwright 与 Chromium，可用 `OYSTER_CHROME` 指定浏览器路径。
 
 ```sh
-node --test LightPaint/tests/*.test.js 3DLight/tests/*.test.js
+node --test LightPaint/tests/*.test.js Apollo/tests/*.test.js 3DLight/tests/*.test.js
 node LightPaint/tests/browser.js
+node LightPaint/tests/masks-browser.js
+node LightPaint/tests/proof-browser.js
+node LightPaint/tests/critique-browser.js
 ```
 
 `node LightPaint/tests/ps-live.js` 是可选实机测试，会打开 Photoshop 并新建临时练习文档，覆盖 8 位整图、三灯八层方案、16 位选区、缩放、历史冲突和中途错误回滚。完成后关闭测试文档并恢复原来的活动文档。运行时请暂时不要切换文档。
+
+还可单独运行 `node LightPaint/tests/ps-adjustments.js`。它在 Photoshop 临时色卡上比较灰阶、彩色、8 位与 16 位的混合颜色带和十二层合成，完成后关闭测试文档。彩色区的十二层平均绝对误差本轮分别为 0.672 和 0.708 个 8 位通道等级。这个误差只检验指定色卡和参数。人物五官、阴影方向、材质和边缘仍需在原图上检查。

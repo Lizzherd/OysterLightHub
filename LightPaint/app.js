@@ -55,7 +55,7 @@
   let plannedFor=null,initialPractice=false;
   let proofPhoto=null;
   function proofKey(){
-    return JSON.stringify([source?.token,plan.layers,gain,selectedOnly()]);
+    return JSON.stringify([source?.token,plan.layers,plan.probes,gain,selectedOnly(),img.apollo?.signature]);
   }
   const isProof=()=>drag?.type!=='gradient'&&!!proofPhoto&&proofPhoto.key===proofKey();
   $('verifyPS').onclick=async()=>{
@@ -64,7 +64,7 @@
       const key=proofKey(),result=await call('overview',{token:source.token,plan,gain,clip:selectedOnly()});
       const full=await data('data:image/png;base64,'+result.pixels);
       if(key!==proofKey()||full.width!==img.width||full.height!==img.height)throw Error('画面已变化，请重新校样。');
-      proofPhoto={key,data:full.data};
+      proofPhoto={key,data:full.data,native:result.native};
       maskMode=false;setMode('compare');draw();
       notice('已切换为 Photoshop 合成结果。调整图层后自动恢复快速预览。');
     });
@@ -84,15 +84,33 @@
     const {changed,summary,log,before,after,previous,reading}=result;
     $('critiqueHeading').textContent=changed?'建议修改 '+log.length+' 处':'建议保留当前效果';
     $('critiqueSummary').textContent=summary;
+    const area=$('critiqueImpact'),list=$('impactList'),rows=previous.localImpact||[];
+    area.hidden=!rows.length;area.open=false;
+    list.replaceChildren();
+    const signed=n=>(n>0?'+':'')+n.toFixed(1);
+    for(const row of rows){
+      const block=el('section');
+      block.append(el('strong','',P.roles[row.role]));
+      for(const item of row.contributions){
+        const line=el('div'),name=plan.layers[item.layer-1]?.name;
+        line.append(el('span','',name||'第 '+item.layer+' 层'),
+          el('span','',item.contrastPoints!=null?'纹理反差 '+signed(item.contrastPoints)+' 个百分点':
+              Math.abs(item.delta)>=Math.abs(item.redMinusBlue)*.55?'亮度 '+signed(item.delta):'红减蓝 '+signed(item.redMinusBlue)));
+        block.append(line);
+      }
+      list.append(block);
+    }
     $('critiqueLog').replaceChildren();
     for(const item of log){
       const line=el('section'),name=P.adjustments.kinds[item.tool]?.name||(item.tool==='curves'?'曲线':'纯色');
-      const detail=item.from===null?'新增 · '+item.to+'%':item.from===item.to?'微调参数':item.from+'% → '+item.to+'%';
+      const detail=item.window?'明度范围与高光保护':item.from===null?'新增 · '+item.to+'%':item.from===item.to?'微调参数':item.from+'% → '+item.to+'%';
       line.append(el('b','',item.name+' · '+name+' · '+detail),el('p','',item.purpose));
+      if(item.window)line.append(el('p','',item.window.join(' → ')));
       $('critiqueLog').append(line);
     }
-    const metric=(r,title)=>title+'新增近白 '+r.newNearWhites+' 个像素，新增通道触顶 '+r.newClips+' 个像素';
-    $('critiqueStats').textContent=metric(previous,'当前')+(changed?'。'+metric(reading,'建议方案'):'')+'。数值取自校样预览。';
+    const metric=(r,title)=>title+'新增近白 '+r.newNearWhites+'，通道触顶 '+r.newClips+'，归零 '+r.newChannelFloors+' 个像素';
+    $('critiqueStats').textContent=metric(previous,'当前')+(changed?'。'+metric(reading,'建议方案'):'')+
+      (previous.grid&&reading.grid?'。按原尺寸合成测量，8 位读数。':'。数值取自校样预览。');
     const extra=reading.flags.filter(key=>!previous.flags.includes(key));
     $('critiqueRisks').textContent=extra.length?'建议方案新增 '+extra.length+' 项提醒，请核对照片后决定是否采用。':'';
     $('critiqueCompare').hidden=$('critiqueAfter').hidden=$('takeCritique').hidden=!changed;
@@ -110,7 +128,8 @@
         const selected=at+log.filter(item=>item.action==='add'&&item.layer<=at).length;
         mark();plan=checked;at=selected;editing=true;
       }
-      proofPhoto={key:proofKey(),data:pixels.data};
+      const measured=adopt?reading:previous;
+      proofPhoto={key:proofKey(),data:pixels.data,native:measured?.grid?measured:null};
       maskMode=false;render();setMode('compare');
       notice(adopt?'已采用建议，随时可以撤销。Photoshop 原片未修改。':'已保留原方案，显示 Photoshop 合成效果。');
     }finally{
@@ -124,14 +143,15 @@
     cancelId=crypto.randomUUID();
     await task('正在校样并请 Astra 检查明暗和光色',async()=>{
       const res=await call('critique',{id:cancelId,token:source.token,plan,gain,clip:selectedOnly(),confirm:true,
-        scene:scene?.scene,message:$('message').value.trim(),detail:$('critiqueDetail').value.trim()});
+        scene:scene?.scene,allowWindow:$('critiqueWindow').checked,message:$('message').value.trim(),detail:$('critiqueDetail').value.trim()});
       if(key!==proofKey())throw Error('画面已变化，本次复核已丢弃。');
       $('progress').hidden=true;
       await compareSuggestion(res,key);
     },true);
   };
 
-  const review=window.OysterReviewPanel({call,download,context:()=>({img,plan,masks,gain,proof:isProof()?proofPhoto.data:null,scene:scene?.scene,
+  const review=window.OysterReviewPanel({call,download,context:()=>({img,plan,masks,gain,proof:isProof()?proofPhoto.data:null,
+    native:isProof()?proofPhoto.native:null,scene:scene?.scene,
     clip:selectedOnly()?clip:null,message:$('message').value.trim(),applied})});
   const apollo=window.OysterApollo({call,data,download,mark,render,dialog,locks,notice,task,
     context:()=>({img,source,layer:current(),applied,clip:selectedOnly()?clip:null,
@@ -192,7 +212,7 @@
     $('verifyPS').disabled=!!busy||!ink||!gain||applied||!fromPS;
     $('openCritique').disabled=$('verifyPS').disabled||pending;
     $('openCritique').title=pending?'请先应用已更改的指令或布光':'比较原片和 Photoshop 校样，先看建议再决定是否采用';
-    $('proofQuality').textContent=isProof()?'Photoshop 已校样':'快速预览 · 局部颜色可能有差别';
+    $('proofQuality').textContent=isProof()?(proofPhoto.native?'原尺寸已校样':'Photoshop 已校样'):'快速预览 · 局部颜色可能有差别';
     $('openProof').disabled=!!busy||applied||!current()?.visible||!current()?.opacity||!gain;
     $('mask').disabled=!current();$('readPlan').disabled=!plan.summary;
     $('reset').disabled=!!busy||!initial;
@@ -228,11 +248,13 @@
     const pixels=await data(demo?'/assets/studio.png':url+next.image);
     clip=next.selection?(await data(url+next.selection)).data.filter((_,i)=>i%4===0):null;
     const keepPrompt=!demo&&source?.token==='sample'&&$('message').value!==sample.message;
-    proofPhoto=null;$('critiqueDetail').value='';
-    source={token:next.token,document:next.document,version:next.version};img=pixels;review.reset();apollo.clear();
+    proofPhoto=null;$('critiqueDetail').value='';resetTrace();
+    source={token:next.token,document:next.document,version:next.version};img=pixels;img.depth=next.document.depth;img.profile=next.document.profile;review.reset();apollo.clear();
     applied=false;$('clip').checked=!!clip;$('clip').parentElement.hidden=!clip;
     $('fileTitle').textContent=source.document.name;$('fileTitle').title=source.document.name;
-    $('fileSize').textContent=source.document.width+' × '+source.document.height;
+    $('fileSize').textContent=source.document.width+' × '+source.document.height+(img.profile==='a98'?' · Adobe RGB':'');
+    $('fileSize').title=img.profile==='a98'?'预览从 sRGB 快照估算 Adobe RGB 图层，请用 PS 校样检查饱和色。':
+      img.profile==='other'?'当前颜色配置使用 sRGB 快速预览，请用 PS 校样复核。':'';
     before.width=after.width=img.width;before.height=after.height=img.height;
     before.getContext('2d').putImageData(img,0,0);
     if(!keepPrompt)$('message').value=demo?sample.message:'';
@@ -270,9 +292,10 @@
     }else if(isProof())out=proofPhoto.data;
     else out=P.composite(img,plan.layers,masks,gain,selectedOnly()?clip:null);
     after.getContext('2d').putImageData(new ImageData(out,img.width,img.height),0,0);
-    locks();viewState();
+    locks();viewState();traceRefresh();
   }
   function viewState(){
+    pressed($('tracePick'),tool==='trace');
     const compare=mode==='compare'&&!maskMode;
     before.hidden=maskMode||mode==='after';after.hidden=!maskMode&&mode==='before';
     after.style.clipPath=compare?'inset(0 0 0 '+split*100+'%)':'none';
@@ -284,8 +307,8 @@
     for(const b of all('[data-mode]'))pressed(b,b.dataset.mode===mode&&!maskMode);
     for(const b of all('[data-tool]'))pressed(b,b.dataset.tool===tool);
     const grad=$('brushKind').value!=='brush';
-    view.dataset.cursor=tool==='move'||space?'move':tool==='pick'||grad?'crosshair':'brush';
-    document.querySelector('.brushTools').hidden=tool==='move'||tool==='pick';
+    view.dataset.cursor=tool==='move'||space?'move':tool==='pick'||tool==='trace'||grad?'crosshair':'brush';
+    document.querySelector('.brushTools').hidden=tool==='move'||tool==='pick'||tool==='trace';
     for(const id of ['radius','softness','midpoint']){
       const hidden=id==='midpoint'?!grad:grad;
       $(id).hidden=hidden;
@@ -372,6 +395,67 @@
     masks[at]=P.mask(l,img);draw();
   }
   $('brushKind').onchange=viewState;
+  const traceLabels={stroke:'笔触与渐变',area:'区域保护',tone:'明度范围',highlight:'高光保护',clipGuard:'亮端通道保护',shadowGuard:'暗端通道保护',
+    color:'颜色范围',dynamic:'混合颜色带',selection:'文档选区',opacity:'图层不透明度',gain:'整体强度'};
+  const tracePanel=$('tracePanel'),marker=$('traceMarker'),traceRole=$('traceRole');
+  let tracePoint=null,traceFrame=0;
+  function resetTrace(){
+    tracePoint=null;traceRole.replaceChildren();marker.hidden=true;tracePanel.open=false;$('traceTotal').textContent='';
+  }
+  function traceRefresh(){
+    if(!tracePanel.open||!editing||!current()||!img||drag){
+      marker.hidden=true;
+      if(!tracePanel.open||!editing||!current())$('traceTotal').textContent='';
+      return;
+    }
+    if(traceFrame)return;
+    traceFrame=requestAnimationFrame(()=>{
+      traceFrame=0;
+      if(!tracePanel.open||!editing||!current()||!img||drag){marker.hidden=true;return;}
+      const probes=P.validProbes(plan.probes);
+      const last=traceRole.value;
+      const names=probes.map(p=>p.role);
+      if(names.join(',')!==traceRole.dataset.labels||!traceRole.options.length){
+        traceRole.replaceChildren();
+        for(const p of probes)traceRole.add(new Option(P.roles[p.role],p.role));
+        traceRole.add(new Option('自选位置','point'));
+        traceRole.dataset.labels=names.join(',');
+        if(names.includes(last)||last==='point')traceRole.value=last;
+      }
+      const point=traceRole.value==='point'?tracePoint:probes.find(p=>p.role===traceRole.value);
+      const rows=$('traceRows'),note=$('traceNote');
+      rows.replaceChildren();$('traceTotal').textContent='';marker.hidden=true;
+      if(!point){note.textContent='点「画面取点」，再点照片上的任意位置，查看这层光在哪里变弱。';return;}
+      const {x,y,radius}=point;
+      const r=Math.max(1,radius*Math.min(img.width,img.height)/1000);
+      marker.style.cssText='left:'+x/10+'%;top:'+y/10+'%;width:'+200*r/img.width+'%;height:'+200*r/img.height+'%';
+      marker.hidden=false;
+      const result=P.traceMask(img,plan.layers,masks,at,point,gain,selectedOnly()?clip:null);
+      if(!result){note.textContent='这里没有可见像素，请换一个取样位置。';return;}
+      $('traceTotal').textContent=' · '+result.total+'%';
+      for(const step of result.steps){
+        const line=el('div'),track=el('i'),bar=el('b');
+        bar.style.width=step.value+'%';track.append(bar);
+        line.append(el('span','',traceLabels[step.key]),track,el('span','',step.value+'%'));
+        rows.append(line);
+      }
+      const bad=result.steps.find((s,i)=>i>0&&result.steps[i-1].value>=15&&s.value<=result.steps[i-1].value*.42);
+      const start=!current().visible?'本层已隐藏。':result.steps[0].value<.5?'取样点几乎没有笔触覆盖。':
+        bad?'「'+traceLabels[bad.key]+'」削弱了大部分效果，请先核对这里是否需要保护。':'';
+      note.textContent=start+'每行是经过该步骤后剩下的平均权重，按预览取样估算。最终亮度还取决于颜色、混合和其他图层。';
+    });
+  }
+  tracePanel.ontoggle=()=>{
+    if(!tracePanel.open&&tool==='trace')setTool('move');
+    traceRefresh();
+  };
+  traceRole.onchange=traceRefresh;
+  $('tracePick').onclick=()=>{
+    if(tool==='trace'){setTool('move');return;}
+    if(!current()||busy||drag)return;
+    tool='trace';mode='after';maskMode=false;draw();
+    notice('点按照片查看这一层的实际权重，Esc 取消。');
+  };
   $('samplePick').onclick=()=>{
     if(tool==='pick'){setTool('move');setMode('after');return;}
     if(!current()||busy||drag)return;
@@ -383,6 +467,10 @@
     if(e.target.closest('#divider'))drag={type:'split'};
     else if(space||tool==='move'||e.button===1)drag={type:'pan',dx:panX-e.clientX,dy:panY-e.clientY};
     else if(current()&&e.target.closest('#photo')){
+      if(tool==='trace'){
+        tracePoint={...locationOnPhoto(e),radius:9};
+        traceRole.value='point';setTool('move');traceRefresh();return;
+      }
       if(tool==='pick'){
         fine.sampleAt(locationOnPhoto(e));setTool('move');setMode('after');return;
       }
@@ -432,7 +520,7 @@
       drag.line.points=P.precision.smoothStroke(drag.line.points,img.width,img.height,{limit:drag.maxPoints});
       cancelAnimationFrame(frame);paintFrame();list();
     }
-    drag=null;
+    drag=null;traceRefresh();
   };
   function resize(x){if(innerWidth>790)document.documentElement.style.setProperty('--side',P.clamp(x,324,Math.min(548,innerWidth*.5))+'px');}
   $('splitter').onpointerdown=e=>$('splitter').setPointerCapture(e.pointerId);
@@ -482,6 +570,8 @@
   function fields(){
     const l=current(),f=$('layerFields');
     f.hidden=!editing||!l;
+    if(f.hidden&&tool==='trace')setTool('move');
+    traceRefresh();
     if(f.hidden)return;
     apollo.field(l);
     fine.fields(l);
