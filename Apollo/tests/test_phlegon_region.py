@@ -118,11 +118,12 @@ class RegionStudy(unittest.TestCase):
 
     def test_locked_model_digest_and_export(self):
         path = Path(__file__).resolve().parents[1] / "training"
-        if not (path / "phlegon-region-validation.json").exists():
-            self.skipTest("No development study published yet")
-        r = json.loads(
-            (path / "phlegon-region-validation.json").read_text(encoding="utf8")
+        bundle = json.loads(
+            (path / "phlegon_region_validation.json").read_text(encoding="utf8")
         )
+        r = bundle["v20"]
+        self.assertEqual(r["sha"], bundle["transfer"]["candidateSha"])
+        self.assertEqual(r["sha"], bundle["v21"]["fixedSha"])
         self.assertEqual(r["policy"], train.RULE)
         if "audit" in r:
             self.assertTrue(r["selected"])
