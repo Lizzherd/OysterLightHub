@@ -71,6 +71,15 @@ node 3DLight/server.js --open
 </details>
 
 <details>
+<summary>查看 Astra 怎样把一束窗光拆成明暗、颜色与蒙版</summary>
+
+[![Astra 选择调整工具与光照范围，在 Photoshop 副本校样，用户可复核后写入](docs/architecture/07-editable-light.png)](docs/architecture/07-editable-light.svg)
+
+[逐层拆解与校样步骤](docs/architecture/README.md#从灯位到可编辑图层) · [阴天人像跟练](LightPaint/guide/lighting-workflow.md)
+
+</details>
+
+<details>
 <summary>展开查看光感模型的训练方法和首轮对照实验</summary>
 
 [四个分支怎样参考光线与材质 · 含实拍对照](docs/architecture/05-light-study.png)
