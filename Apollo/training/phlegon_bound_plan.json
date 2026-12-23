@@ -1,0 +1,34 @@
+{
+  "version": "2.2.0",
+  "objective": "Refit the 2.1 interactions with an absolute change limit that falls as original confidence increases. Keep the reliability threshold and previous approval gates fixed.",
+  "data": "Same training and development as 2.1. Two 2.1 MIT buildings are now retrospective checks only. Never use them for ranking. This round can at most become a research candidate.",
+  "options": {
+    "mode": "interactions",
+    "ridge": [
+      3,
+      12
+    ],
+    "cap": [
+      0.26,
+      0.32
+    ],
+    "taper": [
+      0.35,
+      0.55,
+      0.75
+    ],
+    "formula": "maxChange = cap * (1 - taper * clamp((raw - 0.55)/0.40,0,1))"
+  },
+  "development": "Both 2.1 development groups must pass, with trusted retention >= 0.79 for development only, all other gates unchanged. Rank as 2.1. No selection on fresh data.",
+  "fresh": {
+    "expected": 235,
+    "authors": "One per previously unused photographer in OpenSurfaces Release 0. Exclude near copies of ALL prior OpenSurfaces samples before a new audit.",
+    "admission": "A predetermined prefix of 100 authors from the fresh index. If fewer than 90 eligible frames are collected in time, defer the external score. Do not replace missing photos. Require at least 60 eligible authors and same 2.1 audit gates with positive raw and pooled paired lower bounds.",
+    "minAvailable": 90,
+    "indexPrefix": 100,
+    "originalTrusted": 0.57,
+    "originalShare": 0.22
+  },
+  "decision": "No deployment. Even passing fresh OpenSurfaces is insufficient for release without a new independent indoor test.",
+  "registered": "2026-12-23T12:49Z"
+}

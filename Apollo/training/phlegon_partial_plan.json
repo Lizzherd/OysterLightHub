@@ -1,0 +1,38 @@
+{
+  "version": "2.3.0",
+  "objective": "Partial pooling on ambiguous negative corrections. Keep strong evidence for a large correction. No input derived from trusted thresholds and no post-selection on fresh data.",
+  "data": "Recover the 2.1 development only splits and 2.2 locked independent-author protocol. Previously inspected MIT buildings are diagnostic only.",
+  "options": {
+    "mode": "interactions",
+    "ridge": [
+      3,
+      12
+    ],
+    "cap": [
+      0.32
+    ],
+    "blend": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "scale": [
+      0.15,
+      0.25,
+      0.35
+    ],
+    "formula": "d = raw - predicted (unbounded). If d > 0, use d * (1 - blend * exp(-(d/scale)^2)). Clip either direction to cap. No new exposure to a material or location feature."
+  },
+  "gates": "Use 2.2 stricter development margin of 0.79 on both sources. All 2.1 hard gates kept on fresh and retrospective data. Ranking uses the two original dev groups only.",
+  "fresh": {
+    "expected": 235,
+    "authors": "One per previously unused photographer in OpenSurfaces Release 0. Exclude near copies of ALL prior OpenSurfaces samples before a new audit.",
+    "admission": "A predetermined prefix of 100 authors from the fresh index. If fewer than 90 eligible frames are collected in time, defer the external score. Do not replace missing photos. Require at least 60 eligible authors and same 2.1 audit gates with positive raw and pooled paired lower bounds.",
+    "minAvailable": 90,
+    "indexPrefix": 100,
+    "originalTrusted": 0.57,
+    "originalShare": 0.22
+  },
+  "decision": "Research only. A separate new indoor study is still required for any production recommendation.",
+  "registered": "2026-12-23T12:55Z"
+}

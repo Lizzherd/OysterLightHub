@@ -63,7 +63,7 @@ window.OysterReviewPanel=function({call,download,context}){
     }
     report.values.forEach((a,i)=>{
       const row=tag('tr'),cell=tag('td');
-      cell.append(button(P.roles[a.role],()=>select(i)));row.append(cell);
+      cell.append(button(a.person?'人物 '+a.person+(a.role==='neck'?' 颈侧':' 面颊'):P.roles[a.role],()=>select(i)));row.append(cell);
       for(const s of [a.before.toFixed(1),a.after.toFixed(1),signed(a.delta)])row.append(tag('td',s));
       rows.push(row);row.onclick=()=>select(i);t.append(row);
     });
@@ -219,7 +219,7 @@ window.OysterReviewPanel=function({call,download,context}){
         info('提亮 '+r.brighter+'%　压暗 '+r.darker+'%　新增通道触顶 '+r.newClips+'　归零 '+(r.newChannelFloors??'未记录')+' 像素'));
       if(t.previous)card.append(info(resultText(t)));
       const details=tag('details');details.append(tag('summary','测量与改进建议'));
-      for(const a of r.values||[])details.append(info(P.roles[a.role]+'　'+a.before+' → '+a.after+'　'+signed(a.delta)));
+      for(const a of r.values||[])details.append(info((a.person?'人物 '+a.person+(a.role==='neck'?' 颈侧':' 面颊'):P.roles[a.role])+'　'+a.before+' → '+a.after+'　'+signed(a.delta)));
       for(const k of r.flags)if(R.guides[k])details.append(info(R.guides[k][1]));
       if(r.tests?.emptyMask)details.append(info('自动跳过 '+r.tests.emptyMask+' 个空蒙版。'));
       const versions=versionText(t.guidance?.versions);

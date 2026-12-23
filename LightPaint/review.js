@@ -87,10 +87,37 @@
   // One reducer for the canvas and Photoshop's streamed original-size proof.
   // Only the reference, a bounded output strip and a few scalar statistics
   // have to coexist. Pixel coordinates always refer to the complete image.
+  // A second cheek probe may belong to a different subject. Assign only
+  // anonymous, per-report groups when the Apollo region is unambiguous.
+  function separatePeople(img,probes){
+    const {width:w,height:h,data,apollo}=img,raw=apollo?.data;
+    if(raw?.length!==w*h*4||!Array.isArray(apollo.nodes))return null;
+    const people=new Set(apollo.nodes.filter(n=>n.kind==='person').map(n=>n.id));
+    if(people.size<2)return null;
+    const ids=new Map(),groups=new Map();
+    for(const p of probes){
+      if(!['cheek','cheek2','neck'].includes(p.role))continue;
+      const {cx,cy,r2,x0,x1,y0,y1}=sampleArea(w,h,p);
+      const id=raw[4*(Math.min(h-1,Math.floor(cy))*w+Math.min(w-1,Math.floor(cx)))];
+      if(!people.has(id))continue;
+      let total=0,owned=0;
+      for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+        const j=(y*w+x)*4;
+        if(!data[j+3]||(x+.5-cx)**2+(y+.5-cy)**2>r2)continue;
+        total++;
+        if(raw[j]===id)owned++;
+      }
+      if(total<4||owned<total*.9)continue;
+      if(!ids.has(id))ids.set(id,ids.size+1);
+      groups.set(p.role,ids.get(id));
+    }
+    return ids.size>1?groups:null;
+  }
   function collector(img,points){
     const {width:w,height:h,data:a}=img,probes=P.validProbes(points);
     if(!w||!h||a?.length!==w*h*4)throw Error('校样原片尺寸不符。');
     const areas=probes.map(p=>sampleArea(w,h,p));
+    const groups=separatePeople(img,probes);
     const edge=contactArea(img,probes.find(p=>p.role==='contact'));
     let top=0;
     const totals={count:0,changed:0,clipped:0,floor:0,near:0,brighter:0,darker:0};
@@ -121,7 +148,9 @@
         drops.sort((a,b)=>a-b);
         drop=round(drops[Math.floor((drops.length-1)*.9)]);
       }
-      return result(totals,areas.map(sampled).filter(Boolean),drop);
+      const values=areas.map(sampled).filter(Boolean);
+      if(groups)for(const v of values)if(groups.has(v.role))v.person=groups.get(v.role);
+      return result(totals,values,drop);
     }
     return {add,finish};
   }
@@ -136,8 +165,13 @@
     const tests={clip:pct(clipped),channelFloor:pct(floor),nearwhite:pct(near),still:pct(changed)};
     const cheeks=[d.cheek,d.cheek2].filter(Boolean);
     if(cheeks.length){
-      tests.skin=round(cheeks.reduce((z,s)=>z+s.delta,0)/cheeks.length);
-      if(d.neck)tests.face=round(tests.skin-d.neck.delta);
+      const separate=cheeks.some(c=>c.person)&&d.cheek?.person!==d.cheek2?.person;
+      const mean=list=>round(list.reduce((z,s)=>z+s.delta,0)/list.length);
+      tests.skin=separate?Math.max(...cheeks.map(s=>s.delta)):mean(cheeks);
+      if(d.neck){
+        const same=cheeks.filter(c=>c.person===d.neck.person);
+        if(same.length)tests.face=round(mean(same)-d.neck.delta);
+      }
     }
     if(d.eye)tests.eye=d.eye.delta;
     if(d.lip)tests.lip=d.lip.delta;

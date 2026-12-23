@@ -110,3 +110,34 @@ test('Original-size measurements survive downsizing, never include source pixels
     assert.deepEqual(calls,['proof','verify','proof']);
   }
 });
+
+test('Two portraits do not cancel each other or compare the first face to another neck',()=>{
+  const width=200,height=200,map=new Uint8Array(width*height*4),img=picture(width,height);
+  img.data.fill(80);
+  const out=img.data.slice();
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const i=4*(y*width+x);
+    map[i]=x<100?17:29;
+    out.fill(y<100?(x<100?118:52):80,i,i+3);
+  }
+  img.apollo={data:map,nodes:[{kind:'person',id:17},{kind:'person',id:29}]};
+  const points=[{role:'cheek',x:200,y:240,radius:12},{role:'cheek2',x:800,y:240,radius:12},
+                {role:'neck',x:800,y:740,radius:12}];
+  const report=R.evaluate(img,out,points);
+  assert.deepEqual(report.values.map(v=>v.person),[1,2,2]);
+  assert.equal(report.tests.skin,38);
+  assert.equal(report.tests.face,-28);
+  assert.ok(report.flags.includes('skin')&&!report.flags.includes('face'));
+  const scan=R.collector(img,points);
+  for(let i=0;i<height;i++)scan.add(out.subarray(i*width*4,(i+1)*width*4));
+  assert.deepEqual(scan.finish(),report);
+  const single=R.evaluate(img,out,[points[0],points[2]]);
+  assert.equal(single.tests.face,undefined);
+  const mixed=R.evaluate(img,out,[points[0],{...points[1],x:500}]);
+  assert.ok(mixed.values.every(v=>v.person===undefined));
+  map.fill(17);
+  const same=R.evaluate(img,out,points);
+  assert.equal(same.tests.skin,5);
+  assert.equal(same.tests.face,5);
+  assert.ok(same.values.every(v=>v.person===undefined));
+});

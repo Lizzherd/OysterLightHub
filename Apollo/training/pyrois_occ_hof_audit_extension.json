@@ -1,0 +1,224 @@
+{
+  "version": "1.2.0-hand.dev.5",
+  "enabled": false,
+  "stage": "extension",
+  "procedure": "65291d41b2156d3ea674902b9470f7ec7c52f93c7d511dcf8e33db3e617a029b",
+  "confirmation": "b4ca073a7de72cad84833935ce849c80a303365654c45e1761b79bae1b7a8b34",
+  "lock": {
+    "version": "1.2.0-hand.dev.5",
+    "head": "ec717d9de6cf3a4565fbf5da9fa83609f54638aeb7203094c384ab37c45a9720",
+    "candidate": "context/0.3",
+    "development": "ac17c326c722ebee4162193a407a394a5aa95f5bfda552590232fb63896e57b6"
+  },
+  "device": "cpu",
+  "seconds": 31.372,
+  "checkedAggregate": true,
+  "sameFrames": {
+    "negative": {
+      "cross": {
+        "priorOnly": 12,
+        "handOnly": 16,
+        "both": 1,
+        "neither": 84
+      },
+      "frameRateDifference": 0.03539823008849559,
+      "leaveOneVolunteerOutMinMax": [
+        -0.009708737864077666,
+        0.06521739130434782
+      ]
+    },
+    "positive": {
+      "cross": {
+        "priorOnly": 68,
+        "handOnly": 226,
+        "both": 453,
+        "neither": 57
+      },
+      "frameRateDifference": 0.19651741293532343,
+      "leaveOneVolunteerOutMinMax": [
+        0.16598639455782316,
+        0.22606382978723405
+      ]
+    }
+  },
+  "coveragePercent": {
+    "under0.5": {
+      "frames": 113,
+      "people": 18,
+      "suppressed": false,
+      "prior": {
+        "frames": 113,
+        "people": 18,
+        "alerts": 13,
+        "frameRate": 0.11504424778761062,
+        "personRate": 0.12817460317460316
+      },
+      "hand": {
+        "frames": 113,
+        "people": 18,
+        "alerts": 17,
+        "frameRate": 0.1504424778761062,
+        "personRate": 0.16223544973544976
+      }
+    },
+    "5to10": {
+      "frames": 67,
+      "people": 15,
+      "suppressed": false,
+      "prior": {
+        "frames": 67,
+        "people": 15,
+        "alerts": 23,
+        "frameRate": 0.34328358208955223,
+        "personRate": 0.34158730158730155
+      },
+      "hand": {
+        "frames": 67,
+        "people": 15,
+        "alerts": 36,
+        "frameRate": 0.5373134328358209,
+        "personRate": 0.5422222222222222
+      }
+    },
+    "10to20": {
+      "frames": 143,
+      "people": 20,
+      "suppressed": false,
+      "prior": {
+        "frames": 143,
+        "people": 20,
+        "alerts": 82,
+        "frameRate": 0.5734265734265734,
+        "personRate": 0.6019251727804359
+      },
+      "hand": {
+        "frames": 143,
+        "people": 20,
+        "alerts": 106,
+        "frameRate": 0.7412587412587412,
+        "personRate": 0.8035200691121744
+      }
+    },
+    "20to40": {
+      "frames": 310,
+      "people": 21,
+      "suppressed": false,
+      "prior": {
+        "frames": 310,
+        "people": 21,
+        "alerts": 210,
+        "frameRate": 0.6774193548387096,
+        "personRate": 0.7361064173724755
+      },
+      "hand": {
+        "frames": 310,
+        "people": 21,
+        "alerts": 270,
+        "frameRate": 0.8709677419354839,
+        "personRate": 0.8949922069141136
+      }
+    },
+    "40plus": {
+      "frames": 284,
+      "people": 21,
+      "suppressed": false,
+      "prior": {
+        "frames": 284,
+        "people": 21,
+        "alerts": 206,
+        "frameRate": 0.7253521126760564,
+        "personRate": 0.7664974981118281
+      },
+      "hand": {
+        "frames": 284,
+        "people": 21,
+        "alerts": 267,
+        "frameRate": 0.9401408450704225,
+        "personRate": 0.9308041040814151
+      }
+    }
+  },
+  "recording": {
+    "1": {
+      "negative": {
+        "frames": 29,
+        "people": 11,
+        "suppressed": false,
+        "prior": {
+          "frames": 29,
+          "people": 11,
+          "alerts": 0,
+          "frameRate": 0.0,
+          "personRate": 0.0
+        },
+        "hand": {
+          "frames": 29,
+          "people": 11,
+          "alerts": 5,
+          "frameRate": 0.1724137931034483,
+          "personRate": 0.18686868686868685
+        }
+      },
+      "positive": {
+        "frames": 260,
+        "people": 16,
+        "suppressed": false,
+        "prior": {
+          "frames": 260,
+          "people": 16,
+          "alerts": 91,
+          "frameRate": 0.35,
+          "personRate": 0.3860496378272852
+        },
+        "hand": {
+          "frames": 260,
+          "people": 16,
+          "alerts": 221,
+          "frameRate": 0.85,
+          "personRate": 0.8879226038147194
+        }
+      }
+    },
+    "2": {
+      "negative": {
+        "frames": 84,
+        "people": 18,
+        "suppressed": false,
+        "prior": {
+          "frames": 84,
+          "people": 18,
+          "alerts": 13,
+          "frameRate": 0.15476190476190477,
+          "personRate": 0.15846560846560848
+        },
+        "hand": {
+          "frames": 84,
+          "people": 18,
+          "alerts": 12,
+          "frameRate": 0.14285714285714285,
+          "personRate": 0.15738536155202823
+        }
+      },
+      "positive": {
+        "frames": 544,
+        "people": 21,
+        "suppressed": false,
+        "prior": {
+          "frames": 544,
+          "people": 21,
+          "alerts": 430,
+          "frameRate": 0.7904411764705882,
+          "personRate": 0.8154113861124299
+        },
+        "hand": {
+          "frames": 544,
+          "people": 21,
+          "alerts": 458,
+          "frameRate": 0.8419117647058824,
+          "personRate": 0.851604371964438
+        }
+      }
+    }
+  },
+  "scope": "Counts by source session and hand mask area within the fixed facial ellipse. No new test cohort. Fewer than three participants suppresses a slice. A leave-one-volunteer-out range is descriptive only."
+}

@@ -1,0 +1,55 @@
+{
+  "version": "2.1.0",
+  "description": "Previously unused buildings for region reliability. One scene is one group with two preselected real lighting directions. No per-view exposure condition enters the model.",
+  "buildings": {
+    "train": [
+      "willow",
+      "summer",
+      "fulkerson",
+      "state",
+      "memorial"
+    ],
+    "dev": [
+      "kingston"
+    ],
+    "audit": [
+      "main",
+      "elm"
+    ]
+  },
+  "trainReference": "OpenSurfaces v2 train + MIT five buildings equal mixture, same 14 candidate materials as 2.0.",
+  "development": "OpenSurfaces v2 dev and MIT kingston must both pass. Minimize worst relative Brier ratio to pooled plus 0.2 times mean ECE. Do not use v2 audit for selection.",
+  "audit": "MIT main and elm separately, both must pass and balanced mean must beat pooled with positive paired lower bound. Original four MIT buildings and OpenSurfaces checks are post-hoc only.",
+  "baselines": [
+    "raw",
+    "pooled per mixture",
+    "fixed 2.0"
+  ],
+  "options": {
+    "modes": [
+      "context",
+      "interactions"
+    ],
+    "ridge": [
+      3,
+      12
+    ],
+    "changeBound": [
+      0.14,
+      0.22,
+      0.32
+    ]
+  },
+  "gates": {
+    "minGainRaw": 4,
+    "minGainPooled": 1,
+    "minTrustedRetention": 0.74,
+    "maxTrustedPrecisionLoss": 0.005,
+    "maxECEIncrease": 0.005,
+    "maxBrierRiseCommon": 0.028,
+    "minGroups": 60,
+    "minCommon": 25,
+    "pairedLowerBound": 0
+  },
+  "frozen": "2026-12-23T10:28:00Z"
+}

@@ -50,6 +50,7 @@ function prompt({plan,gain,scene,message,detail,reading,clip,allowWindow=false})
     '只判断光影。按原片和用户目标比较真实的亮暗变化、主光方向、局部色温、肤色与反光质感。先找具体问题再动。适度的光位变化应该在正确位置可见。脸白、雾化、反光过度或污染遮挡区时优先减弱问题层。若明暗已合适但缺少冷暖层次，可用相同受光区的弱调色层。不能为了通过数值阈值统一曝光。',
     '熟悉以下工具，但本次只准调现有设置或借用已有蒙版，不能创建新的笔触。与初次绘制格式不同，settings.curve 和 settings.luminosity 表示同名 finish 参数。保留原有笔触、几何范围、区域保护与颜色限制。',
     guide(),
+    '面颊或颈侧的 person 是仅供本轮区分人物的序号。两个面颊来自不同人时，skin 取较大的提亮量。分别核对各自光向、妆面与肤色，不能让不同脸互相抵消，也不要把两人统一提到相同亮度。',
     'edits 给 0 至 5 项。已经合适、证据不足或需要改变局部笔触时可以完全不改，用 summary 说明。layer 是图层清单中的编号，按原始图层顺序引用。opacity 给调整后的整数 1 到 100。name 写层名，purpose 写具体受光位置、想改的效果与保护对象。原层不能变更名称、灯位、顺序、笔触或工具种类。',
     'action=strength 只调不透明度，settings=null。action=tune 调整相同工具，提供完整 settings（含不变的 color、blend、curve、luminosity、adjustment）。同一原层最多一次 strength、tune 或 window。',
     'action=add 复制对应层的同一范围，在它正上方追加一层，提供完整 settings。name 用新的短名。每个来源最多追加一次，合计最多两层，并服从 freeLayers 和剩余笔画数。仅在遮挡、材质、光源以及原层蒙版一致时复用。场景 lossless 时仅允许 strength。',

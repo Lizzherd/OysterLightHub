@@ -76,7 +76,8 @@ class Studio {
       const after=png.decode(await fs.readFile(output),image);
       // A thumbnail can conceal thin clipping or produce false clipping
       // through interpolation. The report always measures the 1:1 pair.
-      const ref={...original.image,apollo:image.apollo?.native??(nativeOutput?null:image.apollo)};
+      const labels=image.apollo;
+      const ref={...original.image,apollo:labels?.native?{...labels.native,nodes:labels.nodes}:(nativeOutput?null:labels)};
       const scan=Review.collector(ref,clean.probes);
       if(nativeOutput)await png.scanProof(nativeOutput,ref,scan.add);
       else scan.add(after.data);

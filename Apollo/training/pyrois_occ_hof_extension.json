@@ -1,0 +1,99 @@
+{
+  "version": "1.2.0-hand.dev.5",
+  "enabled": false,
+  "stage": "extension",
+  "code": {
+    "plan": "11e08a5fb5837276ef8784e79b68280446025f22053b9a3277cabe754f32d745",
+    "procedure": "b9a7ead6bea766f267d497d2772bd261aff204f324a2f68c8148c6872bd0d8b7",
+    "preprocess": "4abf48bb68e928ae5748b78e63211a16c8abd143216abe6bd43e986c1bc74ac0",
+    "frozenFeatures": "d803408540a4dd9c39c72704f28f92d5ae7aac712c9cdc8a93714a0c20b4d678",
+    "learning": "42b6081c7042cea2f58b8368817b96036e447f2d8d66b51d78c48f585b1401a1"
+  },
+  "lock": {
+    "version": "1.2.0-hand.dev.5",
+    "head": "ec717d9de6cf3a4565fbf5da9fa83609f54638aeb7203094c384ab37c45a9720",
+    "candidate": "context/0.3",
+    "development": "ac17c326c722ebee4162193a407a394a5aa95f5bfda552590232fb63896e57b6"
+  },
+  "previous": {
+    "choice": "close/binary/30.0",
+    "development": "22c36d1523c4f482a51f57548601eb801cd589d6c9deb8d0d757503414cc2e4e",
+    "head": "d7e4e9753bfa13551035352e43d8bead947ee11d9607d5c93d41e93eca27b02c",
+    "groups": "6411381f9ce8932ca69fd85b212d0617f2e9bc4214a7e569bb5a43946db39b2c"
+  },
+  "features": {
+    "input": "8cbd26d3c496993240b37937aefeb2ef198ce65ebf366e059727174d2c732371",
+    "split": {
+      "extension": {
+        "participants": 22,
+        "sessions": 44,
+        "images": 2203,
+        "counts": {
+          "positive": 804,
+          "small": 1147,
+          "negative": 113,
+          "missing": 50,
+          "ambiguous": 86,
+          "multiple": 3
+        }
+      }
+    },
+    "device": {
+      "device": "cuda:0",
+      "torch": "2.10.0+cu128",
+      "torchvision": "0.25.0+cpu",
+      "opencv": "5.1.0",
+      "cudaInitialFreeMiB": 5355,
+      "tensorCapMiB": 150,
+      "peakAllocatedMiB": 71.227,
+      "peakReservedMiB": 108.0,
+      "sampledTotalChangeMiB": 261,
+      "hardware": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    "parityMaximum": 6.9141387939453125e-06,
+    "parityRows": 15,
+    "extractionSeconds": 9.832
+  },
+  "priorAlert": {
+    "negative": {
+      "frames": 113,
+      "people": 18,
+      "alerts": 13,
+      "frameRate": 0.11504424778761062,
+      "personRate": 0.12817460317460316
+    },
+    "positive": {
+      "frames": 804,
+      "people": 21,
+      "alerts": 521,
+      "frameRate": 0.6480099502487562,
+      "personRate": 0.6927349942472354
+    }
+  },
+  "handAlert": {
+    "negative": {
+      "frames": 113,
+      "people": 18,
+      "alerts": 17,
+      "frameRate": 0.1504424778761062,
+      "personRate": 0.16223544973544976
+    },
+    "positive": {
+      "frames": 804,
+      "people": 21,
+      "alerts": 679,
+      "frameRate": 0.8445273631840796,
+      "personRate": 0.8622220472869112
+    }
+  },
+  "checks": {
+    "positiveSupport": true,
+    "negativeSupport": true,
+    "frameSensitivity": true,
+    "personSensitivity": true,
+    "frameFalseRate": false,
+    "personFalseRate": false
+  },
+  "promising": false,
+  "scope": "Lab recordings with manually drawn hand masks and a projected facial ellipse. Repeated frames within each participant are not independent. Neither this population nor the annotation policy is interchangeable with COS photos. No combined decision."
+}

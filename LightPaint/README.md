@@ -204,6 +204,10 @@
 - 写入前按文档原始像素尺寸重新计算蒙版。图层可以在 Photoshop 里继续调节。选区保持原尺寸并用作组蒙版，只应用一次。
 - 本机的 Photoshop MCP 是 [kiki348/photoshop-beta-control](https://github.com/kiki348/photoshop-beta-control)，固定版本和 MIT 许可见[上游记录](vendor/photoshop-beta-control/UPSTREAM.md)。通过 stdio 调用 `photoshop_run_jsx`，只执行项目内固定模板。与负责摆灯的 [LuminPlanet MCP](../3DLight/mcp.js) 各自独立。
 
+### 双人取样
+
+复核合照时，可把两个面颊取样点分别放在两位主角脸上。Apollo 能在至少 90% 的圆形取样范围确认归属且两个取样点属于不同人物时，面板会用本轮临时编号区分人物。过亮检查采用两个取样中较大的提亮量，颈部只和同一个人的面颊比较。这些编号只在本次读数中有效。遇到多人交叠、手挡脸或区域识别有误，请先放大检查。取样位置不够明确时沿用原来的统计方法。
+
 ### 验证
 
 以下命令在项目根目录运行。前五条使用本地测试数据和模拟服务。浏览器测试需要 Playwright 与 Chromium，可用 `OYSTER_CHROME` 指定浏览器路径。

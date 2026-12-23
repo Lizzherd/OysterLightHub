@@ -1,0 +1,5964 @@
+{
+  "fresh": {
+    "audit": {
+      "failed": [],
+      "fixed": {
+        "accuracy": 0.7302425311825592,
+        "brier": 0.12485784281281953,
+        "ece": 0.045822847663038374,
+        "meanScore": 0.7331837052355459,
+        "strong": {
+          "mass": 0.5056948302003248,
+          "precision": 0.944007313981881
+        },
+        "trusted": {
+          "mass": 0.7015520803982342,
+          "precision": 0.8808067840761644
+        }
+      },
+      "gainVsPooled": 23.57778693542314,
+      "gainVsPooledCI95": [
+        13.045605419932315,
+        34.02547991176913
+      ],
+      "gainVsRaw": 21.787543926938934,
+      "gainVsRawCI95": [
+        14.408994145767785,
+        29.01268127000821
+      ],
+      "materials": {
+        "carpet": {
+          "claims": 14,
+          "groups": 11,
+          "proposed": 0.19848486063822454,
+          "raw": 0.21257436769131804
+        },
+        "ceramic": {
+          "claims": 16,
+          "groups": 7,
+          "proposed": 0.1382628020867277,
+          "raw": 0.20016537097355006
+        },
+        "fabric": {
+          "claims": 62,
+          "groups": 29,
+          "proposed": 0.1223673915880043,
+          "raw": 0.19295753798891824
+        },
+        "food": {
+          "claims": 12,
+          "groups": 4,
+          "proposed": 0.25039168749999996,
+          "raw": 0.4437391875
+        },
+        "glass": {
+          "claims": 66,
+          "groups": 29,
+          "proposed": 0.12954612738920152,
+          "raw": 0.1559549074381202
+        },
+        "leather": {
+          "claims": 2,
+          "groups": 2,
+          "proposed": 0.1015885,
+          "raw": 0.2917465
+        },
+        "metal": {
+          "claims": 68,
+          "groups": 19,
+          "proposed": 0.20205320265202686,
+          "raw": 0.231401225943154
+        },
+        "paper": {
+          "claims": 5,
+          "groups": 5,
+          "proposed": 0.1263216,
+          "raw": 0.23552040000000002
+        },
+        "plastic": {
+          "claims": 19,
+          "groups": 14,
+          "proposed": 0.21095978571428567,
+          "raw": 0.2820607142857143
+        },
+        "tile": {
+          "claims": 23,
+          "groups": 19,
+          "proposed": 0.13167072052257425,
+          "raw": 0.22159077901586366
+        },
+        "wallpaper": {
+          "claims": 8,
+          "groups": 6,
+          "proposed": 0.2950920833333333,
+          "raw": 0.33545241666666664
+        },
+        "wood": {
+          "claims": 85,
+          "groups": 44,
+          "proposed": 0.10716471246114087,
+          "raw": 0.12126603426380071
+        }
+      },
+      "n": {
+        "authors": 91,
+        "claims": 380,
+        "photos": 91,
+        "pixels": 3896274
+      },
+      "passed": true,
+      "pooled": {
+        "accuracy": 0.7302425311825592,
+        "brier": 0.16149993590422404,
+        "ece": 0.09729773512535031,
+        "meanScore": 0.6446928796508741,
+        "strong": {
+          "mass": 0.3199160058500718,
+          "precision": 0.9477614642952561
+        },
+        "trusted": {
+          "mass": 0.5448943699767876,
+          "precision": 0.8948969009225051
+        }
+      },
+      "proposed": {
+        "accuracy": 0.7302425311825592,
+        "brier": 0.12342182511588116,
+        "ece": 0.050297496421881416,
+        "meanScore": 0.7555433768734319,
+        "strong": {
+          "mass": 0.5317649505561594,
+          "precision": 0.936427522508258
+        },
+        "trusted": {
+          "mass": 0.7307237786633392,
+          "precision": 0.8736029209862629
+        }
+      },
+      "raw": {
+        "accuracy": 0.7302425311825592,
+        "brier": 0.1578032851961437,
+        "ece": 0.058973265522041615,
+        "meanScore": 0.7868769275047299,
+        "strong": {
+          "mass": 0.5153860577761677,
+          "precision": 0.9129754873197472
+        },
+        "trusted": {
+          "mass": 0.7758338364931772,
+          "precision": 0.8230781225329021
+        }
+      },
+      "retained": 0.9418560319130465
+    },
+    "counts": {
+      "fresh": 98
+    },
+    "decision": "research-only",
+    "indexSha": "314f85a2d226a65bb1fba66b6f0a1471e91f327722f8318b2972b6280092657b",
+    "lockSha": "8d26ede96389b85fc5b59302ead6e9259acd3fc767fa8aebeda72eeed8362345",
+    "selected": "2.4.0-rc.5"
+  },
+  "purpose": "Region confidence. No default model changes.",
+  "retrospective": {
+    "decision": "retrospective-only",
+    "diagnostics": {
+      "elm": {
+        "failed": [],
+        "fixed": {
+          "accuracy": 0.493344364236231,
+          "brier": 0.2158398208678846,
+          "ece": 0.09964303945774199,
+          "meanScore": 0.5715544574813461,
+          "strong": {
+            "mass": 0.23273617180392897,
+            "precision": 0.8092185841851564
+          },
+          "trusted": {
+            "mass": 0.4420722342982422,
+            "precision": 0.6969839348652056
+          }
+        },
+        "gainVsPooled": 3.903723657035485,
+        "gainVsPooledCI95": [
+          0.9206015651649527,
+          6.861186188678653
+        ],
+        "gainVsRaw": 22.813751252441595,
+        "gainVsRawCI95": [
+          20.286063711008108,
+          25.212067942762165
+        ],
+        "materials": {
+          "carpet": {
+            "claims": 181,
+            "groups": 48,
+            "proposed": 0.15265466671913372,
+            "raw": 0.27470031819092106
+          },
+          "ceramic": {
+            "claims": 394,
+            "groups": 61,
+            "proposed": 0.2145247328405318,
+            "raw": 0.274603677429118
+          },
+          "fabric": {
+            "claims": 1858,
+            "groups": 119,
+            "proposed": 0.17244536462840823,
+            "raw": 0.21205653957473747
+          },
+          "food": {
+            "claims": 16,
+            "groups": 9,
+            "proposed": 0.15364514814814811,
+            "raw": 0.3467407222222222
+          },
+          "glass": {
+            "claims": 210,
+            "groups": 47,
+            "proposed": 0.24695123578684464,
+            "raw": 0.27498529529866295
+          },
+          "leather": {
+            "claims": 53,
+            "groups": 14,
+            "proposed": 0.20619090872614082,
+            "raw": 0.30484704033276533
+          },
+          "metal": {
+            "claims": 920,
+            "groups": 122,
+            "proposed": 0.19555219211721045,
+            "raw": 0.29907708473538075
+          },
+          "mirror": {
+            "claims": 175,
+            "groups": 19,
+            "proposed": 0.14666141564512042,
+            "raw": 0.34830483613075675
+          },
+          "paper": {
+            "claims": 974,
+            "groups": 114,
+            "proposed": 0.16249070458789636,
+            "raw": 0.30821503314170223
+          },
+          "plastic": {
+            "claims": 1667,
+            "groups": 120,
+            "proposed": 0.2483774669647491,
+            "raw": 0.2574026800294833
+          },
+          "tile": {
+            "claims": 235,
+            "groups": 51,
+            "proposed": 0.1582896073772199,
+            "raw": 0.2810994512254611
+          },
+          "wallpaper": {
+            "claims": 55,
+            "groups": 10,
+            "proposed": 0.24374014583333337,
+            "raw": 0.38294915606060614
+          },
+          "wicker": {
+            "claims": 38,
+            "groups": 10,
+            "proposed": 0.19075023000000002,
+            "raw": 0.44740827738095235
+          },
+          "wood": {
+            "claims": 436,
+            "groups": 56,
+            "proposed": 0.2154042237476038,
+            "raw": 0.20964670421041676
+          }
+        },
+        "n": {
+          "authors": 173,
+          "claims": 7212,
+          "photos": 346,
+          "pixels": 287649045
+        },
+        "passed": true,
+        "pooled": {
+          "accuracy": 0.493344364236231,
+          "brier": 0.21039940501762874,
+          "ece": 0.07985332075660376,
+          "meanScore": 0.5731976849928347,
+          "strong": {
+            "mass": 0.22018686433173132,
+            "precision": 0.8201187558559591
+          },
+          "trusted": {
+            "mass": 0.41865828848965203,
+            "precision": 0.7242251697954918
+          }
+        },
+        "proposed": {
+          "accuracy": 0.493344364236231,
+          "brier": 0.20218599366969367,
+          "ece": 0.12694502492634732,
+          "meanScore": 0.6202893891625786,
+          "strong": {
+            "mass": 0.2909698671811132,
+            "precision": 0.8168987659912126
+          },
+          "trusted": {
+            "mass": 0.5317532246462455,
+            "precision": 0.6922915254542252
+          }
+        },
+        "raw": {
+          "accuracy": 0.493344364236231,
+          "brier": 0.2619456146015767,
+          "ece": 0.23463019768783058,
+          "meanScore": 0.727974561924062,
+          "strong": {
+            "mass": 0.3649031231235008,
+            "precision": 0.7472661348799293
+          },
+          "trusted": {
+            "mass": 0.6631997927362365,
+            "precision": 0.6041675557120791
+          }
+        },
+        "retained": 0.8017994433507475
+      },
+      "main": {
+        "failed": [
+          "pooled"
+        ],
+        "fixed": {
+          "accuracy": 0.48349502473250383,
+          "brier": 0.24937467412637634,
+          "ece": 0.14771300904913334,
+          "meanScore": 0.5821009137668974,
+          "strong": {
+            "mass": 0.21834823511107343,
+            "precision": 0.74480182093884
+          },
+          "trusted": {
+            "mass": 0.44678174677672783,
+            "precision": 0.6298730343218292
+          }
+        },
+        "gainVsPooled": -2.472834657079903,
+        "gainVsPooledCI95": [
+          -6.261023500307991,
+          1.327222522337095
+        ],
+        "gainVsRaw": 16.47400014242293,
+        "gainVsRawCI95": [
+          12.7636858521696,
+          19.769368092144543
+        ],
+        "materials": {
+          "carpet": {
+            "claims": 233,
+            "groups": 51,
+            "proposed": 0.20163587640941397,
+            "raw": 0.3117348398816182
+          },
+          "ceramic": {
+            "claims": 42,
+            "groups": 14,
+            "proposed": 0.18045946165687915,
+            "raw": 0.27740600299003837
+          },
+          "fabric": {
+            "claims": 908,
+            "groups": 116,
+            "proposed": 0.24425876786575784,
+            "raw": 0.2803031867116778
+          },
+          "food": {
+            "claims": 54,
+            "groups": 12,
+            "proposed": 0.3618408854166667,
+            "raw": 0.5157417673611111
+          },
+          "glass": {
+            "claims": 158,
+            "groups": 35,
+            "proposed": 0.2808560556232214,
+            "raw": 0.28975158421766023
+          },
+          "leather": {
+            "claims": 23,
+            "groups": 11,
+            "proposed": 0.23421751229010335,
+            "raw": 0.21786202341631863
+          },
+          "metal": {
+            "claims": 661,
+            "groups": 79,
+            "proposed": 0.22037184229315748,
+            "raw": 0.27552516183383113
+          },
+          "mirror": {
+            "claims": 9,
+            "groups": 3,
+            "proposed": 0.05488737500000001,
+            "raw": 0.24909808333333333
+          },
+          "paper": {
+            "claims": 726,
+            "groups": 92,
+            "proposed": 0.1408853622663033,
+            "raw": 0.303720602985434
+          },
+          "plastic": {
+            "claims": 1265,
+            "groups": 98,
+            "proposed": 0.25411406794816765,
+            "raw": 0.2621766912539547
+          },
+          "tile": {
+            "claims": 74,
+            "groups": 27,
+            "proposed": 0.18465484669111323,
+            "raw": 0.3364376912558428
+          },
+          "wallpaper": {
+            "claims": 57,
+            "groups": 18,
+            "proposed": 0.2730597830687831,
+            "raw": 0.3667131471560847
+          },
+          "wicker": {
+            "claims": 11,
+            "groups": 6,
+            "proposed": 0.12201237499999999,
+            "raw": 0.3853623333333333
+          },
+          "wood": {
+            "claims": 560,
+            "groups": 78,
+            "proposed": 0.20790794095915882,
+            "raw": 0.20975066156354563
+          }
+        },
+        "n": {
+          "authors": 196,
+          "claims": 4781,
+          "photos": 387,
+          "pixels": 271704569
+        },
+        "passed": false,
+        "pooled": {
+          "accuracy": 0.48349502473250383,
+          "brier": 0.22284759040115185,
+          "ece": 0.07430825729574968,
+          "meanScore": 0.5553815521282369,
+          "strong": {
+            "mass": 0.17834440110905944,
+            "precision": 0.8168817411614888
+          },
+          "trusted": {
+            "mass": 0.38943625178989894,
+            "precision": 0.6747899285093055
+          }
+        },
+        "proposed": {
+          "accuracy": 0.48349502473250383,
+          "brier": 0.228358242849059,
+          "ece": 0.12215576989387829,
+          "meanScore": 0.6022593376137456,
+          "strong": {
+            "mass": 0.23380380063283968,
+            "precision": 0.7768653715282539
+          },
+          "trusted": {
+            "mass": 0.4823274556663594,
+            "precision": 0.6415945844060601
+          }
+        },
+        "raw": {
+          "accuracy": 0.48349502473250383,
+          "brier": 0.2733977961813569,
+          "ece": 0.23273785649725773,
+          "meanScore": 0.7162328812297618,
+          "strong": {
+            "mass": 0.3440265289121518,
+            "precision": 0.7019384966240679
+          },
+          "trusted": {
+            "mass": 0.6213920874565108,
+            "precision": 0.5759746868254086
+          }
+        },
+        "retained": 0.7762046949143296
+      }
+    },
+    "lockSha": "8d26ede96389b85fc5b59302ead6e9259acd3fc767fa8aebeda72eeed8362345",
+    "selected": "2.4.0-rc.5"
+  },
+  "transfer": {
+    "candidateSha": "3676034e851bb7745a139fc1259a2b209ae440ab3d73e8d399eb63298a0e5aa2",
+    "edge": 1500,
+    "failed": [
+      "coverage"
+    ],
+    "frames": {
+      "everett": 60,
+      "joy": 140,
+      "marlborough": 60,
+      "west": 126
+    },
+    "gainVsPooled": 2.5402352543089646,
+    "gainVsPooledCI95": [
+      0.10366306413173046,
+      4.77586760727183
+    ],
+    "gainVsRaw": 17.168038093473857,
+    "gainVsRawCI95": [
+      14.628619730484838,
+      19.550609820714385
+    ],
+    "groups": {
+      "building/everett": {
+        "after": 0.20116542187025505,
+        "before": 0.2466637982140246,
+        "claims": 1274,
+        "photos": 60,
+        "pixels": 42808793,
+        "scenes": 30
+      },
+      "building/joy": {
+        "after": 0.21206998297209917,
+        "before": 0.24994043705236207,
+        "claims": 2682,
+        "photos": 138,
+        "pixels": 110575056,
+        "scenes": 69
+      },
+      "building/marlborough": {
+        "after": 0.24296715898214724,
+        "before": 0.3091787974244793,
+        "claims": 1125,
+        "photos": 60,
+        "pixels": 36163566,
+        "scenes": 30
+      },
+      "building/west": {
+        "after": 0.21216866946680368,
+        "before": 0.2534460558937082,
+        "claims": 2424,
+        "photos": 126,
+        "pixels": 115347948,
+        "scenes": 63
+      },
+      "key/carpet": {
+        "after": 0.24526281516308487,
+        "before": 0.33772986020999046,
+        "claims": 230,
+        "photos": 92,
+        "pixels": 6356973,
+        "scenes": 59
+      },
+      "key/ceramic": {
+        "after": 0.2111931712440177,
+        "before": 0.2836627311903776,
+        "claims": 329,
+        "photos": 96,
+        "pixels": 14397210,
+        "scenes": 57
+      },
+      "key/fabric": {
+        "after": 0.18295052353550872,
+        "before": 0.2298879847186767,
+        "claims": 1883,
+        "photos": 237,
+        "pixels": 118124734,
+        "scenes": 127
+      },
+      "key/food": {
+        "after": 0.2012106641777248,
+        "before": 0.3842332988864689,
+        "claims": 82,
+        "photos": 34,
+        "pixels": 1721883,
+        "scenes": 20
+      },
+      "key/glass": {
+        "after": 0.2612339552408192,
+        "before": 0.2715911662898557,
+        "claims": 329,
+        "photos": 109,
+        "pixels": 6383974,
+        "scenes": 63
+      },
+      "key/leather": {
+        "after": 0.2625759285231076,
+        "before": 0.29924816140501737,
+        "claims": 251,
+        "photos": 53,
+        "pixels": 17836391,
+        "scenes": 31
+      },
+      "key/metal": {
+        "after": 0.22392334189713742,
+        "before": 0.30879415538867394,
+        "claims": 1132,
+        "photos": 226,
+        "pixels": 28215184,
+        "scenes": 133
+      },
+      "key/mirror": {
+        "after": 0.15979336229894142,
+        "before": 0.2701692863146827,
+        "claims": 140,
+        "photos": 39,
+        "pixels": 4219450,
+        "scenes": 25
+      },
+      "key/paper": {
+        "after": 0.24558361206074833,
+        "before": 0.3418407065350318,
+        "claims": 735,
+        "photos": 170,
+        "pixels": 16369902,
+        "scenes": 98
+      },
+      "key/plastic": {
+        "after": 0.23162522454806683,
+        "before": 0.2593446897638157,
+        "claims": 1084,
+        "photos": 217,
+        "pixels": 24310336,
+        "scenes": 119
+      },
+      "key/tile": {
+        "after": 0.1876281782994727,
+        "before": 0.2587019304493637,
+        "claims": 306,
+        "photos": 110,
+        "pixels": 35302337,
+        "scenes": 64
+      },
+      "key/wallpaper": {
+        "after": 0.2352076163312714,
+        "before": 0.33092104839674685,
+        "claims": 39,
+        "photos": 16,
+        "pixels": 2676457,
+        "scenes": 10
+      },
+      "key/wicker": {
+        "after": 0.20842829949364958,
+        "before": 0.29726740591858436,
+        "claims": 198,
+        "photos": 72,
+        "pixels": 3350407,
+        "scenes": 38
+      },
+      "key/wood": {
+        "after": 0.22270717162284148,
+        "before": 0.20244459487976174,
+        "claims": 767,
+        "photos": 170,
+        "pixels": 25630125,
+        "scenes": 96
+      },
+      "kind/instance": {
+        "after": 0.1991270150978375,
+        "before": 0.23277744382377089,
+        "claims": 1075,
+        "photos": 270,
+        "pixels": 94053048,
+        "scenes": 149
+      },
+      "kind/scene": {
+        "after": 0.21671566852365912,
+        "before": 0.2663731665275252,
+        "claims": 6430,
+        "photos": 382,
+        "pixels": 210842315,
+        "scenes": 192
+      }
+    },
+    "n": {
+      "claims": 7505,
+      "photos": 384,
+      "pixels": 304895363,
+      "scenes": 192
+    },
+    "passed": false,
+    "policy": {
+      "commonScenes": 25,
+      "maxECERise": 0.005,
+      "maxIncreaseCommonBrier": 0.028,
+      "maxLossTrustedPrecision": 0.005,
+      "minGainPooled": 0.0,
+      "minGainRaw": 2.0,
+      "minPerBuildingGain": -3.0,
+      "minScenes": 120,
+      "minTrustedRetention": 0.74,
+      "pairedLowerBound": 0.0,
+      "positiveBuildings": 3
+    },
+    "pooled": {
+      "accuracy": 0.48920983766060755,
+      "brier": 0.22083596355807608,
+      "ece": 0.14389249752953903,
+      "meanScore": 0.633102335190147,
+      "strong": {
+        "mass": 0.2750157350193717,
+        "precision": 0.8165618029408036
+      },
+      "trusted": {
+        "mass": 0.49992839928480737,
+        "precision": 0.6785538714292239
+      }
+    },
+    "pooledSha": "9dc427e0181862888a03f3e7bb579bcf99b5cbaa9a5f672a61138cd9e68d167b",
+    "proposed": {
+      "accuracy": 0.48920983766060755,
+      "brier": 0.21522621055758093,
+      "ece": 0.11618191271338651,
+      "meanScore": 0.5939721757932321,
+      "strong": {
+        "mass": 0.27540969959900163,
+        "precision": 0.8183787665548786
+      },
+      "trusted": {
+        "mass": 0.4612678146480409,
+        "precision": 0.698983498373103
+      }
+    },
+    "protocol": "MIT-mip2-region-transfer/v1",
+    "raw": {
+      "accuracy": 0.48920983766060755,
+      "brier": 0.2598347372243319,
+      "ece": 0.23695762743743573,
+      "meanScore": 0.7261674650980433,
+      "strong": {
+        "mass": 0.36651061958496245,
+        "precision": 0.7536120200838841
+      },
+      "trusted": {
+        "mass": 0.647989187455221,
+        "precision": 0.6087158188230738
+      }
+    },
+    "version": "2.0.0-rc.3"
+  },
+  "v20": {
+    "audit": {
+      "byGroup": {
+        "key/carpet": {
+          "after": 0.09825800087597618,
+          "authors": 68,
+          "before": 0.1432760280012628,
+          "claims": 131,
+          "photos": 84,
+          "pixels": 2123473
+        },
+        "key/ceramic": {
+          "after": 0.21490750629040004,
+          "authors": 44,
+          "before": 0.29757169627642394,
+          "claims": 120,
+          "photos": 53,
+          "pixels": 631758
+        },
+        "key/fabric": {
+          "after": 0.12357326354988314,
+          "authors": 107,
+          "before": 0.14697891370493693,
+          "claims": 285,
+          "photos": 136,
+          "pixels": 5023593
+        },
+        "key/food": {
+          "after": 0.26225981963934125,
+          "authors": 26,
+          "before": 0.3003855752088892,
+          "claims": 50,
+          "photos": 30,
+          "pixels": 665969
+        },
+        "key/glass": {
+          "after": 0.14143072327776504,
+          "authors": 91,
+          "before": 0.16413739946635447,
+          "claims": 203,
+          "photos": 113,
+          "pixels": 1243810
+        },
+        "key/leather": {
+          "after": 0.15022222978513397,
+          "authors": 9,
+          "before": 0.3142369261390129,
+          "claims": 14,
+          "photos": 9,
+          "pixels": 114536
+        },
+        "key/metal": {
+          "after": 0.1818588388426412,
+          "authors": 75,
+          "before": 0.2121373348611969,
+          "claims": 276,
+          "photos": 103,
+          "pixels": 1804350
+        },
+        "key/mirror": {
+          "after": 0.13975538636363638,
+          "authors": 22,
+          "before": 0.28050413636363636,
+          "claims": 26,
+          "photos": 22,
+          "pixels": 77395
+        },
+        "key/paper": {
+          "after": 0.2510825124986082,
+          "authors": 25,
+          "before": 0.2656778989388733,
+          "claims": 46,
+          "photos": 28,
+          "pixels": 210797
+        },
+        "key/plastic": {
+          "after": 0.18080384662317928,
+          "authors": 60,
+          "before": 0.31030019304790274,
+          "claims": 117,
+          "photos": 73,
+          "pixels": 448800
+        },
+        "key/tile": {
+          "after": 0.09865189170032901,
+          "authors": 64,
+          "before": 0.12350228163429576,
+          "claims": 107,
+          "photos": 71,
+          "pixels": 2506700
+        },
+        "key/wallpaper": {
+          "after": 0.17222973836518307,
+          "authors": 14,
+          "before": 0.2595701231756514,
+          "claims": 29,
+          "photos": 17,
+          "pixels": 787236
+        },
+        "key/wicker": {
+          "after": 0.25223687499999997,
+          "authors": 12,
+          "before": 0.28376800694444443,
+          "claims": 24,
+          "photos": 13,
+          "pixels": 101587
+        },
+        "key/wood": {
+          "after": 0.09447562300641858,
+          "authors": 152,
+          "before": 0.10612891357115085,
+          "claims": 482,
+          "photos": 225,
+          "pixels": 6733831
+        },
+        "kind/instance": {
+          "after": 0.12290867449919565,
+          "authors": 143,
+          "before": 0.13489800190423826,
+          "claims": 431,
+          "photos": 204,
+          "pixels": 6566878
+        },
+        "kind/scene": {
+          "after": 0.12436682640320845,
+          "authors": 225,
+          "before": 0.14834868843372317,
+          "claims": 1479,
+          "photos": 364,
+          "pixels": 15906957
+        }
+      },
+      "failed": [],
+      "gainVsPooled": 9.943864721119278,
+      "gainVsPooledCI95": [
+        4.33158850570484,
+        15.64242321928038
+      ],
+      "gainVsRaw": 15.225502779284227,
+      "gainVsRawCI95": [
+        9.659213549036284,
+        20.8955139087431
+      ],
+      "n": {
+        "authors": 232,
+        "claims": 1910,
+        "photos": 380,
+        "pixels": 22473835
+      },
+      "passed": true,
+      "pooled": {
+        "accuracy": 0.7278436752380785,
+        "brier": 0.1440764206443659,
+        "ece": 0.04129672115333888,
+        "meanScore": 0.7190861883734538,
+        "strong": {
+          "mass": 0.42531171986056093,
+          "precision": 0.9545081982249735
+        },
+        "trusted": {
+          "mass": 0.6677347323786597,
+          "precision": 0.8739647227739845
+        }
+      },
+      "proposed": {
+        "accuracy": 0.7278436752380785,
+        "brier": 0.1297496562804594,
+        "ece": 0.043595816264680294,
+        "meanScore": 0.7351224224108364,
+        "strong": {
+          "mass": 0.5156795787039357,
+          "precision": 0.95141984984757
+        },
+        "trusted": {
+          "mass": 0.6755123270454831,
+          "precision": 0.879851413116079
+        }
+      },
+      "raw": {
+        "accuracy": 0.7278436752380785,
+        "brier": 0.15305269926007103,
+        "ece": 0.07617962813527718,
+        "meanScore": 0.7987046137655476,
+        "strong": {
+          "mass": 0.5473779373573249,
+          "precision": 0.9147785644847033
+        },
+        "trusted": {
+          "mass": 0.7534924749499955,
+          "precision": 0.8334770324213904
+        }
+      }
+    },
+    "backend": "cuda",
+    "candidates": [
+      {
+        "dev": {
+          "byGroup": {
+            "key/carpet": {
+              "after": 0.1616576995724575,
+              "authors": 52,
+              "before": 0.17525023031939008,
+              "claims": 96,
+              "photos": 62,
+              "pixels": 1237420
+            },
+            "key/ceramic": {
+              "after": 0.1908383515047781,
+              "authors": 26,
+              "before": 0.2385644107292169,
+              "claims": 58,
+              "photos": 31,
+              "pixels": 109073
+            },
+            "key/fabric": {
+              "after": 0.1895614172096626,
+              "authors": 72,
+              "before": 0.20646800159407053,
+              "claims": 199,
+              "photos": 102,
+              "pixels": 2880034
+            },
+            "key/food": {
+              "after": 0.22965969193231198,
+              "authors": 13,
+              "before": 0.3076584298787516,
+              "claims": 41,
+              "photos": 15,
+              "pixels": 272385
+            },
+            "key/glass": {
+              "after": 0.16173950112712357,
+              "authors": 74,
+              "before": 0.1596206430290386,
+              "claims": 169,
+              "photos": 95,
+              "pixels": 1143820
+            },
+            "key/leather": {
+              "after": 0.18918716666666666,
+              "authors": 9,
+              "before": 0.32761324074074083,
+              "claims": 14,
+              "photos": 9,
+              "pixels": 27159
+            },
+            "key/metal": {
+              "after": 0.2225637559160616,
+              "authors": 51,
+              "before": 0.26150136920746136,
+              "claims": 173,
+              "photos": 62,
+              "pixels": 1026838
+            },
+            "key/mirror": {
+              "after": 0.2168036573027947,
+              "authors": 23,
+              "before": 0.29350820603368594,
+              "claims": 55,
+              "photos": 26,
+              "pixels": 298231
+            },
+            "key/paper": {
+              "after": 0.19825707487954827,
+              "authors": 19,
+              "before": 0.2972970175520046,
+              "claims": 30,
+              "photos": 20,
+              "pixels": 130412
+            },
+            "key/plastic": {
+              "after": 0.1926830284858061,
+              "authors": 49,
+              "before": 0.29093690224932267,
+              "claims": 102,
+              "photos": 59,
+              "pixels": 325644
+            },
+            "key/tile": {
+              "after": 0.1537954740560431,
+              "authors": 50,
+              "before": 0.19075531784610317,
+              "claims": 92,
+              "photos": 60,
+              "pixels": 1334695
+            },
+            "key/wallpaper": {
+              "after": 0.10463991666666665,
+              "authors": 6,
+              "before": 0.09125841666666666,
+              "claims": 7,
+              "photos": 6,
+              "pixels": 216391
+            },
+            "key/wicker": {
+              "after": 0.1558568191986234,
+              "authors": 12,
+              "before": 0.176666258972468,
+              "claims": 19,
+              "photos": 12,
+              "pixels": 37436
+            },
+            "key/wood": {
+              "after": 0.1355504733143311,
+              "authors": 83,
+              "before": 0.13197836556984557,
+              "claims": 270,
+              "photos": 122,
+              "pixels": 2759394
+            },
+            "kind/instance": {
+              "after": 0.17443211968652841,
+              "authors": 94,
+              "before": 0.204673243083229,
+              "claims": 300,
+              "photos": 142,
+              "pixels": 3128198
+            },
+            "kind/scene": {
+              "after": 0.1599969729380926,
+              "authors": 132,
+              "before": 0.18654372709285388,
+              "claims": 1025,
+              "photos": 224,
+              "pixels": 8670734
+            }
+          },
+          "failed": [],
+          "gainVsPooled": 6.265527459635479,
+          "gainVsPooledCI95": [
+            1.8956764648062348,
+            10.885302802498847
+          ],
+          "gainVsRaw": 13.945686191955698,
+          "gainVsRawCI95": [
+            8.928199224508802,
+            18.97856856761535
+          ],
+          "n": {
+            "authors": 135,
+            "claims": 1325,
+            "photos": 231,
+            "pixels": 11798932
+          },
+          "passed": true,
+          "pooled": {
+            "accuracy": 0.6499424122716715,
+            "brier": 0.1783655923254603,
+            "ece": 0.05774203088773627,
+            "meanScore": 0.6745790952462168,
+            "strong": {
+              "mass": 0.31764820892816537,
+              "precision": 0.9024449438453234
+            },
+            "trusted": {
+              "mass": 0.6055727900962107,
+              "precision": 0.8219829212756015
+            }
+          },
+          "proposed": {
+            "accuracy": 0.6499424122716715,
+            "brier": 0.1671900471597671,
+            "ece": 0.061581747891278904,
+            "meanScore": 0.675979731459737,
+            "strong": {
+              "mass": 0.3435454293951027,
+              "precision": 0.9128644730499532
+            },
+            "trusted": {
+              "mass": 0.6297701873491633,
+              "precision": 0.8352321331150732
+            }
+          },
+          "raw": {
+            "accuracy": 0.6499424122716715,
+            "brier": 0.19428433016467592,
+            "ece": 0.11513671161057872,
+            "meanScore": 0.7650791238822501,
+            "strong": {
+              "mass": 0.4473208260109131,
+              "precision": 0.8706287311068143
+            },
+            "trusted": {
+              "mass": 0.7285730974020734,
+              "precision": 0.7719145190014757
+            }
+          }
+        },
+        "mode": "class",
+        "nParameters": 16,
+        "ridge": 2.0,
+        "version": "2.0.0-rc.1"
+      },
+      {
+        "dev": {
+          "byGroup": {
+            "key/carpet": {
+              "after": 0.15835933730239818,
+              "authors": 52,
+              "before": 0.17525023031939008,
+              "claims": 96,
+              "photos": 62,
+              "pixels": 1237420
+            },
+            "key/ceramic": {
+              "after": 0.19047296100228817,
+              "authors": 26,
+              "before": 0.2385644107292169,
+              "claims": 58,
+              "photos": 31,
+              "pixels": 109073
+            },
+            "key/fabric": {
+              "after": 0.1837897084426813,
+              "authors": 72,
+              "before": 0.20646800159407053,
+              "claims": 199,
+              "photos": 102,
+              "pixels": 2880034
+            },
+            "key/food": {
+              "after": 0.21098697054565757,
+              "authors": 13,
+              "before": 0.3076584298787516,
+              "claims": 41,
+              "photos": 15,
+              "pixels": 272385
+            },
+            "key/glass": {
+              "after": 0.15362232863748046,
+              "authors": 74,
+              "before": 0.1596206430290386,
+              "claims": 169,
+              "photos": 95,
+              "pixels": 1143820
+            },
+            "key/leather": {
+              "after": 0.1624200185185185,
+              "authors": 9,
+              "before": 0.32761324074074083,
+              "claims": 14,
+              "photos": 9,
+              "pixels": 27159
+            },
+            "key/metal": {
+              "after": 0.20998739171978295,
+              "authors": 51,
+              "before": 0.26150136920746136,
+              "claims": 173,
+              "photos": 62,
+              "pixels": 1026838
+            },
+            "key/mirror": {
+              "after": 0.21960426415982218,
+              "authors": 23,
+              "before": 0.29350820603368594,
+              "claims": 55,
+              "photos": 26,
+              "pixels": 298231
+            },
+            "key/paper": {
+              "after": 0.19851875319619203,
+              "authors": 19,
+              "before": 0.2972970175520046,
+              "claims": 30,
+              "photos": 20,
+              "pixels": 130412
+            },
+            "key/plastic": {
+              "after": 0.19462706749540823,
+              "authors": 49,
+              "before": 0.29093690224932267,
+              "claims": 102,
+              "photos": 59,
+              "pixels": 325644
+            },
+            "key/tile": {
+              "after": 0.15606404149237296,
+              "authors": 50,
+              "before": 0.19075531784610317,
+              "claims": 92,
+              "photos": 60,
+              "pixels": 1334695
+            },
+            "key/wallpaper": {
+              "after": 0.09674408333333334,
+              "authors": 6,
+              "before": 0.09125841666666666,
+              "claims": 7,
+              "photos": 6,
+              "pixels": 216391
+            },
+            "key/wicker": {
+              "after": 0.16042653429203538,
+              "authors": 12,
+              "before": 0.176666258972468,
+              "claims": 19,
+              "photos": 12,
+              "pixels": 37436
+            },
+            "key/wood": {
+              "after": 0.13361954768509623,
+              "authors": 83,
+              "before": 0.13197836556984557,
+              "claims": 270,
+              "photos": 122,
+              "pixels": 2759394
+            },
+            "kind/instance": {
+              "after": 0.17361712698453033,
+              "authors": 94,
+              "before": 0.204673243083229,
+              "claims": 300,
+              "photos": 142,
+              "pixels": 3128198
+            },
+            "kind/scene": {
+              "after": 0.1567224450118903,
+              "authors": 132,
+              "before": 0.18654372709285388,
+              "claims": 1025,
+              "photos": 224,
+              "pixels": 8670734
+            }
+          },
+          "failed": [],
+          "gainVsPooled": 8.815483395497237,
+          "gainVsPooledCI95": [
+            4.278397460666948,
+            13.58012105129702
+          ],
+          "gainVsRaw": 16.2867108156003,
+          "gainVsRawCI95": [
+            11.36813258122665,
+            21.018583625692568
+          ],
+          "n": {
+            "authors": 135,
+            "claims": 1325,
+            "photos": 231,
+            "pixels": 11798932
+          },
+          "passed": true,
+          "pooled": {
+            "accuracy": 0.6499424122716715,
+            "brier": 0.1783655923254603,
+            "ece": 0.05774203088773627,
+            "meanScore": 0.6745790952462168,
+            "strong": {
+              "mass": 0.31764820892816537,
+              "precision": 0.9024449438453234
+            },
+            "trusted": {
+              "mass": 0.6055727900962107,
+              "precision": 0.8219829212756015
+            }
+          },
+          "proposed": {
+            "accuracy": 0.6499424122716715,
+            "brier": 0.16264180315072904,
+            "ece": 0.06217416901304444,
+            "meanScore": 0.6775303000921656,
+            "strong": {
+              "mass": 0.37104916789012654,
+              "precision": 0.8903436174849159
+            },
+            "trusted": {
+              "mass": 0.6316091666745263,
+              "precision": 0.8325871291308996
+            }
+          },
+          "raw": {
+            "accuracy": 0.6499424122716715,
+            "brier": 0.19428433016467592,
+            "ece": 0.11513671161057872,
+            "meanScore": 0.7650791238822501,
+            "strong": {
+              "mass": 0.4473208260109131,
+              "precision": 0.8706287311068143
+            },
+            "trusted": {
+              "mass": 0.7285730974020734,
+              "precision": 0.7719145190014757
+            }
+          }
+        },
+        "mode": "context",
+        "nParameters": 26,
+        "ridge": 2.0,
+        "version": "2.0.0-rc.2"
+      },
+      {
+        "dev": {
+          "byGroup": {
+            "key/carpet": {
+              "after": 0.14704201521558133,
+              "authors": 52,
+              "before": 0.17525023031939008,
+              "claims": 96,
+              "photos": 62,
+              "pixels": 1237420
+            },
+            "key/ceramic": {
+              "after": 0.1860797087048053,
+              "authors": 26,
+              "before": 0.2385644107292169,
+              "claims": 58,
+              "photos": 31,
+              "pixels": 109073
+            },
+            "key/fabric": {
+              "after": 0.17024574104851112,
+              "authors": 72,
+              "before": 0.20646800159407053,
+              "claims": 199,
+              "photos": 102,
+              "pixels": 2880034
+            },
+            "key/food": {
+              "after": 0.19281778212827225,
+              "authors": 13,
+              "before": 0.3076584298787516,
+              "claims": 41,
+              "photos": 15,
+              "pixels": 272385
+            },
+            "key/glass": {
+              "after": 0.12376150422638103,
+              "authors": 74,
+              "before": 0.1596206430290386,
+              "claims": 169,
+              "photos": 95,
+              "pixels": 1143820
+            },
+            "key/leather": {
+              "after": 0.13901833333333333,
+              "authors": 9,
+              "before": 0.32761324074074083,
+              "claims": 14,
+              "photos": 9,
+              "pixels": 27159
+            },
+            "key/metal": {
+              "after": 0.21053004380575904,
+              "authors": 51,
+              "before": 0.26150136920746136,
+              "claims": 173,
+              "photos": 62,
+              "pixels": 1026838
+            },
+            "key/mirror": {
+              "after": 0.20875291850896144,
+              "authors": 23,
+              "before": 0.29350820603368594,
+              "claims": 55,
+              "photos": 26,
+              "pixels": 298231
+            },
+            "key/paper": {
+              "after": 0.22671237998050828,
+              "authors": 19,
+              "before": 0.2972970175520046,
+              "claims": 30,
+              "photos": 20,
+              "pixels": 130412
+            },
+            "key/plastic": {
+              "after": 0.20639255202489187,
+              "authors": 49,
+              "before": 0.29093690224932267,
+              "claims": 102,
+              "photos": 59,
+              "pixels": 325644
+            },
+            "key/tile": {
+              "after": 0.1536171617189692,
+              "authors": 50,
+              "before": 0.19075531784610317,
+              "claims": 92,
+              "photos": 60,
+              "pixels": 1334695
+            },
+            "key/wallpaper": {
+              "after": 0.08907658333333332,
+              "authors": 6,
+              "before": 0.09125841666666666,
+              "claims": 7,
+              "photos": 6,
+              "pixels": 216391
+            },
+            "key/wicker": {
+              "after": 0.16054646982546705,
+              "authors": 12,
+              "before": 0.176666258972468,
+              "claims": 19,
+              "photos": 12,
+              "pixels": 37436
+            },
+            "key/wood": {
+              "after": 0.12360381180658814,
+              "authors": 83,
+              "before": 0.13197836556984557,
+              "claims": 270,
+              "photos": 122,
+              "pixels": 2759394
+            },
+            "kind/instance": {
+              "after": 0.1590572379585934,
+              "authors": 94,
+              "before": 0.204673243083229,
+              "claims": 300,
+              "photos": 142,
+              "pixels": 3128198
+            },
+            "kind/scene": {
+              "after": 0.14849442490907008,
+              "authors": 132,
+              "before": 0.18654372709285388,
+              "claims": 1025,
+              "photos": 224,
+              "pixels": 8670734
+            }
+          },
+          "failed": [],
+          "gainVsPooled": 14.608376941969226,
+          "gainVsPooledCI95": [
+            9.402374368861638,
+            20.14430749639
+          ],
+          "gainVsRaw": 21.604962101326876,
+          "gainVsRawCI95": [
+            16.133583521665855,
+            27.003510471230236
+          ],
+          "n": {
+            "authors": 135,
+            "claims": 1325,
+            "photos": 231,
+            "pixels": 11798932
+          },
+          "passed": true,
+          "pooled": {
+            "accuracy": 0.6499424122716715,
+            "brier": 0.1783655923254603,
+            "ece": 0.05774203088773627,
+            "meanScore": 0.6745790952462168,
+            "strong": {
+              "mass": 0.31764820892816537,
+              "precision": 0.9024449438453234
+            },
+            "trusted": {
+              "mass": 0.6055727900962107,
+              "precision": 0.8219829212756015
+            }
+          },
+          "proposed": {
+            "accuracy": 0.6499424122716715,
+            "brier": 0.1523092742637809,
+            "ece": 0.05268720371744765,
+            "meanScore": 0.6865334046476803,
+            "strong": {
+              "mass": 0.41426450153574346,
+              "precision": 0.9289424392516223
+            },
+            "trusted": {
+              "mass": 0.6250334669969746,
+              "precision": 0.8416533954093627
+            }
+          },
+          "raw": {
+            "accuracy": 0.6499424122716715,
+            "brier": 0.19428433016467592,
+            "ece": 0.11513671161057872,
+            "meanScore": 0.7650791238822501,
+            "strong": {
+              "mass": 0.4473208260109131,
+              "precision": 0.8706287311068143
+            },
+            "trusted": {
+              "mass": 0.7285730974020734,
+              "precision": 0.7719145190014757
+            }
+          }
+        },
+        "mode": "interactions",
+        "nParameters": 162,
+        "ridge": 3.0,
+        "version": "2.0.0-rc.3"
+      },
+      {
+        "dev": {
+          "byGroup": {
+            "key/carpet": {
+              "after": 0.15039782859855316,
+              "authors": 52,
+              "before": 0.17525023031939008,
+              "claims": 96,
+              "photos": 62,
+              "pixels": 1237420
+            },
+            "key/ceramic": {
+              "after": 0.18834177732008223,
+              "authors": 26,
+              "before": 0.2385644107292169,
+              "claims": 58,
+              "photos": 31,
+              "pixels": 109073
+            },
+            "key/fabric": {
+              "after": 0.17310145086097586,
+              "authors": 72,
+              "before": 0.20646800159407053,
+              "claims": 199,
+              "photos": 102,
+              "pixels": 2880034
+            },
+            "key/food": {
+              "after": 0.19609881768211196,
+              "authors": 13,
+              "before": 0.3076584298787516,
+              "claims": 41,
+              "photos": 15,
+              "pixels": 272385
+            },
+            "key/glass": {
+              "after": 0.13227611270527329,
+              "authors": 74,
+              "before": 0.1596206430290386,
+              "claims": 169,
+              "photos": 95,
+              "pixels": 1143820
+            },
+            "key/leather": {
+              "after": 0.13832864814814813,
+              "authors": 9,
+              "before": 0.32761324074074083,
+              "claims": 14,
+              "photos": 9,
+              "pixels": 27159
+            },
+            "key/metal": {
+              "after": 0.21237702769718994,
+              "authors": 51,
+              "before": 0.26150136920746136,
+              "claims": 173,
+              "photos": 62,
+              "pixels": 1026838
+            },
+            "key/mirror": {
+              "after": 0.2196798267887162,
+              "authors": 23,
+              "before": 0.29350820603368594,
+              "claims": 55,
+              "photos": 26,
+              "pixels": 298231
+            },
+            "key/paper": {
+              "after": 0.21783780916959716,
+              "authors": 19,
+              "before": 0.2972970175520046,
+              "claims": 30,
+              "photos": 20,
+              "pixels": 130412
+            },
+            "key/plastic": {
+              "after": 0.19913998446407374,
+              "authors": 49,
+              "before": 0.29093690224932267,
+              "claims": 102,
+              "photos": 59,
+              "pixels": 325644
+            },
+            "key/tile": {
+              "after": 0.1509285445595694,
+              "authors": 50,
+              "before": 0.19075531784610317,
+              "claims": 92,
+              "photos": 60,
+              "pixels": 1334695
+            },
+            "key/wallpaper": {
+              "after": 0.09395858333333333,
+              "authors": 6,
+              "before": 0.09125841666666666,
+              "claims": 7,
+              "photos": 6,
+              "pixels": 216391
+            },
+            "key/wicker": {
+              "after": 0.16057970956243853,
+              "authors": 12,
+              "before": 0.176666258972468,
+              "claims": 19,
+              "photos": 12,
+              "pixels": 37436
+            },
+            "key/wood": {
+              "after": 0.12389873821753672,
+              "authors": 83,
+              "before": 0.13197836556984557,
+              "claims": 270,
+              "photos": 122,
+              "pixels": 2759394
+            },
+            "kind/instance": {
+              "after": 0.16434402147532437,
+              "authors": 94,
+              "before": 0.204673243083229,
+              "claims": 300,
+              "photos": 142,
+              "pixels": 3128198
+            },
+            "kind/scene": {
+              "after": 0.14975284832178073,
+              "authors": 132,
+              "before": 0.18654372709285388,
+              "claims": 1025,
+              "photos": 224,
+              "pixels": 8670734
+            }
+          },
+          "failed": [],
+          "gainVsPooled": 13.178254719198213,
+          "gainVsPooledCI95": [
+            8.37520708305378,
+            18.171197436610214
+          ],
+          "gainVsRaw": 20.292017320107792,
+          "gainVsRawCI95": [
+            15.214698765524668,
+            25.289992449122536
+          ],
+          "n": {
+            "authors": 135,
+            "claims": 1325,
+            "photos": 231,
+            "pixels": 11798932
+          },
+          "passed": true,
+          "pooled": {
+            "accuracy": 0.6499424122716715,
+            "brier": 0.1783655923254603,
+            "ece": 0.05774203088773627,
+            "meanScore": 0.6745790952462168,
+            "strong": {
+              "mass": 0.31764820892816537,
+              "precision": 0.9024449438453234
+            },
+            "trusted": {
+              "mass": 0.6055727900962107,
+              "precision": 0.8219829212756015
+            }
+          },
+          "proposed": {
+            "accuracy": 0.6499424122716715,
+            "brier": 0.15486012023740447,
+            "ece": 0.046350282095025536,
+            "meanScore": 0.6813664344555629,
+            "strong": {
+              "mass": 0.3967878389664882,
+              "precision": 0.9247418969624674
+            },
+            "trusted": {
+              "mass": 0.6350422643804997,
+              "precision": 0.8403718197136953
+            }
+          },
+          "raw": {
+            "accuracy": 0.6499424122716715,
+            "brier": 0.19428433016467592,
+            "ece": 0.11513671161057872,
+            "meanScore": 0.7650791238822501,
+            "strong": {
+              "mass": 0.4473208260109131,
+              "precision": 0.8706287311068143
+            },
+            "trusted": {
+              "mass": 0.7285730974020734,
+              "precision": 0.7719145190014757
+            }
+          }
+        },
+        "mode": "interactions",
+        "nParameters": 162,
+        "ridge": 9.0,
+        "version": "2.0.0-rc.4"
+      }
+    ],
+    "decision": "transfer-check",
+    "manifestSha": "2ac57d437eba6f9b80afe0390799bdc2add3f4461619c35809e82604a4093700",
+    "peakMiB": 17.572,
+    "photos": {
+      "audit": 397,
+      "dev": 235,
+      "train": 689
+    },
+    "policy": {
+      "maxChange": 0.32,
+      "maxCommonKeyBrierRise": 0.028,
+      "maxECEIncrease": 0.005,
+      "maxTrustedHitLoss": 0.005,
+      "minAuditAuthors": 120,
+      "minDevAuthors": 75,
+      "minGainVsPooled": 1.0,
+      "minGainVsRaw": 5.0,
+      "minKeyAuthors": 35,
+      "minRetainedTrustedMass": 0.74,
+      "minTrainingAuthorsForKey": 25
+    },
+    "pooledSha": "9dc427e0181862888a03f3e7bb579bcf99b5cbaa9a5f672a61138cd9e68d167b",
+    "selected": "2.0.0-rc.3",
+    "sha": "3676034e851bb7745a139fc1259a2b209ae440ab3d73e8d399eb63298a0e5aa2",
+    "support": {
+      "brick": 20,
+      "cardboard": 13,
+      "carpet": 152,
+      "ceramic": 87,
+      "clearPlastic": 24,
+      "concrete": 12,
+      "fabric": 230,
+      "foliage": 16,
+      "food": 46,
+      "fur": 7,
+      "glass": 208,
+      "leather": 25,
+      "metal": 150,
+      "mirror": 51,
+      "paper": 48,
+      "plastic": 121,
+      "rubber": 2,
+      "stone": 6,
+      "tile": 132,
+      "wallpaper": 35,
+      "water": 1,
+      "wax": 1,
+      "wicker": 35,
+      "wood": 264
+    },
+    "torch": "2.10.0+cu128",
+    "train": {
+      "authors": 431,
+      "claims": 3612,
+      "photos": 673,
+      "pixels": 39809097
+    },
+    "version": "2.0.0"
+  },
+  "v21": {
+    "audit": {
+      "elm": {
+        "failed": [
+          "coverage"
+        ],
+        "fixed": {
+          "accuracy": 0.493344364236231,
+          "brier": 0.2158398208678846,
+          "ece": 0.09964303945774199,
+          "meanScore": 0.5715544574813461,
+          "strong": {
+            "mass": 0.23273617180392897,
+            "precision": 0.8092185841851564
+          },
+          "trusted": {
+            "mass": 0.4420722342982422,
+            "precision": 0.6969839348652056
+          }
+        },
+        "gainVsPooled": 4.266856189804602,
+        "gainVsPooledCI95": [
+          2.4441966012473886,
+          6.067169993202573
+        ],
+        "gainVsRaw": 23.105425800814462,
+        "gainVsRawCI95": [
+          20.88768697322358,
+          25.12853863214576
+        ],
+        "materials": {
+          "carpet": {
+            "claims": 181,
+            "groups": 48,
+            "proposed": 0.16459175659925399,
+            "raw": 0.27470031819092106
+          },
+          "ceramic": {
+            "claims": 394,
+            "groups": 61,
+            "proposed": 0.21606947100329385,
+            "raw": 0.274603677429118
+          },
+          "fabric": {
+            "claims": 1858,
+            "groups": 119,
+            "proposed": 0.16485192030248597,
+            "raw": 0.21205653957473747
+          },
+          "food": {
+            "claims": 16,
+            "groups": 9,
+            "proposed": 0.15119452777777775,
+            "raw": 0.3467407222222222
+          },
+          "glass": {
+            "claims": 210,
+            "groups": 47,
+            "proposed": 0.2251688822851975,
+            "raw": 0.27498529529866295
+          },
+          "leather": {
+            "claims": 53,
+            "groups": 14,
+            "proposed": 0.19035142315409706,
+            "raw": 0.30484704033276533
+          },
+          "metal": {
+            "claims": 920,
+            "groups": 122,
+            "proposed": 0.19736326525325287,
+            "raw": 0.29907708473538075
+          },
+          "mirror": {
+            "claims": 175,
+            "groups": 19,
+            "proposed": 0.1778228925896512,
+            "raw": 0.34830483613075675
+          },
+          "paper": {
+            "claims": 974,
+            "groups": 114,
+            "proposed": 0.18624613856947927,
+            "raw": 0.30821503314170223
+          },
+          "plastic": {
+            "claims": 1667,
+            "groups": 120,
+            "proposed": 0.2379290774107466,
+            "raw": 0.2574026800294833
+          },
+          "tile": {
+            "claims": 235,
+            "groups": 51,
+            "proposed": 0.16350768241131536,
+            "raw": 0.2810994512254611
+          },
+          "wallpaper": {
+            "claims": 55,
+            "groups": 10,
+            "proposed": 0.22042370795454544,
+            "raw": 0.38294915606060614
+          },
+          "wicker": {
+            "claims": 38,
+            "groups": 10,
+            "proposed": 0.2226815769047619,
+            "raw": 0.44740827738095235
+          },
+          "wood": {
+            "claims": 436,
+            "groups": 56,
+            "proposed": 0.2120317141353599,
+            "raw": 0.20964670421041676
+          }
+        },
+        "n": {
+          "authors": 173,
+          "claims": 7212,
+          "photos": 346,
+          "pixels": 287649045
+        },
+        "passed": false,
+        "pooled": {
+          "accuracy": 0.493344364236231,
+          "brier": 0.21039940501762874,
+          "ece": 0.07985332075660376,
+          "meanScore": 0.5731976849928347,
+          "strong": {
+            "mass": 0.22018686433173132,
+            "precision": 0.8201187558559591
+          },
+          "trusted": {
+            "mass": 0.41865828848965203,
+            "precision": 0.7242251697954918
+          }
+        },
+        "proposed": {
+          "accuracy": 0.493344364236231,
+          "brier": 0.201421964981322,
+          "ece": 0.10118473921630218,
+          "meanScore": 0.5945291034525332,
+          "strong": {
+            "mass": 0.23166166256203197,
+            "precision": 0.8423814967034156
+          },
+          "trusted": {
+            "mass": 0.4839009918882364,
+            "precision": 0.7120561071262024
+          }
+        },
+        "raw": {
+          "accuracy": 0.493344364236231,
+          "brier": 0.2619456146015767,
+          "ece": 0.23463019768783058,
+          "meanScore": 0.727974561924062,
+          "strong": {
+            "mass": 0.3649031231235008,
+            "precision": 0.7472661348799293
+          },
+          "trusted": {
+            "mass": 0.6631997927362365,
+            "precision": 0.6041675557120791
+          }
+        },
+        "retained": 0.7296458732168065
+      },
+      "main": {
+        "failed": [
+          "coverage"
+        ],
+        "fixed": {
+          "accuracy": 0.48349502473250383,
+          "brier": 0.24937467412637634,
+          "ece": 0.14771300904913334,
+          "meanScore": 0.5821009137668974,
+          "strong": {
+            "mass": 0.21834823511107343,
+            "precision": 0.74480182093884
+          },
+          "trusted": {
+            "mass": 0.44678174677672783,
+            "precision": 0.6298730343218292
+          }
+        },
+        "gainVsPooled": 1.323361396258227,
+        "gainVsPooledCI95": [
+          -0.9486499562803552,
+          3.543014849453939
+        ],
+        "gainVsRaw": 19.56829407965567,
+        "gainVsRawCI95": [
+          16.140660440915244,
+          22.67950936985481
+        ],
+        "materials": {
+          "carpet": {
+            "claims": 233,
+            "groups": 51,
+            "proposed": 0.2020915655954192,
+            "raw": 0.3117348398816182
+          },
+          "ceramic": {
+            "claims": 42,
+            "groups": 14,
+            "proposed": 0.1679465161786139,
+            "raw": 0.27740600299003837
+          },
+          "fabric": {
+            "claims": 908,
+            "groups": 116,
+            "proposed": 0.2297395886284736,
+            "raw": 0.2803031867116778
+          },
+          "food": {
+            "claims": 54,
+            "groups": 12,
+            "proposed": 0.3200914965277778,
+            "raw": 0.5157417673611111
+          },
+          "glass": {
+            "claims": 158,
+            "groups": 35,
+            "proposed": 0.2239599364873433,
+            "raw": 0.28975158421766023
+          },
+          "leather": {
+            "claims": 23,
+            "groups": 11,
+            "proposed": 0.2374082195239054,
+            "raw": 0.21786202341631863
+          },
+          "metal": {
+            "claims": 661,
+            "groups": 79,
+            "proposed": 0.21519714573812243,
+            "raw": 0.27552516183383113
+          },
+          "mirror": {
+            "claims": 9,
+            "groups": 3,
+            "proposed": 0.07999141666666666,
+            "raw": 0.24909808333333333
+          },
+          "paper": {
+            "claims": 726,
+            "groups": 92,
+            "proposed": 0.1617355135651451,
+            "raw": 0.303720602985434
+          },
+          "plastic": {
+            "claims": 1265,
+            "groups": 98,
+            "proposed": 0.24136772524416605,
+            "raw": 0.2621766912539547
+          },
+          "tile": {
+            "claims": 74,
+            "groups": 27,
+            "proposed": 0.17147767989824192,
+            "raw": 0.3364376912558428
+          },
+          "wallpaper": {
+            "claims": 57,
+            "groups": 18,
+            "proposed": 0.22234557407407407,
+            "raw": 0.3667131471560847
+          },
+          "wicker": {
+            "claims": 11,
+            "groups": 6,
+            "proposed": 0.16683525,
+            "raw": 0.3853623333333333
+          },
+          "wood": {
+            "claims": 560,
+            "groups": 78,
+            "proposed": 0.1868514457656406,
+            "raw": 0.20975066156354563
+          }
+        },
+        "n": {
+          "authors": 196,
+          "claims": 4781,
+          "photos": 387,
+          "pixels": 271704569
+        },
+        "passed": false,
+        "pooled": {
+          "accuracy": 0.48349502473250383,
+          "brier": 0.22284759040115185,
+          "ece": 0.07430825729574968,
+          "meanScore": 0.5553815521282369,
+          "strong": {
+            "mass": 0.17834440110905944,
+            "precision": 0.8168817411614888
+          },
+          "trusted": {
+            "mass": 0.38943625178989894,
+            "precision": 0.6747899285093055
+          }
+        },
+        "proposed": {
+          "accuracy": 0.48349502473250383,
+          "brier": 0.21989851141729136,
+          "ece": 0.09170835731758739,
+          "meanScore": 0.5718309254441799,
+          "strong": {
+            "mass": 0.17592057413234582,
+            "precision": 0.8355968467416739
+          },
+          "trusted": {
+            "mass": 0.4351474103056485,
+            "precision": 0.6663016227528084
+          }
+        },
+        "raw": {
+          "accuracy": 0.48349502473250383,
+          "brier": 0.2733977961813569,
+          "ece": 0.23273785649725773,
+          "meanScore": 0.7162328812297618,
+          "strong": {
+            "mass": 0.3440265289121518,
+            "precision": 0.7019384966240679
+          },
+          "trusted": {
+            "mass": 0.6213920874565108,
+            "precision": 0.5759746868254086
+          }
+        },
+        "retained": 0.7002783252145982
+      }
+    },
+    "auditFrames": {
+      "elm": 348,
+      "main": 392
+    },
+    "backend": "cuda",
+    "balanced": {
+      "gainVsPooled": 2.752822096005303,
+      "gainVsPooledCI95": [
+        1.334088564179903,
+        4.154545697665559
+      ],
+      "gainVsRaw": 21.29902639831934,
+      "gainVsRawCI95": [
+        19.33881794062236,
+        23.052070039001936
+      ],
+      "pooled": 0.21662349770939032,
+      "proposed": 0.21066023819930668,
+      "raw": 0.2676717053914668
+    },
+    "candidates": [
+      {
+        "dev": {
+          "MIT": {
+            "failed": [
+              "pooled"
+            ],
+            "gainVsPooled": -3.1503183866963935,
+            "gainVsRaw": 17.51341692791627,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.21674887267442977,
+              "ece": 0.1316449493255674,
+              "meanScore": 0.6385890308392113,
+              "strong": {
+                "mass": 0.26135162721764144,
+                "precision": 0.8496609517573939
+              },
+              "trusted": {
+                "mass": 0.5464811207711575,
+                "precision": 0.6785507108417258
+              }
+            },
+            "retained": 0.8111069224275008
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 4.5819058633142395,
+            "gainVsRaw": 12.007779695604516,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.17095509581542073,
+              "ece": 0.06573232872179954,
+              "meanScore": 0.6893187435526025,
+              "strong": {
+                "mass": 0.3154093927133143,
+                "precision": 0.9169845552946091
+              },
+              "trusted": {
+                "mass": 0.6540816663365684,
+                "precision": 0.814487551421848
+              }
+            },
+            "retained": 0.897757093514536
+          }
+        },
+        "maxChange": 0.14,
+        "mode": "context",
+        "parameters": 26,
+        "rank": null,
+        "ridge": 3,
+        "version": "2.1.0-rc.1"
+      },
+      {
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 2.939191885868331,
+            "gainVsRaw": 22.38303733066823,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.20395303735989725,
+              "ece": 0.09809414916805542,
+              "meanScore": 0.6035793233938693,
+              "strong": {
+                "mass": 0.24361886123496987,
+                "precision": 0.8607846605181235
+              },
+              "trusted": {
+                "mass": 0.49462191538046907,
+                "precision": 0.7135692006464627
+              }
+            },
+            "retained": 0.7341356257345428
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 6.548182783712364,
+            "gainVsRaw": 13.821031925430793,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.1674322308665067,
+              "ece": 0.05514924808864493,
+              "meanScore": 0.6635529421785549,
+              "strong": {
+                "mass": 0.30793005529933637,
+                "precision": 0.9242562773771674
+              },
+              "trusted": {
+                "mass": 0.6206032534600073,
+                "precision": 0.8321433699779178
+              }
+            },
+            "retained": 0.8518064359951498
+          }
+        },
+        "maxChange": 0.22,
+        "mode": "context",
+        "parameters": 26,
+        "rank": null,
+        "ridge": 3,
+        "version": "2.1.0-rc.2"
+      },
+      {
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 6.379613527299544,
+            "gainVsRaw": 25.134251577676427,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19672370909442966,
+              "ece": 0.07513688626317622,
+              "meanScore": 0.5806990803650771,
+              "strong": {
+                "mass": 0.24361886123496987,
+                "precision": 0.8607846605181235
+              },
+              "trusted": {
+                "mass": 0.46046723556192415,
+                "precision": 0.7391661354036353
+              }
+            },
+            "retained": 0.6834420222757008
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 6.793519037135642,
+            "gainVsRaw": 14.047274986091306,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.16699267605155835,
+              "ece": 0.05147582251628992,
+              "meanScore": 0.6472748921639361,
+              "strong": {
+                "mass": 0.30793005529933637,
+                "precision": 0.9242562773771674
+              },
+              "trusted": {
+                "mass": 0.5891025057610025,
+                "precision": 0.8346274614587782
+              }
+            },
+            "retained": 0.8085702146587742
+          }
+        },
+        "maxChange": 0.32,
+        "mode": "context",
+        "parameters": 26,
+        "rank": null,
+        "ridge": 3,
+        "version": "2.1.0-rc.3"
+      },
+      {
+        "dev": {
+          "MIT": {
+            "failed": [
+              "pooled"
+            ],
+            "gainVsPooled": -3.0708731950971346,
+            "gainVsRaw": 17.57694714768703,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.21658193517983096,
+              "ece": 0.13061032722281524,
+              "meanScore": 0.6375544087364593,
+              "strong": {
+                "mass": 0.25873749521856926,
+                "precision": 0.8484468071624406
+              },
+              "trusted": {
+                "mass": 0.5445402609955091,
+                "precision": 0.6786696570052514
+              }
+            },
+            "retained": 0.8082262285852908
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 4.559962367583004,
+            "gainVsRaw": 11.987543943380564,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.17099441071108282,
+              "ece": 0.06585369623529991,
+              "meanScore": 0.6878354393019834,
+              "strong": {
+                "mass": 0.3154093927133143,
+                "precision": 0.9169845552946091
+              },
+              "trusted": {
+                "mass": 0.6501927774476794,
+                "precision": 0.8188844160329503
+              }
+            },
+            "retained": 0.8924194151089568
+          }
+        },
+        "maxChange": 0.14,
+        "mode": "context",
+        "parameters": 26,
+        "rank": null,
+        "ridge": 12,
+        "version": "2.1.0-rc.4"
+      },
+      {
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 3.0405584343220937,
+            "gainVsRaw": 22.464097480074805,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.20374003670756882,
+              "ece": 0.09689950522239074,
+              "meanScore": 0.6023845598928582,
+              "strong": {
+                "mass": 0.24076191649308498,
+                "precision": 0.8595382859688996
+              },
+              "trusted": {
+                "mass": 0.4911680658081318,
+                "precision": 0.7140004600216701
+              }
+            },
+            "retained": 0.729009298052458
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 6.547199418467797,
+            "gainVsRaw": 13.820125090180923,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.1674339927052976,
+              "ece": 0.05804267499706003,
+              "meanScore": 0.6621361845213204,
+              "strong": {
+                "mass": 0.30793005529933637,
+                "precision": 0.9242562773771674
+              },
+              "trusted": {
+                "mass": 0.6167143645711184,
+                "precision": 0.8368902532975515
+              }
+            },
+            "retained": 0.8464687575895707
+          }
+        },
+        "maxChange": 0.22,
+        "mode": "context",
+        "parameters": 26,
+        "rank": null,
+        "ridge": 12,
+        "version": "2.1.0-rc.5"
+      },
+      {
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 6.472368501342585,
+            "gainVsRaw": 25.208425278653944,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19652880386899538,
+              "ece": 0.07434649918582731,
+              "meanScore": 0.579741287522959,
+              "strong": {
+                "mass": 0.24076191649308498,
+                "precision": 0.8595382859688996
+              },
+              "trusted": {
+                "mass": 0.45726001954660594,
+                "precision": 0.7395382344599971
+              }
+            },
+            "retained": 0.6786817569840581
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 6.8398564563181825,
+            "gainVsRaw": 14.090006214732343,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.16690965597022198,
+              "ece": 0.057322393135472154,
+              "meanScore": 0.6463991126785543,
+              "strong": {
+                "mass": 0.30793005529933637,
+                "precision": 0.9242562773771674
+              },
+              "trusted": {
+                "mass": 0.5866539460902206,
+                "precision": 0.8400400601572366
+              }
+            },
+            "retained": 0.8052094541811874
+          }
+        },
+        "maxChange": 0.32,
+        "mode": "context",
+        "parameters": 26,
+        "rank": null,
+        "ridge": 12,
+        "version": "2.1.0-rc.6"
+      },
+      {
+        "dev": {
+          "MIT": {
+            "failed": [
+              "pooled"
+            ],
+            "gainVsPooled": -2.1593534829821293,
+            "gainVsRaw": 18.305865367535322,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.2146665666854674,
+              "ece": 0.13722242947471222,
+              "meanScore": 0.6441665109883562,
+              "strong": {
+                "mass": 0.26694339369201225,
+                "precision": 0.8548836482482045
+              },
+              "trusted": {
+                "mass": 0.5559814863418435,
+                "precision": 0.675362291579904
+              }
+            },
+            "retained": 0.8252077064932
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 8.71402991169531,
+            "gainVsRaw": 15.818322893725723,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.16355180748731532,
+              "ece": 0.07114297494280328,
+              "meanScore": 0.7044669127523814,
+              "strong": {
+                "mass": 0.3587773313590308,
+                "precision": 0.9395743260492712
+              },
+              "trusted": {
+                "mass": 0.6639996067637681,
+                "precision": 0.8148235601114311
+              }
+            },
+            "retained": 0.9113699217435289
+          }
+        },
+        "maxChange": 0.14,
+        "mode": "interactions",
+        "parameters": 321,
+        "rank": null,
+        "ridge": 3,
+        "version": "2.1.0-rc.7"
+      },
+      {
+        "dev": {
+          "MIT": {
+            "failed": [],
+            "gainVsPooled": 4.710040602310828,
+            "gainVsRaw": 23.799138240888652,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.20023196825444914,
+              "ece": 0.0994448008573387,
+              "meanScore": 0.6060056765250819,
+              "strong": {
+                "mass": 0.23933538200122734,
+                "precision": 0.8706666871866952
+              },
+              "trusted": {
+                "mass": 0.4997314403850719,
+                "precision": 0.7139268506271934
+              }
+            },
+            "retained": 0.7417193664055866
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.29335916141482,
+            "gainVsRaw": 20.04126773278806,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.1553472873935193,
+              "ece": 0.05859467514234316,
+              "meanScore": 0.6797811722814829,
+              "strong": {
+                "mass": 0.35568937114688753,
+                "precision": 0.9447731752688302
+              },
+              "trusted": {
+                "mass": 0.6132118571334257,
+                "precision": 0.8400621147480893
+              }
+            },
+            "retained": 0.8416614054512859
+          }
+        },
+        "maxChange": 0.22,
+        "mode": "interactions",
+        "parameters": 321,
+        "rank": 0.9687035415768599,
+        "ridge": 3,
+        "version": "2.1.0-rc.8"
+      },
+      {
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 8.651126245557961,
+            "gainVsRaw": 26.95072025624604,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19195059904834721,
+              "ece": 0.0703148440132491,
+              "meanScore": 0.5758722163204633,
+              "strong": {
+                "mass": 0.23972491289473702,
+                "precision": 0.870876841902333
+              },
+              "trusted": {
+                "mass": 0.45708218530308187,
+                "precision": 0.7499745038933279
+              }
+            },
+            "retained": 0.6784178090076605
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 15.530593357283761,
+            "gainVsRaw": 22.104390099845904,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15133896392220336,
+              "ece": 0.047431205383188596,
+              "meanScore": 0.65987552390148,
+              "strong": {
+                "mass": 0.3632131539484481,
+                "precision": 0.9445575648881344
+              },
+              "trusted": {
+                "mass": 0.580214642534904,
+                "precision": 0.8569206243570898
+              }
+            },
+            "retained": 0.7963712146438262
+          }
+        },
+        "maxChange": 0.32,
+        "mode": "interactions",
+        "parameters": 321,
+        "rank": null,
+        "ridge": 3,
+        "version": "2.1.0-rc.9"
+      },
+      {
+        "dev": {
+          "MIT": {
+            "failed": [
+              "pooled"
+            ],
+            "gainVsPooled": -1.8826298723660262,
+            "gainVsRaw": 18.527153924391946,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.214085089753728,
+              "ece": 0.13279075924576328,
+              "meanScore": 0.6397348407594072,
+              "strong": {
+                "mass": 0.2620258192521464,
+                "precision": 0.8575133459326962
+              },
+              "trusted": {
+                "mass": 0.5487029960188013,
+                "precision": 0.678495297698765
+              }
+            },
+            "retained": 0.8144047095342011
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 8.20145061579215,
+            "gainVsRaw": 15.345634870173585,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.16447016624764224,
+              "ece": 0.07448304937734376,
+              "meanScore": 0.6990836569843052,
+              "strong": {
+                "mass": 0.34571135412638687,
+                "precision": 0.9474400965826554
+              },
+              "trusted": {
+                "mass": 0.6643739854714801,
+                "precision": 0.8148953285666416
+              }
+            },
+            "retained": 0.9118837736947565
+          }
+        },
+        "maxChange": 0.14,
+        "mode": "interactions",
+        "parameters": 321,
+        "rank": null,
+        "ridge": 12,
+        "version": "2.1.0-rc.10"
+      },
+      {
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 4.899138635153754,
+            "gainVsRaw": 23.950354939380947,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19983461819208673,
+              "ece": 0.09551561066078787,
+              "meanScore": 0.6014537571530866,
+              "strong": {
+                "mass": 0.2325639226366997,
+                "precision": 0.8737098301955575
+              },
+              "trusted": {
+                "mass": 0.4919037157737629,
+                "precision": 0.7175376389813395
+              }
+            },
+            "retained": 0.730101176174002
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 11.975047923833381,
+            "gainVsRaw": 18.825553523689987,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15770922960138228,
+              "ece": 0.05906261959908054,
+              "meanScore": 0.6732977571728279,
+              "strong": {
+                "mass": 0.3371406800655167,
+                "precision": 0.9521464516485102
+              },
+              "trusted": {
+                "mass": 0.6179072234954588,
+                "precision": 0.8335209803431534
+              }
+            },
+            "retained": 0.8481060111864903
+          }
+        },
+        "maxChange": 0.22,
+        "mode": "interactions",
+        "parameters": 321,
+        "rank": null,
+        "ridge": 12,
+        "version": "2.1.0-rc.11"
+      },
+      {
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 8.756330966750358,
+            "gainVsRaw": 27.034849690938422,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19172953327680986,
+              "ece": 0.0672949514288789,
+              "meanScore": 0.5732441205352136,
+              "strong": {
+                "mass": 0.2325639226366997,
+                "precision": 0.8737098301955575
+              },
+              "trusted": {
+                "mass": 0.4499509426585477,
+                "precision": 0.7526737263969225
+              }
+            },
+            "retained": 0.6678333623458442
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 14.04479264877374,
+            "gainVsRaw": 20.73422121883306,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.154000987354804,
+              "ece": 0.050955031561229595,
+              "meanScore": 0.654832474252327,
+              "strong": {
+                "mass": 0.3382723673083151,
+                "precision": 0.9523065452754974
+              },
+              "trusted": {
+                "mass": 0.5914910071772816,
+                "precision": 0.8459719673333191
+              }
+            },
+            "retained": 0.8118485424268402
+          }
+        },
+        "maxChange": 0.32,
+        "mode": "interactions",
+        "parameters": 321,
+        "rank": null,
+        "ridge": 12,
+        "version": "2.1.0-rc.12"
+      }
+    ],
+    "chosenDev": {
+      "MIT": {
+        "failed": [],
+        "fixed": {
+          "accuracy": 0.5069440815136442,
+          "brier": 0.21535015548462588,
+          "ece": 0.1081389687832055,
+          "meanScore": 0.600972849161318,
+          "strong": {
+            "mass": 0.25854217865622964,
+            "precision": 0.8272550862323544
+          },
+          "trusted": {
+            "mass": 0.49020488501325854,
+            "precision": 0.6904075754705404
+          }
+        },
+        "gainVsPooled": 4.710040602310828,
+        "gainVsPooledCI95": [
+          2.9397541521174873,
+          6.42397214632589
+        ],
+        "gainVsRaw": 23.799138240888652,
+        "gainVsRawCI95": [
+          21.758847986446668,
+          25.89387499572836
+        ],
+        "materials": {
+          "carpet": {
+            "claims": 135,
+            "groups": 37,
+            "proposed": 0.1843885323116635,
+            "raw": 0.30942592603224744
+          },
+          "ceramic": {
+            "claims": 367,
+            "groups": 43,
+            "proposed": 0.23748104120866206,
+            "raw": 0.3528205014753468
+          },
+          "fabric": {
+            "claims": 763,
+            "groups": 72,
+            "proposed": 0.222098423736198,
+            "raw": 0.24510225148313514
+          },
+          "food": {
+            "claims": 55,
+            "groups": 17,
+            "proposed": 0.20206196044519012,
+            "raw": 0.4149687045994853
+          },
+          "glass": {
+            "claims": 371,
+            "groups": 53,
+            "proposed": 0.24203729898354479,
+            "raw": 0.26292207382547284
+          },
+          "leather": {
+            "claims": 93,
+            "groups": 18,
+            "proposed": 0.19302642907390988,
+            "raw": 0.33856987781823134
+          },
+          "metal": {
+            "claims": 918,
+            "groups": 95,
+            "proposed": 0.20555811620973163,
+            "raw": 0.3186323444295696
+          },
+          "mirror": {
+            "claims": 43,
+            "groups": 13,
+            "proposed": 0.1302821373613467,
+            "raw": 0.29605060222142665
+          },
+          "paper": {
+            "claims": 931,
+            "groups": 89,
+            "proposed": 0.20107695967743652,
+            "raw": 0.2940250777209819
+          },
+          "plastic": {
+            "claims": 1329,
+            "groups": 103,
+            "proposed": 0.22441844447975312,
+            "raw": 0.26053248608385565
+          },
+          "tile": {
+            "claims": 96,
+            "groups": 30,
+            "proposed": 0.17593320910410248,
+            "raw": 0.3331202108064422
+          },
+          "wallpaper": {
+            "claims": 9,
+            "groups": 3,
+            "proposed": 0.09525183333333333,
+            "raw": 0.23098000000000002
+          },
+          "wicker": {
+            "claims": 69,
+            "groups": 15,
+            "proposed": 0.18447702676038893,
+            "raw": 0.33282177580572847
+          },
+          "wood": {
+            "claims": 1258,
+            "groups": 101,
+            "proposed": 0.1510872429864729,
+            "raw": 0.15616097391939887
+          }
+        },
+        "n": {
+          "authors": 143,
+          "claims": 6437,
+          "photos": 286,
+          "pixels": 245987877
+        },
+        "passed": true,
+        "pooled": {
+          "accuracy": 0.5069440815136442,
+          "brier": 0.21012913587127088,
+          "ece": 0.0791617808852643,
+          "meanScore": 0.5856025131382183,
+          "strong": {
+            "mass": 0.22638536311259128,
+            "precision": 0.8407786635018161
+          },
+          "trusted": {
+            "mass": 0.45008654571849505,
+            "precision": 0.7191243174677575
+          }
+        },
+        "proposed": {
+          "accuracy": 0.5069440815136442,
+          "brier": 0.20023196825444914,
+          "ece": 0.0994448008573387,
+          "meanScore": 0.6060056765250819,
+          "strong": {
+            "mass": 0.23933538200122734,
+            "precision": 0.8706666871866952
+          },
+          "trusted": {
+            "mass": 0.4997314403850719,
+            "precision": 0.7139268506271934
+          }
+        },
+        "raw": {
+          "accuracy": 0.5069440815136442,
+          "brier": 0.26276864018602436,
+          "ece": 0.23262786030180255,
+          "meanScore": 0.7395719418154466,
+          "strong": {
+            "mass": 0.3995514463873336,
+            "precision": 0.750634065948067
+          },
+          "trusted": {
+            "mass": 0.6737473268451899,
+            "precision": 0.6074878806645228
+          }
+        },
+        "retained": 0.7417193664055866
+      },
+      "OpenSurfaces": {
+        "failed": [],
+        "fixed": {
+          "accuracy": 0.6499424122716715,
+          "brier": 0.1523092742637809,
+          "ece": 0.05268720371744765,
+          "meanScore": 0.6865334046476803,
+          "strong": {
+            "mass": 0.41426450153574346,
+            "precision": 0.9289424392516223
+          },
+          "trusted": {
+            "mass": 0.6250334669969746,
+            "precision": 0.8416533954093627
+          }
+        },
+        "gainVsPooled": 13.29335916141482,
+        "gainVsPooledCI95": [
+          8.591798885886945,
+          17.822350209315427
+        ],
+        "gainVsRaw": 20.04126773278806,
+        "gainVsRawCI95": [
+          15.138132096955344,
+          24.664064042318014
+        ],
+        "materials": {
+          "carpet": {
+            "claims": 96,
+            "groups": 52,
+            "proposed": 0.14957351603643157,
+            "raw": 0.17525023031939008
+          },
+          "ceramic": {
+            "claims": 58,
+            "groups": 26,
+            "proposed": 0.19176120303707203,
+            "raw": 0.2385644107292169
+          },
+          "fabric": {
+            "claims": 199,
+            "groups": 72,
+            "proposed": 0.1702267864501623,
+            "raw": 0.20646800159407053
+          },
+          "food": {
+            "claims": 41,
+            "groups": 13,
+            "proposed": 0.2262799614947427,
+            "raw": 0.3076584298787516
+          },
+          "glass": {
+            "claims": 169,
+            "groups": 74,
+            "proposed": 0.12075972118129459,
+            "raw": 0.1596206430290386
+          },
+          "leather": {
+            "claims": 14,
+            "groups": 9,
+            "proposed": 0.1500083888888889,
+            "raw": 0.32761324074074083
+          },
+          "metal": {
+            "claims": 173,
+            "groups": 51,
+            "proposed": 0.20140759955670723,
+            "raw": 0.26150136920746136
+          },
+          "mirror": {
+            "claims": 55,
+            "groups": 23,
+            "proposed": 0.21206315143823345,
+            "raw": 0.29350820603368594
+          },
+          "paper": {
+            "claims": 30,
+            "groups": 19,
+            "proposed": 0.18678736226481854,
+            "raw": 0.2972970175520046
+          },
+          "plastic": {
+            "claims": 102,
+            "groups": 49,
+            "proposed": 0.21451005500102605,
+            "raw": 0.29093690224932267
+          },
+          "tile": {
+            "claims": 92,
+            "groups": 50,
+            "proposed": 0.14494080991200295,
+            "raw": 0.19075531784610317
+          },
+          "wallpaper": {
+            "claims": 7,
+            "groups": 6,
+            "proposed": 0.09973425,
+            "raw": 0.09125841666666666
+          },
+          "wicker": {
+            "claims": 19,
+            "groups": 12,
+            "proposed": 0.15377328177236974,
+            "raw": 0.176666258972468
+          },
+          "wood": {
+            "claims": 270,
+            "groups": 83,
+            "proposed": 0.12290089255325756,
+            "raw": 0.13197836556984557
+          }
+        },
+        "n": {
+          "authors": 135,
+          "claims": 1325,
+          "photos": 231,
+          "pixels": 11798932
+        },
+        "passed": true,
+        "pooled": {
+          "accuracy": 0.6499424122716715,
+          "brier": 0.17916423227918254,
+          "ece": 0.04730197726908321,
+          "meanScore": 0.6114615029876522,
+          "strong": {
+            "mass": 0.2305756732172854,
+            "precision": 0.9506392063651119
+          },
+          "trusted": {
+            "mass": 0.5145325820189656,
+            "precision": 0.8487328069372737
+          }
+        },
+        "proposed": {
+          "accuracy": 0.6499424122716715,
+          "brier": 0.1553472873935193,
+          "ece": 0.05859467514234316,
+          "meanScore": 0.6797811722814829,
+          "strong": {
+            "mass": 0.35568937114688753,
+            "precision": 0.9447731752688302
+          },
+          "trusted": {
+            "mass": 0.6132118571334257,
+            "precision": 0.8400621147480893
+          }
+        },
+        "raw": {
+          "accuracy": 0.6499424122716715,
+          "brier": 0.19428433016467592,
+          "ece": 0.11513671161057872,
+          "meanScore": 0.7650791238822501,
+          "strong": {
+            "mass": 0.4473208260109131,
+            "precision": 0.8706287311068143
+          },
+          "trusted": {
+            "mass": 0.7285730974020734,
+            "precision": 0.7719145190014757
+          }
+        },
+        "retained": 0.8416614054512859
+      }
+    },
+    "decision": "research-only",
+    "edge": 1500,
+    "fixedSha": "3676034e851bb7745a139fc1259a2b209ae440ab3d73e8d399eb63298a0e5aa2",
+    "frames": {
+      "dev": 235,
+      "fulkerson": 88,
+      "kingston": 286,
+      "memorial": 46,
+      "state": 68,
+      "summer": 120,
+      "train": 689,
+      "willow": 296
+    },
+    "lockSha": "ddc6782174a5871e1b0f398ceb4421ed9231a75d1ab4b90be573e2f762687081",
+    "manifestSha": "2ac57d437eba6f9b80afe0390799bdc2add3f4461619c35809e82604a4093700",
+    "materials": [
+      "carpet",
+      "ceramic",
+      "fabric",
+      "food",
+      "glass",
+      "leather",
+      "metal",
+      "mirror",
+      "paper",
+      "plastic",
+      "tile",
+      "wallpaper",
+      "wicker",
+      "wood"
+    ],
+    "peakMiB": 94.224,
+    "policySha": "5b6af49afa35fd9119af75112d8f7eed7d78528a38d9e4f482e39b561233fe4d",
+    "pooledSha": "4eb31ef945772d02b5e52a802f55ae9a5420ac813f619a97b4859fd334ea0028",
+    "populationSha": "4d191d5179dcba18e0be08a7eb08d5852bc79b6cb6275dd591194c1b29d37dc6",
+    "references": {
+      "MIT": {
+        "fixed": {
+          "accuracy": 0.5069440815136442,
+          "brier": 0.21535015548462588,
+          "ece": 0.1081389687832055,
+          "meanScore": 0.600972849161318,
+          "strong": {
+            "mass": 0.25854217865622964,
+            "precision": 0.8272550862323544
+          },
+          "trusted": {
+            "mass": 0.49020488501325854,
+            "precision": 0.6904075754705404
+          }
+        },
+        "n": {
+          "authors": 143,
+          "claims": 6437,
+          "photos": 286,
+          "pixels": 245987877
+        },
+        "pooled": {
+          "accuracy": 0.5069440815136442,
+          "brier": 0.21012913587127088,
+          "ece": 0.0791617808852643,
+          "meanScore": 0.5856025131382183,
+          "strong": {
+            "mass": 0.22638536311259128,
+            "precision": 0.8407786635018161
+          },
+          "trusted": {
+            "mass": 0.45008654571849505,
+            "precision": 0.7191243174677575
+          }
+        },
+        "raw": {
+          "accuracy": 0.5069440815136442,
+          "brier": 0.26276864018602436,
+          "ece": 0.23262786030180255,
+          "meanScore": 0.7395719418154466,
+          "strong": {
+            "mass": 0.3995514463873336,
+            "precision": 0.750634065948067
+          },
+          "trusted": {
+            "mass": 0.6737473268451899,
+            "precision": 0.6074878806645228
+          }
+        }
+      },
+      "OpenSurfaces": {
+        "fixed": {
+          "accuracy": 0.6499424122716715,
+          "brier": 0.1523092742637809,
+          "ece": 0.05268720371744765,
+          "meanScore": 0.6865334046476803,
+          "strong": {
+            "mass": 0.41426450153574346,
+            "precision": 0.9289424392516223
+          },
+          "trusted": {
+            "mass": 0.6250334669969746,
+            "precision": 0.8416533954093627
+          }
+        },
+        "n": {
+          "authors": 135,
+          "claims": 1325,
+          "photos": 231,
+          "pixels": 11798932
+        },
+        "pooled": {
+          "accuracy": 0.6499424122716715,
+          "brier": 0.17916423227918254,
+          "ece": 0.04730197726908321,
+          "meanScore": 0.6114615029876522,
+          "strong": {
+            "mass": 0.2305756732172854,
+            "precision": 0.9506392063651119
+          },
+          "trusted": {
+            "mass": 0.5145325820189656,
+            "precision": 0.8487328069372737
+          }
+        },
+        "raw": {
+          "accuracy": 0.6499424122716715,
+          "brier": 0.19428433016467592,
+          "ece": 0.11513671161057872,
+          "meanScore": 0.7650791238822501,
+          "strong": {
+            "mass": 0.4473208260109131,
+            "precision": 0.8706287311068143
+          },
+          "trusted": {
+            "mass": 0.7285730974020734,
+            "precision": 0.7719145190014757
+          }
+        }
+      }
+    },
+    "selected": "2.1.0-rc.8",
+    "sha": "6d1726c8fa785cb0dd7d0bdc96cd85571450c511762d0ae0629c395b192822ad",
+    "torch": "2.10.0+cu128",
+    "training": {
+      "MIT": {
+        "authors": 308,
+        "claims": 13160,
+        "photos": 612,
+        "pixels": 464647213
+      },
+      "OpenSurfaces": {
+        "authors": 431,
+        "claims": 3612,
+        "photos": 673,
+        "pixels": 39809097
+      }
+    },
+    "unit": {
+      "MIT": "scene",
+      "OpenSurfaces": "photographer"
+    },
+    "version": "2.1.0"
+  },
+  "v22": {
+    "backend": "cuda",
+    "boundSha": "c6af24f15d2fe2367ba91333a79f3bf5c905ae65d0c3a2455b33f8c7c370c027",
+    "candidates": [
+      {
+        "cap": 0.26,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 4.605328887647387,
+            "gainVsRaw": 23.715403050485982,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.2004519980756274,
+              "ece": 0.09855871112307914,
+              "meanScore": 0.604861022478012,
+              "strong": {
+                "mass": 0.25119125131033043,
+                "precision": 0.8657364720705761
+              },
+              "trusted": {
+                "mass": 0.506490574924026,
+                "precision": 0.7081632889809815
+              }
+            },
+            "retained": 0.7517515168418691
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.80582181161879,
+            "gainVsRaw": 20.513848188544458,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15442913762056382,
+              "ece": 0.05498912934288078,
+              "meanScore": 0.6791089897876473,
+              "strong": {
+                "mass": 0.36209883616746363,
+                "precision": 0.9428526821733602
+              },
+              "trusted": {
+                "mass": 0.6249168702273278,
+                "precision": 0.8404237380565194
+              }
+            },
+            "retained": 0.8577270728985735
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "taper": 0.35,
+        "version": "2.2.0-rc.1"
+      },
+      {
+        "cap": 0.26,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 2.771415128582555,
+            "gainVsRaw": 22.248870692660027,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.2043055852101747,
+              "ece": 0.10845821927616398,
+              "meanScore": 0.6147605306310969,
+              "strong": {
+                "mass": 0.2803565195162281,
+                "precision": 0.8471864326103782
+              },
+              "trusted": {
+                "mass": 0.5221772158688776,
+                "precision": 0.6974939527568464
+              }
+            },
+            "retained": 0.7750341931803474
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 12.903330450643546,
+            "gainVsRaw": 19.681592845611394,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15604607933884104,
+              "ece": 0.05483615066552432,
+              "meanScore": 0.6855554827269481,
+              "strong": {
+                "mass": 0.374952243149411,
+                "precision": 0.9381529545298579
+              },
+              "trusted": {
+                "mass": 0.6415807310578553,
+                "precision": 0.8313221950013029
+              }
+            },
+            "retained": 0.8805989863550916
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "taper": 0.55,
+        "version": "2.2.0-rc.2"
+      },
+      {
+        "cap": 0.26,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "pooled"
+            ],
+            "gainVsPooled": 0.35741028648463846,
+            "gainVsRaw": 20.318454829108003,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.20937811272476567,
+              "ece": 0.12084627244784457,
+              "meanScore": 0.6271485838027774,
+              "strong": {
+                "mass": 0.3064305844082129,
+                "precision": 0.8302636787422512
+              },
+              "trusted": {
+                "mass": 0.535672446042387,
+                "precision": 0.688045591883162
+              }
+            },
+            "retained": 0.7950642988828821
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 11.700356326804041,
+            "gainVsRaw": 18.572239686935422,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15820137869233533,
+              "ece": 0.052821727878875784,
+              "meanScore": 0.6939876448738869,
+              "strong": {
+                "mass": 0.4049757377698554,
+                "precision": 0.9096549654193377
+              },
+              "trusted": {
+                "mass": 0.6504701543917231,
+                "precision": 0.8252956360365638
+              }
+            },
+            "retained": 0.8928001276895239
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "taper": 0.75,
+        "version": "2.2.0-rc.3"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 7.033629043162303,
+            "gainVsRaw": 25.65725049831381,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.1953494319424832,
+              "ece": 0.08213978653183725,
+              "meanScore": 0.5876971588390513,
+              "strong": {
+                "mass": 0.23972491289473702,
+                "precision": 0.870876841902333
+              },
+              "trusted": {
+                "mass": 0.4838916285146247,
+                "precision": 0.7282202654907762
+              }
+            },
+            "retained": 0.7182093482736901
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 15.088077125777454,
+            "gainVsRaw": 21.69631251159313,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15213179473109242,
+              "ece": 0.044613666567383053,
+              "meanScore": 0.6679297318330626,
+              "strong": {
+                "mass": 0.3632131539484481,
+                "precision": 0.9445575648881344
+              },
+              "trusted": {
+                "mass": 0.6038148001437762,
+                "precision": 0.8434933040606178
+              }
+            },
+            "retained": 0.8287635136362336
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "taper": 0.35,
+        "version": "2.2.0-rc.4"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 5.438716949156774,
+            "gainVsRaw": 24.381841454575703,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.1987008069435234,
+              "ece": 0.09201769728477928,
+              "meanScore": 0.5975750695919934,
+              "strong": {
+                "mass": 0.26442848699133753,
+                "precision": 0.856360359830336
+              },
+              "trusted": {
+                "mass": 0.5015961524255854,
+                "precision": 0.7124529868068243
+              }
+            },
+            "retained": 0.7444870390422188
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 14.622137145071367,
+            "gainVsRaw": 21.266634117763704,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15296659252040626,
+              "ece": 0.04813248008511062,
+              "meanScore": 0.6740950935776483,
+              "strong": {
+                "mass": 0.3730238975500414,
+                "precision": 0.9427608951043092
+              },
+              "trusted": {
+                "mass": 0.6211205739310315,
+                "precision": 0.8418335814042391
+              }
+            },
+            "retained": 0.8525164820740797
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "taper": 0.55,
+        "version": "2.2.0-rc.5"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 3.055505953562565,
+            "gainVsRaw": 22.47605061610807,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.20370862761455463,
+              "ece": 0.10500713768627508,
+              "meanScore": 0.6105645099934893,
+              "strong": {
+                "mass": 0.2967847123855941,
+                "precision": 0.8382213610732964
+              },
+              "trusted": {
+                "mass": 0.5175915085101755,
+                "precision": 0.700999059781594
+              }
+            },
+            "retained": 0.7682279214877018
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.420790315298813,
+            "gainVsRaw": 20.158781609664935,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15511897634497854,
+              "ece": 0.05247865704034056,
+              "meanScore": 0.6827276400416133,
+              "strong": {
+                "mass": 0.3952673665800027,
+                "precision": 0.9320180548280067
+              },
+              "trusted": {
+                "mass": 0.6366614322496675,
+                "precision": 0.8323913423084607
+              }
+            },
+            "retained": 0.8738470230644776
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "taper": 0.75,
+        "version": "2.2.0-rc.6"
+      },
+      {
+        "cap": 0.26,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 4.852479960089296,
+            "gainVsRaw": 23.91304323024681,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19993266166280865,
+              "ece": 0.0943471492067071,
+              "meanScore": 0.6006698055015322,
+              "strong": {
+                "mass": 0.24424463410331232,
+                "precision": 0.8675612953678884
+              },
+              "trusted": {
+                "mass": 0.4981132982222641,
+                "precision": 0.7123106336327878
+              }
+            },
+            "retained": 0.7393176616442708
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 12.47560657522463,
+            "gainVsRaw": 19.28715640443287,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15681240753651013,
+              "ece": 0.04959811258348744,
+              "meanScore": 0.6723270362707371,
+              "strong": {
+                "mass": 0.3402476759502904,
+                "precision": 0.9494992566728686
+              },
+              "trusted": {
+                "mass": 0.630229520539978,
+                "precision": 0.833184641681132
+              }
+            },
+            "retained": 0.865018929174346
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "taper": 0.35,
+        "version": "2.2.0-rc.7"
+      },
+      {
+        "cap": 0.26,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 3.046953310238376,
+            "gainVsRaw": 22.469211293311208,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.2037265992100659,
+              "ece": 0.10429799196397116,
+              "meanScore": 0.6106206482587961,
+              "strong": {
+                "mass": 0.27420353925555796,
+                "precision": 0.8488531787697278
+              },
+              "trusted": {
+                "mass": 0.5138180952077688,
+                "precision": 0.7010805792024967
+              }
+            },
+            "retained": 0.762627285830896
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 11.932638119931893,
+            "gainVsRaw": 18.786444245290234,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15778521280095348,
+              "ece": 0.056895681389720544,
+              "meanScore": 0.6788772144780097,
+              "strong": {
+                "mass": 0.3527195992501004,
+                "precision": 0.9440510022505081
+              },
+              "trusted": {
+                "mass": 0.6419551097655674,
+                "precision": 0.8313868480531731
+              }
+            },
+            "retained": 0.8811128383063193
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "taper": 0.55,
+        "version": "2.2.0-rc.8"
+      },
+      {
+        "cap": 0.26,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "pooled",
+              "coverage"
+            ],
+            "gainVsPooled": 0.6125178938833686,
+            "gainVsRaw": 20.522457639561075,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.20884205731379685,
+              "ece": 0.11682813732846672,
+              "meanScore": 0.6231507936232915,
+              "strong": {
+                "mass": 0.30007833705531695,
+                "precision": 0.8322792593680565
+              },
+              "trusted": {
+                "mass": 0.527341785948362,
+                "precision": 0.6909618355772537
+              }
+            },
+            "retained": 0.7826996337300969
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 11.023751675307913,
+            "gainVsRaw": 17.948291513456493,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.1594136122217536,
+              "ece": 0.055497005984037104,
+              "meanScore": 0.6878659688046563,
+              "strong": {
+                "mass": 0.3819200486030552,
+                "precision": 0.9164077774592125
+              },
+              "trusted": {
+                "mass": 0.6505358911241264,
+                "precision": 0.8252800173324152
+              }
+            },
+            "retained": 0.8928903543704674
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "taper": 0.75,
+        "version": "2.2.0-rc.9"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 7.280334319998127,
+            "gainVsRaw": 25.854534187112044,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19483103227611925,
+              "ece": 0.0783573163297217,
+              "meanScore": 0.5843064854360563,
+              "strong": {
+                "mass": 0.2325639226366997,
+                "precision": 0.8737098301955575
+              },
+              "trusted": {
+                "mass": 0.47593309454173705,
+                "precision": 0.7319756821788971
+              }
+            },
+            "retained": 0.7063970060857762
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.439285234036225,
+            "gainVsRaw": 20.17583716897764,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.155085840065812,
+              "ece": 0.055426191023212425,
+              "meanScore": 0.6614451207308585,
+              "strong": {
+                "mass": 0.3382723673083151,
+                "precision": 0.9523065452754974
+              },
+              "trusted": {
+                "mass": 0.6110279368013573,
+                "precision": 0.8370615638607752
+              }
+            },
+            "retained": 0.8386638746066035
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "taper": 0.35,
+        "version": "2.2.0-rc.10"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 5.7321007119636285,
+            "gainVsRaw": 24.6164526947664,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19808432217795074,
+              "ece": 0.08817427198636094,
+              "meanScore": 0.5941234410926957,
+              "strong": {
+                "mass": 0.2576802991608928,
+                "precision": 0.8589445158231219
+              },
+              "trusted": {
+                "mass": 0.4935936026394513,
+                "precision": 0.7166211091606385
+              }
+            },
+            "retained": 0.732609367002159
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.05658945615724,
+            "gainVsRaw": 19.822924532214525,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15577149401821372,
+              "ece": 0.05153710579510728,
+              "meanScore": 0.6673790531128275,
+              "strong": {
+                "mass": 0.3461584173512279,
+                "precision": 0.9498856325713118
+              },
+              "trusted": {
+                "mass": 0.6258159402930645,
+                "precision": 0.8353618193048
+              }
+            },
+            "retained": 0.8589610878092842
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "taper": 0.55,
+        "version": "2.2.0-rc.11"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 3.390850804367296,
+            "gainVsRaw": 22.744217029225688,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.20300397037736984,
+              "ece": 0.10112268117233314,
+              "meanScore": 0.6070718502786681,
+              "strong": {
+                "mass": 0.29056236023336934,
+                "precision": 0.8394857465460134
+              },
+              "trusted": {
+                "mass": 0.508959796871828,
+                "precision": 0.7050529343950828
+              }
+            },
+            "retained": 0.7554164248116922
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 12.394320953168014,
+            "gainVsRaw": 19.212196802396175,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.1569580422972212,
+              "ece": 0.055175084642553204,
+              "meanScore": 0.6759826064003975,
+              "strong": {
+                "mass": 0.36936896457048973,
+                "precision": 0.9378675902751722
+              },
+              "trusted": {
+                "mass": 0.6370358109573796,
+                "precision": 0.8324558662964624
+              }
+            },
+            "retained": 0.8743608750157053
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "taper": 0.75,
+        "version": "2.2.0-rc.12"
+      }
+    ],
+    "decision": "stop-before-audit",
+    "developmentLimits": {
+      "maxBrierRiseCommon": 0.028,
+      "maxECEIncrease": 0.005,
+      "maxTrustedPrecisionLoss": 0.005,
+      "minCommon": 25,
+      "minGainPooled": 1,
+      "minGainRaw": 4,
+      "minGroups": 60,
+      "minTrustedRetention": 0.79,
+      "pairedLowerBound": 0
+    },
+    "edge": 1500,
+    "fixedSha": "3676034e851bb7745a139fc1259a2b209ae440ab3d73e8d399eb63298a0e5aa2",
+    "frames": {
+      "dev": 235,
+      "fulkerson": 88,
+      "kingston": 286,
+      "memorial": 46,
+      "state": 68,
+      "summer": 120,
+      "train": 689,
+      "willow": 296
+    },
+    "manifestSha": "2ac57d437eba6f9b80afe0390799bdc2add3f4461619c35809e82604a4093700",
+    "materials": [
+      "carpet",
+      "ceramic",
+      "fabric",
+      "food",
+      "glass",
+      "leather",
+      "metal",
+      "mirror",
+      "paper",
+      "plastic",
+      "tile",
+      "wallpaper",
+      "wicker",
+      "wood"
+    ],
+    "peakMiB": 94.224,
+    "policySha": "5b6af49afa35fd9119af75112d8f7eed7d78528a38d9e4f482e39b561233fe4d",
+    "pooledSha": "c9258363e6ae076787e979cf67880342a9d36b23a51b578ad73253c2d0e8222a",
+    "populationSha": "4d191d5179dcba18e0be08a7eb08d5852bc79b6cb6275dd591194c1b29d37dc6",
+    "selected": null,
+    "torch": "2.10.0+cu128",
+    "training": {
+      "MIT": {
+        "authors": 308,
+        "claims": 13160,
+        "photos": 612,
+        "pixels": 464647213
+      },
+      "OpenSurfaces": {
+        "authors": 431,
+        "claims": 3612,
+        "photos": 673,
+        "pixels": 39809097
+      }
+    },
+    "unit": {
+      "MIT": "scene",
+      "OpenSurfaces": "photographer"
+    },
+    "version": "2.2.0"
+  },
+  "v23": {
+    "backend": "cuda",
+    "boundSha": "3c858bf1850dfe6ad465bce896e542c2e6d4af64eb9e5bbabd9916429bbee587",
+    "candidates": [
+      {
+        "blend": 0.3,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 8.181988117646776,
+            "gainVsRaw": 26.575562895944394,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19293639494256964,
+              "ece": 0.0775109599899142,
+              "meanScore": 0.583053730450852,
+              "strong": {
+                "mass": 0.2509233897380232,
+                "precision": 0.8667879275129862
+              },
+              "trusted": {
+                "mass": 0.46423257396642853,
+                "precision": 0.7453290778650168
+              }
+            },
+            "retained": 0.6890306728787919
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 15.426087361959794,
+            "gainVsRaw": 22.008017240516885,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15152620128641128,
+              "ece": 0.056080680953228074,
+              "meanScore": 0.6660543385208556,
+              "strong": {
+                "mass": 0.3747515119029281,
+                "precision": 0.9406165088441728
+              },
+              "trusted": {
+                "mass": 0.5849677289546571,
+                "precision": 0.8555287655252349
+              }
+            },
+            "retained": 0.8028950438062007
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "scale": 0.15,
+        "version": "2.3.0-rc.1"
+      },
+      {
+        "blend": 0.3,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 7.48429197812166,
+            "gainVsRaw": 26.017633735161183,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19440245781156099,
+              "ece": 0.08523727255647856,
+              "meanScore": 0.5915795127379629,
+              "strong": {
+                "mass": 0.25580955953004925,
+                "precision": 0.8631650464720434
+              },
+              "trusted": {
+                "mass": 0.47612147432212426,
+                "precision": 0.7360381155764356
+              }
+            },
+            "retained": 0.7066766061270399
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 15.131838850894264,
+            "gainVsRaw": 21.736668498497068,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15205338937225477,
+              "ece": 0.046224854840517526,
+              "meanScore": 0.6722050202028058,
+              "strong": {
+                "mass": 0.3829014205757126,
+                "precision": 0.9295208585535921
+              },
+              "trusted": {
+                "mass": 0.601997550984479,
+                "precision": 0.8384887999745515
+              }
+            },
+            "retained": 0.826269255797484
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "scale": 0.25,
+        "version": "2.3.0-rc.2"
+      },
+      {
+        "blend": 0.3,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 6.912789892202786,
+            "gainVsRaw": 25.560618623396913,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.1956033502061886,
+              "ece": 0.09144524012395724,
+              "meanScore": 0.598057697516483,
+              "strong": {
+                "mass": 0.25894261902408455,
+                "precision": 0.8621620941746914
+              },
+              "trusted": {
+                "mass": 0.4844883367248178,
+                "precision": 0.7288261720905875
+              }
+            },
+            "retained": 0.7190950040476242
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 14.887962621468265,
+            "gainVsRaw": 21.51177183606827,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15249032834641726,
+              "ece": 0.05001998409927119,
+              "meanScore": 0.676579425404842,
+              "strong": {
+                "mass": 0.38827542202814536,
+                "precision": 0.9304963388106756
+              },
+              "trusted": {
+                "mass": 0.6074034619459456,
+                "precision": 0.8374665950299872
+              }
+            },
+            "retained": 0.8336891165921563
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "scale": 0.35,
+        "version": "2.3.0-rc.3"
+      },
+      {
+        "blend": 0.5,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 7.812080298763735,
+            "gainVsRaw": 26.279757390847223,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19371367904590886,
+              "ece": 0.08228174530762453,
+              "meanScore": 0.5878408073692868,
+              "strong": {
+                "mass": 0.2559143838540783,
+                "precision": 0.8622579167718711
+              },
+              "trusted": {
+                "mass": 0.4696748184387535,
+                "precision": 0.7410791144859284
+              }
+            },
+            "retained": 0.6971082477432566
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 15.296334377737741,
+            "gainVsRaw": 21.88836222879066,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15175867222445205,
+              "ece": 0.04777563886416909,
+              "meanScore": 0.6701662568796691,
+              "strong": {
+                "mass": 0.3863358740428457,
+                "precision": 0.9317451958208667
+              },
+              "trusted": {
+                "mass": 0.5921546778082726,
+                "precision": 0.8502650870286952
+              }
+            },
+            "retained": 0.8127594608142436
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "scale": 0.15,
+        "version": "2.3.0-rc.4"
+      },
+      {
+        "blend": 0.5,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 6.47528579894704,
+            "gainVsRaw": 25.210758164436164,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19652267377674834,
+              "ece": 0.09630893324862405,
+              "meanScore": 0.602270045622967,
+              "strong": {
+                "mass": 0.2662606326713564,
+                "precision": 0.8574820746689795
+              },
+              "trusted": {
+                "mass": 0.4883104381410216,
+                "precision": 0.7249127302879006
+              }
+            },
+            "retained": 0.7247679043529964
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 14.671002704608005,
+            "gainVsRaw": 21.31169673527823,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.1528790429158135,
+              "ece": 0.050509628006536626,
+              "meanScore": 0.6805159329902933,
+              "strong": {
+                "mass": 0.3992237946431847,
+                "precision": 0.9276014526991652
+              },
+              "trusted": {
+                "mass": 0.6117581196339367,
+                "precision": 0.8378163250526017
+              }
+            },
+            "retained": 0.8396660840419822
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "scale": 0.25,
+        "version": "2.3.0-rc.5"
+      },
+      {
+        "blend": 0.5,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 5.233751470770676,
+            "gainVsRaw": 24.21793597930201,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19913149913209052,
+              "ece": 0.10690780606049316,
+              "meanScore": 0.613851887574137,
+              "strong": {
+                "mass": 0.27570828753254273,
+                "precision": 0.8523544951590398
+              },
+              "trusted": {
+                "mass": 0.5017201929144628,
+                "precision": 0.7149144987711753
+              }
+            },
+            "retained": 0.7446711443943813
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 14.169711413243924,
+            "gainVsRaw": 20.84941823196631,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15377717760946835,
+              "ece": 0.05482898033218794,
+              "meanScore": 0.6883491444321839,
+              "strong": {
+                "mass": 0.4025417862618299,
+                "precision": 0.9271617365309611
+              },
+              "trusted": {
+                "mass": 0.6205360011569162,
+                "precision": 0.8324099631395117
+              }
+            },
+            "retained": 0.8517141291239094
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "scale": 0.35,
+        "version": "2.3.0-rc.6"
+      },
+      {
+        "blend": 0.7,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 7.400676692507179,
+            "gainVsRaw": 25.95076880143331,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.194578157888679,
+              "ece": 0.08687975270658618,
+              "meanScore": 0.5926612459148256,
+              "strong": {
+                "mass": 0.26112128204149554,
+                "precision": 0.8590245247997919
+              },
+              "trusted": {
+                "mass": 0.47312062277069944,
+                "precision": 0.73827754598528
+              }
+            },
+            "retained": 0.7022226343903708
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 15.134755634297747,
+            "gainVsRaw": 21.73935828443486,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15204816353966266,
+              "ece": 0.048168805480253256,
+              "meanScore": 0.6743075157752964,
+              "strong": {
+                "mass": 0.39649823528363837,
+                "precision": 0.9250847784828
+              },
+              "trusted": {
+                "mass": 0.5997090575848746,
+                "precision": 0.842916916416437
+              }
+            },
+            "retained": 0.8231281936202437
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "scale": 0.15,
+        "version": "2.3.0-rc.7"
+      },
+      {
+        "blend": 0.7,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 5.2913778953443185,
+            "gainVsRaw": 24.264018307811362,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19901040922410043,
+              "ece": 0.1061702548919859,
+              "meanScore": 0.6131143364056301,
+              "strong": {
+                "mass": 0.28173852112911857,
+                "precision": 0.8507240071724236
+              },
+              "trusted": {
+                "mass": 0.4987132323756128,
+                "precision": 0.7191866673955759
+              }
+            },
+            "retained": 0.7402081054789914
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 14.076670998298757,
+            "gainVsRaw": 20.763618648950743,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15394387275461424,
+              "ece": 0.0663368283622581,
+              "meanScore": 0.6889641538792844,
+              "strong": {
+                "mass": 0.4128683321439313,
+                "precision": 0.9063252562271407
+              },
+              "trusted": {
+                "mass": 0.6189538868297039,
+                "precision": 0.8337264514602042
+              }
+            },
+            "retained": 0.8495426046291761
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "scale": 0.25,
+        "version": "2.3.0-rc.8"
+      },
+      {
+        "blend": 0.7,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 3.1461186217316195,
+            "gainVsRaw": 22.548511171705098,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.2035182239979411,
+              "ece": 0.12334818044663501,
+              "meanScore": 0.6302922619602791,
+              "strong": {
+                "mass": 0.2960701234982369,
+                "precision": 0.8434583793803162
+              },
+              "trusted": {
+                "mass": 0.5196384921265635,
+                "precision": 0.7015430344781781
+              }
+            },
+            "retained": 0.7712661281489037
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.116103932010814,
+            "gainVsRaw": 19.877807318524475,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.1556648653644557,
+              "ece": 0.07234250547167338,
+              "meanScore": 0.7005530886007602,
+              "strong": {
+                "mass": 0.42025598866557473,
+                "precision": 0.9068344911511994
+              },
+              "trusted": {
+                "mass": 0.6299351513893998,
+                "precision": 0.827651412134286
+              }
+            },
+            "retained": 0.8646148940107805
+          }
+        },
+        "rank": null,
+        "ridge": 3,
+        "scale": 0.35,
+        "version": "2.3.0-rc.9"
+      },
+      {
+        "blend": 0.3,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 8.253728888121836,
+            "gainVsRaw": 26.632932093790796,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19278564668150303,
+              "ece": 0.07516928203116337,
+              "meanScore": 0.5810671436253946,
+              "strong": {
+                "mass": 0.24224460632928907,
+                "precision": 0.8702395971241442
+              },
+              "trusted": {
+                "mass": 0.45841439481662916,
+                "precision": 0.7472587551203818
+              }
+            },
+            "retained": 0.6803951222532437
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.803361645776436,
+            "gainVsRaw": 20.511579484094376,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15443354535780807,
+              "ece": 0.05532571636966093,
+              "meanScore": 0.6615223778125168,
+              "strong": {
+                "mass": 0.35631783652480825,
+                "precision": 0.9229641458602663
+              },
+              "trusted": {
+                "mass": 0.5990910819995787,
+                "precision": 0.8403372808755267
+              }
+            },
+            "retained": 0.82227999377935
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "scale": 0.15,
+        "version": "2.3.0-rc.10"
+      },
+      {
+        "blend": 0.3,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 7.461217433204192,
+            "gainVsRaw": 25.99918163151328,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.1944509441534023,
+              "ece": 0.08410400322073007,
+              "meanScore": 0.5904092061219232,
+              "strong": {
+                "mass": 0.25026101004177626,
+                "precision": 0.8663425614859268
+              },
+              "trusted": {
+                "mass": 0.4721076044294972,
+                "precision": 0.7386274162705808
+              }
+            },
+            "retained": 0.7007190761559423
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.671043091135015,
+            "gainVsRaw": 20.389558566408805,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15467061288039427,
+              "ece": 0.05142488686167724,
+              "meanScore": 0.6686231013933818,
+              "strong": {
+                "mass": 0.36472338804582827,
+                "precision": 0.9208526534220628
+              },
+              "trusted": {
+                "mass": 0.6061353812007407,
+                "precision": 0.840581485741267
+              }
+            },
+            "retained": 0.831948617595245
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "scale": 0.25,
+        "version": "2.3.0-rc.11"
+      },
+      {
+        "blend": 0.3,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 6.797754212958895,
+            "gainVsRaw": 25.468627631409536,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19584507368492746,
+              "ece": 0.0908635491283994,
+              "meanScore": 0.597384622794018,
+              "strong": {
+                "mass": 0.25494570154496166,
+                "precision": 0.8633962829265234
+              },
+              "trusted": {
+                "mass": 0.481059650299288,
+                "precision": 0.7309490739618748
+              }
+            },
+            "retained": 0.714006024412507
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.53720374132168,
+            "gainVsRaw": 20.2661352088085,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15491040512397478,
+              "ece": 0.05524736571500971,
+              "meanScore": 0.6736933580108062,
+              "strong": {
+                "mass": 0.36869634198610246,
+                "precision": 0.9165285913235427
+              },
+              "trusted": {
+                "mass": 0.6168996375205525,
+                "precision": 0.8405233095177586
+              }
+            },
+            "retained": 0.8467230532121991
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "scale": 0.35,
+        "version": "2.3.0-rc.12"
+      },
+      {
+        "blend": 0.5,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 7.861566462771464,
+            "gainVsRaw": 26.319330168151122,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19360969419710358,
+              "ece": 0.08060774635860114,
+              "meanScore": 0.5862978851858941,
+              "strong": {
+                "mass": 0.24970590076084775,
+                "precision": 0.8671244662955856
+              },
+              "trusted": {
+                "mass": 0.4649603823890367,
+                "precision": 0.7427237995515853
+              }
+            },
+            "retained": 0.6901109123003212
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.579676356509529,
+            "gainVsRaw": 20.30530241023215,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15483430938904458,
+              "ece": 0.06445882528888495,
+              "meanScore": 0.6660163880453042,
+              "strong": {
+                "mass": 0.3685524190970815,
+                "precision": 0.9137470707374867
+              },
+              "trusted": {
+                "mass": 0.6037207116292085,
+                "precision": 0.8409663340835921
+              }
+            },
+            "retained": 0.828634372833611
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "scale": 0.15,
+        "version": "2.3.0-rc.13"
+      },
+      {
+        "blend": 0.5,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 6.348350923118529,
+            "gainVsRaw": 25.109251699468004,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19678940093444608,
+              "ece": 0.09536162114772846,
+              "meanScore": 0.6020805005873013,
+              "strong": {
+                "mass": 0.26199106670969324,
+                "precision": 0.8594870125556329
+              },
+              "trusted": {
+                "mass": 0.48795382724275566,
+                "precision": 0.7253142187061188
+              }
+            },
+            "retained": 0.7242386096395973
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.217653269883911,
+            "gainVsRaw": 19.971453621049605,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15548292527287078,
+              "ece": 0.06307284052544236,
+              "meanScore": 0.6779695233379547,
+              "strong": {
+                "mass": 0.37913155834724466,
+                "precision": 0.9097220563082857
+              },
+              "trusted": {
+                "mass": 0.6196568391666432,
+                "precision": 0.8419096066566213
+              }
+            },
+            "retained": 0.8505074389600701
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "scale": 0.25,
+        "version": "2.3.0-rc.14"
+      },
+      {
+        "blend": 0.5,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 4.904427261854738,
+            "gainVsRaw": 23.954584114361023,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.1998235052465005,
+              "ece": 0.10750366111261647,
+              "meanScore": 0.6144477426262606,
+              "strong": {
+                "mass": 0.2684557282836805,
+                "precision": 0.8562333997059076
+              },
+              "trusted": {
+                "mass": 0.5042362664044435,
+                "precision": 0.7109889379802993
+              }
+            },
+            "retained": 0.7484055911071603
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 12.733175695332067,
+            "gainVsRaw": 19.524680313971842,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15635093579988138,
+              "ece": 0.0757891260705958,
+              "meanScore": 0.6868711697454888,
+              "strong": {
+                "mass": 0.38720782364573214,
+                "precision": 0.9096839396070291
+              },
+              "trusted": {
+                "mass": 0.6311854854175116,
+                "precision": 0.8334951926237729
+              }
+            },
+            "retained": 0.8663310348243382
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "scale": 0.35,
+        "version": "2.3.0-rc.15"
+      },
+      {
+        "blend": 0.7,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 7.417137636566018,
+            "gainVsRaw": 25.963932183289916,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.1945435686491719,
+              "ece": 0.08566234355552377,
+              "meanScore": 0.5915332475182019,
+              "strong": {
+                "mass": 0.2568490948016302,
+                "precision": 0.8632138157355703
+              },
+              "trusted": {
+                "mass": 0.4703384169628732,
+                "precision": 0.7385528037486712
+              }
+            },
+            "retained": 0.698093184525458
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.305842474588047,
+            "gainVsRaw": 20.052779537260847,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.1553249217613095,
+              "ece": 0.06749767486253924,
+              "meanScore": 0.670518469445204,
+              "strong": {
+                "mass": 0.3769823978974306,
+                "precision": 0.9108448200418322
+              },
+              "trusted": {
+                "mass": 0.6073862025169214,
+                "precision": 0.8414179322213354
+              }
+            },
+            "retained": 0.8336654272340318
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "scale": 0.15,
+        "version": "2.3.0-rc.16"
+      },
+      {
+        "blend": 0.7,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 5.040915591587769,
+            "gainVsRaw": 24.06373022389301,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19953670349866734,
+              "ece": 0.1073323384987505,
+              "meanScore": 0.6138610968380619,
+              "strong": {
+                "mass": 0.27484006432737756,
+                "precision": 0.8481969455633769
+              },
+              "trusted": {
+                "mass": 0.501722343868557,
+                "precision": 0.713043714694161
+              }
+            },
+            "retained": 0.7446743369177627
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 12.587671285219725,
+            "gainVsRaw": 19.390499724580422,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.1566116276591915,
+              "ece": 0.0677183492931685,
+              "meanScore": 0.6874154302544062,
+              "strong": {
+                "mass": 0.39452116873685505,
+                "precision": 0.9056360374906036
+              },
+              "trusted": {
+                "mass": 0.6314323989977585,
+                "precision": 0.8359151794702361
+              }
+            },
+            "retained": 0.8666699350405653
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "scale": 0.25,
+        "version": "2.3.0-rc.17"
+      },
+      {
+        "blend": 0.7,
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 2.5970439383730004,
+            "gainVsRaw": 22.10943066095138,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.20467198988537047,
+              "ece": 0.12515173943861851,
+              "meanScore": 0.6320958209522624,
+              "strong": {
+                "mass": 0.28851080740625856,
+                "precision": 0.8443486065139194
+              },
+              "trusted": {
+                "mass": 0.5256227683464767,
+                "precision": 0.6964142925098107
+              }
+            },
+            "retained": 0.7801482060161873
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 11.461639802180878,
+            "gainVsRaw": 18.352101177410685,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15862907332099996,
+              "ece": 0.07690548602750943,
+              "meanScore": 0.7006436784053311,
+              "strong": {
+                "mass": 0.4011956529712521,
+                "precision": 0.9032438719598156
+              },
+              "trusted": {
+                "mass": 0.645593854825881,
+                "precision": 0.8236235920666931
+              }
+            },
+            "retained": 0.8861071828316506
+          }
+        },
+        "rank": null,
+        "ridge": 12,
+        "scale": 0.35,
+        "version": "2.3.0-rc.18"
+      }
+    ],
+    "decision": "stop-before-audit",
+    "developmentLimits": {
+      "maxBrierRiseCommon": 0.028,
+      "maxECEIncrease": 0.005,
+      "maxTrustedPrecisionLoss": 0.005,
+      "minCommon": 25,
+      "minGainPooled": 1,
+      "minGainRaw": 4,
+      "minGroups": 60,
+      "minTrustedRetention": 0.79,
+      "pairedLowerBound": 0
+    },
+    "edge": 1500,
+    "fixedSha": "3676034e851bb7745a139fc1259a2b209ae440ab3d73e8d399eb63298a0e5aa2",
+    "frames": {
+      "dev": 235,
+      "fulkerson": 88,
+      "kingston": 286,
+      "memorial": 46,
+      "state": 68,
+      "summer": 120,
+      "train": 689,
+      "willow": 296
+    },
+    "manifestSha": "2ac57d437eba6f9b80afe0390799bdc2add3f4461619c35809e82604a4093700",
+    "materials": [
+      "carpet",
+      "ceramic",
+      "fabric",
+      "food",
+      "glass",
+      "leather",
+      "metal",
+      "mirror",
+      "paper",
+      "plastic",
+      "tile",
+      "wallpaper",
+      "wicker",
+      "wood"
+    ],
+    "peakMiB": 94.224,
+    "policySha": "5b6af49afa35fd9119af75112d8f7eed7d78528a38d9e4f482e39b561233fe4d",
+    "pooledSha": "c3b376732634b042821fda5e00a703496903f055fef0af85326c4fcbd9f50aa7",
+    "populationSha": "4d191d5179dcba18e0be08a7eb08d5852bc79b6cb6275dd591194c1b29d37dc6",
+    "selected": null,
+    "torch": "2.10.0+cu128",
+    "training": {
+      "MIT": {
+        "authors": 308,
+        "claims": 13160,
+        "photos": 612,
+        "pixels": 464647213
+      },
+      "OpenSurfaces": {
+        "authors": 431,
+        "claims": 3612,
+        "photos": 673,
+        "pixels": 39809097
+      }
+    },
+    "unit": {
+      "MIT": "scene",
+      "OpenSurfaces": "photographer"
+    },
+    "version": "2.3.0"
+  },
+  "v24": {
+    "backend": "cuda",
+    "boundSha": "f19031c61e0a7ee0e1505c65e07f801e068f48a73ba0df251a5f0f9d01569a26",
+    "candidates": [
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 7.7021445959949535,
+            "gainVsRaw": 26.191844715240855,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.1939446859881509,
+              "ece": 0.08321014986911503,
+              "meanScore": 0.5890989329149372,
+              "strong": {
+                "mass": 0.251546207374458,
+                "precision": 0.8677266306120381
+              },
+              "trusted": {
+                "mass": 0.4750806482810104,
+                "precision": 0.7364933302335097
+              }
+            },
+            "retained": 0.7051317747048693
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 15.13941152810797,
+            "gainVsRaw": 21.743651835229084,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15203982184326184,
+              "ece": 0.053167391934525195,
+              "meanScore": 0.6717002185513187,
+              "strong": {
+                "mass": 0.3823033085287988,
+                "precision": 0.9403616778721176
+              },
+              "trusted": {
+                "mass": 0.6041551053642558,
+                "precision": 0.8361755487305828
+              }
+            },
+            "retained": 0.8292305981630889
+          }
+        },
+        "positiveWeight": 1.1,
+        "rank": null,
+        "ridge": 3,
+        "version": "2.4.0-rc.1"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 6.6147515559111465,
+            "gainVsRaw": 25.322285243823384,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19622961558680335,
+              "ece": 0.09515463371994441,
+              "meanScore": 0.6015362322349581,
+              "strong": {
+                "mass": 0.2623103547650322,
+                "precision": 0.8603417010350362
+              },
+              "trusted": {
+                "mass": 0.4919031459090553,
+                "precision": 0.7233136900753132
+              }
+            },
+            "retained": 0.7301003303603195
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 14.62130553026424,
+            "gainVsRaw": 21.26586722303605,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15296808247669097,
+              "ece": 0.04261065495866404,
+              "meanScore": 0.6825866108315752,
+              "strong": {
+                "mass": 0.4027843980839624,
+                "precision": 0.9244808657183146
+              },
+              "trusted": {
+                "mass": 0.6186034481132521,
+                "precision": 0.8304591479365356
+              }
+            },
+            "retained": 0.8490616114142174
+          }
+        },
+        "positiveWeight": 1.2,
+        "rank": null,
+        "ridge": 3,
+        "version": "2.4.0-rc.2"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 5.4169084337011615,
+            "gainVsRaw": 24.364401761223874,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.19874663298859663,
+              "ece": 0.10694463916800387,
+              "meanScore": 0.6132166379551378,
+              "strong": {
+                "mass": 0.2732460059545113,
+                "precision": 0.8558427878690421
+              },
+              "trusted": {
+                "mass": 0.50624411335015,
+                "precision": 0.7129072307004167
+              }
+            },
+            "retained": 0.7513857097149894
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 14.037170695218082,
+            "gainVsRaw": 20.727192440670095,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15401464316937669,
+              "ece": 0.05478701698529952,
+              "meanScore": 0.6927407676123197,
+              "strong": {
+                "mass": 0.4199878282775887,
+                "precision": 0.9177253357650453
+              },
+              "trusted": {
+                "mass": 0.6327466437379292,
+                "precision": 0.8245961590955676
+              }
+            },
+            "retained": 0.8684737962383738
+          }
+        },
+        "positiveWeight": 1.3,
+        "rank": null,
+        "ridge": 3,
+        "version": "2.4.0-rc.3"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 4.157619873998253,
+            "gainVsRaw": 23.35738198643027,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.20139276515722612,
+              "ece": 0.11835653255974059,
+              "meanScore": 0.6241877325473967,
+              "strong": {
+                "mass": 0.2877747938725669,
+                "precision": 0.8493567312651091
+              },
+              "trusted": {
+                "mass": 0.5215906739630258,
+                "precision": 0.7051399912859356
+              }
+            },
+            "retained": 0.7741636266007392
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.363515612808364,
+            "gainVsRaw": 20.10596428727962,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15522159212598574,
+              "ece": 0.057548244254506546,
+              "meanScore": 0.7021342468609217,
+              "strong": {
+                "mass": 0.4344623588305505,
+                "precision": 0.9183387939219764
+              },
+              "trusted": {
+                "mass": 0.6394212602736569,
+                "precision": 0.8193835059154617
+              }
+            },
+            "retained": 0.8776350136365015
+          }
+        },
+        "positiveWeight": 1.4,
+        "rank": null,
+        "ridge": 3,
+        "version": "2.4.0-rc.4"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [],
+            "gainVsPooled": 2.844316628046939,
+            "gainVsRaw": 22.307168094798,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.20415239791931297,
+              "ece": 0.12819323907090255,
+              "meanScore": 0.634483071496515,
+              "strong": {
+                "mass": 0.3009215352059953,
+                "precision": 0.8438955516366228
+              },
+              "trusted": {
+                "mass": 0.5370914156049955,
+                "precision": 0.6933423322643039
+              }
+            },
+            "retained": 0.7971703845118269
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 12.577485241265451,
+            "gainVsRaw": 19.381106405296865,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.1566298774066418,
+              "ece": 0.06456815198669247,
+              "meanScore": 0.7109009062850729,
+              "strong": {
+                "mass": 0.44333695131625417,
+                "precision": 0.9187563969479519
+              },
+              "trusted": {
+                "mass": 0.6456657822126233,
+                "precision": 0.8160498455211597
+              }
+            },
+            "retained": 0.886205906469675
+          }
+        },
+        "positiveWeight": 1.5,
+        "rank": 0.9908329728252901,
+        "ridge": 3,
+        "version": "2.4.0-rc.5"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 7.797351886239301,
+            "gainVsRaw": 26.267979468663192,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.193744627731874,
+              "ece": 0.0814523757116702,
+              "meanScore": 0.5872728221851085,
+              "strong": {
+                "mass": 0.24449191517183005,
+                "precision": 0.870399174345024
+              },
+              "trusted": {
+                "mass": 0.47208178789830113,
+                "precision": 0.7388683523971256
+              }
+            },
+            "retained": 0.7006807583323794
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.818210598744274,
+            "gainVsRaw": 20.52527282342019,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15440694134522173,
+              "ece": 0.045266550625196245,
+              "meanScore": 0.6678046737671872,
+              "strong": {
+                "mass": 0.36968971801215816,
+                "precision": 0.9213696573970984
+              },
+              "trusted": {
+                "mass": 0.6100066334053262,
+                "precision": 0.840378878983903
+              }
+            },
+            "retained": 0.837262088842522
+          }
+        },
+        "positiveWeight": 1.1,
+        "rank": null,
+        "ridge": 12,
+        "version": "2.4.0-rc.6"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 6.65589686020327,
+            "gainVsRaw": 25.355188056084177,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.1961431573144427,
+              "ece": 0.09402115920356867,
+              "meanScore": 0.600428276657734,
+              "strong": {
+                "mass": 0.2577010016469979,
+                "precision": 0.8623886198940075
+              },
+              "trusted": {
+                "mass": 0.4906055884107766,
+                "precision": 0.724322374261565
+              }
+            },
+            "retained": 0.7281744488813465
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 13.378179729795248,
+            "gainVsRaw": 20.11948717540849,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15519531927336566,
+              "ece": 0.05409615428440457,
+              "meanScore": 0.679739474742759,
+              "strong": {
+                "mass": 0.390768539739128,
+                "precision": 0.9144347025657225
+              },
+              "trusted": {
+                "mass": 0.6262104707202747,
+                "precision": 0.8371933882019125
+              }
+            },
+            "retained": 0.8595025989199976
+          }
+        },
+        "positiveWeight": 1.2,
+        "rank": null,
+        "ridge": 12,
+        "version": "2.4.0-rc.7"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 5.384816434200923,
+            "gainVsRaw": 24.338738637501823,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.1988140676298303,
+              "ece": 0.10635927576231255,
+              "meanScore": 0.6127647684965902,
+              "strong": {
+                "mass": 0.27062147658568453,
+                "precision": 0.8569605908970296
+              },
+              "trusted": {
+                "mass": 0.5088273423474409,
+                "precision": 0.7102375267299682
+              }
+            },
+            "retained": 0.755219831045588
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 12.748819160684965,
+            "gainVsRaw": 19.539106333083943,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15632290830528,
+              "ece": 0.06396409406171329,
+              "meanScore": 0.6907872788642204,
+              "strong": {
+                "mass": 0.40355213091596537,
+                "precision": 0.91064611241006
+              },
+              "trusted": {
+                "mass": 0.6392486568140163,
+                "precision": 0.8290902718157438
+              }
+            },
+            "retained": 0.8773981074698368
+          }
+        },
+        "positiveWeight": 1.3,
+        "rank": null,
+        "ridge": 12,
+        "version": "2.4.0-rc.8"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [
+              "coverage"
+            ],
+            "gainVsPooled": 4.050750521851998,
+            "gainVsRaw": 23.271921390364792,
+            "passed": false,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.20161732880340227,
+              "ece": 0.11803214419220728,
+              "meanScore": 0.6243176526253978,
+              "strong": {
+                "mass": 0.28033388420797073,
+                "precision": 0.8523303840528759
+              },
+              "trusted": {
+                "mass": 0.5249575788381144,
+                "precision": 0.6998904537711728
+              }
+            },
+            "retained": 0.779160907837986
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 11.93560486342886,
+            "gainVsRaw": 18.789180103197822,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15777989745774346,
+              "ece": 0.07506184895590694,
+              "meanScore": 0.701109751786985,
+              "strong": {
+                "mass": 0.42106660546747693,
+                "precision": 0.9027389266620448
+              },
+              "trusted": {
+                "mass": 0.6517813915689733,
+                "precision": 0.8204707752730402
+              }
+            },
+            "retained": 0.8945998608692498
+          }
+        },
+        "positiveWeight": 1.4,
+        "rank": null,
+        "ridge": 12,
+        "version": "2.4.0-rc.9"
+      },
+      {
+        "cap": 0.32,
+        "dev": {
+          "MIT": {
+            "failed": [],
+            "gainVsPooled": 2.6519962440440747,
+            "gainVsRaw": 22.153374567258545,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.5069440815136442,
+              "brier": 0.20455651908032252,
+              "ece": 0.12871520956516,
+              "meanScore": 0.6352234304708902,
+              "strong": {
+                "mass": 0.29181728603354007,
+                "precision": 0.8458902074208776
+              },
+              "trusted": {
+                "mass": 0.5417116748186463,
+                "precision": 0.6901222569790932
+              }
+            },
+            "retained": 0.8040279393095359
+          },
+          "OpenSurfaces": {
+            "failed": [],
+            "gainVsPooled": 10.994172683332181,
+            "gainVsRaw": 17.92101449433492,
+            "passed": true,
+            "proposed": {
+              "accuracy": 0.6499424122716715,
+              "brier": 0.15946660719564285,
+              "ece": 0.0698370673218409,
+              "meanScore": 0.7107322980125459,
+              "strong": {
+                "mass": 0.4388668299343681,
+                "precision": 0.9032703443388772
+              },
+              "trusted": {
+                "mass": 0.659634882385427,
+                "precision": 0.8147586080489638
+              }
+            },
+            "retained": 0.9053791372993808
+          }
+        },
+        "positiveWeight": 1.5,
+        "rank": 0.9933352652482593,
+        "ridge": 12,
+        "version": "2.4.0-rc.10"
+      }
+    ],
+    "chosenDev": {
+      "MIT": {
+        "failed": [],
+        "fixed": {
+          "accuracy": 0.5069440815136442,
+          "brier": 0.21535015548462588,
+          "ece": 0.1081389687832055,
+          "meanScore": 0.600972849161318,
+          "strong": {
+            "mass": 0.25854217865622964,
+            "precision": 0.8272550862323544
+          },
+          "trusted": {
+            "mass": 0.49020488501325854,
+            "precision": 0.6904075754705404
+          }
+        },
+        "gainVsPooled": 2.844316628046939,
+        "gainVsPooledCI95": [
+          0.09089952674983998,
+          5.614211605484271
+        ],
+        "gainVsRaw": 22.307168094798,
+        "gainVsRawCI95": [
+          19.78659214010622,
+          24.86736525571546
+        ],
+        "materials": {
+          "carpet": {
+            "claims": 135,
+            "groups": 37,
+            "proposed": 0.17166538620158994,
+            "raw": 0.30942592603224744
+          },
+          "ceramic": {
+            "claims": 367,
+            "groups": 43,
+            "proposed": 0.24032045457093004,
+            "raw": 0.3528205014753468
+          },
+          "fabric": {
+            "claims": 763,
+            "groups": 72,
+            "proposed": 0.22976117192317935,
+            "raw": 0.24510225148313514
+          },
+          "food": {
+            "claims": 55,
+            "groups": 17,
+            "proposed": 0.18665878512600637,
+            "raw": 0.4149687045994853
+          },
+          "glass": {
+            "claims": 371,
+            "groups": 53,
+            "proposed": 0.262664064293981,
+            "raw": 0.26292207382547284
+          },
+          "leather": {
+            "claims": 93,
+            "groups": 18,
+            "proposed": 0.24329198202488797,
+            "raw": 0.33856987781823134
+          },
+          "metal": {
+            "claims": 918,
+            "groups": 95,
+            "proposed": 0.2152987234359612,
+            "raw": 0.3186323444295696
+          },
+          "mirror": {
+            "claims": 43,
+            "groups": 13,
+            "proposed": 0.11618574765059411,
+            "raw": 0.29605060222142665
+          },
+          "paper": {
+            "claims": 931,
+            "groups": 89,
+            "proposed": 0.18862180756229344,
+            "raw": 0.2940250777209819
+          },
+          "plastic": {
+            "claims": 1329,
+            "groups": 103,
+            "proposed": 0.23671612026553984,
+            "raw": 0.26053248608385565
+          },
+          "tile": {
+            "claims": 96,
+            "groups": 30,
+            "proposed": 0.1739067997444723,
+            "raw": 0.3331202108064422
+          },
+          "wallpaper": {
+            "claims": 9,
+            "groups": 3,
+            "proposed": 0.09176362500000002,
+            "raw": 0.23098000000000002
+          },
+          "wicker": {
+            "claims": 69,
+            "groups": 15,
+            "proposed": 0.1746056980253775,
+            "raw": 0.33282177580572847
+          },
+          "wood": {
+            "claims": 1258,
+            "groups": 101,
+            "proposed": 0.15160488738651162,
+            "raw": 0.15616097391939887
+          }
+        },
+        "n": {
+          "authors": 143,
+          "claims": 6437,
+          "photos": 286,
+          "pixels": 245987877
+        },
+        "passed": true,
+        "pooled": {
+          "accuracy": 0.5069440815136442,
+          "brier": 0.21012913587127088,
+          "ece": 0.0791617808852643,
+          "meanScore": 0.5856025131382183,
+          "strong": {
+            "mass": 0.22638536311259128,
+            "precision": 0.8407786635018161
+          },
+          "trusted": {
+            "mass": 0.45008654571849505,
+            "precision": 0.7191243174677575
+          }
+        },
+        "proposed": {
+          "accuracy": 0.5069440815136442,
+          "brier": 0.20415239791931297,
+          "ece": 0.12819323907090255,
+          "meanScore": 0.634483071496515,
+          "strong": {
+            "mass": 0.3009215352059953,
+            "precision": 0.8438955516366228
+          },
+          "trusted": {
+            "mass": 0.5370914156049955,
+            "precision": 0.6933423322643039
+          }
+        },
+        "raw": {
+          "accuracy": 0.5069440815136442,
+          "brier": 0.26276864018602436,
+          "ece": 0.23262786030180255,
+          "meanScore": 0.7395719418154466,
+          "strong": {
+            "mass": 0.3995514463873336,
+            "precision": 0.750634065948067
+          },
+          "trusted": {
+            "mass": 0.6737473268451899,
+            "precision": 0.6074878806645228
+          }
+        },
+        "retained": 0.7971703845118269
+      },
+      "OpenSurfaces": {
+        "failed": [],
+        "fixed": {
+          "accuracy": 0.6499424122716715,
+          "brier": 0.1523092742637809,
+          "ece": 0.05268720371744765,
+          "meanScore": 0.6865334046476803,
+          "strong": {
+            "mass": 0.41426450153574346,
+            "precision": 0.9289424392516223
+          },
+          "trusted": {
+            "mass": 0.6250334669969746,
+            "precision": 0.8416533954093627
+          }
+        },
+        "gainVsPooled": 12.577485241265451,
+        "gainVsPooledCI95": [
+          6.46352590155621,
+          18.816857980813424
+        ],
+        "gainVsRaw": 19.381106405296865,
+        "gainVsRawCI95": [
+          14.020153671385515,
+          24.45489717901877
+        ],
+        "materials": {
+          "carpet": {
+            "claims": 96,
+            "groups": 52,
+            "proposed": 0.13882078180923976,
+            "raw": 0.17525023031939008
+          },
+          "ceramic": {
+            "claims": 58,
+            "groups": 26,
+            "proposed": 0.18606922364021086,
+            "raw": 0.2385644107292169
+          },
+          "fabric": {
+            "claims": 199,
+            "groups": 72,
+            "proposed": 0.1754690490221399,
+            "raw": 0.20646800159407053
+          },
+          "food": {
+            "claims": 41,
+            "groups": 13,
+            "proposed": 0.20725429510828977,
+            "raw": 0.3076584298787516
+          },
+          "glass": {
+            "claims": 169,
+            "groups": 74,
+            "proposed": 0.12206018426341217,
+            "raw": 0.1596206430290386
+          },
+          "leather": {
+            "claims": 14,
+            "groups": 9,
+            "proposed": 0.17600133333333332,
+            "raw": 0.32761324074074083
+          },
+          "metal": {
+            "claims": 173,
+            "groups": 51,
+            "proposed": 0.20473874506098533,
+            "raw": 0.26150136920746136
+          },
+          "mirror": {
+            "claims": 55,
+            "groups": 23,
+            "proposed": 0.18715865266106638,
+            "raw": 0.29350820603368594
+          },
+          "paper": {
+            "claims": 30,
+            "groups": 19,
+            "proposed": 0.16786695645588504,
+            "raw": 0.2972970175520046
+          },
+          "plastic": {
+            "claims": 102,
+            "groups": 49,
+            "proposed": 0.2319581440432894,
+            "raw": 0.29093690224932267
+          },
+          "tile": {
+            "claims": 92,
+            "groups": 50,
+            "proposed": 0.13980033826300248,
+            "raw": 0.19075531784610317
+          },
+          "wallpaper": {
+            "claims": 7,
+            "groups": 6,
+            "proposed": 0.08393325,
+            "raw": 0.09125841666666666
+          },
+          "wicker": {
+            "claims": 19,
+            "groups": 12,
+            "proposed": 0.155389972406588,
+            "raw": 0.176666258972468
+          },
+          "wood": {
+            "claims": 270,
+            "groups": 83,
+            "proposed": 0.1301978835592726,
+            "raw": 0.13197836556984557
+          }
+        },
+        "n": {
+          "authors": 135,
+          "claims": 1325,
+          "photos": 231,
+          "pixels": 11798932
+        },
+        "passed": true,
+        "pooled": {
+          "accuracy": 0.6499424122716715,
+          "brier": 0.17916423227918254,
+          "ece": 0.04730197726908321,
+          "meanScore": 0.6114615029876522,
+          "strong": {
+            "mass": 0.2305756732172854,
+            "precision": 0.9506392063651119
+          },
+          "trusted": {
+            "mass": 0.5145325820189656,
+            "precision": 0.8487328069372737
+          }
+        },
+        "proposed": {
+          "accuracy": 0.6499424122716715,
+          "brier": 0.1566298774066418,
+          "ece": 0.06456815198669247,
+          "meanScore": 0.7109009062850729,
+          "strong": {
+            "mass": 0.44333695131625417,
+            "precision": 0.9187563969479519
+          },
+          "trusted": {
+            "mass": 0.6456657822126233,
+            "precision": 0.8160498455211597
+          }
+        },
+        "raw": {
+          "accuracy": 0.6499424122716715,
+          "brier": 0.19428433016467592,
+          "ece": 0.11513671161057872,
+          "meanScore": 0.7650791238822501,
+          "strong": {
+            "mass": 0.4473208260109131,
+            "precision": 0.8706287311068143
+          },
+          "trusted": {
+            "mass": 0.7285730974020734,
+            "precision": 0.7719145190014757
+          }
+        },
+        "retained": 0.886205906469675
+      }
+    },
+    "decision": "locked",
+    "developmentLimits": {
+      "maxBrierRiseCommon": 0.028,
+      "maxECEIncrease": 0.005,
+      "maxTrustedPrecisionLoss": 0.005,
+      "minCommon": 25,
+      "minGainPooled": 1,
+      "minGainRaw": 4,
+      "minGroups": 60,
+      "minTrustedRetention": 0.79,
+      "pairedLowerBound": 0
+    },
+    "edge": 1500,
+    "fixedSha": "3676034e851bb7745a139fc1259a2b209ae440ab3d73e8d399eb63298a0e5aa2",
+    "frames": {
+      "dev": 235,
+      "fulkerson": 88,
+      "kingston": 286,
+      "memorial": 46,
+      "state": 68,
+      "summer": 120,
+      "train": 689,
+      "willow": 296
+    },
+    "manifestSha": "2ac57d437eba6f9b80afe0390799bdc2add3f4461619c35809e82604a4093700",
+    "materials": [
+      "carpet",
+      "ceramic",
+      "fabric",
+      "food",
+      "glass",
+      "leather",
+      "metal",
+      "mirror",
+      "paper",
+      "plastic",
+      "tile",
+      "wallpaper",
+      "wicker",
+      "wood"
+    ],
+    "peakMiB": 94.224,
+    "policySha": "5b6af49afa35fd9119af75112d8f7eed7d78528a38d9e4f482e39b561233fe4d",
+    "pooledSha": "650e81d1fafb025e30e750e937080e942468fbae11520b486a86ed4ebde77709",
+    "populationSha": "4d191d5179dcba18e0be08a7eb08d5852bc79b6cb6275dd591194c1b29d37dc6",
+    "selected": "2.4.0-rc.5",
+    "sha": "0c74f87872e7267f8fb2cc7cccda4c40b454e9f96c487ce45f15fa56079f0051",
+    "torch": "2.10.0+cu128",
+    "training": {
+      "MIT": {
+        "authors": 308,
+        "claims": 13160,
+        "photos": 612,
+        "pixels": 464647213
+      },
+      "OpenSurfaces": {
+        "authors": 431,
+        "claims": 3612,
+        "photos": 673,
+        "pixels": 39809097
+      }
+    },
+    "unit": {
+      "MIT": "scene",
+      "OpenSurfaces": "photographer"
+    },
+    "version": "2.4.0"
+  }
+}
