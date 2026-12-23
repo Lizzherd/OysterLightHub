@@ -1,0 +1,142 @@
+{
+  "id": "Yggdrasil/Thor/1.7.0-building",
+  "registeredUTC": "2026-12-23T10:20Z",
+  "question": "Does an interior and rim measurement from actual Apollo owners improve all-photo building estimates while preserving coverage, including images where no building suggestion reaches the application?",
+  "status": "A development decision precedes independent confirmation. Never enable the candidate in the product. Local images, identifiers, checkpoints and feature arrays must remain private.",
+  "control": {
+    "base": "1.4.0",
+    "spatial": "89b5f94033e7e8d88e14e6b3832963a11a1481f0475e56d69b27d3b09a6fd570",
+    "parent": "1.3.1",
+    "parentDigest": "1e00ad4d560a79415943b9c01fd8f1bfded9e4ace189a33c89a375fc4e202ae6",
+    "worker": "efaee18466128f88cea74d9c65b94795dd515f43a6a4ead5d7973e9e567c5f1b",
+    "secondary": [
+      "1.3.1",
+      "50% each of 1.3.1 and 1.4"
+    ],
+    "baselineConvention": "On applications without an eligible building, all candidates and controls take the identical previous estimate, counting that frame as unchanged. Report actual delivery separately. Never invent new suggestions on those frames."
+  },
+  "population": {
+    "train": {
+      "images": 315,
+      "publishers": 234,
+      "digest": "046c0277dd68a65cca3384035ee2df1d20e6983f6619ab133cf4f5a757d38059"
+    },
+    "development": {
+      "images": 136,
+      "publishers": 79,
+      "digest": "14e033bac3e1b44c38251a83041f168b20bd9f4b33d4c377d905f7a44aaf7db3"
+    },
+    "source": "Preserve the 1.6 COS training allocation and development partition for building. Exclude art supplements. B0 pseudo-targets only. Never reuse 1.6 audit images for training, selection, validation or confirmation.",
+    "independent": {
+      "source": "COCO 2017 panoptic validation, person and building",
+      "licenses": [
+        4,
+        5
+      ],
+      "person": 1,
+      "building": [
+        128,
+        197
+      ],
+      "minSinglePersonArea": 0.018,
+      "minBuildingArea": 0.018,
+      "maxCrowdAreaExclusive": 0.15,
+      "count": 84,
+      "digest": "da32e3807713c76abb0783d0445c6e63a1de3232cdcc4250dc42f14d589adf0e",
+      "metadata": "98465c24e709ab2bd3d979595226f3e58bbb4d77d2182d1556014f2682d21a1f",
+      "exclusions": "Preserve every eligible image unless missing/corrupt, wrong EXIF geometry, duplicate or near-duplicate, or no stable manual target. Retain aggregate reasons. Reject exact or mirrored dHash distance <=4 against earlier COS, Thor and COCO records. Report the subset with largest person >=7% separately. No threshold based on the model output.",
+      "references": "Manual segment colors decoded at native resolution, excluding crowd. Erode building and person 3x3. Suppress building within two 128th-image units of people. Require >=0.5% building and >=1% eroded person area and 128 pixels on each. Match the same five display-code definitions as historical B0.",
+      "limitation": "Independent of Thor model fitting, not guaranteed unseen by frozen perception backbones. A public street-scene stress test, not a second COS collection. No independent COS result is claimed."
+    }
+  },
+  "input": {
+    "mode": "Unedited Apollo.process on the same JPEG preview, local_geometry=False. Base model adapters enabled, no research overrides. Consume decoded red owner IDs and source RGB only, never a reference mask or target. Reuse official guidance and Experience.prepare in portrait mode.",
+    "labels": [
+      "建筑",
+      "房屋",
+      "高楼"
+    ],
+    "targetNames": [
+      "relativeLuma",
+      "highlightSpan",
+      "shadowSpan",
+      "relativeRB",
+      "vsPerson"
+    ],
+    "scales": [
+      32,
+      40,
+      40,
+      20,
+      36
+    ],
+    "sampleSide": 96,
+    "personMin": 1.8,
+    "sceneMin": 0.09,
+    "minConfidence": 0.56,
+    "eligibility": "Original 1.4 conditional estimate and actual Experience.prepare building advice. Trust only unflagged top-level people and buildings in the unedited Apollo summary. Skip uncertainty in labels. No hypothesis if unsupported.",
+    "minBuildingSamples": 46,
+    "minPersonSamples": 92,
+    "minCoreSamples": 23,
+    "core": "A sample is interior when its own ID and the four axial neighbors at max(1, round(min(w,h)/128)) are equal. Use the union of trusted top-level owners. Raw building quantiles and a fixed 75% core plus 25% raw blend are distinct estimates. Use the union rather than the largest instance."
+  },
+  "training": {
+    "controls": [
+      "previous",
+      "older",
+      "midpoint"
+    ],
+    "candidates": [
+      "direct",
+      "interior",
+      "constant",
+      "adaptive"
+    ],
+    "fixed": "direct shifts to raw owner estimates. interior is the fixed core blend. Keep original interval widths and clip only at legal output boundaries.",
+    "learned": "Two paired correction models. Each uses a sigmoid blend from the original median towards interior and a bounded bias. Constant has five pairs of scalar coefficients. Adaptive uses area, interior ratio, label confidence, rim disagreement, visible people, fragmentation, saturation and spread. Standardize on training data only. Out-of-band local measurements do not replace the existing model.",
+    "loss": "Publisher-balanced smooth L1 on median residuals in scaled units. Keep full-batch fitted coefficients local. Weights initialized to zero except gain intercept 0.5. AdamW, fixed epochs, no validation early stopping.",
+    "epochs": 180,
+    "lr": 0.035,
+    "weightDecay": 0.02,
+    "regularization": 0.035,
+    "beta": 0.35,
+    "maxBias": 0.22,
+    "seed": 17037,
+    "activeMinimum": 40
+  },
+  "evaluation": {
+    "levels": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "bootstrap": 2000,
+    "seed": 17044,
+    "average": "Average errors within each publishing account for COS or within each public photo for COCO, then average groups equally. Compute the mean of the five relative MAE reductions. Include inactive rows unchanged. Group bootstrap for the primary comparison.",
+    "dev": {
+      "minGroups": 60,
+      "minActiveGroups": 18,
+      "minCoverage": 0.18
+    },
+    "audit": {
+      "minGroups": 40,
+      "minActiveGroups": 15,
+      "minCoverage": 0.2
+    },
+    "primary": {
+      "minMeanGain": 0.02,
+      "minLumaGain": 0.01,
+      "maxRegression": 0.05,
+      "maxPinballIncrease": 0,
+      "positiveLowerCI": true
+    },
+    "secondary": {
+      "minMeanGain": 0.01,
+      "minLumaGain": 0.005,
+      "maxRegression": 0.06,
+      "maxPinballIncrease": 0
+    },
+    "selection": "Only a development pass proceeds. Select the eligible maximum primary mean gain. If a simpler method is within 0.005 of that best gain, choose it in the fixed order direct, interior, constant, adaptive. Freeze the result before opening manual target maps. One evaluation only on new data. No retuning on independent feedback.",
+    "report": "Report actual panel eligibility, fallbacks, mean and per-metric gains, intervals, speed and deployment status. Confidence intervals on development are descriptive after candidate selection. A fixed winner does not constitute a learned-model improvement."
+  }
+}

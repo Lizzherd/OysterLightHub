@@ -1,0 +1,3056 @@
+{
+  "protocol": "d57bcbae8048e680d645a4064a39f28ad9b9d0eb306978ac5b64e00dca5f585d",
+  "weightFile": "61aedb6005d98fede619b193e1216a3faa01e5f7599ee6465d7b2a4e591ec8eb",
+  "backend": "724e4cfcddb054fb1ec5970d7e5adf19d8ed7692383fddff56eff4134ecd327f",
+  "versions": [
+    "whole",
+    "intersection",
+    "1.20.0",
+    "1.21.0",
+    "1.22.0",
+    "1.23.0"
+  ],
+  "scikitLearn": "1.10.0",
+  "trainingRowsByFold": [
+    6840,
+    7239,
+    7218,
+    6306,
+    3969
+  ],
+  "scope": "Five training buildings, leave-building-out sampling fits. Not an independent scene test. Both panels share cameras and responses. No deployment.",
+  "compactColumns": [
+    "sourceMAE",
+    "predictionDrift",
+    "lightingMAE",
+    "changedCases"
+  ],
+  "groups": "Fold numbers follow the registered building order. A material shown here is source subject class across all levels. Sparse below 20 cameras. Levels specify intended fractions. Counts are unweighted.",
+  "averaging": "Equal building, then eligible camera, component, level. Mean among changed rows renormalizes the same weights. Tails count literal cases. Higher favorable impact means less combined source error and prediction drift, equally weighted. Severe clean examples show only effects, not identifiers.",
+  "original": {
+    "population": {
+      "sourceFrames": 267,
+      "noEligibleTargetFrames": 8,
+      "targets": 2631,
+      "cases": 7893,
+      "active": 3100,
+      "allocatorPeakMiB": 460
+    },
+    "clean": {
+      "cases": 2631,
+      "cameras": 259,
+      "activeCases": 1088,
+      "unchangedFallbackCases": 1543,
+      "sparse": false,
+      "byVersion": {
+        "whole": {
+          "sourceMAE": 0.0,
+          "predictionDrift": 0.0,
+          "lightingMAE": 10.857164,
+          "quantileLoss": 4.77174,
+          "coverage": 0.482687,
+          "changedCases": 0
+        },
+        "intersection": {
+          "sourceMAE": 1.141501,
+          "predictionDrift": 1.255622,
+          "lightingMAE": 10.947285,
+          "quantileLoss": 4.841673,
+          "coverage": 0.491836,
+          "changedCases": 795
+        },
+        "1.20.0": {
+          "sourceMAE": 1.1134,
+          "predictionDrift": 1.17758,
+          "lightingMAE": 10.953318,
+          "quantileLoss": 4.838918,
+          "coverage": 0.491383,
+          "changedCases": 795
+        },
+        "1.21.0": {
+          "sourceMAE": 0.790266,
+          "predictionDrift": 0.825157,
+          "lightingMAE": 10.903907,
+          "quantileLoss": 4.80397,
+          "coverage": 0.493536,
+          "changedCases": 364
+        },
+        "1.22.0": {
+          "sourceMAE": 0.503949,
+          "predictionDrift": 0.590777,
+          "lightingMAE": 10.978217,
+          "quantileLoss": 4.840114,
+          "coverage": 0.483938,
+          "changedCases": 155
+        },
+        "1.23.0": {
+          "sourceMAE": 0.149539,
+          "predictionDrift": 0.162396,
+          "lightingMAE": 10.88182,
+          "quantileLoss": 4.791656,
+          "coverage": 0.483042,
+          "changedCases": 97
+        }
+      },
+      "activeFraction": 0.457226
+    },
+    "mixed": {
+      "cases": 5262,
+      "cameras": 259,
+      "activeCases": 2012,
+      "unchangedFallbackCases": 3250,
+      "sparse": false,
+      "byVersion": {
+        "whole": {
+          "sourceMAE": 9.128478,
+          "predictionDrift": 11.361847,
+          "lightingMAE": 18.926719,
+          "quantileLoss": 8.354097,
+          "coverage": 0.295339,
+          "changedCases": 0
+        },
+        "intersection": {
+          "sourceMAE": 7.227576,
+          "predictionDrift": 8.749196,
+          "lightingMAE": 16.392737,
+          "quantileLoss": 7.226467,
+          "coverage": 0.353895,
+          "changedCases": 1841
+        },
+        "1.20.0": {
+          "sourceMAE": 7.245472,
+          "predictionDrift": 8.767784,
+          "lightingMAE": 16.471803,
+          "quantileLoss": 7.258512,
+          "coverage": 0.346704,
+          "changedCases": 1841
+        },
+        "1.21.0": {
+          "sourceMAE": 7.304284,
+          "predictionDrift": 8.855534,
+          "lightingMAE": 16.48932,
+          "quantileLoss": 7.267334,
+          "coverage": 0.34818,
+          "changedCases": 1429
+        },
+        "1.22.0": {
+          "sourceMAE": 7.340611,
+          "predictionDrift": 8.882188,
+          "lightingMAE": 16.498023,
+          "quantileLoss": 7.276582,
+          "coverage": 0.347436,
+          "changedCases": 955
+        },
+        "1.23.0": {
+          "sourceMAE": 8.445896,
+          "predictionDrift": 10.589228,
+          "lightingMAE": 18.260834,
+          "quantileLoss": 8.059705,
+          "coverage": 0.316545,
+          "changedCases": 523
+        }
+      },
+      "activeFraction": 0.418757
+    },
+    "cleanRisk": {
+      "whole": {
+        "source": {
+          "mean": 0.0,
+          "meanWhenChanged": null,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "atLeast": {
+            "4": 0,
+            "8": 0,
+            "16": 0,
+            "32": 0
+          }
+        },
+        "drift": {
+          "mean": 0.0,
+          "meanWhenChanged": null,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "atLeast": {
+            "4": 0,
+            "8": 0,
+            "16": 0,
+            "32": 0
+          }
+        },
+        "either": {
+          "mean": 0.0,
+          "meanWhenChanged": null,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "atLeast": {
+            "4": 0,
+            "8": 0,
+            "16": 0,
+            "32": 0
+          }
+        },
+        "severeExamples": []
+      },
+      "intersection": {
+        "source": {
+          "mean": 1.141501,
+          "meanWhenChanged": 3.389191,
+          "p95": 6.5,
+          "p99": 17.666667,
+          "max": 83.733333,
+          "atLeast": {
+            "4": 212,
+            "8": 91,
+            "16": 32,
+            "32": 6
+          }
+        },
+        "drift": {
+          "mean": 1.255622,
+          "meanWhenChanged": 3.728021,
+          "p95": 6.667983,
+          "p99": 19.028037,
+          "max": 80.249085,
+          "atLeast": {
+            "4": 197,
+            "8": 108,
+            "16": 43,
+            "32": 12
+          }
+        },
+        "either": {
+          "mean": 1.627175,
+          "meanWhenChanged": 4.831188,
+          "p95": 8.855333,
+          "p99": 21.4,
+          "max": 83.733333,
+          "atLeast": {
+            "4": 275,
+            "8": 139,
+            "16": 54,
+            "32": 16
+          }
+        },
+        "severeExamples": [
+          {
+            "material": "paper",
+            "sourceError": 83.733333,
+            "predictionDrift": 42.731844,
+            "lightingErrorChange": 42.731844
+          },
+          {
+            "material": "fabric",
+            "sourceError": 28.333333,
+            "predictionDrift": 80.249085,
+            "lightingErrorChange": 68.150089
+          },
+          {
+            "material": "fabric",
+            "sourceError": 24.0,
+            "predictionDrift": 72.001894,
+            "lightingErrorChange": 72.001894
+          }
+        ]
+      },
+      "1.20.0": {
+        "source": {
+          "mean": 1.1134,
+          "meanWhenChanged": 3.305758,
+          "p95": 6.4,
+          "p99": 17.333333,
+          "max": 81.9,
+          "atLeast": {
+            "4": 207,
+            "8": 88,
+            "16": 31,
+            "32": 4
+          }
+        },
+        "drift": {
+          "mean": 1.17758,
+          "meanWhenChanged": 3.49631,
+          "p95": 6.447392,
+          "p99": 17.851633,
+          "max": 77.671907,
+          "atLeast": {
+            "4": 184,
+            "8": 98,
+            "16": 40,
+            "32": 11
+          }
+        },
+        "either": {
+          "mean": 1.554151,
+          "meanWhenChanged": 4.614375,
+          "p95": 8.395623,
+          "p99": 21.3,
+          "max": 81.9,
+          "atLeast": {
+            "4": 262,
+            "8": 131,
+            "16": 50,
+            "32": 14
+          }
+        },
+        "severeExamples": [
+          {
+            "material": "paper",
+            "sourceError": 81.9,
+            "predictionDrift": 42.749769,
+            "lightingErrorChange": 42.749769
+          },
+          {
+            "material": "fabric",
+            "sourceError": 27.333333,
+            "predictionDrift": 77.671907,
+            "lightingErrorChange": 65.572911
+          },
+          {
+            "material": "fabric",
+            "sourceError": 23.466667,
+            "predictionDrift": 69.317605,
+            "lightingErrorChange": 69.317605
+          }
+        ]
+      },
+      "1.21.0": {
+        "source": {
+          "mean": 0.790266,
+          "meanWhenChanged": 5.618553,
+          "p95": 5.4,
+          "p99": 16.366667,
+          "max": 83.733333,
+          "atLeast": {
+            "4": 167,
+            "8": 74,
+            "16": 27,
+            "32": 6
+          }
+        },
+        "drift": {
+          "mean": 0.825157,
+          "meanWhenChanged": 5.866622,
+          "p95": 4.68842,
+          "p99": 17.250108,
+          "max": 80.249085,
+          "atLeast": {
+            "4": 142,
+            "8": 89,
+            "16": 40,
+            "32": 11
+          }
+        },
+        "either": {
+          "mean": 1.074495,
+          "meanWhenChanged": 7.639341,
+          "p95": 6.666667,
+          "p99": 18.666667,
+          "max": 83.733333,
+          "atLeast": {
+            "4": 200,
+            "8": 111,
+            "16": 48,
+            "32": 15
+          }
+        },
+        "severeExamples": [
+          {
+            "material": "paper",
+            "sourceError": 83.733333,
+            "predictionDrift": 42.731844,
+            "lightingErrorChange": 42.731844
+          },
+          {
+            "material": "fabric",
+            "sourceError": 28.333333,
+            "predictionDrift": 80.249085,
+            "lightingErrorChange": 68.150089
+          },
+          {
+            "material": "fabric",
+            "sourceError": 24.0,
+            "predictionDrift": 72.001894,
+            "lightingErrorChange": 72.001894
+          }
+        ]
+      },
+      "1.22.0": {
+        "source": {
+          "mean": 0.503949,
+          "meanWhenChanged": 9.580335,
+          "p95": 0.333333,
+          "p99": 16.366667,
+          "max": 83.733333,
+          "atLeast": {
+            "4": 101,
+            "8": 65,
+            "16": 30,
+            "32": 6
+          }
+        },
+        "drift": {
+          "mean": 0.590777,
+          "meanWhenChanged": 11.230996,
+          "p95": 0.0,
+          "p99": 16.975308,
+          "max": 80.249085,
+          "atLeast": {
+            "4": 96,
+            "8": 72,
+            "16": 37,
+            "32": 11
+          }
+        },
+        "either": {
+          "mean": 0.723603,
+          "meanWhenChanged": 13.756073,
+          "p95": 0.666667,
+          "p99": 19.0,
+          "max": 83.733333,
+          "atLeast": {
+            "4": 117,
+            "8": 88,
+            "16": 47,
+            "32": 15
+          }
+        },
+        "severeExamples": [
+          {
+            "material": "paper",
+            "sourceError": 83.733333,
+            "predictionDrift": 42.731844,
+            "lightingErrorChange": 42.731844
+          },
+          {
+            "material": "fabric",
+            "sourceError": 28.333333,
+            "predictionDrift": 80.249085,
+            "lightingErrorChange": 68.150089
+          },
+          {
+            "material": "fabric",
+            "sourceError": 24.0,
+            "predictionDrift": 72.001894,
+            "lightingErrorChange": 72.001894
+          }
+        ]
+      },
+      "1.23.0": {
+        "source": {
+          "mean": 0.149539,
+          "meanWhenChanged": 4.724185,
+          "p95": 0.0,
+          "p99": 5.333333,
+          "max": 28.433333,
+          "atLeast": {
+            "4": 42,
+            "8": 15,
+            "16": 4,
+            "32": 0
+          }
+        },
+        "drift": {
+          "mean": 0.162396,
+          "meanWhenChanged": 5.130358,
+          "p95": 0.0,
+          "p99": 5.550152,
+          "max": 80.249085,
+          "atLeast": {
+            "4": 38,
+            "8": 19,
+            "16": 4,
+            "32": 3
+          }
+        },
+        "either": {
+          "mean": 0.215533,
+          "meanWhenChanged": 6.809031,
+          "p95": 0.0,
+          "p99": 8.033333,
+          "max": 80.249085,
+          "atLeast": {
+            "4": 56,
+            "8": 29,
+            "16": 5,
+            "32": 3
+          }
+        },
+        "severeExamples": [
+          {
+            "material": "fabric",
+            "sourceError": 28.333333,
+            "predictionDrift": 80.249085,
+            "lightingErrorChange": 68.150089
+          },
+          {
+            "material": "fabric",
+            "sourceError": 24.0,
+            "predictionDrift": 72.001894,
+            "lightingErrorChange": 72.001894
+          },
+          {
+            "material": "wood",
+            "sourceError": 28.433333,
+            "predictionDrift": 54.270302,
+            "lightingErrorChange": 54.270302
+          }
+        ]
+      }
+    },
+    "mixedImpact": {
+      "whole": {
+        "better": 0,
+        "worse": 0,
+        "equal": 5262,
+        "betterBy1_5": 0,
+        "worseBy1_5": 0,
+        "benefitAtLeast": {
+          "4": 0,
+          "8": 0,
+          "16": 0,
+          "32": 0
+        },
+        "harmAtLeast": {
+          "4": 0,
+          "8": 0,
+          "16": 0,
+          "32": 0
+        },
+        "meanBenefitWhenChanged": null,
+        "largestHarm": 0.0,
+        "largestBenefit": 0.0,
+        "lightingBetter": 0,
+        "lightingWorse": 0
+      },
+      "intersection": {
+        "better": 1384,
+        "worse": 449,
+        "equal": 3429,
+        "betterBy1_5": 1022,
+        "worseBy1_5": 236,
+        "benefitAtLeast": {
+          "4": 697,
+          "8": 461,
+          "16": 221,
+          "32": 72
+        },
+        "harmAtLeast": {
+          "4": 124,
+          "8": 66,
+          "16": 28,
+          "32": 6
+        },
+        "meanBenefitWhenChanged": 5.830914,
+        "largestHarm": 54.681148,
+        "largestBenefit": 83.334387,
+        "lightingBetter": 1117,
+        "lightingWorse": 541
+      },
+      "1.20.0": {
+        "better": 1403,
+        "worse": 433,
+        "equal": 3426,
+        "betterBy1_5": 1027,
+        "worseBy1_5": 222,
+        "benefitAtLeast": {
+          "4": 692,
+          "8": 458,
+          "16": 220,
+          "32": 72
+        },
+        "harmAtLeast": {
+          "4": 121,
+          "8": 63,
+          "16": 27,
+          "32": 6
+        },
+        "meanBenefitWhenChanged": 5.783781,
+        "largestHarm": 52.792416,
+        "largestBenefit": 80.100726,
+        "lightingBetter": 1117,
+        "lightingWorse": 533
+      },
+      "1.21.0": {
+        "better": 1134,
+        "worse": 292,
+        "equal": 3836,
+        "betterBy1_5": 904,
+        "worseBy1_5": 163,
+        "benefitAtLeast": {
+          "4": 636,
+          "8": 428,
+          "16": 214,
+          "32": 71
+        },
+        "harmAtLeast": {
+          "4": 92,
+          "8": 53,
+          "16": 24,
+          "32": 5
+        },
+        "meanBenefitWhenChanged": 7.261409,
+        "largestHarm": 54.681148,
+        "largestBenefit": 82.513027,
+        "lightingBetter": 940,
+        "lightingWorse": 379
+      },
+      "1.22.0": {
+        "better": 831,
+        "worse": 124,
+        "equal": 4307,
+        "betterBy1_5": 758,
+        "worseBy1_5": 102,
+        "benefitAtLeast": {
+          "4": 601,
+          "8": 438,
+          "16": 220,
+          "32": 72
+        },
+        "harmAtLeast": {
+          "4": 72,
+          "8": 47,
+          "16": 22,
+          "32": 6
+        },
+        "meanBenefitWhenChanged": 10.811565,
+        "largestHarm": 54.681148,
+        "largestBenefit": 83.334387,
+        "lightingBetter": 716,
+        "lightingWorse": 208
+      },
+      "1.23.0": {
+        "better": 470,
+        "worse": 53,
+        "equal": 4739,
+        "betterBy1_5": 403,
+        "worseBy1_5": 37,
+        "benefitAtLeast": {
+          "4": 261,
+          "8": 129,
+          "16": 47,
+          "32": 22
+        },
+        "harmAtLeast": {
+          "4": 20,
+          "8": 7,
+          "16": 2,
+          "32": 1
+        },
+        "meanBenefitWhenChanged": 6.851502,
+        "largestHarm": 42.248123,
+        "largestBenefit": 82.513027,
+        "lightingBetter": 375,
+        "lightingWorse": 119
+      }
+    },
+    "byFold": {
+      "1": {
+        "clean": {
+          "cases": 351,
+          "cameras": 34,
+          "activeCases": 150,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              0.0,
+              0.0,
+              11.364978,
+              0
+            ],
+            "1.22.0": [
+              0.422601,
+              0.485064,
+              11.493118,
+              21
+            ],
+            "1.23.0": [
+              0.212177,
+              0.314561,
+              11.429941,
+              18
+            ]
+          }
+        },
+        "mixed": {
+          "cases": 702,
+          "cameras": 34,
+          "activeCases": 279,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              9.420686,
+              11.049995,
+              19.133782,
+              0
+            ],
+            "1.22.0": [
+              7.367811,
+              8.858672,
+              17.263557,
+              114
+            ],
+            "1.23.0": [
+              8.444193,
+              9.654923,
+              17.947317,
+              74
+            ]
+          }
+        }
+      },
+      "2": {
+        "clean": {
+          "cases": 218,
+          "cameras": 15,
+          "activeCases": 100,
+          "sparse": true,
+          "methods": {
+            "whole": [
+              0.0,
+              0.0,
+              10.623745,
+              0
+            ],
+            "1.22.0": [
+              0.263033,
+              0.474008,
+              10.593745,
+              7
+            ],
+            "1.23.0": [
+              0.052252,
+              0.097311,
+              10.655207,
+              4
+            ]
+          }
+        },
+        "mixed": {
+          "cases": 436,
+          "cameras": 15,
+          "activeCases": 182,
+          "sparse": true,
+          "methods": {
+            "whole": [
+              9.400965,
+              12.296676,
+              19.424108,
+              0
+            ],
+            "1.22.0": [
+              7.600362,
+              9.741789,
+              16.78993,
+              93
+            ],
+            "1.23.0": [
+              8.762571,
+              11.477867,
+              18.744795,
+              52
+            ]
+          }
+        }
+      },
+      "3": {
+        "clean": {
+          "cases": 225,
+          "cameras": 26,
+          "activeCases": 116,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              0.0,
+              0.0,
+              10.048051,
+              0
+            ],
+            "1.22.0": [
+              0.546599,
+              0.657952,
+              10.323483,
+              10
+            ],
+            "1.23.0": [
+              0.120513,
+              0.071456,
+              10.076806,
+              4
+            ]
+          }
+        },
+        "mixed": {
+          "cases": 450,
+          "cameras": 26,
+          "activeCases": 211,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              8.032571,
+              11.298381,
+              18.344862,
+              0
+            ],
+            "1.22.0": [
+              5.86615,
+              7.309211,
+              14.219289,
+              97
+            ],
+            "1.23.0": [
+              7.667509,
+              11.012393,
+              18.080032,
+              40
+            ]
+          }
+        }
+      },
+      "4": {
+        "clean": {
+          "cases": 529,
+          "cameras": 49,
+          "activeCases": 218,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              0.0,
+              0.0,
+              10.795105,
+              0
+            ],
+            "1.22.0": [
+              0.760083,
+              0.800674,
+              10.868686,
+              43
+            ],
+            "1.23.0": [
+              0.219685,
+              0.170437,
+              10.800317,
+              22
+            ]
+          }
+        },
+        "mixed": {
+          "cases": 1058,
+          "cameras": 49,
+          "activeCases": 400,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              8.436963,
+              10.322556,
+              18.060037,
+              0
+            ],
+            "1.22.0": [
+              7.024031,
+              8.7468,
+              16.445677,
+              204
+            ],
+            "1.23.0": [
+              7.614839,
+              9.520907,
+              17.353052,
+              111
+            ]
+          }
+        }
+      },
+      "5": {
+        "clean": {
+          "cases": 1308,
+          "cameras": 135,
+          "activeCases": 504,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              0.0,
+              0.0,
+              11.453945,
+              0
+            ],
+            "1.22.0": [
+              0.527428,
+              0.536189,
+              11.612052,
+              74
+            ],
+            "1.23.0": [
+              0.143068,
+              0.158215,
+              11.446829,
+              49
+            ]
+          }
+        },
+        "mixed": {
+          "cases": 2616,
+          "cameras": 135,
+          "activeCases": 940,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              10.351206,
+              11.841627,
+              19.670805,
+              0
+            ],
+            "1.22.0": [
+              8.8447,
+              9.754467,
+              17.771659,
+              447
+            ],
+            "1.23.0": [
+              9.74037,
+              11.28005,
+              19.178974,
+              246
+            ]
+          }
+        }
+      }
+    },
+    "byMixture": {
+      "10": {
+        "cases": 2631,
+        "cameras": 259,
+        "activeCases": 1058,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            5.090092,
+            6.500796,
+            14.822272,
+            0
+          ],
+          "intersection": [
+            4.383057,
+            5.271966,
+            13.388842,
+            953
+          ],
+          "1.20.0": [
+            4.37814,
+            5.24499,
+            13.433677,
+            953
+          ],
+          "1.21.0": [
+            4.352071,
+            5.294991,
+            13.411778,
+            683
+          ],
+          "1.22.0": [
+            4.321378,
+            5.299947,
+            13.51233,
+            427
+          ],
+          "1.23.0": [
+            4.680737,
+            6.120377,
+            14.491117,
+            260
+          ]
+        }
+      },
+      "25": {
+        "cases": 2631,
+        "cameras": 259,
+        "activeCases": 954,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            13.166863,
+            16.222898,
+            23.031166,
+            0
+          ],
+          "intersection": [
+            10.072096,
+            12.226427,
+            19.396632,
+            888
+          ],
+          "1.20.0": [
+            10.112805,
+            12.290578,
+            19.50993,
+            888
+          ],
+          "1.21.0": [
+            10.256497,
+            12.416077,
+            19.566862,
+            746
+          ],
+          "1.22.0": [
+            10.359843,
+            12.464428,
+            19.483715,
+            528
+          ],
+          "1.23.0": [
+            12.211055,
+            15.058079,
+            22.030551,
+            263
+          ]
+        }
+      }
+    },
+    "byMaterial": {
+      "cardboard": {
+        "cases": 372,
+        "cameras": 73,
+        "activeCases": 105,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            6.630702,
+            5.666024,
+            14.551538,
+            0
+          ],
+          "1.22.0": [
+            5.863554,
+            5.589966,
+            14.299618,
+            35
+          ],
+          "1.23.0": [
+            6.427998,
+            5.455959,
+            14.433693,
+            17
+          ]
+        }
+      },
+      "carpet": {
+        "cases": 21,
+        "cameras": 3,
+        "activeCases": 6,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            4.886667,
+            12.496507,
+            17.344396,
+            0
+          ],
+          "1.22.0": [
+            4.82,
+            12.464377,
+            17.312266,
+            1
+          ],
+          "1.23.0": [
+            4.82,
+            12.464377,
+            17.312266,
+            1
+          ]
+        }
+      },
+      "ceramic": {
+        "cases": 237,
+        "cameras": 51,
+        "activeCases": 108,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            6.83126,
+            5.745233,
+            12.821765,
+            0
+          ],
+          "1.22.0": [
+            4.646295,
+            4.390192,
+            11.833242,
+            49
+          ],
+          "1.23.0": [
+            6.164998,
+            5.33725,
+            12.632596,
+            29
+          ]
+        }
+      },
+      "clearPlastic": {
+        "cases": 330,
+        "cameras": 64,
+        "activeCases": 139,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            5.432296,
+            5.546682,
+            14.440191,
+            0
+          ],
+          "1.22.0": [
+            4.926458,
+            5.108843,
+            14.319056,
+            45
+          ],
+          "1.23.0": [
+            5.407089,
+            5.560335,
+            14.787877,
+            25
+          ]
+        }
+      },
+      "fabric": {
+        "cases": 471,
+        "cameras": 77,
+        "activeCases": 145,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            5.831303,
+            8.322785,
+            13.757797,
+            0
+          ],
+          "1.22.0": [
+            5.647703,
+            8.373008,
+            13.472953,
+            59
+          ],
+          "1.23.0": [
+            5.937213,
+            8.824177,
+            14.069557,
+            27
+          ]
+        }
+      },
+      "foliage": {
+        "cases": 63,
+        "cameras": 16,
+        "activeCases": 52,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            4.67365,
+            7.036889,
+            16.071409,
+            0
+          ],
+          "1.22.0": [
+            2.961381,
+            4.301967,
+            14.196957,
+            17
+          ],
+          "1.23.0": [
+            3.942631,
+            6.133159,
+            15.453907,
+            8
+          ]
+        }
+      },
+      "glass": {
+        "cases": 378,
+        "cameras": 72,
+        "activeCases": 82,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            4.52152,
+            5.284849,
+            13.183104,
+            0
+          ],
+          "1.22.0": [
+            4.479816,
+            5.006645,
+            12.829686,
+            20
+          ],
+          "1.23.0": [
+            4.522855,
+            5.323141,
+            13.231375,
+            11
+          ]
+        }
+      },
+      "leather": {
+        "cases": 90,
+        "cameras": 15,
+        "activeCases": 24,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            9.168022,
+            21.61483,
+            22.543634,
+            0
+          ],
+          "1.22.0": [
+            7.910923,
+            18.492664,
+            18.997477,
+            10
+          ],
+          "1.23.0": [
+            8.599041,
+            19.993807,
+            20.632456,
+            5
+          ]
+        }
+      },
+      "linoleum": {
+        "cases": 39,
+        "cameras": 5,
+        "activeCases": 0,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            6.43933,
+            9.414695,
+            17.960145,
+            0
+          ],
+          "1.22.0": [
+            6.43933,
+            9.414695,
+            17.960145,
+            0
+          ],
+          "1.23.0": [
+            6.43933,
+            9.414695,
+            17.960145,
+            0
+          ]
+        }
+      },
+      "marble": {
+        "cases": 381,
+        "cameras": 40,
+        "activeCases": 148,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            6.989194,
+            9.310407,
+            14.735167,
+            0
+          ],
+          "1.22.0": [
+            5.792984,
+            7.181928,
+            13.041319,
+            56
+          ],
+          "1.23.0": [
+            6.556379,
+            9.027503,
+            14.622491,
+            26
+          ]
+        }
+      },
+      "metal": {
+        "cases": 969,
+        "cameras": 158,
+        "activeCases": 422,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            5.612428,
+            7.885074,
+            19.206793,
+            0
+          ],
+          "1.22.0": [
+            5.466338,
+            7.706909,
+            18.689221,
+            97
+          ],
+          "1.23.0": [
+            5.617805,
+            7.925009,
+            19.14188,
+            34
+          ]
+        }
+      },
+      "painted": {
+        "cases": 1239,
+        "cameras": 182,
+        "activeCases": 486,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            7.435738,
+            5.948224,
+            13.691424,
+            0
+          ],
+          "1.22.0": [
+            5.582373,
+            4.478055,
+            11.613093,
+            218
+          ],
+          "1.23.0": [
+            6.483385,
+            5.550548,
+            13.208496,
+            148
+          ]
+        }
+      },
+      "paper": {
+        "cases": 570,
+        "cameras": 96,
+        "activeCases": 291,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            5.981002,
+            4.988832,
+            15.322162,
+            0
+          ],
+          "1.22.0": [
+            5.302346,
+            4.186293,
+            14.823971,
+            90
+          ],
+          "1.23.0": [
+            5.641749,
+            4.640459,
+            15.278328,
+            57
+          ]
+        }
+      },
+      "plastic": {
+        "cases": 1455,
+        "cameras": 181,
+        "activeCases": 514,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            6.220499,
+            9.89541,
+            20.069141,
+            0
+          ],
+          "1.22.0": [
+            5.550664,
+            8.179432,
+            18.183135,
+            150
+          ],
+          "1.23.0": [
+            5.995193,
+            9.411901,
+            19.607512,
+            60
+          ]
+        }
+      },
+      "rubber": {
+        "cases": 33,
+        "cameras": 6,
+        "activeCases": 0,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            11.199722,
+            25.406652,
+            29.902076,
+            0
+          ],
+          "1.22.0": [
+            11.199722,
+            25.406652,
+            29.902076,
+            0
+          ],
+          "1.23.0": [
+            11.199722,
+            25.406652,
+            29.902076,
+            0
+          ]
+        }
+      },
+      "sponge": {
+        "cases": 45,
+        "cameras": 14,
+        "activeCases": 0,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            4.576905,
+            6.457053,
+            8.239961,
+            0
+          ],
+          "1.22.0": [
+            4.576905,
+            6.457053,
+            8.239961,
+            0
+          ],
+          "1.23.0": [
+            4.576905,
+            6.457053,
+            8.239961,
+            0
+          ]
+        }
+      },
+      "tile": {
+        "cases": 81,
+        "cameras": 15,
+        "activeCases": 57,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            5.322395,
+            9.43253,
+            15.091991,
+            0
+          ],
+          "1.22.0": [
+            2.844852,
+            4.475516,
+            9.974355,
+            35
+          ],
+          "1.23.0": [
+            4.344531,
+            6.629345,
+            12.076617,
+            21
+          ]
+        }
+      },
+      "wicker": {
+        "cases": 60,
+        "cameras": 18,
+        "activeCases": 29,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            5.292019,
+            3.434627,
+            9.559105,
+            0
+          ],
+          "1.22.0": [
+            4.29709,
+            3.185709,
+            9.26228,
+            13
+          ],
+          "1.23.0": [
+            4.611199,
+            3.456415,
+            9.565777,
+            10
+          ]
+        }
+      },
+      "wood": {
+        "cases": 1059,
+        "cameras": 148,
+        "activeCases": 492,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            5.296399,
+            8.738714,
+            17.846773,
+            0
+          ],
+          "1.22.0": [
+            3.96757,
+            5.827944,
+            14.998933,
+            215
+          ],
+          "1.23.0": [
+            4.670703,
+            7.62163,
+            16.892708,
+            141
+          ]
+        }
+      }
+    }
+  },
+  "shifted": {
+    "population": {
+      "sourceFrames": 267,
+      "noEligibleTargetFrames": 9,
+      "targets": 2490,
+      "cases": 4980,
+      "active": 1902,
+      "allocatorPeakMiB": 460,
+      "excludedForThirtyPercent": 141
+    },
+    "clean": {
+      "cases": 2490,
+      "cameras": 258,
+      "activeCases": 988,
+      "unchangedFallbackCases": 1502,
+      "sparse": false,
+      "byVersion": {
+        "whole": {
+          "sourceMAE": 0.0,
+          "predictionDrift": 0.0,
+          "lightingMAE": 9.911765,
+          "quantileLoss": 4.409796,
+          "coverage": 0.494631,
+          "changedCases": 0
+        },
+        "intersection": {
+          "sourceMAE": 1.133603,
+          "predictionDrift": 1.284907,
+          "lightingMAE": 10.072494,
+          "quantileLoss": 4.480236,
+          "coverage": 0.489321,
+          "changedCases": 709
+        },
+        "1.20.0": {
+          "sourceMAE": 1.105312,
+          "predictionDrift": 1.227096,
+          "lightingMAE": 10.079802,
+          "quantileLoss": 4.482276,
+          "coverage": 0.488046,
+          "changedCases": 709
+        },
+        "1.21.0": {
+          "sourceMAE": 0.770674,
+          "predictionDrift": 0.853701,
+          "lightingMAE": 10.080482,
+          "quantileLoss": 4.486227,
+          "coverage": 0.493063,
+          "changedCases": 323
+        },
+        "1.22.0": {
+          "sourceMAE": 0.48611,
+          "predictionDrift": 0.477614,
+          "lightingMAE": 10.050482,
+          "quantileLoss": 4.479477,
+          "coverage": 0.49093,
+          "changedCases": 134
+        },
+        "1.23.0": {
+          "sourceMAE": 0.188185,
+          "predictionDrift": 0.21338,
+          "lightingMAE": 9.954543,
+          "quantileLoss": 4.431524,
+          "coverage": 0.492363,
+          "changedCases": 90
+        }
+      },
+      "activeFraction": 0.440743
+    },
+    "mixed": {
+      "cases": 2490,
+      "cameras": 258,
+      "activeCases": 914,
+      "unchangedFallbackCases": 1576,
+      "sparse": false,
+      "byVersion": {
+        "whole": {
+          "sourceMAE": 9.382725,
+          "predictionDrift": 12.679265,
+          "lightingMAE": 18.851183,
+          "quantileLoss": 8.37133,
+          "coverage": 0.306849,
+          "changedCases": 0
+        },
+        "intersection": {
+          "sourceMAE": 7.747398,
+          "predictionDrift": 10.230911,
+          "lightingMAE": 16.586236,
+          "quantileLoss": 7.339361,
+          "coverage": 0.345628,
+          "changedCases": 835
+        },
+        "1.20.0": {
+          "sourceMAE": 7.761466,
+          "predictionDrift": 10.29141,
+          "lightingMAE": 16.662024,
+          "quantileLoss": 7.37527,
+          "coverage": 0.332186,
+          "changedCases": 835
+        },
+        "1.21.0": {
+          "sourceMAE": 7.741503,
+          "predictionDrift": 10.315283,
+          "lightingMAE": 16.649394,
+          "quantileLoss": 7.377012,
+          "coverage": 0.342056,
+          "changedCases": 633
+        },
+        "1.22.0": {
+          "sourceMAE": 7.838632,
+          "predictionDrift": 10.302121,
+          "lightingMAE": 16.679147,
+          "quantileLoss": 7.391025,
+          "coverage": 0.343458,
+          "changedCases": 413
+        },
+        "1.23.0": {
+          "sourceMAE": 8.755634,
+          "predictionDrift": 12.005816,
+          "lightingMAE": 18.193537,
+          "quantileLoss": 8.086685,
+          "coverage": 0.327462,
+          "changedCases": 244
+        }
+      },
+      "activeFraction": 0.401434
+    },
+    "cleanRisk": {
+      "whole": {
+        "source": {
+          "mean": 0.0,
+          "meanWhenChanged": null,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "atLeast": {
+            "4": 0,
+            "8": 0,
+            "16": 0,
+            "32": 0
+          }
+        },
+        "drift": {
+          "mean": 0.0,
+          "meanWhenChanged": null,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "atLeast": {
+            "4": 0,
+            "8": 0,
+            "16": 0,
+            "32": 0
+          }
+        },
+        "either": {
+          "mean": 0.0,
+          "meanWhenChanged": null,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "atLeast": {
+            "4": 0,
+            "8": 0,
+            "16": 0,
+            "32": 0
+          }
+        },
+        "severeExamples": []
+      },
+      "intersection": {
+        "source": {
+          "mean": 1.133603,
+          "meanWhenChanged": 3.513367,
+          "p95": 6.266667,
+          "p99": 17.666667,
+          "max": 80.466667,
+          "atLeast": {
+            "4": 195,
+            "8": 91,
+            "16": 28,
+            "32": 6
+          }
+        },
+        "drift": {
+          "mean": 1.284907,
+          "meanWhenChanged": 3.982305,
+          "p95": 7.263062,
+          "p99": 21.960634,
+          "max": 90.168641,
+          "atLeast": {
+            "4": 193,
+            "8": 99,
+            "16": 42,
+            "32": 13
+          }
+        },
+        "either": {
+          "mean": 1.68419,
+          "meanWhenChanged": 5.219798,
+          "p95": 9.133538,
+          "p99": 27.066667,
+          "max": 90.168641,
+          "atLeast": {
+            "4": 251,
+            "8": 129,
+            "16": 56,
+            "32": 16
+          }
+        },
+        "severeExamples": [
+          {
+            "material": "painted",
+            "sourceError": 37.666667,
+            "predictionDrift": 90.168641,
+            "lightingErrorChange": 78.046778
+          },
+          {
+            "material": "painted",
+            "sourceError": 80.466667,
+            "predictionDrift": 77.420653,
+            "lightingErrorChange": 31.302411
+          },
+          {
+            "material": "paper",
+            "sourceError": 68.866667,
+            "predictionDrift": 80.314448,
+            "lightingErrorChange": 80.314448
+          }
+        ]
+      },
+      "1.20.0": {
+        "source": {
+          "mean": 1.105312,
+          "meanWhenChanged": 3.425685,
+          "p95": 6.033333,
+          "p99": 17.033333,
+          "max": 78.7,
+          "atLeast": {
+            "4": 183,
+            "8": 90,
+            "16": 28,
+            "32": 6
+          }
+        },
+        "drift": {
+          "mean": 1.227096,
+          "meanWhenChanged": 3.803131,
+          "p95": 6.813705,
+          "p99": 21.803798,
+          "max": 90.083869,
+          "atLeast": {
+            "4": 184,
+            "8": 90,
+            "16": 40,
+            "32": 12
+          }
+        },
+        "either": {
+          "mean": 1.626445,
+          "meanWhenChanged": 5.040829,
+          "p95": 8.576186,
+          "p99": 26.133333,
+          "max": 90.083869,
+          "atLeast": {
+            "4": 242,
+            "8": 122,
+            "16": 54,
+            "32": 15
+          }
+        },
+        "severeExamples": [
+          {
+            "material": "painted",
+            "sourceError": 36.833333,
+            "predictionDrift": 90.083869,
+            "lightingErrorChange": 77.962007
+          },
+          {
+            "material": "plastic",
+            "sourceError": 27.2,
+            "predictionDrift": 79.084434,
+            "lightingErrorChange": 79.084434
+          },
+          {
+            "material": "painted",
+            "sourceError": 78.7,
+            "predictionDrift": 77.420653,
+            "lightingErrorChange": 31.302411
+          }
+        ]
+      },
+      "1.21.0": {
+        "source": {
+          "mean": 0.770674,
+          "meanWhenChanged": 5.885047,
+          "p95": 4.933333,
+          "p99": 17.366667,
+          "max": 80.466667,
+          "atLeast": {
+            "4": 160,
+            "8": 72,
+            "16": 23,
+            "32": 4
+          }
+        },
+        "drift": {
+          "mean": 0.853701,
+          "meanWhenChanged": 6.519057,
+          "p95": 4.676818,
+          "p99": 21.728113,
+          "max": 90.168641,
+          "atLeast": {
+            "4": 145,
+            "8": 77,
+            "16": 32,
+            "32": 11
+          }
+        },
+        "either": {
+          "mean": 1.132408,
+          "meanWhenChanged": 8.647333,
+          "p95": 6.666667,
+          "p99": 22.6,
+          "max": 90.168641,
+          "atLeast": {
+            "4": 197,
+            "8": 102,
+            "16": 44,
+            "32": 13
+          }
+        },
+        "severeExamples": [
+          {
+            "material": "painted",
+            "sourceError": 37.666667,
+            "predictionDrift": 90.168641,
+            "lightingErrorChange": 78.046778
+          },
+          {
+            "material": "painted",
+            "sourceError": 80.466667,
+            "predictionDrift": 77.420653,
+            "lightingErrorChange": 31.302411
+          },
+          {
+            "material": "plastic",
+            "sourceError": 27.333333,
+            "predictionDrift": 80.064363,
+            "lightingErrorChange": 80.064363
+          }
+        ]
+      },
+      "1.22.0": {
+        "source": {
+          "mean": 0.48611,
+          "meanWhenChanged": 10.186219,
+          "p95": 0.0,
+          "p99": 15.866667,
+          "max": 80.466667,
+          "atLeast": {
+            "4": 84,
+            "8": 57,
+            "16": 23,
+            "32": 6
+          }
+        },
+        "drift": {
+          "mean": 0.477614,
+          "meanWhenChanged": 10.008186,
+          "p95": 0.0,
+          "p99": 15.304258,
+          "max": 90.168641,
+          "atLeast": {
+            "4": 77,
+            "8": 50,
+            "16": 26,
+            "32": 10
+          }
+        },
+        "either": {
+          "mean": 0.689182,
+          "meanWhenChanged": 14.44151,
+          "p95": 0.0,
+          "p99": 23.0,
+          "max": 90.168641,
+          "atLeast": {
+            "4": 97,
+            "8": 69,
+            "16": 37,
+            "32": 13
+          }
+        },
+        "severeExamples": [
+          {
+            "material": "painted",
+            "sourceError": 37.666667,
+            "predictionDrift": 90.168641,
+            "lightingErrorChange": 78.046778
+          },
+          {
+            "material": "painted",
+            "sourceError": 80.466667,
+            "predictionDrift": 77.420653,
+            "lightingErrorChange": 31.302411
+          },
+          {
+            "material": "paper",
+            "sourceError": 68.866667,
+            "predictionDrift": 80.314448,
+            "lightingErrorChange": 80.314448
+          }
+        ]
+      },
+      "1.23.0": {
+        "source": {
+          "mean": 0.188185,
+          "meanWhenChanged": 5.728303,
+          "p95": 0.0,
+          "p99": 5.333333,
+          "max": 29.0,
+          "atLeast": {
+            "4": 40,
+            "8": 18,
+            "16": 4,
+            "32": 0
+          }
+        },
+        "drift": {
+          "mean": 0.21338,
+          "meanWhenChanged": 6.495228,
+          "p95": 0.0,
+          "p99": 5.930417,
+          "max": 80.064363,
+          "atLeast": {
+            "4": 34,
+            "8": 11,
+            "16": 3,
+            "32": 2
+          }
+        },
+        "either": {
+          "mean": 0.292857,
+          "meanWhenChanged": 8.914491,
+          "p95": 0.0,
+          "p99": 9.8,
+          "max": 80.064363,
+          "atLeast": {
+            "4": 53,
+            "8": 25,
+            "16": 5,
+            "32": 2
+          }
+        },
+        "severeExamples": [
+          {
+            "material": "plastic",
+            "sourceError": 27.333333,
+            "predictionDrift": 80.064363,
+            "lightingErrorChange": 80.064363
+          },
+          {
+            "material": "fabric",
+            "sourceError": 25.666667,
+            "predictionDrift": 72.597865,
+            "lightingErrorChange": 69.922855
+          },
+          {
+            "material": "wood",
+            "sourceError": 29.0,
+            "predictionDrift": 6.297203,
+            "lightingErrorChange": -6.297203
+          }
+        ]
+      }
+    },
+    "mixedImpact": {
+      "whole": {
+        "better": 0,
+        "worse": 0,
+        "equal": 2490,
+        "betterBy1_5": 0,
+        "worseBy1_5": 0,
+        "benefitAtLeast": {
+          "4": 0,
+          "8": 0,
+          "16": 0,
+          "32": 0
+        },
+        "harmAtLeast": {
+          "4": 0,
+          "8": 0,
+          "16": 0,
+          "32": 0
+        },
+        "meanBenefitWhenChanged": null,
+        "largestHarm": 0.0,
+        "largestBenefit": 0.0,
+        "lightingBetter": 0,
+        "lightingWorse": 0
+      },
+      "intersection": {
+        "better": 621,
+        "worse": 213,
+        "equal": 1656,
+        "betterBy1_5": 442,
+        "worseBy1_5": 114,
+        "benefitAtLeast": {
+          "4": 289,
+          "8": 190,
+          "16": 102,
+          "32": 30
+        },
+        "harmAtLeast": {
+          "4": 69,
+          "8": 32,
+          "16": 11,
+          "32": 4
+        },
+        "meanBenefitWhenChanged": 5.438104,
+        "largestHarm": 51.32517,
+        "largestBenefit": 78.731932,
+        "lightingBetter": 522,
+        "lightingWorse": 224
+      },
+      "1.20.0": {
+        "better": 628,
+        "worse": 207,
+        "equal": 1655,
+        "betterBy1_5": 440,
+        "worseBy1_5": 107,
+        "benefitAtLeast": {
+          "4": 286,
+          "8": 189,
+          "16": 101,
+          "32": 31
+        },
+        "harmAtLeast": {
+          "4": 63,
+          "8": 30,
+          "16": 10,
+          "32": 4
+        },
+        "meanBenefitWhenChanged": 5.338807,
+        "largestHarm": 50.768538,
+        "largestBenefit": 75.8564,
+        "lightingBetter": 518,
+        "lightingWorse": 227
+      },
+      "1.21.0": {
+        "better": 483,
+        "worse": 148,
+        "equal": 1859,
+        "betterBy1_5": 393,
+        "worseBy1_5": 86,
+        "benefitAtLeast": {
+          "4": 269,
+          "8": 178,
+          "16": 98,
+          "32": 30
+        },
+        "harmAtLeast": {
+          "4": 59,
+          "8": 26,
+          "16": 8,
+          "32": 4
+        },
+        "meanBenefitWhenChanged": 7.207025,
+        "largestHarm": 51.32517,
+        "largestBenefit": 78.461783,
+        "lightingBetter": 428,
+        "lightingWorse": 157
+      },
+      "1.22.0": {
+        "better": 348,
+        "worse": 65,
+        "equal": 2077,
+        "betterBy1_5": 319,
+        "worseBy1_5": 49,
+        "benefitAtLeast": {
+          "4": 247,
+          "8": 180,
+          "16": 101,
+          "32": 30
+        },
+        "harmAtLeast": {
+          "4": 39,
+          "8": 21,
+          "16": 10,
+          "32": 4
+        },
+        "meanBenefitWhenChanged": 10.890392,
+        "largestHarm": 51.32517,
+        "largestBenefit": 78.731932,
+        "lightingBetter": 307,
+        "lightingWorse": 89
+      },
+      "1.23.0": {
+        "better": 207,
+        "worse": 37,
+        "equal": 2246,
+        "betterBy1_5": 178,
+        "worseBy1_5": 22,
+        "benefitAtLeast": {
+          "4": 111,
+          "8": 58,
+          "16": 23,
+          "32": 13
+        },
+        "harmAtLeast": {
+          "4": 15,
+          "8": 4,
+          "16": 3,
+          "32": 2
+        },
+        "meanBenefitWhenChanged": 6.426752,
+        "largestHarm": 51.32517,
+        "largestBenefit": 78.461783,
+        "lightingBetter": 174,
+        "lightingWorse": 53
+      }
+    },
+    "byFold": {
+      "1": {
+        "clean": {
+          "cases": 341,
+          "cameras": 34,
+          "activeCases": 155,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              0.0,
+              0.0,
+              9.90295,
+              0
+            ],
+            "1.22.0": [
+              0.86675,
+              0.537116,
+              9.983452,
+              22
+            ],
+            "1.23.0": [
+              0.171385,
+              0.299183,
+              9.933198,
+              19
+            ]
+          }
+        },
+        "mixed": {
+          "cases": 341,
+          "cameras": 34,
+          "activeCases": 146,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              9.731554,
+              13.560383,
+              19.359736,
+              0
+            ],
+            "1.22.0": [
+              8.503619,
+              11.343965,
+              17.501296,
+              65
+            ],
+            "1.23.0": [
+              8.748223,
+              12.37574,
+              18.112857,
+              40
+            ]
+          }
+        }
+      },
+      "2": {
+        "clean": {
+          "cases": 197,
+          "cameras": 15,
+          "activeCases": 96,
+          "sparse": true,
+          "methods": {
+            "whole": [
+              0.0,
+              0.0,
+              9.891143,
+              0
+            ],
+            "1.22.0": [
+              0.204571,
+              0.468113,
+              10.287579,
+              8
+            ],
+            "1.23.0": [
+              0.04971,
+              0.062569,
+              9.882035,
+              4
+            ]
+          }
+        },
+        "mixed": {
+          "cases": 197,
+          "cameras": 15,
+          "activeCases": 90,
+          "sparse": true,
+          "methods": {
+            "whole": [
+              10.006485,
+              13.907926,
+              19.601486,
+              0
+            ],
+            "1.22.0": [
+              8.196662,
+              11.574185,
+              17.795814,
+              42
+            ],
+            "1.23.0": [
+              9.391481,
+              13.205106,
+              19.063879,
+              26
+            ]
+          }
+        }
+      },
+      "3": {
+        "clean": {
+          "cases": 212,
+          "cameras": 26,
+          "activeCases": 101,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              0.0,
+              0.0,
+              8.414112,
+              0
+            ],
+            "1.22.0": [
+              0.298393,
+              0.306141,
+              8.252411,
+              7
+            ],
+            "1.23.0": [
+              0.233553,
+              0.201468,
+              8.357084,
+              5
+            ]
+          }
+        },
+        "mixed": {
+          "cases": 212,
+          "cameras": 26,
+          "activeCases": 93,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              7.937493,
+              12.385244,
+              16.931345,
+              0
+            ],
+            "1.22.0": [
+              5.830513,
+              8.020451,
+              12.481858,
+              37
+            ],
+            "1.23.0": [
+              7.65064,
+              12.219493,
+              16.729326,
+              14
+            ]
+          }
+        }
+      },
+      "4": {
+        "clean": {
+          "cases": 503,
+          "cameras": 49,
+          "activeCases": 196,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              0.0,
+              0.0,
+              10.180315,
+              0
+            ],
+            "1.22.0": [
+              0.622575,
+              0.573065,
+              10.367878,
+              31
+            ],
+            "1.23.0": [
+              0.369541,
+              0.394538,
+              10.401269,
+              22
+            ]
+          }
+        },
+        "mixed": {
+          "cases": 503,
+          "cameras": 49,
+          "activeCases": 177,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              8.973091,
+              10.974444,
+              18.381257,
+              0
+            ],
+            "1.22.0": [
+              7.444739,
+              9.520095,
+              16.88248,
+              86
+            ],
+            "1.23.0": [
+              8.310115,
+              10.258197,
+              17.57028,
+              58
+            ]
+          }
+        }
+      },
+      "5": {
+        "clean": {
+          "cases": 1237,
+          "cameras": 134,
+          "activeCases": 440,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              0.0,
+              0.0,
+              11.170305,
+              0
+            ],
+            "1.22.0": [
+              0.438259,
+              0.503634,
+              11.361087,
+              66
+            ],
+            "1.23.0": [
+              0.116736,
+              0.109141,
+              11.19913,
+              40
+            ]
+          }
+        },
+        "mixed": {
+          "cases": 1237,
+          "cameras": 134,
+          "activeCases": 408,
+          "sparse": false,
+          "methods": {
+            "whole": [
+              10.265002,
+              12.568329,
+              19.98209,
+              0
+            ],
+            "1.22.0": [
+              9.217626,
+              11.051907,
+              18.734289,
+              183
+            ],
+            "1.23.0": [
+              9.677711,
+              11.970544,
+              19.491341,
+              106
+            ]
+          }
+        }
+      }
+    },
+    "byMixture": {
+      "5to10": {
+        "cases": 506,
+        "cameras": 206,
+        "activeCases": 206,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            2.824669,
+            4.035019,
+            11.665737,
+            0
+          ],
+          "intersection": [
+            3.216716,
+            4.213625,
+            11.19814,
+            182
+          ],
+          "1.20.0": [
+            3.196192,
+            4.152675,
+            11.222801,
+            182
+          ],
+          "1.21.0": [
+            3.175089,
+            4.228286,
+            11.241239,
+            104
+          ],
+          "1.22.0": [
+            3.090678,
+            4.154622,
+            11.39245,
+            60
+          ],
+          "1.23.0": [
+            2.922196,
+            4.165605,
+            11.628892,
+            44
+          ]
+        }
+      },
+      "10to20": {
+        "cases": 972,
+        "cameras": 245,
+        "activeCases": 351,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            9.665964,
+            13.027951,
+            19.93574,
+            0
+          ],
+          "intersection": [
+            7.670166,
+            9.920007,
+            17.09782,
+            323
+          ],
+          "1.20.0": [
+            7.69013,
+            10.021237,
+            17.235232,
+            323
+          ],
+          "1.21.0": [
+            7.55398,
+            9.878313,
+            17.023348,
+            261
+          ],
+          "1.22.0": [
+            7.760859,
+            9.865342,
+            16.968612,
+            174
+          ],
+          "1.23.0": [
+            8.602455,
+            11.957099,
+            18.897215,
+            108
+          ]
+        }
+      },
+      "20to30": {
+        "cases": 1012,
+        "cameras": 240,
+        "activeCases": 357,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            13.040987,
+            16.979202,
+            22.159228,
+            0
+          ],
+          "intersection": [
+            10.315948,
+            13.703619,
+            19.488466,
+            330
+          ],
+          "1.20.0": [
+            10.358851,
+            13.822884,
+            19.545891,
+            330
+          ],
+          "1.21.0": [
+            10.454091,
+            13.951827,
+            19.603106,
+            268
+          ],
+          "1.22.0": [
+            10.505209,
+            13.907281,
+            19.719174,
+            179
+          ],
+          "1.23.0": [
+            12.173574,
+            16.074159,
+            21.406494,
+            92
+          ]
+        }
+      }
+    },
+    "byMaterial": {
+      "cardboard": {
+        "cases": 218,
+        "cameras": 69,
+        "activeCases": 58,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            5.187618,
+            5.160236,
+            16.403132,
+            0
+          ],
+          "1.22.0": [
+            4.640955,
+            4.798183,
+            16.066707,
+            10
+          ],
+          "1.23.0": [
+            4.690955,
+            4.806344,
+            16.039545,
+            9
+          ]
+        }
+      },
+      "carpet": {
+        "cases": 14,
+        "cameras": 3,
+        "activeCases": 6,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            4.967778,
+            12.541839,
+            16.411014,
+            0
+          ],
+          "1.22.0": [
+            4.917778,
+            12.530506,
+            16.399681,
+            1
+          ],
+          "1.23.0": [
+            4.917778,
+            12.530506,
+            16.399681,
+            1
+          ]
+        }
+      },
+      "ceramic": {
+        "cases": 142,
+        "cameras": 48,
+        "activeCases": 46,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            5.504867,
+            6.081208,
+            12.147577,
+            0
+          ],
+          "1.22.0": [
+            3.58689,
+            4.606561,
+            10.558141,
+            12
+          ],
+          "1.23.0": [
+            4.90398,
+            5.877595,
+            11.807828,
+            7
+          ]
+        }
+      },
+      "clearPlastic": {
+        "cases": 214,
+        "cameras": 62,
+        "activeCases": 95,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            4.446233,
+            4.410084,
+            13.01678,
+            0
+          ],
+          "1.22.0": [
+            4.144955,
+            4.324752,
+            12.758415,
+            27
+          ],
+          "1.23.0": [
+            4.448871,
+            4.358062,
+            12.865335,
+            15
+          ]
+        }
+      },
+      "fabric": {
+        "cases": 302,
+        "cameras": 74,
+        "activeCases": 93,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            4.677201,
+            6.634794,
+            13.634869,
+            0
+          ],
+          "1.22.0": [
+            4.723239,
+            7.150082,
+            14.230372,
+            31
+          ],
+          "1.23.0": [
+            4.914382,
+            7.480849,
+            14.487455,
+            15
+          ]
+        }
+      },
+      "foliage": {
+        "cases": 38,
+        "cameras": 15,
+        "activeCases": 28,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            6.499339,
+            9.551791,
+            19.296124,
+            0
+          ],
+          "1.22.0": [
+            3.693436,
+            3.654841,
+            13.376454,
+            9
+          ],
+          "1.23.0": [
+            6.334656,
+            9.323408,
+            19.005458,
+            4
+          ]
+        }
+      },
+      "glass": {
+        "cases": 246,
+        "cameras": 71,
+        "activeCases": 58,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            3.994471,
+            5.789219,
+            12.61069,
+            0
+          ],
+          "1.22.0": [
+            3.881219,
+            5.203115,
+            12.050365,
+            17
+          ],
+          "1.23.0": [
+            4.06005,
+            5.835321,
+            12.65655,
+            9
+          ]
+        }
+      },
+      "leather": {
+        "cases": 60,
+        "cameras": 15,
+        "activeCases": 18,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            7.205999,
+            18.57872,
+            23.024233,
+            0
+          ],
+          "1.22.0": [
+            6.509471,
+            16.769033,
+            21.602747,
+            6
+          ],
+          "1.23.0": [
+            6.999749,
+            17.972832,
+            22.444817,
+            3
+          ]
+        }
+      },
+      "linoleum": {
+        "cases": 22,
+        "cameras": 5,
+        "activeCases": 0,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            3.523704,
+            4.141196,
+            10.131648,
+            0
+          ],
+          "1.22.0": [
+            3.523704,
+            4.141196,
+            10.131648,
+            0
+          ],
+          "1.23.0": [
+            3.523704,
+            4.141196,
+            10.131648,
+            0
+          ]
+        }
+      },
+      "marble": {
+        "cases": 236,
+        "cameras": 40,
+        "activeCases": 74,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            6.078607,
+            7.62235,
+            13.382489,
+            0
+          ],
+          "1.22.0": [
+            5.873554,
+            6.866829,
+            12.833163,
+            21
+          ],
+          "1.23.0": [
+            6.115272,
+            7.477598,
+            13.115588,
+            12
+          ]
+        }
+      },
+      "metal": {
+        "cases": 624,
+        "cameras": 156,
+        "activeCases": 280,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            3.877919,
+            5.99447,
+            15.949132,
+            0
+          ],
+          "1.22.0": [
+            3.77587,
+            5.649366,
+            15.543084,
+            48
+          ],
+          "1.23.0": [
+            3.846121,
+            6.045605,
+            15.767561,
+            26
+          ]
+        }
+      },
+      "painted": {
+        "cases": 764,
+        "cameras": 172,
+        "activeCases": 270,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            6.210841,
+            5.021739,
+            12.08118,
+            0
+          ],
+          "1.22.0": [
+            5.533104,
+            3.571082,
+            10.441108,
+            105
+          ],
+          "1.23.0": [
+            5.977444,
+            4.782368,
+            11.736373,
+            73
+          ]
+        }
+      },
+      "paper": {
+        "cases": 356,
+        "cameras": 95,
+        "activeCases": 194,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            4.90312,
+            4.197248,
+            12.495811,
+            0
+          ],
+          "1.22.0": [
+            4.504661,
+            3.64043,
+            12.175158,
+            55
+          ],
+          "1.23.0": [
+            4.648026,
+            4.042187,
+            12.462974,
+            34
+          ]
+        }
+      },
+      "plastic": {
+        "cases": 932,
+        "cameras": 180,
+        "activeCases": 307,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            5.020728,
+            8.531013,
+            18.273458,
+            0
+          ],
+          "1.22.0": [
+            4.690304,
+            8.382654,
+            18.124339,
+            61
+          ],
+          "1.23.0": [
+            4.99128,
+            8.717188,
+            18.441166,
+            28
+          ]
+        }
+      },
+      "rubber": {
+        "cases": 22,
+        "cameras": 6,
+        "activeCases": 0,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            7.576667,
+            20.787498,
+            23.464546,
+            0
+          ],
+          "1.22.0": [
+            7.576667,
+            20.787498,
+            23.464546,
+            0
+          ],
+          "1.23.0": [
+            7.576667,
+            20.787498,
+            23.464546,
+            0
+          ]
+        }
+      },
+      "sponge": {
+        "cases": 30,
+        "cameras": 14,
+        "activeCases": 0,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            2.67619,
+            4.353227,
+            10.284661,
+            0
+          ],
+          "1.22.0": [
+            2.67619,
+            4.353227,
+            10.284661,
+            0
+          ],
+          "1.23.0": [
+            2.67619,
+            4.353227,
+            10.284661,
+            0
+          ]
+        }
+      },
+      "tile": {
+        "cases": 54,
+        "cameras": 15,
+        "activeCases": 42,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            2.303444,
+            4.244248,
+            7.820926,
+            0
+          ],
+          "1.22.0": [
+            1.293389,
+            1.70398,
+            5.605835,
+            17
+          ],
+          "1.23.0": [
+            2.205056,
+            3.974414,
+            7.73731,
+            12
+          ]
+        }
+      },
+      "wicker": {
+        "cases": 36,
+        "cameras": 16,
+        "activeCases": 23,
+        "sparse": true,
+        "methods": {
+          "whole": [
+            4.840741,
+            4.513517,
+            12.379513,
+            0
+          ],
+          "1.22.0": [
+            3.71821,
+            2.30871,
+            9.514085,
+            12
+          ],
+          "1.23.0": [
+            3.832716,
+            2.456611,
+            9.661985,
+            9
+          ]
+        }
+      },
+      "wood": {
+        "cases": 670,
+        "cameras": 143,
+        "activeCases": 310,
+        "sparse": false,
+        "methods": {
+          "whole": [
+            4.094374,
+            6.589836,
+            14.912511,
+            0
+          ],
+          "1.22.0": [
+            3.606277,
+            4.903425,
+            13.225689,
+            115
+          ],
+          "1.23.0": [
+            3.885403,
+            6.110511,
+            14.33551,
+            77
+          ]
+        }
+      }
+    }
+  },
+  "screen": {
+    "1.22.0": {
+      "original": [
+        "clean average exceeds 0.5",
+        "clean maximum exceeds 24",
+        "over 1% clean cases reach 8"
+      ],
+      "shifted": [
+        "clean maximum exceeds 24",
+        "over 1% clean cases reach 8"
+      ]
+    },
+    "1.23.0": {
+      "original": [
+        "clean maximum exceeds 24",
+        "over 1% clean cases reach 8"
+      ],
+      "shifted": [
+        "clean maximum exceeds 24",
+        "over 1% clean cases reach 8"
+      ]
+    }
+  }
+}

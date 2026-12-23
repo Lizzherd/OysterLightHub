@@ -1,0 +1,23 @@
+{
+  "protocol": "Loki/RepeatedInput/1",
+  "versions": [
+    "1.2.0",
+    "1.8.0",
+    "1.11.0",
+    "1.18.0",
+    "1.19.0"
+  ],
+  "previousLock": "940df67e904a890eee332733ab4632d42e8e375410bd9d945835d9d5e7a75e3a",
+  "scaleLock": "6389728c74513a8ab5117a01e81f2d3f2ce18f924445a2af20f56d7db317b08e",
+  "history": "1.17.0 with interior mask measurements lowered ordinary plastic MAE but missed two stability gates on the original eight training buildings. This post-selection experiment tests one added, fixed rule. All historical results remain unchanged. A pass is permission only to design a new independent experiment.",
+  "design": "Use exactly the two existing predictors 1.16.0 and 1.17.0 as matched controls. Recompute from the same pairs, require their prior study and every summary value to match. Versions 1.18.0 and 1.19.0 add one CPU correction to each control, respectively. The correction predicts the shift of the fixed 1.8.0 median towards the other valid source lights of the same component. Keep both variants locked and use the entire eight-building outer loop. No external, validation or prior test data, no neural refits, no renderer.",
+  "fit": "Within the seven available training buildings the base output of each inner camera excludes its own building and the outer fold. Group by camera, material and connected component. Let m_i denote the inner 1.8.0 median and h_i the mean of all the other valid input medians in the same group, excluding source i. Fit one HistGradientBoostingRegressor on h_i - m_i using squared_error and the 1.16.0/1.17.0 hyperparameters, features, folds and sample weights. This label uses other input predictions, not observed responses. At prediction use a single source only, with the new regressor fit outside the current building.",
+  "method": "Set lambda=0.2 as in the previous 1.15.0 stability study. Move the existing quantile estimates by lambda/(1+lambda) times the predicted shift, clipped to [-4,4]. This is a damped estimate, motivated by quadratic shrinkage of a baseline towards a repeated-source mean. The model predicts a baseline difference and need not exactly solve that objective after the prior residuals. Add the same offset to all three corrected quantiles after ordering, then clip values to [0,255]. Other tasks unchanged.",
+  "lambda": 0.2,
+  "shiftLimit": 4,
+  "gate": "Apply all 1.16.0 and 1.17.0 checks unchanged to the corresponding new variants. In each new version require overall, ordinary plastic and large plastic (area at least 10 percent) repeat SD to decrease by at least 2 percent versus its matched previous version, with no more than 1.5 percent MAE or 1.5 percent pinball cost in each of the same three groups. Match 1.19.0 versus 1.18.0 with the previous full mask comparison. Require all portable numerical drifts below 1e-5 and no new interval crossings. Log independent camera counts, all subgroup metrics, fold-paired uncertainty, raw clipping rates and the worst material changes. No tuning after this protocol.",
+  "repeatGainPct": 2,
+  "maxMaeCostPct": 1.5,
+  "maxPinballCostPct": 1.5,
+  "decision": "No new effect validation or deployment. If the development checks pass, retain only a private profile and propose separate, prospective scene and Apollo measurement tests. Retain failures. No old held-out measurements may be opened to rescue a candidate."
+}

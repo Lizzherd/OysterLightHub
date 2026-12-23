@@ -1,0 +1,699 @@
+{
+  "version": "1.2.0-occ.dev.4",
+  "enabled": false,
+  "method": "Fit one binary and two subtype outputs with class-balanced ridge regression. Use validation blocked and mask rates and previous COS development recall with equal weight. Require <=10 percent validation and previous COS control alerts separately. Break ties by lower summed false rates then listed candidate and ascending threshold. A silent choice is always available.",
+  "source": {
+    "pyrois_occ_plan.json": "6d9e785e88834b5bca4471baf753198bb3129ec9af4ce792066a9294fe072bdd",
+    "pyrois_occ_cos.py": "921d27d60d4cb9d91f8c62448c49e10812f7db946618ff9638e6333a45cadc3b",
+    "pyrois_occ_baseline.py": "1e8ffbfb4d8072da63c3b1d4ae5245edc141bfd2ecfbe13c0e82c8d17925c5bd",
+    "pyrois_occ_data.py": "8fc374f478d02ea65bf3d7e910f2e31356ba3e7c590651e30ed20963079c9cec",
+    "pyrois_occ_model.py": "d803408540a4dd9c39c72704f28f92d5ae7aac712c9cdc8a93714a0c20b4d678",
+    "pyrois_occ_fit.py": "42b6081c7042cea2f58b8368817b96036e447f2d8d66b51d78c48f585b1401a1"
+  },
+  "features": {
+    "plan": "6d9e785e88834b5bca4471baf753198bb3129ec9af4ce792066a9294fe072bdd",
+    "groups": "6411381f9ce8932ca69fd85b212d0617f2e9bc4214a7e569bb5a43946db39b2c",
+    "source": {
+      "pyrois_occ_plan.json": "6d9e785e88834b5bca4471baf753198bb3129ec9af4ce792066a9294fe072bdd",
+      "pyrois_occ_cos.py": "921d27d60d4cb9d91f8c62448c49e10812f7db946618ff9638e6333a45cadc3b",
+      "pyrois_occ_baseline.py": "1e8ffbfb4d8072da63c3b1d4ae5245edc141bfd2ecfbe13c0e82c8d17925c5bd",
+      "pyrois_occ_data.py": "8fc374f478d02ea65bf3d7e910f2e31356ba3e7c590651e30ed20963079c9cec",
+      "pyrois_occ_model.py": "d803408540a4dd9c39c72704f28f92d5ae7aac712c9cdc8a93714a0c20b4d678",
+      "pyrois_occ_fit.py": "42b6081c7042cea2f58b8368817b96036e447f2d8d66b51d78c48f585b1401a1"
+    },
+    "weight": "5c1a416349c4cf298f2a6a5e2600ed0ee55e604713578f5e74e6bc8bcaef7997",
+    "cache": "7e2f75b38f0c81943a8766357f572e866f466a21a855542fddb9693828a103b6",
+    "rows": 2021,
+    "timingSeconds": 27.371,
+    "backend": {
+      "device": "cuda:0",
+      "torch": "2.10.0+cu128",
+      "torchvision": "0.25.0+cpu",
+      "opencv": "5.1.0",
+      "cudaInitialFreeMiB": 4571,
+      "tensorCapMiB": 150,
+      "peakAllocatedMiB": 71.227,
+      "peakReservedMiB": 108.0,
+      "sampledTotalChangeMiB": 255,
+      "hardware": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    "parityFrames": 18,
+    "maxDescriptorDifference": 9.5367431640625e-06
+  },
+  "backend": {
+    "device": "cuda:0",
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cpu",
+    "opencv": "5.1.0",
+    "cudaInitialFreeMiB": 4574,
+    "tensorCapMiB": 150,
+    "peakAllocatedMiB": 29.924,
+    "peakReservedMiB": 56.0,
+    "sampledTotalChangeMiB": 207,
+    "hardware": "NVIDIA GeForce RTX 5060 Ti"
+  },
+  "iterations": 144,
+  "parity": {
+    "context": {
+      "residual": 1.9785307489393707e-15,
+      "maxParameterDifferenceCPU": 2.1110890813247352e-13
+    },
+    "close": {
+      "residual": 1.9879872817589637e-15,
+      "maxParameterDifferenceCPU": 1.66644475996236e-13
+    },
+    "both": {
+      "residual": 8.746278773281952e-16,
+      "maxParameterDifferenceCPU": 8.23646706393788e-14
+    }
+  },
+  "cohorts": {
+    "input": {
+      "plan": "6d9e785e88834b5bca4471baf753198bb3129ec9af4ce792066a9294fe072bdd",
+      "code": "8fc374f478d02ea65bf3d7e910f2e31356ba3e7c590651e30ed20963079c9cec",
+      "marks": {
+        "screen": "6b1faf49f7f102edd5f257902db609760285c4cc9165958e20efeb0ad9cd9fc8",
+        "labels": "3ab203344ed3921bb7b155d6ba80568a9932210a8168533959759781c5e333fa"
+      },
+      "oldMarks": {
+        "screen": "6b14f61ae4f9e14657dc709ca9de541abaca4edd0275d6a6e93066f5c48f5e49",
+        "labels": "04d54f7c160b9605d82d9039d03339e88134f9e8a7bc3bea1de338e79cb23b09"
+      },
+      "publicArchive": "fe440aacbbb2858622d19e533d90b1d8ecbd6687d12b3312b147ddf3a04209d4",
+      "publicClassExclusions": {
+        "incorrect_mask": 767
+      },
+      "counts": {
+        "cos": {
+          "source": 216,
+          "near": 1
+        },
+        "calibration": {
+          "source": 136
+        },
+        "mask": {
+          "source": 222,
+          "small": 11,
+          "missing": 7,
+          "noFaceMaskOverlap": 3
+        },
+        "provider": {
+          "source": 3091,
+          "multiple": 166,
+          "missing": 173,
+          "near": 231,
+          "small": 63,
+          "same": 76
+        }
+      }
+    },
+    "selection": {
+      "train": {
+        "count": 1413,
+        "accounts": 0,
+        "labels": {
+          "0": 317,
+          "1": 339,
+          "2": 366,
+          "3": 391
+        }
+      },
+      "validation": {
+        "count": 472,
+        "accounts": 0,
+        "labels": {
+          "0": 106,
+          "1": 113,
+          "2": 122,
+          "3": 131
+        }
+      },
+      "provider_test": {
+        "count": 473,
+        "accounts": 0,
+        "labels": {
+          "0": 106,
+          "1": 113,
+          "2": 123,
+          "3": 131
+        }
+      },
+      "calibration": {
+        "count": 136,
+        "accounts": 136,
+        "labels": {
+          "0": 102,
+          "3": 14,
+          "4": 4,
+          "1": 11,
+          "2": 5
+        }
+      },
+      "mask": {
+        "count": 199,
+        "accounts": 0,
+        "labels": {
+          "2": 199
+        }
+      },
+      "cos": {
+        "count": 215,
+        "accounts": 205,
+        "labels": {
+          "0": 162,
+          "2": 10,
+          "3": 19,
+          "4": 7,
+          "1": 17
+        }
+      }
+    },
+    "geometry": {
+      "scene": {
+        "candidates": 143,
+        "matchedPairs": 26,
+        "withinGroup": 26
+      },
+      "file": {
+        "candidates": 128,
+        "matchedPairs": 10,
+        "withinGroup": 10
+      },
+      "pastScenes": {
+        "candidates": 1,
+        "earlier": 4132
+      }
+    },
+    "duplicates": {
+      "provider": 24,
+      "mask": 2
+    },
+    "matcher": "4ac70321e8ab6cd931668be80bef475a3a3a0c0ade13ff8410077ecb851c1bc3",
+    "priorPlan": "040c90ec8495b41933301d2f03e4ddbd1f347a09769f879b8130e99cb105c95a"
+  },
+  "poolOrder": [
+    "validationBlocked",
+    "validationMask",
+    "priorCOSPositive",
+    "validationNegative",
+    "priorCOSNegative"
+  ],
+  "trainingClasses": {
+    "0": 317,
+    "1": 339,
+    "2": 366,
+    "3": 391
+  },
+  "fitSeconds": 3.825,
+  "candidates": {
+    "context/binary/0.3": {
+      "cutoff": 0.2572213472903015,
+      "selection": 0.6871590833805677,
+      "penalty": 0.10717163577759871,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 100
+        },
+        {
+          "total": 131,
+          "alerts": 128
+        },
+        {
+          "total": 34,
+          "alerts": 9
+        },
+        {
+          "total": 219,
+          "alerts": 2
+        },
+        {
+          "total": 102,
+          "alerts": 10
+        }
+      ]
+    },
+    "context/maxTypes/0.3": {
+      "cutoff": 0.5909551338339328,
+      "selection": 0.579264417567803,
+      "penalty": 0.09803921568627451,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 77
+        },
+        {
+          "total": 131,
+          "alerts": 118
+        },
+        {
+          "total": 34,
+          "alerts": 7
+        },
+        {
+          "total": 219,
+          "alerts": 0
+        },
+        {
+          "total": 102,
+          "alerts": 10
+        }
+      ]
+    },
+    "context/binary/3.0": {
+      "cutoff": 0.18566229226906097,
+      "selection": 0.7075165443476852,
+      "penalty": 0.11173784582326081,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 102
+        },
+        {
+          "total": 131,
+          "alerts": 130
+        },
+        {
+          "total": 34,
+          "alerts": 10
+        },
+        {
+          "total": 219,
+          "alerts": 3
+        },
+        {
+          "total": 102,
+          "alerts": 10
+        }
+      ]
+    },
+    "context/maxTypes/3.0": {
+      "cutoff": 0.44113874861350905,
+      "selection": 0.690561195069944,
+      "penalty": 0.11173784582326081,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 95
+        },
+        {
+          "total": 131,
+          "alerts": 127
+        },
+        {
+          "total": 34,
+          "alerts": 11
+        },
+        {
+          "total": 219,
+          "alerts": 3
+        },
+        {
+          "total": 102,
+          "alerts": 10
+        }
+      ]
+    },
+    "context/binary/30.0": {
+      "cutoff": 0.10674272097328893,
+      "selection": 0.6914175506268081,
+      "penalty": 0.11173784582326081,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 88
+        },
+        {
+          "total": 131,
+          "alerts": 131
+        },
+        {
+          "total": 34,
+          "alerts": 12
+        },
+        {
+          "total": 219,
+          "alerts": 3
+        },
+        {
+          "total": 102,
+          "alerts": 10
+        }
+      ]
+    },
+    "context/maxTypes/30.0": {
+      "cutoff": 0.31053169428506194,
+      "selection": 0.6227373442181278,
+      "penalty": 0.12087026591458501,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 63
+        },
+        {
+          "total": 131,
+          "alerts": 127
+        },
+        {
+          "total": 34,
+          "alerts": 13
+        },
+        {
+          "total": 219,
+          "alerts": 5
+        },
+        {
+          "total": 102,
+          "alerts": 10
+        }
+      ]
+    },
+    "close/binary/0.3": {
+      "cutoff": 0.11529013042569869,
+      "selection": 0.736633860151494,
+      "penalty": 0.08232608111737846,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 110
+        },
+        {
+          "total": 131,
+          "alerts": 129
+        },
+        {
+          "total": 34,
+          "alerts": 11
+        },
+        {
+          "total": 219,
+          "alerts": 3
+        },
+        {
+          "total": 102,
+          "alerts": 7
+        }
+      ]
+    },
+    "close/maxTypes/0.3": {
+      "cutoff": 0.4476727209097478,
+      "selection": 0.6678469160158119,
+      "penalty": 0.08756379264034381,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 94
+        },
+        {
+          "total": 131,
+          "alerts": 123
+        },
+        {
+          "total": 34,
+          "alerts": 10
+        },
+        {
+          "total": 219,
+          "alerts": 2
+        },
+        {
+          "total": 102,
+          "alerts": 8
+        }
+      ]
+    },
+    "close/binary/3.0": {
+      "cutoff": 0.08781420282527613,
+      "selection": 0.7464377817201214,
+      "penalty": 0.10260542573193661,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 110
+        },
+        {
+          "total": 131,
+          "alerts": 129
+        },
+        {
+          "total": 34,
+          "alerts": 12
+        },
+        {
+          "total": 219,
+          "alerts": 1
+        },
+        {
+          "total": 102,
+          "alerts": 10
+        }
+      ]
+    },
+    "close/maxTypes/3.0": {
+      "cutoff": 0.3804379912081496,
+      "selection": 0.6684088226706025,
+      "penalty": 0.11173784582326081,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 95
+        },
+        {
+          "total": 131,
+          "alerts": 126
+        },
+        {
+          "total": 34,
+          "alerts": 9
+        },
+        {
+          "total": 219,
+          "alerts": 3
+        },
+        {
+          "total": 102,
+          "alerts": 10
+        }
+      ]
+    },
+    "close/binary/30.0": {
+      "cutoff": 0.033803951186321284,
+      "selection": 0.7841530054644809,
+      "penalty": 0.09669621273166801,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 104
+        },
+        {
+          "total": 131,
+          "alerts": 131
+        },
+        {
+          "total": 34,
+          "alerts": 17
+        },
+        {
+          "total": 219,
+          "alerts": 4
+        },
+        {
+          "total": 102,
+          "alerts": 8
+        }
+      ]
+    },
+    "close/maxTypes/30.0": {
+      "cutoff": 0.25106382963988205,
+      "selection": 0.6796322333213101,
+      "penalty": 0.1300026860059092,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 91
+        },
+        {
+          "total": 131,
+          "alerts": 127
+        },
+        {
+          "total": 34,
+          "alerts": 11
+        },
+        {
+          "total": 219,
+          "alerts": 7
+        },
+        {
+          "total": 102,
+          "alerts": 10
+        }
+      ]
+    },
+    "both/binary/0.3": {
+      "cutoff": 0.11079447745237662,
+      "selection": 0.7486878620801343,
+      "penalty": 0.11630405586892291,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 118
+        },
+        {
+          "total": 131,
+          "alerts": 129
+        },
+        {
+          "total": 34,
+          "alerts": 10
+        },
+        {
+          "total": 219,
+          "alerts": 4
+        },
+        {
+          "total": 102,
+          "alerts": 10
+        }
+      ]
+    },
+    "both/maxTypes/0.3": {
+      "cutoff": 0.4719792857614505,
+      "selection": 0.6413538760517347,
+      "penalty": 0.10717163577759871,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 94
+        },
+        {
+          "total": 131,
+          "alerts": 128
+        },
+        {
+          "total": 34,
+          "alerts": 6
+        },
+        {
+          "total": 219,
+          "alerts": 2
+        },
+        {
+          "total": 102,
+          "alerts": 10
+        }
+      ]
+    },
+    "both/binary/3.0": {
+      "cutoff": 0.13445451860340019,
+      "selection": 0.7364461489764221,
+      "penalty": 0.0679559495030889,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 109
+        },
+        {
+          "total": 131,
+          "alerts": 130
+        },
+        {
+          "total": 34,
+          "alerts": 11
+        },
+        {
+          "total": 219,
+          "alerts": 2
+        },
+        {
+          "total": 102,
+          "alerts": 6
+        }
+      ]
+    },
+    "both/maxTypes/3.0": {
+      "cutoff": 0.4014441145490021,
+      "selection": 0.7042223972557363,
+      "penalty": 0.10650013430029547,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 100
+        },
+        {
+          "total": 131,
+          "alerts": 127
+        },
+        {
+          "total": 34,
+          "alerts": 11
+        },
+        {
+          "total": 219,
+          "alerts": 4
+        },
+        {
+          "total": 102,
+          "alerts": 9
+        }
+      ]
+    },
+    "both/binary/30.0": {
+      "cutoff": 0.03991261970033465,
+      "selection": 0.778688524590164,
+      "penalty": 0.11173784582326081,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 102
+        },
+        {
+          "total": 131,
+          "alerts": 131
+        },
+        {
+          "total": 34,
+          "alerts": 17
+        },
+        {
+          "total": 219,
+          "alerts": 3
+        },
+        {
+          "total": 102,
+          "alerts": 10
+        }
+      ]
+    },
+    "both/maxTypes/30.0": {
+      "cutoff": 0.2922799912830229,
+      "selection": 0.651184788769719,
+      "penalty": 0.0770883695944131,
+      "gates": [
+        {
+          "total": 122,
+          "alerts": 77
+        },
+        {
+          "total": 131,
+          "alerts": 127
+        },
+        {
+          "total": 34,
+          "alerts": 12
+        },
+        {
+          "total": 219,
+          "alerts": 4
+        },
+        {
+          "total": 102,
+          "alerts": 6
+        }
+      ]
+    }
+  },
+  "selected": "close/binary/30.0",
+  "readoutHash": "d7e4e9753bfa13551035352e43d8bead947ee11d9607d5c93d41e93eca27b02c",
+  "headParameters": 2880
+}

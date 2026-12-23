@@ -1,0 +1,31 @@
+{
+  "version": "1.2.0-review.dev.3",
+  "plan": "040c90ec8495b41933301d2f03e4ddbd1f347a09769f879b8130e99cb105c95a",
+  "reserved": 1080,
+  "oldScreened": 3052,
+  "oldScreenedAccounts": 1238,
+  "remaining": 627,
+  "remainingAccounts": 479,
+  "excluded": {
+    "small": 59,
+    "missing": 92
+  },
+  "eligible": 476,
+  "ambiguous": 52,
+  "visualTargets": 34,
+  "visualControls": 390,
+  "selectedPhotos": 136,
+  "selectedWorks": 136,
+  "selectedAccounts": 136,
+  "accountOverlap": 0,
+  "workOverlap": 0,
+  "method": "Prescreen by author, post, image ID, bytes and directional dHash. SIFT and luminance candidates incl. mirror, then affine and overlap checks against all prior and reserved frames. No replacement. Shared people under other posting accounts remain possible.",
+  "script": "a59ffb9a6ab9b5952c2a502770b45d796b5f60184725e6d0689334ea5f2d91e6",
+  "matcher": "4ac70321e8ab6cd931668be80bef475a3a3a0c0ade13ff8410077ecb851c1bc3",
+  "overlap": {
+    "crossCandidates": 1,
+    "crossHits": 0,
+    "withinCandidates": 0,
+    "withinHits": 0
+  }
+}

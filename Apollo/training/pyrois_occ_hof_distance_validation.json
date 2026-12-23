@@ -1,0 +1,26 @@
+{
+  "version": "1.2.0-hand.dev.5",
+  "enabled": false,
+  "postHoc": true,
+  "device": "cpu",
+  "program": "b301f5fe072e1150ed0f6bdca7eb75d6a6d5ea6084d3a18b2f4c92f5b36b958e",
+  "primary": "bb790cff38caf1a5ab23857206ddacc130730b95ed40d4a96e252b66f464c5d4",
+  "input": "d92898780722f65de1b4e536dbe0833aff78b788a3dfaba3a12d1c018b7c7e23",
+  "groups": {
+    "insideExpanded": {
+      "frames": 46,
+      "people": 4,
+      "alerts": 18,
+      "frameRate": 0.391304347826087,
+      "personRate": 0.21236559139784944
+    },
+    "outsideExpanded": {
+      "frames": 60,
+      "people": 4,
+      "alerts": 6,
+      "frameRate": 0.1,
+      "personRate": 0.2727272727272727
+    }
+  },
+  "scope": "Controls of the original confirmation only. Inner ellipse radii expanded by 25 percent. Alert counts and participant means may point in opposite directions. No new sample or estimate of causation."
+}

@@ -1,0 +1,56 @@
+{
+  "protocol": "Loki/MaterialGuard/1",
+  "scope": "One registered five-building development cross-check of sampling under material contamination. Review of both source-light panels in one invocation after rule freeze. Existing visual and lighting models have seen this dataset. The first source was previously used for developing the sampling problem. New conditions reuse cameras, not independent scenery. No release or test-set claim. No changes to Apollo. Do not consult the previous development review, earlier external reports, new test labels or user pictures.",
+  "samplingPlan": "6f98f25cc7bb725802fe7d484c410a54044642aa4677a6480d3cb92cbe8d1503",
+  "training": [
+    "fulkerson",
+    "memorial",
+    "state",
+    "summer",
+    "willow"
+  ],
+  "folds": "Five rotations. Hold every camera of one original building out of fitting, fit all rules anew on the first eligible source of the remaining four. No full five-building parameters may enter a fold. Each camera is reviewed only under its own excluded-building model. No target lights used in any fit. The existing frozen 1.2.0 computes predicted responses. Its original training included all of these buildings.",
+  "source": "https://projects.csail.mit.edu/illumination/",
+  "panels": [
+    "original",
+    "shifted"
+  ],
+  "original": "Reuse prior per-camera records from five buildings only. Same connected targets and three conditions at clean, 10 and 25 percent neighbor pixels. Review held-out building with corresponding leave-building-out fits. Do not change the 120-pixel and absolute majority fallback.",
+  "shifted": "Acquire only the second distinct valid source index in each original camera. Require enough neighbors for 30 percent under the same distance rule before sampling. Pair clean with an unseen mixture drawn by hashing camera, material and component to 500..3000 basis points inclusive. Apply the same default DMS to the full source only. Keep the registered source support thresholds. Report missing conditions and cameras without replacing any. No second-panel data for fitting, feature engineering or threshold choice. Same 20-light target as first source.",
+  "gpu": "Use only the default CUDA DMS. Reserve at least 4.7 GiB system and 2.5 GiB device memory. Keep only numerical features in local research storage.",
+  "versions": [
+    "whole",
+    "intersection",
+    "1.20.0",
+    "1.21.0",
+    "1.22.0",
+    "1.23.0"
+  ],
+  "models": "Refit both interpolation controls from the sampling protocol within each four-building fold. New rules are binary switches only. They either retain the whole region or take the entire matching subset. No scaling down large changes after inspection. Learn on rows where matching support is eligible using the existing building/camera/target/condition weights. No reference light outcomes, true mixture percentages, pixel labels, human metadata, filenames, building identifiers or target categories in input. Input consists only of measurable source statistics and change in the frozen estimate.",
+  "features": [
+    "matchingShare",
+    "meanMatchingConfidence",
+    "bias10",
+    "bias50",
+    "bias90",
+    "shift10",
+    "shift50",
+    "shift90",
+    "wholeSpan",
+    "supportSpan",
+    "supportMeanRGBDistance",
+    "logRegionSize",
+    "wholeMedian",
+    "relativeMedianShift",
+    "relativeSpanChange",
+    "beforePrediction",
+    "signedPredictionShift",
+    "absolutePredictionShift"
+  ],
+  "gain": "For each action compute 0.5 times the sum of absolute mean source-quantile change from the clean region and absolute shift in predicted median highlight from clean, in display gray units. Raw benefit = loss of whole minus loss of intersection. The magnitude used for learning is capped at 20. Multiply the cost of nonzero clean-region changes by two only in the learning target. Tail and evaluation metrics are always uncapped.",
+  "seed": 1223,
+  "estimator": "sklearn.ensemble.ExtraTreesRegressor using 48 trees, depth at most 5, leaf size at least 32, max_features 0.65, no bootstrap, squared error, seed 1223 and one CPU thread. Canonicalize exports to 10 decimal places and use float32 input for deterministic comparisons. Save the parameters locally as JSON without executable objects. Test tree export parity against sklearn with absolute tolerance 1e-6.",
+  "approval": "1.22.0 fits weighted utility only and takes full matching support iff estimated utility is positive. 1.23.0 fits that utility and three additional indicator targets together. Switch only if utility is positive, estimated probability of benefit at least 1.5 exceeds that of harm at least 1.5 by more than 0.03 and estimated probability of harm at least 8 is less than 0.075. Use raw signed benefit for the indicator targets.",
+  "review": "Compare equal buildings, eligible source cameras, original targets and mixture conditions within the specified panel and group. Empty cameras count in coverage only. Report direct counts of changed, improved and worsened cases, percentages and tail summaries. For clean cases include conditional-on-change means, weighted P95 and P99, maxima, counts crossing 4, 8, 16 and 32 gray, severe examples per version with identity-free label and measured deltas. For mixed cases distinguish meaningful benefits from moderate and severe harm and keep unaltered unsupported cases. Include individual levels on first panel and ranges below 10, 10 to 20 exclusive, and at least 20 on second, based on intended mixture fraction.",
+  "decision": "No rollout. Screen each new model on both panels. On clean cases require source MAE and prediction drift both at most 0.5, each building at most 1.0, no case over 24 on either metric, no more than 1 percent of cases reaching 8 on either metric, and true reference lighting MAE no more than 0.5 above whole. On mixed cases require changes on at least 10 percent of support-eligible cases, at least 5 percent less source MAE and 3 percent less prediction drift in aggregate than whole, a larger count of meaningful benefits than harms, nonincreasing reference lighting MAE and quantile loss and coverage loss at most 1 percentage point. Flag any supported label with 20 or more cameras and more than 1 gray of added lighting MAE. Do not choose between models using these outcomes. Archive failures as well as successes."
+}

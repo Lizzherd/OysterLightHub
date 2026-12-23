@@ -1,0 +1,27 @@
+{
+  "version": "1.2.0-occ.dev.4",
+  "enabled": false,
+  "purpose": "Local research into missed hand and accessory contacts. This study predicts a text-only request to check the original photograph, never depth, class, pixel masks, light direction or paint parameters. Keep disabled regardless of outcome.",
+  "scope": "Independent new COS and Perke986 groups for the Pyrois face-occlusion experiment only. Earlier unrelated lighting experiments may have seen the source assets. Do not use private customer images. No per-image labels, photos, account IDs, intermediate features or model weights in public artifacts.",
+  "prior": "040c90ec8495b41933301d2f03e4ddbd1f347a09769f879b8130e99cb105c95a",
+  "seed": "Pyrois-Text-Contact-20261223-14",
+  "data": {
+    "train": "adsawe/face-data-for-mask-classification v1. Labels only from the provider. Positive strata face_blocked and face_mask. Negative strata bare_face and beard. Exclude incorrect_mask and unrecognized labels. When present, use only a single face, minimum width 48 at overview resolution. Categorization does not document who assigned each picture and is not a pixel-level reference.",
+    "external": "perke986/face-mask-segmentation-dataset. 222 paired photos and masks. No fitting. Positive only when a colored mask overlaps at least 1% of a conservative inner detected-face ellipse. Separate reports for absent detections or incorrect alignment. This set has only masked people, no negative rate.",
+    "cos": "908 previously unreviewed single-frame local COS archive photos from two platforms after original crops and rotations. Exclude previously reserved authors, images, posts and all previous eligible MYS material from pyrois_prop_plan.json. No new web collection from the platforms. One visual pass over RGB crops before predicted scores, abstain on unclear images, animation or text overlays. Retain a match-free account set of controls plus all eligible positives. Use an independent private record of RGB classifications.",
+    "vision": "Frozen torchvision MobileNetV3 Large IMAGENET1K_V2 only. No identity objective. Small regularized readouts learn from approved new training material. Prefer CUDA with memory reserve. CPU parity and fallback.",
+    "weight": "5c1a416349c4cf298f2a6a5e2600ed0ee55e604713578f5e74e6bc8bcaef7997",
+    "masks": "4ca12344a51f63540616fde0b6580e71998d14904797ec0683a9119da7e90812",
+    "priorLaPa": "No new LaPa source photo survived source-key removal across v1 and v1.1. No independent verification claim on additional crops."
+  },
+  "rgb": "New COS coding follows pyrois_review_plan.json. Class 0 unobstructed includes hair, lighting and clear glasses alone. Code 1 held opaque object, 2 worn or fixed opaque facial cover, 3 hand or glove over a facial surface, 4 multiple. Mark uncertain detections unknown. Keep only account and work isolated new images, all definite targets and three seeded controls per target (if insufficient, all eligible) from other accounts, one control per account. Controls chosen before inference. No replacements. Curation and unscored exclusions reported.",
+  "independence": "Drop byte and direct or mirrored 64-bit dHash distance <=5 candidates. Cross-check public and new held-out scenes using SIFT and affine similarity. Reserve on both sides when comparing to earlier visual groups. Do not move between classes or tune decisions on reported test frames. No identities inferred. Anonymous subjects may appear in more than one photo. Holdout from provider-labelled source is descriptive only.",
+  "split": "On deduplicated provider photos sort per class by seeded digest. Assign 60% train, 20% validation, remaining test. Validate candidate and cutoff on validation images and earlier seen 136 COS only. Use previous COS as transfer-development only, no new evaluation claims there. No external or new COS choices until the candidate and cutoff are locked.",
+  "selection": "Fit regularized classifiers on fixed image features. Select maximum balanced sensitivity over blocked and masked validation strata plus prior COS transfer-development sensitivity, subject to <=10% false alerts on each of provider validation and the prior COS transfer-development controls. Resolve ties by lower false alerts then candidate order. If no informative rule qualifies, keep silent. Do not change criterion after selection.",
+  "gates": "External COS: >=18 matched positives from >=15 accounts, >=45 matched controls from >=30 other accounts, <=5% unmatched in either enrolled group. >=50% sensitivity and <=15% false alerts by both frame and publishing account. Separately report held, worn, hand and mixed, by source when supported. Compare frozen dev.3 on exactly these images if resources allow. External mask: >=25 positive face matches and >=50% sensitivity. Report provider test and intervals separately. Never claim pixel accuracy or go live on a pass.",
+  "sources": [
+    "https://www.kaggle.com/datasets/adsawe/face-data-for-mask-classification",
+    "https://www.kaggle.com/datasets/perke986/face-mask-segmentation-dataset",
+    "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_large.html"
+  ]
+}

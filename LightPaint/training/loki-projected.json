@@ -1,0 +1,1096 @@
+{
+  "protocol": "db8b1aa150fcdf3ca314864a30b1912673d99b49f4d7d0e0c99f8d4beb99e6b6",
+  "model": "a4f2947593a60e119e7141e4bb194573859474381e86dc949f3ca2b36c396a8e",
+  "backend": "ce2c9bed3ff7ff89ffa5fed24868fff6c2ad7ce901542b320208b5d6040bf42a",
+  "scope": "Operational checks on original training cameras only. No reference lighting outcomes. Movement is sensitivity to different masks, not prediction error or material-model accuracy.",
+  "versions": [
+    "1.2.0",
+    "1.8.0",
+    "1.18.0",
+    "1.19.0"
+  ],
+  "frames": 64,
+  "tiles": 384,
+  "peakTorchReservedMiB": 606,
+  "providers": {
+    "ade2": [
+      "CPU"
+    ],
+    "clothes": [
+      "CPU"
+    ],
+    "human": [
+      "CPU"
+    ],
+    "objects": [
+      "CPU"
+    ],
+    "material": [
+      "CUDA"
+    ],
+    "locator": [
+      "CPU"
+    ],
+    "face": [
+      "CPU"
+    ]
+  },
+  "checked": "All chosen frames use the original whole-image reference and default material scores. All native masks reproject exactly. The running Loki bands match the Node pathway and each used region passes luminance parity.",
+  "aggregation": "Equal building, camera and region weights. Pure count totals are unweighted. Surface means child region. Consistency is the matching fraction among known MIT pixels. Percent fields use 0..100. Marked sparse under four buildings or 20 cameras.",
+  "quick": {
+    "frames": 64,
+    "framesConditional": 36,
+    "conditional": 124,
+    "classOnly": 166,
+    "consistency": {
+      "all": {
+        "observed": 124,
+        "tooSmall": 0,
+        "limitedLabels": 13,
+        "evaluable": {
+          "regions": 111,
+          "cameras": 36,
+          "buildings": 8,
+          "sparse": false,
+          "meanShare": 0.676231,
+          "atLeast50Pct": 70.104167,
+          "atLeast80Pct": 62.708333
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 111,
+          "cameras": 36,
+          "buildings": 8,
+          "sparse": false,
+          "wholeShare": 0.676231,
+          "matchingShare": 0.696687,
+          "matchedPixelFraction": 0.891337,
+          "changePoints": 2.045619,
+          "worsePct": 4.201389
+        }
+      },
+      "scene": {
+        "observed": 64,
+        "tooSmall": 0,
+        "limitedLabels": 7,
+        "evaluable": {
+          "regions": 57,
+          "cameras": 33,
+          "buildings": 8,
+          "sparse": false,
+          "meanShare": 0.677556,
+          "atLeast50Pct": 71.684028,
+          "atLeast80Pct": 58.680556
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 57,
+          "cameras": 33,
+          "buildings": 8,
+          "sparse": false,
+          "wholeShare": 0.677556,
+          "matchingShare": 0.717657,
+          "matchedPixelFraction": 0.792557,
+          "changePoints": 4.010067,
+          "worsePct": 8.4375
+        }
+      },
+      "surface": {
+        "observed": 60,
+        "tooSmall": 0,
+        "limitedLabels": 6,
+        "evaluable": {
+          "regions": 54,
+          "cameras": 27,
+          "buildings": 8,
+          "sparse": false,
+          "meanShare": 0.627267,
+          "atLeast50Pct": 63.333333,
+          "atLeast80Pct": 62.5
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 54,
+          "cameras": 27,
+          "buildings": 8,
+          "sparse": false,
+          "wholeShare": 0.627267,
+          "matchingShare": 0.627267,
+          "matchedPixelFraction": 1,
+          "changePoints": 0,
+          "worsePct": 0
+        }
+      }
+    },
+    "byMaterial": {
+      "cardboard": {
+        "observed": 7,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 7,
+          "cameras": 7,
+          "buildings": 4,
+          "sparse": true,
+          "meanShare": 0.666636,
+          "atLeast50Pct": 75,
+          "atLeast80Pct": 66.666667
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 7,
+          "cameras": 7,
+          "buildings": 4,
+          "sparse": true,
+          "wholeShare": 0.666636,
+          "matchingShare": 0.685647,
+          "matchedPixelFraction": 0.924856,
+          "changePoints": 1.901113,
+          "worsePct": 20.833333
+        }
+      },
+      "carpet": {
+        "observed": 5,
+        "tooSmall": 0,
+        "limitedLabels": 1,
+        "evaluable": {
+          "regions": 4,
+          "cameras": 4,
+          "buildings": 4,
+          "sparse": true,
+          "meanShare": 0.25,
+          "atLeast50Pct": 25,
+          "atLeast80Pct": 25
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 4,
+          "cameras": 4,
+          "buildings": 4,
+          "sparse": true,
+          "wholeShare": 0.25,
+          "matchingShare": 0.25,
+          "matchedPixelFraction": 0.939639,
+          "changePoints": 0,
+          "worsePct": 0
+        }
+      },
+      "ceramic": {
+        "observed": 1,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 1,
+          "cameras": 1,
+          "buildings": 1,
+          "sparse": true,
+          "meanShare": 0,
+          "atLeast50Pct": 0,
+          "atLeast80Pct": 0
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 1,
+          "cameras": 1,
+          "buildings": 1,
+          "sparse": true,
+          "wholeShare": 0,
+          "matchingShare": 0,
+          "matchedPixelFraction": 1,
+          "changePoints": 0,
+          "worsePct": 0
+        }
+      },
+      "clearPlastic": {
+        "observed": 1,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 1,
+          "cameras": 1,
+          "buildings": 1,
+          "sparse": true,
+          "meanShare": 0.940345,
+          "atLeast50Pct": 100,
+          "atLeast80Pct": 100
+        },
+        "concern": false,
+        "pairedMatching": {
+          "regions": 1,
+          "cameras": 1,
+          "buildings": 1,
+          "sparse": true,
+          "wholeShare": 0.940345,
+          "matchingShare": 0.940345,
+          "matchedPixelFraction": 1,
+          "changePoints": 0,
+          "worsePct": 0
+        }
+      },
+      "fabric": {
+        "observed": 5,
+        "tooSmall": 0,
+        "limitedLabels": 1,
+        "evaluable": {
+          "regions": 4,
+          "cameras": 4,
+          "buildings": 2,
+          "sparse": true,
+          "meanShare": 0.989922,
+          "atLeast50Pct": 100,
+          "atLeast80Pct": 100
+        },
+        "concern": false,
+        "pairedMatching": {
+          "regions": 4,
+          "cameras": 4,
+          "buildings": 2,
+          "sparse": true,
+          "wholeShare": 0.989922,
+          "matchingShare": 0.998538,
+          "matchedPixelFraction": 0.942469,
+          "changePoints": 0.861515,
+          "worsePct": 0
+        }
+      },
+      "glass": {
+        "observed": 2,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 2,
+          "cameras": 2,
+          "buildings": 2,
+          "sparse": true,
+          "meanShare": 1,
+          "atLeast50Pct": 100,
+          "atLeast80Pct": 100
+        },
+        "concern": false,
+        "pairedMatching": {
+          "regions": 2,
+          "cameras": 2,
+          "buildings": 2,
+          "sparse": true,
+          "wholeShare": 1,
+          "matchingShare": 1,
+          "matchedPixelFraction": 1,
+          "changePoints": 0,
+          "worsePct": 0
+        }
+      },
+      "marble": {
+        "observed": 5,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 5,
+          "cameras": 5,
+          "buildings": 4,
+          "sparse": true,
+          "meanShare": 0.697564,
+          "atLeast50Pct": 75,
+          "atLeast80Pct": 62.5
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 5,
+          "cameras": 5,
+          "buildings": 4,
+          "sparse": true,
+          "wholeShare": 0.697564,
+          "matchingShare": 0.72667,
+          "matchedPixelFraction": 0.910909,
+          "changePoints": 2.910564,
+          "worsePct": 0
+        }
+      },
+      "metal": {
+        "observed": 15,
+        "tooSmall": 0,
+        "limitedLabels": 8,
+        "evaluable": {
+          "regions": 7,
+          "cameras": 7,
+          "buildings": 5,
+          "sparse": true,
+          "meanShare": 0.470202,
+          "atLeast50Pct": 40,
+          "atLeast80Pct": 40
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 7,
+          "cameras": 7,
+          "buildings": 5,
+          "sparse": true,
+          "wholeShare": 0.470202,
+          "matchingShare": 0.482086,
+          "matchedPixelFraction": 0.911325,
+          "changePoints": 1.188364,
+          "worsePct": 0
+        }
+      },
+      "painted": {
+        "observed": 27,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 27,
+          "cameras": 27,
+          "buildings": 8,
+          "sparse": false,
+          "meanShare": 0.85585,
+          "atLeast50Pct": 89.583333,
+          "atLeast80Pct": 83.958333
+        },
+        "concern": false,
+        "pairedMatching": {
+          "regions": 27,
+          "cameras": 27,
+          "buildings": 8,
+          "sparse": false,
+          "wholeShare": 0.85585,
+          "matchingShare": 0.884971,
+          "matchedPixelFraction": 0.881285,
+          "changePoints": 2.912087,
+          "worsePct": 0
+        }
+      },
+      "paper": {
+        "observed": 12,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 12,
+          "cameras": 12,
+          "buildings": 5,
+          "sparse": true,
+          "meanShare": 0.637621,
+          "atLeast50Pct": 60,
+          "atLeast80Pct": 55
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 12,
+          "cameras": 12,
+          "buildings": 5,
+          "sparse": true,
+          "wholeShare": 0.637621,
+          "matchingShare": 0.671502,
+          "matchedPixelFraction": 0.851393,
+          "changePoints": 3.388104,
+          "worsePct": 15
+        }
+      },
+      "plastic": {
+        "observed": 15,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 15,
+          "cameras": 15,
+          "buildings": 7,
+          "sparse": true,
+          "meanShare": 0.31203,
+          "atLeast50Pct": 30.952381,
+          "atLeast80Pct": 30.952381
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 15,
+          "cameras": 15,
+          "buildings": 7,
+          "sparse": true,
+          "wholeShare": 0.31203,
+          "matchingShare": 0.308744,
+          "matchedPixelFraction": 0.84601,
+          "changePoints": -0.328538,
+          "worsePct": 10.714286
+        }
+      },
+      "rubber": {
+        "observed": 3,
+        "tooSmall": 0,
+        "limitedLabels": 3,
+        "evaluable": {
+          "regions": 0,
+          "cameras": 0,
+          "buildings": 0,
+          "sparse": true
+        },
+        "concern": false,
+        "pairedMatching": {
+          "regions": 0,
+          "cameras": 0,
+          "buildings": 0,
+          "sparse": true
+        }
+      },
+      "tile": {
+        "observed": 6,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 6,
+          "cameras": 6,
+          "buildings": 4,
+          "sparse": true,
+          "meanShare": 0.11765,
+          "atLeast50Pct": 12.5,
+          "atLeast80Pct": 12.5
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 6,
+          "cameras": 6,
+          "buildings": 4,
+          "sparse": true,
+          "wholeShare": 0.11765,
+          "matchingShare": 0.11765,
+          "matchedPixelFraction": 0.864762,
+          "changePoints": 0,
+          "worsePct": 0
+        }
+      },
+      "wicker": {
+        "observed": 2,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 2,
+          "cameras": 2,
+          "buildings": 2,
+          "sparse": true,
+          "meanShare": 0.5,
+          "atLeast50Pct": 50,
+          "atLeast80Pct": 50
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 2,
+          "cameras": 2,
+          "buildings": 2,
+          "sparse": true,
+          "wholeShare": 0.5,
+          "matchingShare": 0.5,
+          "matchedPixelFraction": 0.9114,
+          "changePoints": 0,
+          "worsePct": 0
+        }
+      },
+      "wood": {
+        "observed": 18,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 18,
+          "cameras": 18,
+          "buildings": 7,
+          "sparse": true,
+          "meanShare": 0.777071,
+          "atLeast50Pct": 88.095238,
+          "atLeast80Pct": 55.952381
+        },
+        "concern": false,
+        "pairedMatching": {
+          "regions": 18,
+          "cameras": 18,
+          "buildings": 7,
+          "sparse": true,
+          "wholeShare": 0.777071,
+          "matchingShare": 0.861379,
+          "matchedPixelFraction": 0.83497,
+          "changePoints": 8.430763,
+          "worsePct": 0
+        }
+      }
+    },
+    "sensitivity": {
+      "eroded": {
+        "regions": 122,
+        "cameras": 36,
+        "buildings": 8,
+        "sparse": false,
+        "lumaShift": 1.357847,
+        "priorShift": 2.160039,
+        "fixedShift": 2.222798,
+        "controlShift": 2.282188,
+        "maskShift": 2.312765,
+        "maskAbove8Pct": 5.430556,
+        "omitted": 2
+      },
+      "dilated": {
+        "regions": 124,
+        "cameras": 36,
+        "buildings": 8,
+        "sparse": false,
+        "lumaShift": 1.534514,
+        "priorShift": 1.659867,
+        "fixedShift": 1.802103,
+        "controlShift": 1.822407,
+        "maskShift": 2.083067,
+        "maskAbove8Pct": 5.430556,
+        "omitted": 0
+      },
+      "matching": {
+        "regions": 124,
+        "cameras": 36,
+        "buildings": 8,
+        "sparse": false,
+        "lumaShift": 1.705625,
+        "priorShift": 5.330347,
+        "fixedShift": 4.753806,
+        "controlShift": 4.646563,
+        "maskShift": 4.728196,
+        "maskAbove8Pct": 16.243056,
+        "omitted": 0
+      }
+    }
+  },
+  "detailed": {
+    "frames": 64,
+    "framesConditional": 36,
+    "conditional": 124,
+    "classOnly": 166,
+    "consistency": {
+      "all": {
+        "observed": 124,
+        "tooSmall": 0,
+        "limitedLabels": 13,
+        "evaluable": {
+          "regions": 111,
+          "cameras": 36,
+          "buildings": 8,
+          "sparse": false,
+          "meanShare": 0.676244,
+          "atLeast50Pct": 70.104167,
+          "atLeast80Pct": 62.708333
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 111,
+          "cameras": 36,
+          "buildings": 8,
+          "sparse": false,
+          "wholeShare": 0.676244,
+          "matchingShare": 0.696691,
+          "matchedPixelFraction": 0.88834,
+          "changePoints": 2.044707,
+          "worsePct": 16.006944
+        }
+      },
+      "scene": {
+        "observed": 64,
+        "tooSmall": 0,
+        "limitedLabels": 7,
+        "evaluable": {
+          "regions": 57,
+          "cameras": 33,
+          "buildings": 8,
+          "sparse": false,
+          "meanShare": 0.677567,
+          "atLeast50Pct": 71.684028,
+          "atLeast80Pct": 58.680556
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 57,
+          "cameras": 33,
+          "buildings": 8,
+          "sparse": false,
+          "wholeShare": 0.677567,
+          "matchingShare": 0.717668,
+          "matchedPixelFraction": 0.788527,
+          "changePoints": 4.010128,
+          "worsePct": 11.631944
+        }
+      },
+      "surface": {
+        "observed": 60,
+        "tooSmall": 0,
+        "limitedLabels": 6,
+        "evaluable": {
+          "regions": 54,
+          "cameras": 27,
+          "buildings": 8,
+          "sparse": false,
+          "meanShare": 0.627277,
+          "atLeast50Pct": 63.333333,
+          "atLeast80Pct": 62.5
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 54,
+          "cameras": 27,
+          "buildings": 8,
+          "sparse": false,
+          "wholeShare": 0.627277,
+          "matchingShare": 0.627267,
+          "matchedPixelFraction": 0.999123,
+          "changePoints": -0.000953,
+          "worsePct": 24.444444
+        }
+      }
+    },
+    "byMaterial": {
+      "cardboard": {
+        "observed": 7,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 7,
+          "cameras": 7,
+          "buildings": 4,
+          "sparse": true,
+          "meanShare": 0.666711,
+          "atLeast50Pct": 75,
+          "atLeast80Pct": 66.666667
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 7,
+          "cameras": 7,
+          "buildings": 4,
+          "sparse": true,
+          "wholeShare": 0.666711,
+          "matchingShare": 0.685645,
+          "matchedPixelFraction": 0.923487,
+          "changePoints": 1.893412,
+          "worsePct": 20.833333
+        }
+      },
+      "carpet": {
+        "observed": 5,
+        "tooSmall": 0,
+        "limitedLabels": 1,
+        "evaluable": {
+          "regions": 4,
+          "cameras": 4,
+          "buildings": 4,
+          "sparse": true,
+          "meanShare": 0.25,
+          "atLeast50Pct": 25,
+          "atLeast80Pct": 25
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 4,
+          "cameras": 4,
+          "buildings": 4,
+          "sparse": true,
+          "wholeShare": 0.25,
+          "matchingShare": 0.25,
+          "matchedPixelFraction": 0.938235,
+          "changePoints": 0,
+          "worsePct": 0
+        }
+      },
+      "ceramic": {
+        "observed": 1,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 1,
+          "cameras": 1,
+          "buildings": 1,
+          "sparse": true,
+          "meanShare": 0,
+          "atLeast50Pct": 0,
+          "atLeast80Pct": 0
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 1,
+          "cameras": 1,
+          "buildings": 1,
+          "sparse": true,
+          "wholeShare": 0,
+          "matchingShare": 0,
+          "matchedPixelFraction": 0.999388,
+          "changePoints": 0,
+          "worsePct": 0
+        }
+      },
+      "clearPlastic": {
+        "observed": 1,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 1,
+          "cameras": 1,
+          "buildings": 1,
+          "sparse": true,
+          "meanShare": 0.940345,
+          "atLeast50Pct": 100,
+          "atLeast80Pct": 100
+        },
+        "concern": false,
+        "pairedMatching": {
+          "regions": 1,
+          "cameras": 1,
+          "buildings": 1,
+          "sparse": true,
+          "wholeShare": 0.940345,
+          "matchingShare": 0.940345,
+          "matchedPixelFraction": 1,
+          "changePoints": 0,
+          "worsePct": 0
+        }
+      },
+      "fabric": {
+        "observed": 5,
+        "tooSmall": 0,
+        "limitedLabels": 1,
+        "evaluable": {
+          "regions": 4,
+          "cameras": 4,
+          "buildings": 2,
+          "sparse": true,
+          "meanShare": 0.990039,
+          "atLeast50Pct": 100,
+          "atLeast80Pct": 100
+        },
+        "concern": false,
+        "pairedMatching": {
+          "regions": 4,
+          "cameras": 4,
+          "buildings": 2,
+          "sparse": true,
+          "wholeShare": 0.990039,
+          "matchingShare": 0.998543,
+          "matchedPixelFraction": 0.938993,
+          "changePoints": 0.850465,
+          "worsePct": 0
+        }
+      },
+      "glass": {
+        "observed": 2,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 2,
+          "cameras": 2,
+          "buildings": 2,
+          "sparse": true,
+          "meanShare": 1,
+          "atLeast50Pct": 100,
+          "atLeast80Pct": 100
+        },
+        "concern": false,
+        "pairedMatching": {
+          "regions": 2,
+          "cameras": 2,
+          "buildings": 2,
+          "sparse": true,
+          "wholeShare": 1,
+          "matchingShare": 1,
+          "matchedPixelFraction": 0.999629,
+          "changePoints": 0,
+          "worsePct": 0
+        }
+      },
+      "marble": {
+        "observed": 5,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 5,
+          "cameras": 5,
+          "buildings": 4,
+          "sparse": true,
+          "meanShare": 0.697987,
+          "atLeast50Pct": 75,
+          "atLeast80Pct": 62.5
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 5,
+          "cameras": 5,
+          "buildings": 4,
+          "sparse": true,
+          "wholeShare": 0.697987,
+          "matchingShare": 0.726682,
+          "matchedPixelFraction": 0.910051,
+          "changePoints": 2.869516,
+          "worsePct": 12.5
+        }
+      },
+      "metal": {
+        "observed": 15,
+        "tooSmall": 0,
+        "limitedLabels": 8,
+        "evaluable": {
+          "regions": 7,
+          "cameras": 7,
+          "buildings": 5,
+          "sparse": true,
+          "meanShare": 0.470297,
+          "atLeast50Pct": 40,
+          "atLeast80Pct": 40
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 7,
+          "cameras": 7,
+          "buildings": 5,
+          "sparse": true,
+          "wholeShare": 0.470297,
+          "matchingShare": 0.482085,
+          "matchedPixelFraction": 0.909161,
+          "changePoints": 1.178811,
+          "worsePct": 20
+        }
+      },
+      "painted": {
+        "observed": 27,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 27,
+          "cameras": 27,
+          "buildings": 8,
+          "sparse": false,
+          "meanShare": 0.855782,
+          "atLeast50Pct": 89.583333,
+          "atLeast80Pct": 83.958333
+        },
+        "concern": false,
+        "pairedMatching": {
+          "regions": 27,
+          "cameras": 27,
+          "buildings": 8,
+          "sparse": false,
+          "wholeShare": 0.855782,
+          "matchingShare": 0.884984,
+          "matchedPixelFraction": 0.878646,
+          "changePoints": 2.920195,
+          "worsePct": 17.083333
+        }
+      },
+      "paper": {
+        "observed": 12,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 12,
+          "cameras": 12,
+          "buildings": 5,
+          "sparse": true,
+          "meanShare": 0.63799,
+          "atLeast50Pct": 60,
+          "atLeast80Pct": 55
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 12,
+          "cameras": 12,
+          "buildings": 5,
+          "sparse": true,
+          "wholeShare": 0.63799,
+          "matchingShare": 0.671594,
+          "matchedPixelFraction": 0.844672,
+          "changePoints": 3.360347,
+          "worsePct": 20
+        }
+      },
+      "plastic": {
+        "observed": 15,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 15,
+          "cameras": 15,
+          "buildings": 7,
+          "sparse": true,
+          "meanShare": 0.312071,
+          "atLeast50Pct": 30.952381,
+          "atLeast80Pct": 30.952381
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 15,
+          "cameras": 15,
+          "buildings": 7,
+          "sparse": true,
+          "wholeShare": 0.312071,
+          "matchingShare": 0.308734,
+          "matchedPixelFraction": 0.843951,
+          "changePoints": -0.333757,
+          "worsePct": 15.47619
+        }
+      },
+      "rubber": {
+        "observed": 3,
+        "tooSmall": 0,
+        "limitedLabels": 3,
+        "evaluable": {
+          "regions": 0,
+          "cameras": 0,
+          "buildings": 0,
+          "sparse": true
+        },
+        "concern": false,
+        "pairedMatching": {
+          "regions": 0,
+          "cameras": 0,
+          "buildings": 0,
+          "sparse": true
+        }
+      },
+      "tile": {
+        "observed": 6,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 6,
+          "cameras": 6,
+          "buildings": 4,
+          "sparse": true,
+          "meanShare": 0.117654,
+          "atLeast50Pct": 12.5,
+          "atLeast80Pct": 12.5
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 6,
+          "cameras": 6,
+          "buildings": 4,
+          "sparse": true,
+          "wholeShare": 0.117654,
+          "matchingShare": 0.11765,
+          "matchedPixelFraction": 0.863419,
+          "changePoints": -0.00034,
+          "worsePct": 12.5
+        }
+      },
+      "wicker": {
+        "observed": 2,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 2,
+          "cameras": 2,
+          "buildings": 2,
+          "sparse": true,
+          "meanShare": 0.5,
+          "atLeast50Pct": 50,
+          "atLeast80Pct": 50
+        },
+        "concern": true,
+        "pairedMatching": {
+          "regions": 2,
+          "cameras": 2,
+          "buildings": 2,
+          "sparse": true,
+          "wholeShare": 0.5,
+          "matchingShare": 0.5,
+          "matchedPixelFraction": 0.909664,
+          "changePoints": 0,
+          "worsePct": 0
+        }
+      },
+      "wood": {
+        "observed": 18,
+        "tooSmall": 0,
+        "limitedLabels": 0,
+        "evaluable": {
+          "regions": 18,
+          "cameras": 18,
+          "buildings": 7,
+          "sparse": true,
+          "meanShare": 0.776868,
+          "atLeast50Pct": 88.095238,
+          "atLeast80Pct": 55.952381
+        },
+        "concern": false,
+        "pairedMatching": {
+          "regions": 18,
+          "cameras": 18,
+          "buildings": 7,
+          "sparse": true,
+          "wholeShare": 0.776868,
+          "matchingShare": 0.861398,
+          "matchedPixelFraction": 0.833636,
+          "changePoints": 8.453,
+          "worsePct": 36.904762
+        }
+      }
+    },
+    "sensitivity": {
+      "eroded": {
+        "regions": 122,
+        "cameras": 36,
+        "buildings": 8,
+        "sparse": false,
+        "lumaShift": 1.390625,
+        "priorShift": 2.082664,
+        "fixedShift": 2.122649,
+        "controlShift": 2.167655,
+        "maskShift": 2.222492,
+        "maskAbove8Pct": 4.493056,
+        "omitted": 2
+      },
+      "dilated": {
+        "regions": 124,
+        "cameras": 36,
+        "buildings": 8,
+        "sparse": false,
+        "lumaShift": 1.490972,
+        "priorShift": 1.722249,
+        "fixedShift": 1.786615,
+        "controlShift": 1.786797,
+        "maskShift": 2.063677,
+        "maskAbove8Pct": 6.576389,
+        "omitted": 0
+      },
+      "matching": {
+        "regions": 124,
+        "cameras": 36,
+        "buildings": 8,
+        "sparse": false,
+        "lumaShift": 1.779931,
+        "priorShift": 5.363799,
+        "fixedShift": 4.856021,
+        "controlShift": 4.770931,
+        "maskShift": 4.824774,
+        "maskAbove8Pct": 15.548611,
+        "omitted": 0
+      }
+    }
+  },
+  "paired": {
+    "perFrame": {
+      "cameras": 64,
+      "buildings": 8,
+      "sparse": false,
+      "changeInCount": 0,
+      "lostMaterials": 0,
+      "newMaterials": 0,
+      "sharedLabels": 1.9375,
+      "frames": 64
+    },
+    "commonLabelPairs": 124,
+    "overlap": {
+      "regions": 124,
+      "cameras": 36,
+      "buildings": 8,
+      "sparse": false,
+      "iou": 0.996221,
+      "medianShift": 0.094097
+    },
+    "enoughPixels": {
+      "regions": 124,
+      "cameras": 36,
+      "buildings": 8,
+      "sparse": false,
+      "iou": 0.996221,
+      "lumaShift": 0.094097,
+      "priorShift": 0.126803,
+      "fixedShift": 0.172918,
+      "controlShift": 0.197977,
+      "maskShift": 0.217141,
+      "maskAbove8Pct": 0
+    }
+  }
+}

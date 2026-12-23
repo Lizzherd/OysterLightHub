@@ -1,0 +1,15 @@
+{
+  "version": "1.2.0-hand.dev.5",
+  "study": "Frozen hand-alert specificity in ATR apparel photos",
+  "enabled": false,
+  "handProtocol": "11e08a5fb5837276ef8784e79b68280446025f22053b9a3277cabe754f32d745",
+  "manifest": "d6e2a8ff6c1a48c22dd9b486ff03abd83890e5718b38d63bd904f7d21d105f44",
+  "fit": "e0e950bb3210c5eb6dec3a866c4e78b0853a1d1fb7813d88b69857d6ce83d0f7",
+  "file": "bbda2f07f8367d65545d4943ecaa13aeec01ac9c60fa77fc1ae7f981ec1592d1",
+  "source": "https://huggingface.co/datasets/ckotait/ATRDataset/blob/main/data/train-00000-of-00002.parquet",
+  "population": "Use just 7,178 existing Aethon 1.2 fitting rows from the verified first ATR training shard. No Aethon scores or predictions. Retain its group boundaries. No use of calibration, development or audit labels in this evaluation. Prior label-size feasibility checks on the first training shard are not model evaluations. The test is independent only for Pyrois. Different frames can share people, authors and settings.",
+  "eligibility": "Require a single YuNet face of width >=48 on the original. Use the VLM inner ellipse in the original coordinates. The face label covers >=35%, face + eyewear + hair + hat >=90%. No arm, bag or scarf in the surrounding larger 0.62w x 0.62h ellipse. Require >=1% inner eyewear for glasses or zero eyewear in full image. Require >=64 hat pixels around or above this face or zero hat in full image. Four exclusive groups. No identity inference.",
+  "sample": "First 72 eligible per category in existing Aethon fit order after exact or near-duplicate 192px face crop filtering against all prior 1.2.0-occ.dev.4 faces and previous ATR selection. Exclude Hamming distances <=5 in either orientation of a 64-bit adjacent-gray dHash. Check again against all VLM primary pilot crops after arrival, with no replacements.",
+  "labels": "Before applying scores, inspect RGB crops privately for hand overlap, uncertainty, unrecognizable faces, competing occluders and obviously mismatched category. Exclude those cases and publish only aggregate totals. The reviewer is one visual model check, not independent human adjudication. The owner categories come from ATR and the hand absence is a proxy. No original material, reviewer indices, individual attributes or learned parameters are published.",
+  "measurement": "Apply the unchanged locked VLM contact classifier only. Report alerts and eligible counts for each accessory group, all accessory cases pooled and clear controls. A prespecified warning appears above 15% alerts for a group with at least 35 cases. Always report counts. This is an external false-alert diagnostic, never used for selecting weights, threshold changes or activation. No measured hand sensitivity in this exercise. Keep previously tested COS images out and never conflate sunglasses with hands."
+}

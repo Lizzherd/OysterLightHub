@@ -1,0 +1,274 @@
+{
+  "protocol": "a28d05710f8adf7de0956661f19e41805f9e88ad229881e9f312fc17de0225a0",
+  "versions": [
+    "1.2.0",
+    "1.8.0",
+    "1.18.0",
+    "1.19.0"
+  ],
+  "model": "a4f2947593a60e119e7141e4bb194573859474381e86dc949f3ca2b36c396a8e",
+  "scope": "One frozen external stress evaluation. Deliberately outside the room gate. Includes metallic coins, matte spray and translucent printed resin. No mixed badges. No claim about ordinary opaque plastic or Apollo performance.",
+  "data": "8b74a225e0aeed9cea9f11cf1c5edba31eaa5fcf6275a8a3d260d2f83a8e9a69",
+  "photos": 500,
+  "sourcePhotos": 100,
+  "targetPhotos": 400,
+  "aggregation": "Equal inputs in object. Equal finishes within geometry. Equal eligible geometries in overall values. Inputs per object follow the registered group order. Repeat SD requires at least two valid source photos.",
+  "checkedBoundsAndOtherTasks": true,
+  "overall": {
+    "objects": 20,
+    "eligibleObjects": 20,
+    "eligibleInputs": 80,
+    "eligibleShapes": 15,
+    "inputsPerObject": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      3,
+      3,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      5,
+      5,
+      5,
+      5
+    ],
+    "mae": [
+      18.446742,
+      26.56538,
+      26.462166,
+      26.706097
+    ],
+    "pinball": [
+      7.672936,
+      11.742129,
+      12.068432,
+      12.123972
+    ],
+    "coverage": [
+      0.43,
+      0.128889,
+      0.148889,
+      0.1
+    ],
+    "maeGainPctVs18": [
+      30.560971,
+      0,
+      0.388527,
+      -0.529701
+    ],
+    "pinballGainPctVs18": [
+      34.654646,
+      0,
+      -2.778904,
+      -3.251903
+    ],
+    "repeatedObjects": 20,
+    "repeatSD": [
+      18.159446,
+      20.276986,
+      20.166452,
+      19.055681
+    ],
+    "maeGainVs18CI95Pct": [
+      [
+        26.160615,
+        34.739538
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -0.828939,
+        2.035798
+      ],
+      [
+        -4.073463,
+        4.080593
+      ]
+    ]
+  },
+  "byGroup": {
+    "metal": {
+      "objects": 10,
+      "eligibleObjects": 10,
+      "eligibleInputs": 31,
+      "eligibleShapes": 10,
+      "inputsPerObject": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        3,
+        3
+      ],
+      "mae": [
+        21.126717,
+        31.730854,
+        32.034552,
+        33.076653
+      ],
+      "pinball": [
+        8.728301,
+        14.057522,
+        14.637337,
+        15.070379
+      ],
+      "coverage": [
+        0.35,
+        0.033333,
+        0.033333,
+        0
+      ],
+      "maeGainPctVs18": [
+        33.41901,
+        0,
+        -0.957107,
+        -4.241295
+      ],
+      "pinballGainPctVs18": [
+        37.910101,
+        0,
+        -4.124589,
+        -7.20509
+      ],
+      "repeatedObjects": 10,
+      "repeatSD": [
+        18.831673,
+        22.037221,
+        21.950811,
+        21.147394
+      ]
+    },
+    "painted": {
+      "objects": 5,
+      "eligibleObjects": 5,
+      "eligibleInputs": 25,
+      "eligibleShapes": 5,
+      "inputsPerObject": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "mae": [
+        14.003405,
+        17.477298,
+        16.609453,
+        15.598906
+      ],
+      "pinball": [
+        5.638152,
+        7.475521,
+        7.217413,
+        6.749588
+      ],
+      "coverage": [
+        0.68,
+        0.4,
+        0.52,
+        0.36
+      ],
+      "maeGainPctVs18": [
+        19.876605,
+        0,
+        4.96556,
+        10.747612
+      ],
+      "pinballGainPctVs18": [
+        24.578474,
+        0,
+        3.4527,
+        9.710798
+      ],
+      "repeatedObjects": 5,
+      "repeatSD": [
+        18.645221,
+        20.082772,
+        20.048785,
+        18.159162
+      ]
+    },
+    "resin": {
+      "objects": 5,
+      "eligibleObjects": 5,
+      "eligibleInputs": 24,
+      "eligibleShapes": 5,
+      "inputsPerObject": [
+        4,
+        5,
+        5,
+        5,
+        5
+      ],
+      "mae": [
+        12.170179,
+        14.991563,
+        14.025334,
+        12.331062
+      ],
+      "pinball": [
+        5.486259,
+        6.747167,
+        6.643829,
+        5.712727
+      ],
+      "coverage": [
+        0.5,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "maeGainPctVs18": [
+        18.819816,
+        0,
+        6.445151,
+        17.746655
+      ],
+      "pinballGainPctVs18": [
+        18.687956,
+        0,
+        1.531574,
+        15.331474
+      ],
+      "repeatedObjects": 5,
+      "repeatSD": [
+        14.984763,
+        13.430259,
+        13.146685,
+        11.58535
+      ]
+    }
+  },
+  "screen": {
+    "checks": {
+      "objectCount": true,
+      "shapeCount": true,
+      "inputCount": true,
+      "materialSupport": true,
+      "priorMAE": false,
+      "priorPinball": false,
+      "fixedMAE": false,
+      "fixedPinball": false,
+      "materialFloor": true,
+      "maskBenefit": false,
+      "pairedImprovement": false,
+      "preservedAndMonotone": true
+    },
+    "passed": false
+  }
+}

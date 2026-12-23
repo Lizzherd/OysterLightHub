@@ -1,0 +1,611 @@
+{
+  "version": "1.2.0-review.dev.3",
+  "enabled": false,
+  "backend": "CPU",
+  "input": {
+    "plan": "040c90ec8495b41933301d2f03e4ddbd1f347a09769f879b8130e99cb105c95a",
+    "marks": {
+      "screen": "6b14f61ae4f9e14657dc709ca9de541abaca4edd0275d6a6e93066f5c48f5e49",
+      "labels": "04d54f7c160b9605d82d9039d03339e88134f9e8a7bc3bea1de338e79cb23b09"
+    },
+    "sourceCode": {
+      "pyrois_review_alert.py": "42a3f7afbcae27bbccfdb98e15af316217fed84599c523d9893e8b52c8c33a46",
+      "pyrois_review_audit.py": "325e9ce5b77152c770238444dc0a84055fa4cf1b44e8555fc2c900c95a590152",
+      "pyrois_review_capture.py": "f6217bf35ab8188ad1a568785a08eaebb5bb8154121fb0de20d689a9c0cda5cf",
+      "pyrois_review_data.py": "c57b6ecf150b0ff72bab915f2e34ba364a39be3e98455f58f3a71bfdc92a22c0",
+      "pyrois_review_disjoint.py": "a59ffb9a6ab9b5952c2a502770b45d796b5f60184725e6d0689334ea5f2d91e6",
+      "pyrois_review_plan.json": "040c90ec8495b41933301d2f03e4ddbd1f347a09769f879b8130e99cb105c95a"
+    },
+    "prior": {
+      "version": "1.2.0-prop.dev.2",
+      "plan": "5300d2e71c592d399d867dc394fbcd14e5f3960f0d1f3e2efcf157f97e05400b",
+      "annotations": {
+        "screen": "78d45788922a46d9c0156417f60af095913af0b13d533efb979b1bdc7df8e681",
+        "marks": "8ca68a4f47f68a9a15c96629f9937610fb1945d6fd1598b17af4803d322c3848"
+      },
+      "sourceCode": {
+        "pyrois_prop.py": "c7cd6074999dba7e7ace6d6811819078d27bd2656fb3c4c51aa3396e52ac01d3",
+        "pyrois_prop_capture.py": "57d728f39719c83562e87d51cd3a2cc6f1c71c4bb3e78db732de636f15ff815c",
+        "pyrois_prop_data.py": "041be4ac2284ec2b47ccb6fb3d246e5a76cdb7e7441ca6e665333562e03465bd",
+        "pyrois_prop_audit.py": "678f45b2bdc5e7b6847d0e171785b313dcfb777e321b680a2235b86865cda9c4",
+        "pyrois_prop_fit.py": "55a342bfc56994dde825175ceded39f91a805e80756fe6fccc2ee23dc4b3e0a6",
+        "pyrois_guard.py": "e9da7073424cd35075a818f72a5be808646ccc65d9512930e17b51a84f040e50",
+        "pyrois_guard_inspect.py": "7e8c0a70d2119756d02f66669da115ba7c2af3fa2bebc8851f5a202eddac5e4c",
+        "pyrois_guard_audit.py": "024abaff17282e2bfb43927750999e72932908677976adf1b42684f0f3e9462b",
+        "pyrois_guard_hands.py": "1e66eb7248393a0eb5e32967e27a966a55daebff4c3eefd37c5d6bd2305b8e38",
+        "pyrois_guard_scan.py": "3e81b769a60fd3a45f5807837f33ca6fff9acebe40f7baf0fc084e415f5d8412",
+        "pyrois_evaluate.py": "0f60668492dd13c5f2c326b4a470bf53f5a775fcede8e9a7e8df8c0d30e5f82f"
+      },
+      "capture": {
+        "source": "5300d2e71c592d399d867dc394fbcd14e5f3960f0d1f3e2efcf157f97e05400b",
+        "marks": {
+          "screen": "78d45788922a46d9c0156417f60af095913af0b13d533efb979b1bdc7df8e681",
+          "marks": "8ca68a4f47f68a9a15c96629f9937610fb1945d6fd1598b17af4803d322c3848"
+        },
+        "capture": "57d728f39719c83562e87d51cd3a2cc6f1c71c4bb3e78db732de636f15ff815c",
+        "screen": "041be4ac2284ec2b47ccb6fb3d246e5a76cdb7e7441ca6e665333562e03465bd",
+        "app": {
+          "inference.py": "5ffa30b1c1e1f3923e7c01326fdacc1ecf817e409325dab0e6c02592292cbf94",
+          "regions.py": "7e1fb15539312b5abe287d64838f899af8f7955e7b8247e8c7fcd820bcd79f0f",
+          "aethon.py": "65e71f070c8eb95dc19e43d66f2e372cbd520bf90769b22abddad62ebf7d083d",
+          "aethon_v12.py": "b34e530fc49fe2bac2f273b359089789796cfdb8b0b6e94c59bf448b4cd05b98",
+          "labels.py": "d5343c1ece9751bd2c8b5eef2baecba20e6fbefd49dc14b1c55bc8c2dd93abfb",
+          "models.json": "4cc87930ed4d42a5a188be482cdb21ab777e9298d5906d34c80b194459d38db1",
+          "assets/aethon-adapter.json": "b9e29308132e797ec06aa15fc478ccc6cf0043bb7049d9d62444c69de7a986e6",
+          "assets/aethon-v12.json": "5f0a724604dc3c9ecb701f16f073c16880168c32dd86ad1da6db98e30cd52e47"
+        },
+        "collector": "3e81b769a60fd3a45f5807837f33ca6fff9acebe40f7baf0fc084e415f5d8412"
+      }
+    },
+    "capture": {
+      "protocol": "040c90ec8495b41933301d2f03e4ddbd1f347a09769f879b8130e99cb105c95a",
+      "marks": {
+        "screen": "6b14f61ae4f9e14657dc709ca9de541abaca4edd0275d6a6e93066f5c48f5e49",
+        "labels": "04d54f7c160b9605d82d9039d03339e88134f9e8a7bc3bea1de338e79cb23b09"
+      },
+      "capture": "f6217bf35ab8188ad1a568785a08eaebb5bb8154121fb0de20d689a9c0cda5cf",
+      "screen": "c57b6ecf150b0ff72bab915f2e34ba364a39be3e98455f58f3a71bfdc92a22c0",
+      "parentCapture": "57d728f39719c83562e87d51cd3a2cc6f1c71c4bb3e78db732de636f15ff815c",
+      "parentScreen": "041be4ac2284ec2b47ccb6fb3d246e5a76cdb7e7441ca6e665333562e03465bd",
+      "app": {
+        "inference.py": "5ffa30b1c1e1f3923e7c01326fdacc1ecf817e409325dab0e6c02592292cbf94",
+        "regions.py": "7e1fb15539312b5abe287d64838f899af8f7955e7b8247e8c7fcd820bcd79f0f",
+        "aethon.py": "65e71f070c8eb95dc19e43d66f2e372cbd520bf90769b22abddad62ebf7d083d",
+        "aethon_v12.py": "b34e530fc49fe2bac2f273b359089789796cfdb8b0b6e94c59bf448b4cd05b98",
+        "labels.py": "d5343c1ece9751bd2c8b5eef2baecba20e6fbefd49dc14b1c55bc8c2dd93abfb",
+        "models.json": "4cc87930ed4d42a5a188be482cdb21ab777e9298d5906d34c80b194459d38db1",
+        "assets/aethon-adapter.json": "b9e29308132e797ec06aa15fc478ccc6cf0043bb7049d9d62444c69de7a986e6",
+        "assets/aethon-v12.json": "5f0a724604dc3c9ecb701f16f073c16880168c32dd86ad1da6db98e30cd52e47"
+      },
+      "collector": "3e81b769a60fd3a45f5807837f33ca6fff9acebe40f7baf0fc084e415f5d8412",
+      "lowMemory": "62176ec52a6ad3141fe458dd2991671ecd42d3954f4532bccd22b61235f18a8d"
+    },
+    "optionalHands": {
+      "palm_detection_mediapipe_2023feb.onnx": "78ff51c38496b7fc8b8ebdb6cc8c1abb02fa6c38427c6848254cdaba57fcce7c",
+      "handpose_estimation_mediapipe_2023feb.onnx": "db0898ae717b76b075d9bf563af315b29562e11f8df5027a1ef07b02bef6d81c"
+    }
+  },
+  "positiveSupport": {
+    "former56": {
+      "screened": 56,
+      "withHeld": 4,
+      "withHand": 15,
+      "withEither": 18
+    },
+    "former59": {
+      "screened": 59,
+      "withHeld": 4,
+      "withHand": 14,
+      "withEither": 18
+    },
+    "former64": {
+      "screened": 64,
+      "withHeld": 39,
+      "withHand": 30,
+      "withEither": 42
+    }
+  },
+  "method": "Mean of account-macro sensitivities across retained development COS sets minus twice the larger full-label alert rate across LaPa and FaceSynthetics. Break ties in listed order. Controls only proxy false alarms on development. Report each COS set left out in turn. No independent label contributes to this selection.",
+  "tieOrder": [
+    "hand",
+    "contact",
+    "convergent",
+    "broad",
+    "guard",
+    "linked"
+  ],
+  "development": {
+    "former56": {
+      "hand": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 12,
+        "silent": 6,
+        "frameRate": 0.6666666666666666,
+        "frameWilson95": [
+          0.437494672959451,
+          0.8372122524916631
+        ],
+        "accounts": 18,
+        "accountRate": 0.6666666666666666
+      },
+      "contact": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 15,
+        "silent": 3,
+        "frameRate": 0.8333333333333334,
+        "frameWilson95": [
+          0.6077796189608428,
+          0.9416342319413855
+        ],
+        "accounts": 18,
+        "accountRate": 0.8333333333333334
+      },
+      "convergent": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 15,
+        "silent": 3,
+        "frameRate": 0.8333333333333334,
+        "frameWilson95": [
+          0.6077796189608428,
+          0.9416342319413855
+        ],
+        "accounts": 18,
+        "accountRate": 0.8333333333333334
+      },
+      "broad": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 15,
+        "silent": 3,
+        "frameRate": 0.8333333333333334,
+        "frameWilson95": [
+          0.6077796189608428,
+          0.9416342319413855
+        ],
+        "accounts": 18,
+        "accountRate": 0.8333333333333334
+      },
+      "guard": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 11,
+        "silent": 7,
+        "frameRate": 0.6111111111111112,
+        "frameWilson95": [
+          0.3861904160223791,
+          0.7969475342783637
+        ],
+        "accounts": 18,
+        "accountRate": 0.6111111111111112
+      },
+      "linked": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 13,
+        "silent": 5,
+        "frameRate": 0.7222222222222222,
+        "frameWilson95": [
+          0.4912734343970254,
+          0.8750024662044601
+        ],
+        "accounts": 18,
+        "accountRate": 0.7222222222222222
+      }
+    },
+    "former59": {
+      "hand": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 7,
+        "silent": 11,
+        "frameRate": 0.3888888888888889,
+        "frameWilson95": [
+          0.20305246572163624,
+          0.613809583977621
+        ],
+        "accounts": 17,
+        "accountRate": 0.35294117647058826
+      },
+      "contact": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 11,
+        "silent": 7,
+        "frameRate": 0.6111111111111112,
+        "frameWilson95": [
+          0.3861904160223791,
+          0.7969475342783637
+        ],
+        "accounts": 17,
+        "accountRate": 0.5882352941176471
+      },
+      "convergent": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 11,
+        "silent": 7,
+        "frameRate": 0.6111111111111112,
+        "frameWilson95": [
+          0.3861904160223791,
+          0.7969475342783637
+        ],
+        "accounts": 17,
+        "accountRate": 0.5882352941176471
+      },
+      "broad": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 11,
+        "silent": 7,
+        "frameRate": 0.6111111111111112,
+        "frameWilson95": [
+          0.3861904160223791,
+          0.7969475342783637
+        ],
+        "accounts": 17,
+        "accountRate": 0.5882352941176471
+      },
+      "guard": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 1,
+        "silent": 17,
+        "frameRate": 0.05555555555555555,
+        "frameWilson95": [
+          0.009875190978303089,
+          0.25757300781872594
+        ],
+        "accounts": 17,
+        "accountRate": 0.058823529411764705
+      },
+      "linked": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 5,
+        "silent": 13,
+        "frameRate": 0.2777777777777778,
+        "frameWilson95": [
+          0.12499753379553996,
+          0.5087265656029746
+        ],
+        "accounts": 17,
+        "accountRate": 0.29411764705882354
+      }
+    },
+    "former64": {
+      "hand": {
+        "scheduled": 42,
+        "matched": 41,
+        "missing": 1,
+        "alerts": 20,
+        "silent": 21,
+        "frameRate": 0.4878048780487805,
+        "frameWilson95": [
+          0.34254429554432664,
+          0.6351549134845619
+        ],
+        "accounts": 41,
+        "accountRate": 0.4878048780487805
+      },
+      "contact": {
+        "scheduled": 42,
+        "matched": 41,
+        "missing": 1,
+        "alerts": 35,
+        "silent": 6,
+        "frameRate": 0.8536585365853658,
+        "frameWilson95": [
+          0.7155654195751904,
+          0.9311575185870407
+        ],
+        "accounts": 41,
+        "accountRate": 0.8536585365853658
+      },
+      "convergent": {
+        "scheduled": 42,
+        "matched": 41,
+        "missing": 1,
+        "alerts": 35,
+        "silent": 6,
+        "frameRate": 0.8536585365853658,
+        "frameWilson95": [
+          0.7155654195751904,
+          0.9311575185870407
+        ],
+        "accounts": 41,
+        "accountRate": 0.8536585365853658
+      },
+      "broad": {
+        "scheduled": 42,
+        "matched": 41,
+        "missing": 1,
+        "alerts": 36,
+        "silent": 5,
+        "frameRate": 0.8780487804878049,
+        "frameWilson95": [
+          0.7445578847902311,
+          0.9467666353142229
+        ],
+        "accounts": 41,
+        "accountRate": 0.8780487804878049
+      },
+      "guard": {
+        "scheduled": 42,
+        "matched": 41,
+        "missing": 1,
+        "alerts": 9,
+        "silent": 32,
+        "frameRate": 0.21951219512195122,
+        "frameWilson95": [
+          0.12003174778217568,
+          0.3670500598822617
+        ],
+        "accounts": 41,
+        "accountRate": 0.21951219512195122
+      },
+      "linked": {
+        "scheduled": 42,
+        "matched": 41,
+        "missing": 1,
+        "alerts": 21,
+        "silent": 20,
+        "frameRate": 0.5121951219512195,
+        "frameWilson95": [
+          0.36484508651543807,
+          0.6574557044556734
+        ],
+        "accounts": 41,
+        "accountRate": 0.5121951219512195
+      }
+    },
+    "photo": {
+      "hand": {
+        "scheduled": 36,
+        "matched": 36,
+        "missing": 0,
+        "alerts": 2,
+        "silent": 34,
+        "frameRate": 0.05555555555555555,
+        "frameWilson95": [
+          0.015369986664161854,
+          0.18144657208647252
+        ]
+      },
+      "contact": {
+        "scheduled": 36,
+        "matched": 36,
+        "missing": 0,
+        "alerts": 12,
+        "silent": 24,
+        "frameRate": 0.3333333333333333,
+        "frameWilson95": [
+          0.2021461882430531,
+          0.4966600212884347
+        ]
+      },
+      "convergent": {
+        "scheduled": 36,
+        "matched": 36,
+        "missing": 0,
+        "alerts": 12,
+        "silent": 24,
+        "frameRate": 0.3333333333333333,
+        "frameWilson95": [
+          0.2021461882430531,
+          0.4966600212884347
+        ]
+      },
+      "broad": {
+        "scheduled": 36,
+        "matched": 36,
+        "missing": 0,
+        "alerts": 13,
+        "silent": 23,
+        "frameRate": 0.3611111111111111,
+        "frameWilson95": [
+          0.2247559294651537,
+          0.5242492451444195
+        ]
+      },
+      "guard": {
+        "scheduled": 36,
+        "matched": 36,
+        "missing": 0,
+        "alerts": 1,
+        "silent": 35,
+        "frameRate": 0.027777777777777776,
+        "frameWilson95": [
+          0.004920407139810467,
+          0.14169718653273855
+        ]
+      },
+      "linked": {
+        "scheduled": 36,
+        "matched": 36,
+        "missing": 0,
+        "alerts": 4,
+        "silent": 32,
+        "frameRate": 0.1111111111111111,
+        "frameWilson95": [
+          0.04406640300315648,
+          0.25314808590364857
+        ]
+      }
+    },
+    "render": {
+      "hand": {
+        "scheduled": 24,
+        "matched": 24,
+        "missing": 0,
+        "alerts": 0,
+        "silent": 24,
+        "frameRate": 0.0,
+        "frameWilson95": [
+          1.1962983316807505e-17,
+          0.1379762046749802
+        ]
+      },
+      "contact": {
+        "scheduled": 24,
+        "matched": 24,
+        "missing": 0,
+        "alerts": 11,
+        "silent": 13,
+        "frameRate": 0.4583333333333333,
+        "frameWilson95": [
+          0.27891333731210977,
+          0.6492513464108051
+        ]
+      },
+      "convergent": {
+        "scheduled": 24,
+        "matched": 24,
+        "missing": 0,
+        "alerts": 11,
+        "silent": 13,
+        "frameRate": 0.4583333333333333,
+        "frameWilson95": [
+          0.27891333731210977,
+          0.6492513464108051
+        ]
+      },
+      "broad": {
+        "scheduled": 24,
+        "matched": 24,
+        "missing": 0,
+        "alerts": 11,
+        "silent": 13,
+        "frameRate": 0.4583333333333333,
+        "frameWilson95": [
+          0.27891333731210977,
+          0.6492513464108051
+        ]
+      },
+      "guard": {
+        "scheduled": 24,
+        "matched": 24,
+        "missing": 0,
+        "alerts": 0,
+        "silent": 24,
+        "frameRate": 0.0,
+        "frameWilson95": [
+          1.1962983316807505e-17,
+          0.1379762046749802
+        ]
+      },
+      "linked": {
+        "scheduled": 24,
+        "matched": 24,
+        "missing": 0,
+        "alerts": 0,
+        "silent": 24,
+        "frameRate": 0.0,
+        "frameWilson95": [
+          1.1962983316807505e-17,
+          0.1379762046749802
+        ]
+      }
+    }
+  },
+  "leaveOneCOSGroupOut": {
+    "former56": {
+      "chosen": "hand",
+      "heldOut": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 12,
+        "silent": 6,
+        "frameRate": 0.6666666666666666,
+        "frameWilson95": [
+          0.437494672959451,
+          0.8372122524916631
+        ],
+        "accounts": 18,
+        "accountRate": 0.6666666666666666
+      }
+    },
+    "former59": {
+      "chosen": "hand",
+      "heldOut": {
+        "scheduled": 18,
+        "matched": 18,
+        "missing": 0,
+        "alerts": 7,
+        "silent": 11,
+        "frameRate": 0.3888888888888889,
+        "frameWilson95": [
+          0.20305246572163624,
+          0.613809583977621
+        ],
+        "accounts": 17,
+        "accountRate": 0.35294117647058826
+      }
+    },
+    "former64": {
+      "chosen": "hand",
+      "heldOut": {
+        "scheduled": 42,
+        "matched": 41,
+        "missing": 1,
+        "alerts": 20,
+        "silent": 21,
+        "frameRate": 0.4878048780487805,
+        "frameWilson95": [
+          0.34254429554432664,
+          0.6351549134845619
+        ],
+        "accounts": 41,
+        "accountRate": 0.4878048780487805
+      }
+    }
+  },
+  "chosen": "hand",
+  "scores": {
+    "hand": {
+      "meanRecall": 0.5024709070620118,
+      "maxProxyRate": 0.05555555555555555,
+      "objective": 0.3913597959509007
+    },
+    "contact": {
+      "meanRecall": 0.7584090546787821,
+      "maxProxyRate": 0.4583333333333333,
+      "objective": -0.15825761198788457
+    },
+    "convergent": {
+      "meanRecall": 0.7584090546787821,
+      "maxProxyRate": 0.4583333333333333,
+      "objective": -0.15825761198788457
+    },
+    "broad": {
+      "meanRecall": 0.7665391359795951,
+      "maxProxyRate": 0.4583333333333333,
+      "objective": -0.15012753068707152
+    },
+    "guard": {
+      "meanRecall": 0.2964822785482757,
+      "maxProxyRate": 0.027777777777777776,
+      "objective": 0.24092672299272014
+    },
+    "linked": {
+      "meanRecall": 0.5095116637440884,
+      "maxProxyRate": 0.1111111111111111,
+      "objective": 0.2872894415218662
+    }
+  }
+}

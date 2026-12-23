@@ -1,0 +1,13 @@
+{
+  "version": "1.2.0-review.dev.3",
+  "mode": "Local diagnostic only, not enabled by default. No generation, retouching or mask editing. A short statement asks Astra to inspect potential contact between a face and hand, accessory or prop. No class or location is asserted.",
+  "population": "Earlier isolated COS archive as specified by pyrois_prop_plan.json. Remove all first 3052 screened rows and every remaining row by any of their publishing authors, even if the previous crop was rejected or never scored. Check article IDs, bytes and image IDs. Maintain previous reservations for the four older COS groups and three separately reserved groups.",
+  "oldProtocol": "5300d2e71c592d399d867dc394fbcd14e5f3960f0d1f3e2efcf157f97e05400b",
+  "first": 3052,
+  "eligible": 627,
+  "visualReview": "Before inference and without any predicted masks, visually label all usable new RGB face crops in manifest order. A target requires a clearly visible opaque object or hand occluding the projected face or lying over a facial feature. Ignore hair alone, clear optical glasses alone, shadows and mere proximity. Code 1 for opaque held object, 2 for worn or fixed cover, 3 for hand/finger or glove, 4 for multiple, 0 for visible face without such a foreground overlap, ? if ambiguous, tiny or nonhuman. This is a single Codex visual pass and only a local reference, not human ground truth. Retain no face crops or labels in public reports.",
+  "evaluation": "Run frozen candidates on every visually positive example and the first 3x controls in seeded order, one control per account and no shared accounts with positive cases. Report case-control sensitivity, false alert rate, warning count, account averages and Wilson intervals on photo-level rates. This is an enriched cohort, so precision is not a prevalence estimate. Never count a missing face capture as a true negative. Report hands, worn and held separately when present.",
+  "development": "Only previous 56, 59, 64 COS marked groups and 60 full-label controls. Never infer a negative for a COS image from absence of a specific circle. Use only explicitly marked hand or held object positives and prior full-label controls as approximate false-alert checks. Use leave-one-development-group reporting. Freeze ranked selection, metrics and new RGB marks before evaluating.",
+  "gate": "An alert may be described as promising, still disabled, only with >=18 target frames across >=15 accounts, >=45 control frames across >=30 accounts, at least 50% sensitivity and at most 15% false alerts both by frame and account, no unmatched captures >5% in either group. Otherwise inconclusive or failed. No application deployment or threshold changes on this set.",
+  "seed": "Apollo-Pyrois-Review-20261223"
+}

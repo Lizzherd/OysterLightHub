@@ -1,0 +1,777 @@
+{
+  "protocol": "2afcaf37686633fc35ca6d881aaf51441a0278f44640ca78d43950797289128a",
+  "model": "a4f2947593a60e119e7141e4bb194573859474381e86dc949f3ca2b36c396a8e",
+  "versions": [
+    "1.2.0",
+    "1.8.0",
+    "1.18.0",
+    "1.19.0"
+  ],
+  "data": "ff9b0cc0ffa99050ce2f70932c977f41ea2c3870aecbcb9667eb6a4ec337968c",
+  "scope": "All 9 cells are one geometry. Frozen diagnostics alone, not an indoor deployment test. Three polishing grits by three concentrations, silicone under rubber. Never use for fitting or parameter selection.",
+  "photos": 225,
+  "sourcePhotos": 45,
+  "targetPhotos": 180,
+  "geometryCount": 1,
+  "aggregation": "Average input lights within a cell then equal valid cells. Code T holds concentration fixed and varies grit. Code R holds grit fixed and varies concentration. Contrasts subtract the low code from the high code on the varying axis. Metrics are rounded at six decimals before gate tests. Null means insufficient evidence. Coverage is a fraction.",
+  "overall": {
+    "cells": 9,
+    "usable": 9,
+    "repeatable": 9,
+    "validInputs": 44,
+    "byVersion": {
+      "1.2.0": {
+        "mae": 12.817441,
+        "quantileLoss": 5.186422,
+        "coverage": 0.461111,
+        "repeatSD": 10.332425,
+        "meanPrediction": 36.846422
+      },
+      "1.8.0": {
+        "mae": 7.626156,
+        "quantileLoss": 3.431831,
+        "coverage": 0.511111,
+        "repeatSD": 4.937053,
+        "meanPrediction": 29.542399
+      },
+      "1.18.0": {
+        "mae": 6.00068,
+        "quantileLoss": 3.112974,
+        "coverage": 0.6,
+        "repeatSD": 3.64283,
+        "meanPrediction": 24.857422
+      },
+      "1.19.0": {
+        "mae": 8.43692,
+        "quantileLoss": 3.72738,
+        "coverage": 0.411111,
+        "repeatSD": 3.306029,
+        "meanPrediction": 21.971695
+      }
+    }
+  },
+  "margins": {
+    "T1": {
+      "cells": 3,
+      "usable": 3,
+      "repeatable": 3,
+      "validInputs": 14,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 17.113803,
+          "quantileLoss": 6.670576,
+          "coverage": 0.65,
+          "repeatSD": 16.364412,
+          "meanPrediction": 54.327903
+        },
+        "1.8.0": {
+          "mae": 7.26832,
+          "quantileLoss": 3.282814,
+          "coverage": 0.8,
+          "repeatSD": 8.318602,
+          "meanPrediction": 39.617256
+        },
+        "1.18.0": {
+          "mae": 7.137254,
+          "quantileLoss": 3.563104,
+          "coverage": 0.866667,
+          "repeatSD": 5.867685,
+          "meanPrediction": 33.392762
+        },
+        "1.19.0": {
+          "mae": 11.769586,
+          "quantileLoss": 5.115274,
+          "coverage": 0.5,
+          "repeatSD": 6.55577,
+          "meanPrediction": 28.085221
+        }
+      }
+    },
+    "T8": {
+      "cells": 3,
+      "usable": 3,
+      "repeatable": 3,
+      "validInputs": 15,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 14.214431,
+          "quantileLoss": 5.750106,
+          "coverage": 0.466667,
+          "repeatSD": 12.645952,
+          "meanPrediction": 40.778938
+        },
+        "1.8.0": {
+          "mae": 5.830772,
+          "quantileLoss": 2.60011,
+          "coverage": 0.733333,
+          "repeatSD": 5.023003,
+          "meanPrediction": 30.922232
+        },
+        "1.18.0": {
+          "mae": 4.077429,
+          "quantileLoss": 2.183171,
+          "coverage": 0.933333,
+          "repeatSD": 2.86599,
+          "meanPrediction": 26.083815
+        },
+        "1.19.0": {
+          "mae": 5.883018,
+          "quantileLoss": 2.75604,
+          "coverage": 0.733333,
+          "repeatSD": 2.052376,
+          "meanPrediction": 21.863376
+        }
+      }
+    },
+    "T64": {
+      "cells": 3,
+      "usable": 3,
+      "repeatable": 3,
+      "validInputs": 15,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 7.12409,
+          "quantileLoss": 3.138586,
+          "coverage": 0.266667,
+          "repeatSD": 1.986913,
+          "meanPrediction": 15.432423
+        },
+        "1.8.0": {
+          "mae": 9.779375,
+          "quantileLoss": 4.41257,
+          "coverage": 0,
+          "repeatSD": 1.469553,
+          "meanPrediction": 18.087708
+        },
+        "1.18.0": {
+          "mae": 6.787356,
+          "quantileLoss": 3.592646,
+          "coverage": 0,
+          "repeatSD": 2.194816,
+          "meanPrediction": 15.09569
+        },
+        "1.19.0": {
+          "mae": 7.658156,
+          "quantileLoss": 3.310825,
+          "coverage": 0,
+          "repeatSD": 1.309939,
+          "meanPrediction": 15.96649
+        }
+      }
+    },
+    "R20": {
+      "cells": 3,
+      "usable": 3,
+      "repeatable": 3,
+      "validInputs": 15,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 13.785593,
+          "quantileLoss": 5.663094,
+          "coverage": 0.333333,
+          "repeatSD": 9.702631,
+          "meanPrediction": 34.484424
+        },
+        "1.8.0": {
+          "mae": 8.224809,
+          "quantileLoss": 3.611373,
+          "coverage": 0.466667,
+          "repeatSD": 4.805089,
+          "meanPrediction": 27.837234
+        },
+        "1.18.0": {
+          "mae": 5.52986,
+          "quantileLoss": 2.9983,
+          "coverage": 0.666667,
+          "repeatSD": 3.468447,
+          "meanPrediction": 22.917903
+        },
+        "1.19.0": {
+          "mae": 6.609487,
+          "quantileLoss": 3.125856,
+          "coverage": 0.533333,
+          "repeatSD": 3.024837,
+          "meanPrediction": 20.901537
+        }
+      }
+    },
+    "R180": {
+      "cells": 3,
+      "usable": 3,
+      "repeatable": 3,
+      "validInputs": 15,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 13.434952,
+          "quantileLoss": 5.445203,
+          "coverage": 0.533333,
+          "repeatSD": 12.928491,
+          "meanPrediction": 43.680584
+        },
+        "1.8.0": {
+          "mae": 7.409538,
+          "quantileLoss": 3.396615,
+          "coverage": 0.466667,
+          "repeatSD": 5.876593,
+          "meanPrediction": 33.366303
+        },
+        "1.18.0": {
+          "mae": 7.172078,
+          "quantileLoss": 3.492629,
+          "coverage": 0.466667,
+          "repeatSD": 3.603743,
+          "meanPrediction": 28.678619
+        },
+        "1.19.0": {
+          "mae": 11.425072,
+          "quantileLoss": 4.800293,
+          "coverage": 0.2,
+          "repeatSD": 4.309096,
+          "meanPrediction": 24.353405
+        }
+      }
+    },
+    "R3000": {
+      "cells": 3,
+      "usable": 3,
+      "repeatable": 3,
+      "validInputs": 14,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 11.231778,
+          "quantileLoss": 4.45097,
+          "coverage": 0.516667,
+          "repeatSD": 8.366154,
+          "meanPrediction": 32.374257
+        },
+        "1.8.0": {
+          "mae": 7.244119,
+          "quantileLoss": 3.287506,
+          "coverage": 0.6,
+          "repeatSD": 4.129476,
+          "meanPrediction": 27.423659
+        },
+        "1.18.0": {
+          "mae": 5.3001,
+          "quantileLoss": 2.847992,
+          "coverage": 0.666667,
+          "repeatSD": 3.8563,
+          "meanPrediction": 22.975745
+        },
+        "1.19.0": {
+          "mae": 7.276202,
+          "quantileLoss": 3.25599,
+          "coverage": 0.5,
+          "repeatSD": 2.584153,
+          "meanPrediction": 20.660144
+        }
+      }
+    }
+  },
+  "endpointContrasts": {
+    "T1": {
+      "targetDifference": 0.575,
+      "resolved": false,
+      "versions": {
+        "1.2.0": {
+          "difference": -5.817321,
+          "absoluteError": 6.392321,
+          "directionAgrees": null
+        },
+        "1.8.0": {
+          "difference": -2.476034,
+          "absoluteError": 3.051034,
+          "directionAgrees": null
+        },
+        "1.18.0": {
+          "difference": -1.023397,
+          "absoluteError": 1.598397,
+          "directionAgrees": null
+        },
+        "1.19.0": {
+          "difference": -1.528236,
+          "absoluteError": 2.103236,
+          "directionAgrees": null
+        }
+      }
+    },
+    "T8": {
+      "targetDifference": 2.175,
+      "resolved": true,
+      "versions": {
+        "1.2.0": {
+          "difference": 0.36356,
+          "absoluteError": 1.81144,
+          "directionAgrees": true
+        },
+        "1.8.0": {
+          "difference": 0.616676,
+          "absoluteError": 1.558324,
+          "directionAgrees": true
+        },
+        "1.18.0": {
+          "difference": 0.509943,
+          "absoluteError": 1.665057,
+          "directionAgrees": true
+        },
+        "1.19.0": {
+          "difference": -0.033134,
+          "absoluteError": 2.208134,
+          "directionAgrees": false
+        }
+      }
+    },
+    "T64": {
+      "targetDifference": 0.425,
+      "resolved": false,
+      "versions": {
+        "1.2.0": {
+          "difference": -0.876738,
+          "absoluteError": 1.301738,
+          "directionAgrees": null
+        },
+        "1.8.0": {
+          "difference": 0.618631,
+          "absoluteError": 0.193631,
+          "directionAgrees": null
+        },
+        "1.18.0": {
+          "difference": 0.68698,
+          "absoluteError": 0.26198,
+          "directionAgrees": null
+        },
+        "1.19.0": {
+          "difference": 0.837193,
+          "absoluteError": 0.412193,
+          "directionAgrees": null
+        }
+      }
+    },
+    "R20": {
+      "targetDifference": -28.925,
+      "resolved": true,
+      "versions": {
+        "1.2.0": {
+          "difference": -37.779483,
+          "absoluteError": 8.854483,
+          "directionAgrees": true
+        },
+        "1.8.0": {
+          "difference": -21.715093,
+          "absoluteError": 7.209907,
+          "directionAgrees": true
+        },
+        "1.18.0": {
+          "difference": -18.094166,
+          "absoluteError": 10.830834,
+          "directionAgrees": true
+        },
+        "1.19.0": {
+          "difference": -12.409659,
+          "absoluteError": 16.515341,
+          "directionAgrees": true
+        }
+      }
+    },
+    "R180": {
+      "targetDifference": -34.5,
+      "resolved": true,
+      "versions": {
+        "1.2.0": {
+          "difference": -46.068057,
+          "absoluteError": 11.568057,
+          "directionAgrees": true
+        },
+        "1.8.0": {
+          "difference": -24.253123,
+          "absoluteError": 10.246877,
+          "directionAgrees": true
+        },
+        "1.18.0": {
+          "difference": -20.413263,
+          "absoluteError": 14.086737,
+          "directionAgrees": true
+        },
+        "1.19.0": {
+          "difference": -13.902304,
+          "absoluteError": 20.597696,
+          "directionAgrees": true
+        }
+      }
+    },
+    "R3000": {
+      "targetDifference": -29.075,
+      "resolved": true,
+      "versions": {
+        "1.2.0": {
+          "difference": -32.8389,
+          "absoluteError": 3.7639,
+          "directionAgrees": true
+        },
+        "1.8.0": {
+          "difference": -18.620428,
+          "absoluteError": 10.454572,
+          "directionAgrees": true
+        },
+        "1.18.0": {
+          "difference": -16.383789,
+          "absoluteError": 12.691211,
+          "directionAgrees": true
+        },
+        "1.19.0": {
+          "difference": -10.04423,
+          "absoluteError": 19.03077,
+          "directionAgrees": true
+        }
+      }
+    }
+  },
+  "cells": {
+    "T1R20": {
+      "T": 1,
+      "R": 20,
+      "target": 34.925,
+      "inputs": 5,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 17.817599,
+          "quantileLoss": 7.34668,
+          "coverage": 0.6,
+          "repeatSD": 15.882339,
+          "meanPrediction": 52.16409
+        },
+        "1.8.0": {
+          "mae": 7.139423,
+          "quantileLoss": 3.195862,
+          "coverage": 0.8,
+          "repeatSD": 8.567581,
+          "meanPrediction": 38.226698
+        },
+        "1.18.0": {
+          "mae": 5.990025,
+          "quantileLoss": 3.126915,
+          "coverage": 1,
+          "repeatSD": 6.005097,
+          "meanPrediction": 31.454433
+        },
+        "1.19.0": {
+          "mae": 9.53225,
+          "quantileLoss": 4.096962,
+          "coverage": 0.6,
+          "repeatSD": 6.715552,
+          "meanPrediction": 26.976985
+        }
+      }
+    },
+    "T1R180": {
+      "T": 1,
+      "R": 180,
+      "target": 47,
+      "inputs": 5,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 20.583315,
+          "quantileLoss": 7.677514,
+          "coverage": 0.6,
+          "repeatSD": 21.704302,
+          "meanPrediction": 64.472851
+        },
+        "1.8.0": {
+          "mae": 9.103492,
+          "quantileLoss": 3.947585,
+          "coverage": 0.6,
+          "repeatSD": 10.667375,
+          "meanPrediction": 44.874407
+        },
+        "1.18.0": {
+          "mae": 9.575163,
+          "quantileLoss": 4.682323,
+          "coverage": 0.6,
+          "repeatSD": 6.46251,
+          "meanPrediction": 38.292818
+        },
+        "1.19.0": {
+          "mae": 15.725257,
+          "quantileLoss": 6.926925,
+          "coverage": 0.4,
+          "repeatSD": 9.037877,
+          "meanPrediction": 31.829928
+        }
+      }
+    },
+    "T1R3000": {
+      "T": 1,
+      "R": 3000,
+      "target": 35.5,
+      "inputs": 4,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 12.940494,
+          "quantileLoss": 4.987533,
+          "coverage": 0.75,
+          "repeatSD": 11.506594,
+          "meanPrediction": 46.346769
+        },
+        "1.8.0": {
+          "mae": 5.562046,
+          "quantileLoss": 2.704996,
+          "coverage": 1,
+          "repeatSD": 5.720851,
+          "meanPrediction": 35.750664
+        },
+        "1.18.0": {
+          "mae": 5.846573,
+          "quantileLoss": 2.880073,
+          "coverage": 1,
+          "repeatSD": 5.135449,
+          "meanPrediction": 30.431036
+        },
+        "1.19.0": {
+          "mae": 10.051251,
+          "quantileLoss": 4.321934,
+          "coverage": 0.5,
+          "repeatSD": 3.913882,
+          "meanPrediction": 25.448749
+        }
+      }
+    },
+    "T8R20": {
+      "T": 8,
+      "R": 20,
+      "target": 21.75,
+      "inputs": 5,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 15.154574,
+          "quantileLoss": 6.040077,
+          "coverage": 0.4,
+          "repeatSD": 11.816638,
+          "meanPrediction": 36.904574
+        },
+        "1.8.0": {
+          "mae": 7.0234,
+          "quantileLoss": 2.873353,
+          "coverage": 0.6,
+          "repeatSD": 5.019699,
+          "meanPrediction": 28.7734
+        },
+        "1.18.0": {
+          "mae": 3.239289,
+          "quantileLoss": 1.790314,
+          "coverage": 1,
+          "repeatSD": 3.344556,
+          "meanPrediction": 23.93901
+        },
+        "1.19.0": {
+          "mae": 1.728884,
+          "quantileLoss": 1.478158,
+          "coverage": 1,
+          "repeatSD": 1.736572,
+          "meanPrediction": 21.160299
+        }
+      }
+    },
+    "T8R180": {
+      "T": 8,
+      "R": 180,
+      "target": 36.425,
+      "inputs": 5,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 13.816747,
+          "quantileLoss": 5.847024,
+          "coverage": 0.6,
+          "repeatSD": 14.503089,
+          "meanPrediction": 48.164106
+        },
+        "1.8.0": {
+          "mae": 5.003839,
+          "quantileLoss": 2.581143,
+          "coverage": 0.8,
+          "repeatSD": 5.698847,
+          "meanPrediction": 34.603219
+        },
+        "1.18.0": {
+          "mae": 6.561517,
+          "quantileLoss": 2.996264,
+          "coverage": 0.8,
+          "repeatSD": 2.802416,
+          "meanPrediction": 29.863483
+        },
+        "1.19.0": {
+          "mae": 13.122336,
+          "quantileLoss": 5.235467,
+          "coverage": 0.2,
+          "repeatSD": 3.170034,
+          "meanPrediction": 23.302664
+        }
+      }
+    },
+    "T8R3000": {
+      "T": 8,
+      "R": 3000,
+      "target": 23.925,
+      "inputs": 5,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 13.671972,
+          "quantileLoss": 5.363216,
+          "coverage": 0.4,
+          "repeatSD": 11.618128,
+          "meanPrediction": 37.268134
+        },
+        "1.8.0": {
+          "mae": 5.465076,
+          "quantileLoss": 2.345834,
+          "coverage": 0.8,
+          "repeatSD": 4.350463,
+          "meanPrediction": 29.390076
+        },
+        "1.18.0": {
+          "mae": 2.43148,
+          "quantileLoss": 1.762935,
+          "coverage": 1,
+          "repeatSD": 2.450997,
+          "meanPrediction": 24.448953
+        },
+        "1.19.0": {
+          "mae": 2.797835,
+          "quantileLoss": 1.554495,
+          "coverage": 1,
+          "repeatSD": 1.250523,
+          "meanPrediction": 21.127165
+        }
+      }
+    },
+    "T64R20": {
+      "T": 64,
+      "R": 20,
+      "target": 6,
+      "inputs": 5,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 8.384607,
+          "quantileLoss": 3.602524,
+          "coverage": 0,
+          "repeatSD": 1.408916,
+          "meanPrediction": 14.384607
+        },
+        "1.8.0": {
+          "mae": 10.511605,
+          "quantileLoss": 4.764904,
+          "coverage": 0,
+          "repeatSD": 0.827986,
+          "meanPrediction": 16.511605
+        },
+        "1.18.0": {
+          "mae": 7.360267,
+          "quantileLoss": 4.07767,
+          "coverage": 0,
+          "repeatSD": 1.055689,
+          "meanPrediction": 13.360267
+        },
+        "1.19.0": {
+          "mae": 8.567326,
+          "quantileLoss": 3.802448,
+          "coverage": 0,
+          "repeatSD": 0.622386,
+          "meanPrediction": 14.567326
+        }
+      }
+    },
+    "T64R180": {
+      "T": 64,
+      "R": 180,
+      "target": 12.5,
+      "inputs": 5,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 5.904794,
+          "quantileLoss": 2.811072,
+          "coverage": 0.4,
+          "repeatSD": 2.578083,
+          "meanPrediction": 18.404794
+        },
+        "1.8.0": {
+          "mae": 8.121284,
+          "quantileLoss": 3.661118,
+          "coverage": 0,
+          "repeatSD": 1.263557,
+          "meanPrediction": 20.621284
+        },
+        "1.18.0": {
+          "mae": 5.379555,
+          "quantileLoss": 2.7993,
+          "coverage": 0,
+          "repeatSD": 1.546304,
+          "meanPrediction": 17.879555
+        },
+        "1.19.0": {
+          "mae": 5.427624,
+          "quantileLoss": 2.238488,
+          "coverage": 0,
+          "repeatSD": 0.719378,
+          "meanPrediction": 17.927624
+        }
+      }
+    },
+    "T64R3000": {
+      "T": 64,
+      "R": 3000,
+      "target": 6.425,
+      "inputs": 5,
+      "byVersion": {
+        "1.2.0": {
+          "mae": 7.082869,
+          "quantileLoss": 3.002161,
+          "coverage": 0.4,
+          "repeatSD": 1.973739,
+          "meanPrediction": 13.507869
+        },
+        "1.8.0": {
+          "mae": 10.705236,
+          "quantileLoss": 4.811688,
+          "coverage": 0,
+          "repeatSD": 2.317115,
+          "meanPrediction": 17.130236
+        },
+        "1.18.0": {
+          "mae": 7.622247,
+          "quantileLoss": 3.900969,
+          "coverage": 0,
+          "repeatSD": 3.982455,
+          "meanPrediction": 14.047247
+        },
+        "1.19.0": {
+          "mae": 8.979519,
+          "quantileLoss": 3.89154,
+          "coverage": 0,
+          "repeatSD": 2.588054,
+          "meanPrediction": 15.404519
+        }
+      }
+    }
+  },
+  "screen": {
+    "1.18.0": {
+      "transferConcern": true,
+      "failures": [
+        "missing inputs"
+      ]
+    },
+    "1.19.0": {
+      "transferConcern": true,
+      "failures": [
+        "missing inputs",
+        "wrong or tied contrast at T8",
+        "worse coverage vs 1.2.0",
+        "margins vs 1.2.0: T64",
+        "MAE gain below 3% vs 1.8.0",
+        "worse quantileLoss vs 1.8.0",
+        "worse coverage vs 1.8.0",
+        "margins vs 1.8.0: T1, T8, R180, R3000",
+        "cells vs 1.8.0: T1R180, T8R180"
+      ]
+    }
+  }
+}

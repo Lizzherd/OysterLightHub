@@ -1,0 +1,105 @@
+{
+  "version": "1.2.0-hand.dev.5",
+  "enabled": false,
+  "lock": {
+    "version": "1.2.0-hand.dev.5",
+    "head": "ec717d9de6cf3a4565fbf5da9fa83609f54638aeb7203094c384ab37c45a9720",
+    "candidate": "context/0.3",
+    "development": "ac17c326c722ebee4162193a407a394a5aa95f5bfda552590232fb63896e57b6"
+  },
+  "screening": {
+    "code": {
+      "protocol": "fedcc6ad76240fb3036f34c9098d4ba1a4eb274f539cf746d8f40eaba8d013b5",
+      "program": "a64efd5f5ef72a175f6698415d669690acec8302fd0e71e50b9e63acc1ce3057",
+      "geometry": "921d27d60d4cb9d91f8c62448c49e10812f7db946618ff9638e6333a45cadc3b",
+      "hand": {
+        "plan": "11e08a5fb5837276ef8784e79b68280446025f22053b9a3277cabe754f32d745",
+        "procedure": "b9a7ead6bea766f267d497d2772bd261aff204f324a2f68c8148c6872bd0d8b7",
+        "preprocess": "4abf48bb68e928ae5748b78e63211a16c8abd143216abe6bd43e986c1bc74ac0",
+        "frozenFeatures": "d803408540a4dd9c39c72704f28f92d5ae7aac712c9cdc8a93714a0c20b4d678",
+        "learning": "42b6081c7042cea2f58b8368817b96036e447f2d8d66b51d78c48f585b1401a1"
+      }
+    },
+    "scanned": {
+      "small": 4507,
+      "missing": 109,
+      "plain": 1195,
+      "glasses": 375,
+      "hat": 289,
+      "armBagScarf": 366,
+      "both": 96,
+      "lowCoverage": 129,
+      "multiple": 71,
+      "weakAccessory": 41
+    },
+    "exclusions": {
+      "near": 6,
+      "beyondCap": 1661
+    },
+    "screen": {
+      "plain": 72,
+      "hat": 72,
+      "glasses": 72,
+      "both": 72
+    },
+    "input": "17f23ad87c1046849b5ced5370804c4e181b0a55e4a7d26c1722d028222842dd",
+    "review": "82052ea52262e6a6bdd634af735149ec44051bea76268583d2fb6a783bbacb51",
+    "pilot": "512009feb1ffe89210bb3835d392cd390af39e598486f21ad2933a256e5669c1",
+    "excludedAfterScreen": {
+      "near": 1,
+      "uncertain": 2,
+      "wrongCategory": 6
+    }
+  },
+  "frozen": "9b1fcaf5f76b9e73ef53e3266c7d63ebcd34020aa380633f9978545a3a4dcabc",
+  "backend": {
+    "device": "cpu",
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cpu",
+    "opencv": "5.1.0",
+    "cudaInitialFreeMiB": 0,
+    "tensorCapMiB": 150,
+    "peakAllocatedMiB": 0,
+    "peakReservedMiB": 0,
+    "sampledTotalChangeMiB": 0
+  },
+  "groups": {
+    "plain": {
+      "frames": 68,
+      "alerts": 0,
+      "alertRate": 0.0,
+      "warning": false
+    },
+    "glasses": {
+      "frames": 69,
+      "alerts": 6,
+      "alertRate": 0.08695652173913043,
+      "warning": false
+    },
+    "hat": {
+      "frames": 70,
+      "alerts": 1,
+      "alertRate": 0.014285714285714285,
+      "warning": false
+    },
+    "both": {
+      "frames": 72,
+      "alerts": 4,
+      "alertRate": 0.05555555555555555,
+      "warning": false
+    }
+  },
+  "accessories": {
+    "frames": 211,
+    "alerts": 11,
+    "alertRate": 0.052132701421800945,
+    "warning": false
+  },
+  "all": {
+    "frames": 279,
+    "alerts": 11,
+    "alertRate": 0.03942652329749104,
+    "warning": false
+  },
+  "scope": "ATR training photos already used in Aethon, new for Pyrois. Accessory masks plus a single visual review, no independent hand-negative annotations. No estimate of recall, real-world prevalence or author independence."
+}

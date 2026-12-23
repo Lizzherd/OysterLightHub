@@ -1,0 +1,76 @@
+{
+  "id": "Yggdrasil/Thor/1.7.0-building/transfer",
+  "registeredUTC": "2026-12-23T10:31Z",
+  "parent": "5235f7d44bce75a9855a8bba605884df411cd6ebd29d8e68b630d698d4f2a1d4",
+  "purpose": "A separate supplemental COS application check. Never fit, choose parameters, grant activation or change the COCO decision using it.",
+  "prior": "File lengths, official label vocabulary and a 32 MiB metadata sample were checked before registration. No candidate photographs or illumination targets were viewed.",
+  "protocol": "Use only public Open Images human-verified positive Cosplay and Adult labels. Deny youthful, sensitive or clearly non-photo tags. Check CC BY 2.0 attribution in the official image ledger. Retain original links, photographer and license locally. No private photos or credentials, no redistribution. Stop if denied. Use a public original license check when accessible.",
+  "sources": {
+    "labels": [
+      "v7/oidv7-train-annotations-human-imagelabels.csv",
+      2735816020,
+      "ac808e6085f0eb3501cc7a052831a7b0"
+    ],
+    "metadata": [
+      "v6/oidv6-train-images-with-labels-with-rotation.csv",
+      2684720962,
+      "d34a59357e53e9e9ce866b1cb1abb04f"
+    ]
+  },
+  "required": [
+    "/m/014ht3",
+    "/m/016c68"
+  ],
+  "possibleHuman": [
+    "/m/0dgw9r",
+    "/m/04yx4",
+    "/m/03bt1vf",
+    "/m/05zppz",
+    "/m/02zsn",
+    "/m/02pkb8",
+    "/m/09g5pq",
+    "/m/01g317"
+  ],
+  "rejected": [
+    "/m/0ytgt",
+    "/m/01bgsw",
+    "/m/021dfr",
+    "/m/0ldpy",
+    "/m/01bl7v",
+    "/m/05r655",
+    "/m/0jnvp",
+    "/m/09hyx",
+    "/m/01gkx_",
+    "/m/01g8j",
+    "/m/01p5_g",
+    "/m/0jxy",
+    "/m/0215n",
+    "/m/02csf",
+    "/m/0167gd",
+    "/m/01kr8f",
+    "/m/01xmqj",
+    "/m/017h86",
+    "/m/0138tl",
+    "/m/06msq"
+  ],
+  "urban": [
+    "/m/039jbq",
+    "/m/03nfmq",
+    "/m/0cgh4",
+    "/m/03jm5",
+    "/m/079cl",
+    "/m/01n32",
+    "/m/01c8br",
+    "/m/0dx1j",
+    "/m/056mk",
+    "/m/017r8p",
+    "/m/0408t8_",
+    "/m/01x314",
+    "/m/0d4v4",
+    "/m/06gfj"
+  ],
+  "selection": "At most four per credited author. Prioritize positives for the listed street, facade, architecture or city labels, then SHA256 rank of official image ID. Stop at 640 downloads. Count only original non-sensitive single photographs with unambiguous adult costumed subjects. Review visually if available before any photometric score. Deduplicate against prior identities, reflected thumbnails and one another.",
+  "presence": "Use frozen B0 scene parsing only as presence screening. Keep original B0 target definitions for the historical COS task. No B2 owner, Thor prediction or target brightness used for choosing images. No self-training.",
+  "thresholds": "If there are fewer than 20 independent credited authors with usable people and buildings or fewer than 12 triggered authors, report an underpowered check only. The COCO decision remains separate and unchanged. No new gate.",
+  "isolation": "Building selection requires the original positive 1.7 development decision. Do not look at target values or replay recommendations on this collection before that choice is frozen. A smaller pool may remain unscored for future research."
+}

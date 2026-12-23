@@ -1,0 +1,108 @@
+{
+  "version": "1.2.0-review.dev.3",
+  "enabled": false,
+  "backend": "CPU",
+  "seal": {
+    "report": "8c42e0aacace7c55351da10e167c9cda428ad4b1ccf666a28cbddb6de963419f",
+    "choice": "hand"
+  },
+  "overlapCheck": "b3ef48daba7382715259e845977f9a37bd742b27728013692c1203ace0ccdaa5",
+  "outcomes": {
+    "positive": {
+      "scheduled": 34,
+      "matched": 34,
+      "missing": 0,
+      "alerts": 9,
+      "silent": 25,
+      "frameRate": 0.2647058823529412,
+      "frameWilson95": [
+        0.14601190677211745,
+        0.43117141282944665
+      ],
+      "accounts": 34,
+      "accountRate": 0.2647058823529412
+    },
+    "negative": {
+      "scheduled": 102,
+      "matched": 102,
+      "missing": 0,
+      "alerts": 0,
+      "silent": 102,
+      "frameRate": 0.0,
+      "frameWilson95": [
+        0.0,
+        0.03629446214646319
+      ],
+      "accounts": 102,
+      "accountRate": 0
+    },
+    "held": {
+      "scheduled": 11,
+      "matched": 11,
+      "missing": 0,
+      "alerts": 2,
+      "silent": 9,
+      "frameRate": 0.18181818181818182,
+      "frameWilson95": [
+        0.05136768974608512,
+        0.4769805619608442
+      ],
+      "accounts": 11,
+      "accountRate": 0.18181818181818182
+    },
+    "worn": {
+      "scheduled": 5,
+      "matched": 5,
+      "missing": 0,
+      "alerts": 0,
+      "silent": 5,
+      "frameRate": 0.0,
+      "frameWilson95": [
+        0.0,
+        0.43448246478317476
+      ],
+      "accounts": 5,
+      "accountRate": 0
+    },
+    "hand": {
+      "scheduled": 14,
+      "matched": 14,
+      "missing": 0,
+      "alerts": 4,
+      "silent": 10,
+      "frameRate": 0.2857142857142857,
+      "frameWilson95": [
+        0.1172137864457692,
+        0.5464908432989318
+      ],
+      "accounts": 14,
+      "accountRate": 0.2857142857142857
+    },
+    "multiple": {
+      "scheduled": 4,
+      "matched": 4,
+      "missing": 0,
+      "alerts": 3,
+      "silent": 1,
+      "frameRate": 0.75,
+      "frameWilson95": [
+        0.3006418425824019,
+        0.9544127391902995
+      ],
+      "accounts": 4,
+      "accountRate": 0.75
+    }
+  },
+  "gateChecks": {
+    "targetSupport": true,
+    "controlSupport": true,
+    "targetCoverage": true,
+    "controlCoverage": true,
+    "frameSensitivity": false,
+    "accountSensitivity": false,
+    "frameFalseAlert": true,
+    "accountFalseAlert": true
+  },
+  "promising": false,
+  "notes": "Prompt only. Account-disjoint enriched COS case-control cohort. Single unblinded-to-image Codex RGB screen before segmentation. No prevalence, pixel, depth or painting claims. Missing captures excluded from rate denominators. Frame-level Wilson intervals do not model labelling errors or common contributors."
+}

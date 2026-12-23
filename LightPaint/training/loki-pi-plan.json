@@ -1,0 +1,80 @@
+{
+  "protocol": "Loki/DiLiGenT-Pi/1",
+  "scope": "Single predeclared external stress test from the public DiLiGenT-Pi release. It is deliberately outside the normal indoor eligibility domain. It cannot establish end-to-end Apollo accuracy or support rollout. No training, selection by these scores, supplement from previous tests, individual media publishing or repeated test access.",
+  "history": "Prior development studies, industrial DiLiGenT10², SyncLight and Middlebury outcomes are known and kept sealed. DiLiGenT-Pi is a separate set of objects by some of the same authors as DiLiGenT10². No subject of this test has been scored before this plan. Only one image of the excluded Astro badge and its 100 direction vectors and metadata were used to establish format and spacing. The public ZIP central directory was checked for names and sizes only.",
+  "source": "https://www.kaggle.com/datasets/zaiyanyang/diligent-pi",
+  "paper": "https://photometricstereo.github.io/imgs/diligentpi/paper.pdf",
+  "license": "CC BY-SA 4.0 per Kaggle data card. Authors Feishi Wang, Jieji Ren, Heng Guo, Mingjun Ren and Boxin Shi, ICCV 2023. Use the original 16-bit PNG branch only. No copies or derivatives of the research images in this repository.",
+  "version": 1,
+  "archiveBytes": 8653855542,
+  "directoryBlockSha256": "ebe97f786d59241aea4ddbd670fb36f07830d8a11fad7b68669760c9a5fdfe0a",
+  "fixedModelSha256": "a4f2947593a60e119e7141e4bb194573859474381e86dc949f3ca2b36c396a8e",
+  "modelPlan": "1a3d090c0389ef191140732eab035c2dc4d3e3513e653ca96c424c1452353223",
+  "versions": [
+    "1.2.0",
+    "1.8.0",
+    "1.18.0",
+    "1.19.0"
+  ],
+  "groups": {
+    "metal": [
+      "Flower",
+      "Bird",
+      "Lions",
+      "Rhino",
+      "Queen",
+      "Crab",
+      "Ship",
+      "Para",
+      "Sail",
+      "Fish"
+    ],
+    "painted": [
+      "Bagua-R",
+      "Lotus-R",
+      "Lion-R",
+      "Panda-R",
+      "Cloud-R"
+    ],
+    "resin": [
+      "Bagua-T",
+      "Lotus-T",
+      "Lion-T",
+      "Panda-T",
+      "Cloud-T"
+    ]
+  },
+  "materialKeys": {
+    "metal": "metal",
+    "painted": "painted",
+    "resin": "plastic"
+  },
+  "materialRationale": "Use the author's Fig. 1 and section 3.1. Ten coins are metallic. Five 3D reliefs have matte spray, an approximate painted material. Five are slightly translucent printed resin mapped to ordinary plastic as a proxy. They are not transparent plastic or evidence of ordinary opaque plastic performance. Report these separately. Exclude all ten enamel badges as mixed metal/plastic/enamel compositions. Group the two finishes of each relief by the same underlying geometry. Do not credit 20 objects as 20 distinct shapes.",
+  "capture": "From the pilot direction table choose five fixed groups spanning near-normal to grazing illumination. Download only these 25 lamps per object, one input per group and the other four as targets. No light index appears in both. No missing target replacement. Preserve direction order and all 20 responses even if dark. Exclude only invalid inputs by the pre-existing scene limits, all-zero or too-bright/below-contrast input samples reported by count. No automatic exposure, per-light scaling or per-object contrast adjustment.",
+  "starts": [
+    1,
+    17,
+    39,
+    56,
+    96
+  ],
+  "inputs": [
+    3,
+    19,
+    41,
+    58,
+    98
+  ],
+  "render": "The authors describe linear raw capture and HDR acquisition. A PNG-specific tone curve was not established. Treat normalized unsigned 16-bit RGB values as linear and encode once to 8-bit using the standard piecewise sRGB transfer function. This is a fixed working assumption, not evidence of calibrated radiance. Cropped grid is the mask bounding box with 5 percent margin per side where available. Resize to longest dimension 320 preserving aspect ratio by area resampling. Mask via nearest exact neighbor, erode 3 x 3 once, require at least 120 positions. Recompute original global terms, regional luminance, geometry and the 36 inside-mask statistics. Keep the same crop and mask over all 25 lights at each camera. The 48 by 48 luminance grid requires P95-P05 at least 25 and P50 in [15,250].",
+  "target": "Apply OpenCV RGB to gray for each of twenty target shots. Follow the original training statistic using at most 1024 uniformly indexed sorted mask positions per object, take P95-P50 for each target and their median. The five single-image inputs do not see this quantity. Four models are evaluated once on the identical list of valid inputs. Preserve other tasks exactly and require monotone quantiles.",
+  "analysis": "Average repeated inputs within the object first. For the five shape-matched pairs average their two finishes within each geometry, then give each of the 15 geometries equal weight. Report by material, counts, mean absolute errors, three-quantile pinball errors and coverage. Bootstrap paired eligible geometries 4000 times with seed 3491. No removal of unusual cases or material relabeling. Show absent data explicitly. Report repeat standard deviation descriptively over objects with at least two inputs.",
+  "primary": "1.19.0 compared to 1.8.0. Require at least 15 eligible objects, 12 shapes, three samples in every material group and 45 valid inputs. Require overall MAE and pinball gains at least zero versus both the 1.2.0 prior and 1.8.0 fixed model. No material with MAE regression larger than five percent versus 1.8.0. To justify the mask additions require 1.19.0 MAE lower than the 1.18.0 matched model and an overall lower 95 percent paired bootstrap gain bound above zero versus 1.8.0. Report the 1.18.0 control independently but do not select either model from the results.",
+  "minObjects": 15,
+  "minShapes": 12,
+  "minInputs": 45,
+  "minEach": 3,
+  "maxGroupRegressionPct": 5,
+  "draws": 4000,
+  "seed": 3491,
+  "decision": "Reject the proposed use on this distribution if any primary check fails. A pass still needs independent indoor and actual Apollo verification. The pre-existing 1.2.0 production model remains untouched."
+}

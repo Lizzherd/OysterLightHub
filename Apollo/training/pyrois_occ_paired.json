@@ -1,0 +1,226 @@
+{
+  "version": "1.2.0-occ.dev.4",
+  "enabled": false,
+  "choice": "close/binary/30.0",
+  "prior": "1.2.0-review.dev.3",
+  "priorRule": "hand",
+  "confirmation": "90971e11b498d574aa670a6d3086a8961e75d4e48feebcf698e691f99058c5f4",
+  "script": "1ba6cf322e8a0db26408c96c4cbc68cc0b2d72428c98429d1db3e6c2f45b9a87",
+  "priorCode": "42a3f7afbcae27bbccfdb98e15af316217fed84599c523d9893e8b52c8c33a46",
+  "priorRunner": "cfb273b606567c320b761aeb38634f84f3f0b91242d433470fb18bdf4cd11e08",
+  "old": {
+    "control": {
+      "scheduled": 162,
+      "matched": 160,
+      "missing": 2,
+      "alerts": 3,
+      "silent": 157,
+      "frameRate": 0.01875,
+      "frameWilson95": [
+        0.006396850753259448,
+        0.0536701120993143
+      ],
+      "accounts": 160,
+      "accountRate": 0.01875
+    },
+    "held": {
+      "scheduled": 17,
+      "matched": 16,
+      "missing": 1,
+      "alerts": 1,
+      "silent": 15,
+      "frameRate": 0.0625,
+      "frameWilson95": [
+        0.011119344764642517,
+        0.2832873757029894
+      ],
+      "accounts": 13,
+      "accountRate": 0.07692307692307693
+    },
+    "worn": {
+      "scheduled": 10,
+      "matched": 10,
+      "missing": 0,
+      "alerts": 0,
+      "silent": 10,
+      "frameRate": 0.0,
+      "frameWilson95": [
+        0.0,
+        0.2775327998628892
+      ],
+      "accounts": 8,
+      "accountRate": 0
+    },
+    "hand": {
+      "scheduled": 19,
+      "matched": 19,
+      "missing": 0,
+      "alerts": 9,
+      "silent": 10,
+      "frameRate": 0.47368421052631576,
+      "frameWilson95": [
+        0.2732980516117956,
+        0.6829219075488682
+      ],
+      "accounts": 19,
+      "accountRate": 0.47368421052631576
+    },
+    "multiple": {
+      "scheduled": 7,
+      "matched": 7,
+      "missing": 0,
+      "alerts": 3,
+      "silent": 4,
+      "frameRate": 0.42857142857142855,
+      "frameWilson95": [
+        0.15821985525146973,
+        0.7495416354723429
+      ],
+      "accounts": 4,
+      "accountRate": 0.29166666666666663
+    },
+    "positive": {
+      "scheduled": 53,
+      "matched": 52,
+      "missing": 1,
+      "alerts": 13,
+      "silent": 39,
+      "frameRate": 0.25,
+      "frameWilson95": [
+        0.15233153863595766,
+        0.3820645794259735
+      ],
+      "accounts": 42,
+      "accountRate": 0.25555555555555554
+    },
+    "negative": {
+      "scheduled": 162,
+      "matched": 160,
+      "missing": 2,
+      "alerts": 3,
+      "silent": 157,
+      "frameRate": 0.01875,
+      "frameWilson95": [
+        0.006396850753259448,
+        0.0536701120993143
+      ],
+      "accounts": 160,
+      "accountRate": 0.01875
+    }
+  },
+  "new": {
+    "control": {
+      "scheduled": 162,
+      "matched": 160,
+      "missing": 2,
+      "alerts": 17,
+      "silent": 143,
+      "frameRate": 0.10625,
+      "frameWilson95": [
+        0.06740178358329141,
+        0.16356209511426895
+      ],
+      "accounts": 160,
+      "accountRate": 0.10625
+    },
+    "held": {
+      "scheduled": 17,
+      "matched": 16,
+      "missing": 1,
+      "alerts": 8,
+      "silent": 8,
+      "frameRate": 0.5,
+      "frameWilson95": [
+        0.27999563610326017,
+        0.7200043638967398
+      ],
+      "accounts": 13,
+      "accountRate": 0.46153846153846156
+    },
+    "worn": {
+      "scheduled": 10,
+      "matched": 10,
+      "missing": 0,
+      "alerts": 4,
+      "silent": 6,
+      "frameRate": 0.4,
+      "frameWilson95": [
+        0.16818032970623617,
+        0.6873262302663417
+      ],
+      "accounts": 8,
+      "accountRate": 0.5
+    },
+    "hand": {
+      "scheduled": 19,
+      "matched": 19,
+      "missing": 0,
+      "alerts": 7,
+      "silent": 12,
+      "frameRate": 0.3684210526315789,
+      "frameWilson95": [
+        0.19149512745135075,
+        0.5896046683519693
+      ],
+      "accounts": 19,
+      "accountRate": 0.3684210526315789
+    },
+    "multiple": {
+      "scheduled": 7,
+      "matched": 7,
+      "missing": 0,
+      "alerts": 5,
+      "silent": 2,
+      "frameRate": 0.7142857142857143,
+      "frameWilson95": [
+        0.35893445183261935,
+        0.9177810759959434
+      ],
+      "accounts": 4,
+      "accountRate": 0.7916666666666666
+    },
+    "positive": {
+      "scheduled": 53,
+      "matched": 52,
+      "missing": 1,
+      "alerts": 24,
+      "silent": 28,
+      "frameRate": 0.46153846153846156,
+      "frameWilson95": [
+        0.3334047468175682,
+        0.5949638867304212
+      ],
+      "accounts": 42,
+      "accountRate": 0.46984126984126984
+    },
+    "negative": {
+      "scheduled": 162,
+      "matched": 160,
+      "missing": 2,
+      "alerts": 17,
+      "silent": 143,
+      "frameRate": 0.10625,
+      "frameWilson95": [
+        0.06740178358329141,
+        0.16356209511426895
+      ],
+      "accounts": 160,
+      "accountRate": 0.10625
+    }
+  },
+  "paired": {
+    "positive": {
+      "onlyNew": 17,
+      "onlyPrior": 6,
+      "both": 7,
+      "silent": 22,
+      "missing": 1
+    },
+    "negative": {
+      "silent": 140,
+      "onlyNew": 17,
+      "missing": 2,
+      "onlyPrior": 3
+    }
+  }
+}

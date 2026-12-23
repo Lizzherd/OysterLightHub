@@ -1,0 +1,334 @@
+{
+  "version": "1.2.0-hand.dev.5",
+  "enabled": false,
+  "code": {
+    "plan": "11e08a5fb5837276ef8784e79b68280446025f22053b9a3277cabe754f32d745",
+    "procedure": "b9a7ead6bea766f267d497d2772bd261aff204f324a2f68c8148c6872bd0d8b7",
+    "preprocess": "4abf48bb68e928ae5748b78e63211a16c8abd143216abe6bd43e986c1bc74ac0",
+    "frozenFeatures": "d803408540a4dd9c39c72704f28f92d5ae7aac712c9cdc8a93714a0c20b4d678",
+    "learning": "42b6081c7042cea2f58b8368817b96036e447f2d8d66b51d78c48f585b1401a1"
+  },
+  "extraction": {
+    "input": "512009feb1ffe89210bb3835d392cd390af39e598486f21ad2933a256e5669c1",
+    "split": {
+      "test": {
+        "participants": 5,
+        "sessions": 10,
+        "images": 676,
+        "counts": {
+          "negative": 106,
+          "positive": 345,
+          "small": 158,
+          "ambiguous": 56,
+          "missing": 9,
+          "multiple": 2
+        }
+      },
+      "validation": {
+        "participants": 4,
+        "sessions": 8,
+        "images": 402,
+        "counts": {
+          "positive": 158,
+          "small": 208,
+          "ambiguous": 16,
+          "missing": 9,
+          "negative": 11
+        }
+      },
+      "train": {
+        "participants": 11,
+        "sessions": 22,
+        "images": 1104,
+        "counts": {
+          "positive": 609,
+          "missing": 33,
+          "small": 338,
+          "negative": 71,
+          "ambiguous": 52,
+          "multiple": 1
+        }
+      }
+    },
+    "device": {
+      "device": "cuda:0",
+      "torch": "2.10.0+cu128",
+      "torchvision": "0.25.0+cpu",
+      "opencv": "5.1.0",
+      "cudaInitialFreeMiB": 5329,
+      "tensorCapMiB": 150,
+      "peakAllocatedMiB": 71.227,
+      "peakReservedMiB": 108.0,
+      "sampledTotalChangeMiB": 261,
+      "hardware": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    "parityMaximum": 7.152557373046875e-06,
+    "parityRows": 15,
+    "extractionSeconds": 9.929
+  },
+  "parity": {
+    "context": {
+      "maxParameterDifferenceCPU": 4.5102810375396984e-14,
+      "relativeResidual": 9.201379878870962e-16
+    },
+    "close": {
+      "maxParameterDifferenceCPU": 5.5441762292218755e-14,
+      "relativeResidual": 9.076006306830649e-16
+    },
+    "both": {
+      "maxParameterDifferenceCPU": 4.496403249731884e-14,
+      "relativeResidual": 6.074051890873586e-16
+    }
+  },
+  "fittingSeconds": 1.175,
+  "trainingInputs": 680,
+  "contextPixels": 192,
+  "iterations": 144,
+  "selected": "context/0.3",
+  "candidates": {
+    "context/0.3": {
+      "cutoff": -0.16044209899490008,
+      "selection": 0.8609715730146951,
+      "penalty": 0.27993223660040006,
+      "oldControls": {
+        "alerts": 3,
+        "total": 102
+      },
+      "maskDistractors": {
+        "alerts": 9,
+        "total": 131
+      },
+      "negative": {
+        "frames": 11,
+        "people": 1,
+        "alerts": 1,
+        "frameRate": 0.09090909090909091,
+        "personRate": 0.09090909090909091
+      },
+      "positive": {
+        "frames": 158,
+        "people": 4,
+        "alerts": 132,
+        "frameRate": 0.8354430379746836,
+        "personRate": 0.8865001080547066
+      }
+    },
+    "context/3.0": {
+      "cutoff": -0.006035145498240309,
+      "selection": 0.7189659506528028,
+      "penalty": 0.0916030534351145,
+      "oldControls": {
+        "alerts": 0,
+        "total": 102
+      },
+      "maskDistractors": {
+        "alerts": 12,
+        "total": 131
+      },
+      "negative": {
+        "frames": 11,
+        "people": 1,
+        "alerts": 0,
+        "frameRate": 0.0,
+        "personRate": 0.0
+      },
+      "positive": {
+        "frames": 158,
+        "people": 4,
+        "alerts": 107,
+        "frameRate": 0.6772151898734177,
+        "personRate": 0.760716711432188
+      }
+    },
+    "context/30.0": {
+      "cutoff": 0.029524986713992236,
+      "selection": 0.7019711606286947,
+      "penalty": 0.0916030534351145,
+      "oldControls": {
+        "alerts": 0,
+        "total": 102
+      },
+      "maskDistractors": {
+        "alerts": 12,
+        "total": 131
+      },
+      "negative": {
+        "frames": 11,
+        "people": 1,
+        "alerts": 0,
+        "frameRate": 0.0,
+        "personRate": 0.0
+      },
+      "positive": {
+        "frames": 158,
+        "people": 4,
+        "alerts": 104,
+        "frameRate": 0.6582278481012658,
+        "personRate": 0.7457144731561236
+      }
+    },
+    "close/0.3": {
+      "cutoff": 0.06580863630822842,
+      "selection": 0.4526691442067241,
+      "penalty": 0.09923664122137404,
+      "oldControls": {
+        "alerts": 0,
+        "total": 102
+      },
+      "maskDistractors": {
+        "alerts": 13,
+        "total": 131
+      },
+      "negative": {
+        "frames": 11,
+        "people": 1,
+        "alerts": 0,
+        "frameRate": 0.0,
+        "personRate": 0.0
+      },
+      "positive": {
+        "frames": 158,
+        "people": 4,
+        "alerts": 79,
+        "frameRate": 0.5,
+        "personRate": 0.4053382884134482
+      }
+    },
+    "close/3.0": {
+      "cutoff": 0.07839003021945334,
+      "selection": 0.5644594685427934,
+      "penalty": 0.06870229007633588,
+      "oldControls": {
+        "alerts": 0,
+        "total": 102
+      },
+      "maskDistractors": {
+        "alerts": 9,
+        "total": 131
+      },
+      "negative": {
+        "frames": 11,
+        "people": 1,
+        "alerts": 0,
+        "frameRate": 0.0,
+        "personRate": 0.0
+      },
+      "positive": {
+        "frames": 158,
+        "people": 4,
+        "alerts": 89,
+        "frameRate": 0.5632911392405063,
+        "personRate": 0.5656277978450804
+      }
+    },
+    "close/30.0": {
+      "cutoff": 0.09617019894239004,
+      "selection": 0.4578906973885932,
+      "penalty": 0.0916030534351145,
+      "oldControls": {
+        "alerts": 0,
+        "total": 102
+      },
+      "maskDistractors": {
+        "alerts": 12,
+        "total": 131
+      },
+      "negative": {
+        "frames": 11,
+        "people": 1,
+        "alerts": 0,
+        "frameRate": 0.0,
+        "personRate": 0.0
+      },
+      "positive": {
+        "frames": 158,
+        "people": 4,
+        "alerts": 81,
+        "frameRate": 0.5126582278481012,
+        "personRate": 0.40312316692908523
+      }
+    },
+    "both/0.3": {
+      "cutoff": -0.10118540362857983,
+      "selection": 0.7745667651078261,
+      "penalty": 0.07850621164496333,
+      "oldControls": {
+        "alerts": 1,
+        "total": 102
+      },
+      "maskDistractors": {
+        "alerts": 9,
+        "total": 131
+      },
+      "negative": {
+        "frames": 11,
+        "people": 1,
+        "alerts": 0,
+        "frameRate": 0.0,
+        "personRate": 0.0
+      },
+      "positive": {
+        "frames": 158,
+        "people": 4,
+        "alerts": 116,
+        "frameRate": 0.7341772151898734,
+        "personRate": 0.8149563150257788
+      }
+    },
+    "both/3.0": {
+      "cutoff": 0.03661192040577331,
+      "selection": 0.6876835269134378,
+      "penalty": 0.08396946564885496,
+      "oldControls": {
+        "alerts": 0,
+        "total": 102
+      },
+      "maskDistractors": {
+        "alerts": 11,
+        "total": 131
+      },
+      "negative": {
+        "frames": 11,
+        "people": 1,
+        "alerts": 0,
+        "frameRate": 0.0,
+        "personRate": 0.0
+      },
+      "positive": {
+        "frames": 158,
+        "people": 4,
+        "alerts": 101,
+        "frameRate": 0.6392405063291139,
+        "personRate": 0.7361265474977617
+      }
+    },
+    "both/30.0": {
+      "cutoff": 0.06639122051328242,
+      "selection": 0.5720408593338749,
+      "penalty": 0.0916030534351145,
+      "oldControls": {
+        "alerts": 0,
+        "total": 102
+      },
+      "maskDistractors": {
+        "alerts": 12,
+        "total": 131
+      },
+      "negative": {
+        "frames": 11,
+        "people": 1,
+        "alerts": 0,
+        "frameRate": 0.0,
+        "personRate": 0.0
+      },
+      "positive": {
+        "frames": 158,
+        "people": 4,
+        "alerts": 91,
+        "frameRate": 0.5759493670886076,
+        "personRate": 0.5681323515791423
+      }
+    }
+  },
+  "head": "ec717d9de6cf3a4565fbf5da9fa83609f54638aeb7203094c384ab37c45a9720"
+}

@@ -1,0 +1,36 @@
+{
+  "protocol": "Loki/MaterialBound/1",
+  "scope": "A single third-source diagnostic of concentrated neighboring-material intrusion. It reuses the guard folds and only checks whether their binary reject policy handles compact contamination. No fit, calibration, user data, independent-scene claim or rollout.",
+  "baseProtocol": "d57bcbae8048e680d645a4064a39f28ad9b9d0eb306978ac5b64e00dca5f585d",
+  "modelFile": "61aedb6005d98fede619b193e1216a3faa01e5f7599ee6465d7b2a4e591ec8eb",
+  "sourceBuildings": [
+    "fulkerson",
+    "memorial",
+    "state",
+    "summer",
+    "willow"
+  ],
+  "source": "https://projects.csail.mit.edu/illumination/",
+  "viewRule": "Use the third distinct valid source view per camera, after the first two source views used by the previous sampling and guard panels. Never replace a camera.",
+  "contamination": "For each target and nearest different-class connected neighbor, choose a stable 15 to 30 percent intended intrusion and then keep the nearest pixels as one compact block. This is a concentrated perturbation, not a real object boundary. Exclude insufficient neighbors and report all misses. Restrict the donor pixels to the previous 24-pixel Manhattan band. Find the first closest donor pixel to the target in Manhattan distance and then by raster index. Rank all donor pixels in this band by squared Euclidean distance from that seed, breaking ties in raster order. A compact block may be interrupted by a hole in the donor segmentation. Require capacity for 30 percent for all examples. Choose the intended percentage uniformly by integer basis points from 1500 through 3000, using the study digest, camera, subject and component.",
+  "versions": [
+    "whole",
+    "intersection",
+    "1.22.0",
+    "1.23.0",
+    "1.24.0",
+    "1.25.0"
+  ],
+  "metrics": [
+    "sourceMAE",
+    "predictionDrift",
+    "lightingMAE",
+    "quantileLoss",
+    "coverage"
+  ],
+  "decision": "No rollout. Reject any method with clean-region mean or max drift above 0.5 or 24, over one percent of clean cases above 8, or any material subgroup with over 1 gray lighting regression. Mixed regions require at least 5 percent source error reduction, 3 percent prediction drift reduction, more meaningful gains than harms, and no coverage loss over 1 point. This diagnostic only evaluates existing guard models. Also report whether the previous full guard criteria pass, including per-fold clean averages, true 20-light MAE and minimum actual intervention on supported mixtures. Use at least 8 for the strict threshold count, fractions of raw cases, all source cameras and at least 20 cameras per material. A 24-gray hard reject only guarantees that bound on the direct source and estimated drift for truly clean cases. Do not infer a guarantee on unseen-photo quality or true mixed-region harm.",
+  "seed": 1223,
+  "freeze": "This final registration is written before acquiring any third valid source. No threshold fitting, no third source image inspection before freeze. Keep all earlier models and prior studies sealed. Retain all failures including refused actions and compare full-strength intervention counts. No model selection.",
+  "bounded": "Version 1.24.0 keeps the exact frozen binary 1.22.0 decision, except reject the whole action if either observed average absolute shift of source P10/P50/P90 or observed predicted highlight shift between whole and subset exceeds 24. Version 1.25.0 applies this same action rejection to 1.23.0. No pixel mixing, clipping, interpolating or new thresholds after registration. These bounds are observable independently of whether the subject is clean. Lower thresholds are not tested.",
+  "technical": "Acquire with default CUDA DMS only, the previously registered room and camera exclusions, original memory safeguards and GT label kept fixed. Local numerical summaries only. Prior controls 1.20.0 and 1.21.0 are intentionally excluded. Per-fold 1.22.0 and 1.23.0 parameters stay byte-identical. Carry over the same field meanings and group weights from the previous guard review."
+}

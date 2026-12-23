@@ -1,0 +1,2025 @@
+{
+  "protocol": "6f98f25cc7bb725802fe7d484c410a54044642aa4677a6480d3cb92cbe8d1503",
+  "backend": "724e4cfcddb054fb1ec5970d7e5adf19d8ed7692383fddff56eff4134ecd327f",
+  "lighting": "2df095e0fd61730316e49aafee63e0f83ccbb055bbba4941786ed54336df27c7",
+  "sampling": "a0b22e2d293f21c7336226ab42b9b54723f97ab7d072fcedb8d38d8eb6f14394",
+  "versions": [
+    "whole",
+    "intersection",
+    "1.20.0",
+    "1.21.0"
+  ],
+  "scope": "Controlled contamination of adjacent semantic materials. Not full-object evaluation. Kingston is for development of new sampling only. Prior lighting had seen that building. No model has been authorized for production.",
+  "aggregation": "Equal buildings, cameras, intended regions and mixture cases. Source MAE is average error in the three original luminance percentiles. Drift is absolute change of predicted highlight median vs clean. Lighting compares with the registered 20 original response lights. Fractions range 0..1.",
+  "signals": [
+    "matchingShare",
+    "meanMatchingConfidence",
+    "bias10",
+    "bias50",
+    "bias90",
+    "shift10",
+    "shift50",
+    "shift90",
+    "wholeSpan",
+    "supportSpan",
+    "supportMeanRGBDistance",
+    "logRegionSize"
+  ],
+  "parameters": {
+    "1.20.0": 0.97560976,
+    "1.21.0": [
+      4,
+      3.0,
+      [
+        10,
+        1.23015331,
+        0.0,
+        1.0
+      ],
+      [
+        0,
+        0.72810676,
+        0.03225806,
+        1.0
+      ]
+    ]
+  },
+  "fit": {
+    "population": {
+      "sourceFrames": 267,
+      "noEligibleTargetFrames": 8,
+      "targets": 2631,
+      "cases": 7893,
+      "active": 3100,
+      "allocatorPeakMiB": 460
+    },
+    "all": {
+      "cases": 7893,
+      "cameras": 259,
+      "activeCases": 3100,
+      "unchangedFallbackCases": 4793,
+      "sparse": false,
+      "byVersion": {
+        "whole": {
+          "sourceMAE": 6.085652,
+          "predictionDrift": 7.574565,
+          "lightingMAE": 16.236867,
+          "quantileLoss": 7.159978,
+          "coverage": 0.357788,
+          "changedCases": 0
+        },
+        "intersection": {
+          "sourceMAE": 5.198885,
+          "predictionDrift": 6.251338,
+          "lightingMAE": 14.577587,
+          "quantileLoss": 6.431536,
+          "coverage": 0.399875,
+          "changedCases": 2636
+        },
+        "1.20.0": {
+          "sourceMAE": 5.196304,
+          "predictionDrift": 6.226454,
+          "lightingMAE": 14.621958,
+          "quantileLoss": 6.447503,
+          "coverage": 0.396229,
+          "changedCases": 2636
+        },
+        "1.21.0": {
+          "sourceMAE": 5.089657,
+          "predictionDrift": 6.122907,
+          "lightingMAE": 14.557843,
+          "quantileLoss": 6.417053,
+          "coverage": 0.399682,
+          "changedCases": 1962
+        }
+      },
+      "activeFraction": 0.43158
+    },
+    "levels": {
+      "0": {
+        "cases": 2631,
+        "cameras": 259,
+        "activeCases": 1088,
+        "unchangedFallbackCases": 1543,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 0.0,
+            "predictionDrift": 0.0,
+            "lightingMAE": 10.857164,
+            "quantileLoss": 4.77174,
+            "coverage": 0.482687,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 1.141501,
+            "predictionDrift": 1.255622,
+            "lightingMAE": 10.947285,
+            "quantileLoss": 4.841673,
+            "coverage": 0.491836,
+            "changedCases": 795
+          },
+          "1.20.0": {
+            "sourceMAE": 1.117407,
+            "predictionDrift": 1.182649,
+            "lightingMAE": 10.939565,
+            "quantileLoss": 4.836479,
+            "coverage": 0.490729,
+            "changedCases": 795
+          },
+          "1.21.0": {
+            "sourceMAE": 0.833587,
+            "predictionDrift": 0.87922,
+            "lightingMAE": 10.906714,
+            "quantileLoss": 4.806963,
+            "coverage": 0.494801,
+            "changedCases": 426
+          }
+        },
+        "activeFraction": 0.457226
+      },
+      "10": {
+        "cases": 2631,
+        "cameras": 259,
+        "activeCases": 1058,
+        "unchangedFallbackCases": 1573,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 5.090092,
+            "predictionDrift": 6.500796,
+            "lightingMAE": 14.822272,
+            "quantileLoss": 6.537333,
+            "coverage": 0.337108,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 4.383057,
+            "predictionDrift": 5.271966,
+            "lightingMAE": 13.388842,
+            "quantileLoss": 5.910191,
+            "coverage": 0.395295,
+            "changedCases": 953
+          },
+          "1.20.0": {
+            "sourceMAE": 4.373052,
+            "predictionDrift": 5.229727,
+            "lightingMAE": 13.420027,
+            "quantileLoss": 5.918929,
+            "coverage": 0.393659,
+            "changedCases": 953
+          },
+          "1.21.0": {
+            "sourceMAE": 4.285954,
+            "predictionDrift": 5.208673,
+            "lightingMAE": 13.366375,
+            "quantileLoss": 5.897807,
+            "coverage": 0.392745,
+            "changedCases": 746
+          }
+        },
+        "activeFraction": 0.446256
+      },
+      "25": {
+        "cases": 2631,
+        "cameras": 259,
+        "activeCases": 954,
+        "unchangedFallbackCases": 1677,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 13.166863,
+            "predictionDrift": 16.222898,
+            "lightingMAE": 23.031166,
+            "quantileLoss": 10.170861,
+            "coverage": 0.253569,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 10.072096,
+            "predictionDrift": 12.226427,
+            "lightingMAE": 19.396632,
+            "quantileLoss": 8.542743,
+            "coverage": 0.312494,
+            "changedCases": 888
+          },
+          "1.20.0": {
+            "sourceMAE": 10.098455,
+            "predictionDrift": 12.266985,
+            "lightingMAE": 19.506282,
+            "quantileLoss": 8.587101,
+            "coverage": 0.304298,
+            "changedCases": 888
+          },
+          "1.21.0": {
+            "sourceMAE": 10.14943,
+            "predictionDrift": 12.280829,
+            "lightingMAE": 19.40044,
+            "quantileLoss": 8.546389,
+            "coverage": 0.3115,
+            "changedCases": 790
+          }
+        },
+        "activeFraction": 0.391257
+      }
+    },
+    "byMaterial": {
+      "cardboard": {
+        "cases": 372,
+        "cameras": 73,
+        "activeCases": 105,
+        "unchangedFallbackCases": 267,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 6.630702,
+            "predictionDrift": 5.666024,
+            "lightingMAE": 14.551538,
+            "quantileLoss": 6.329831,
+            "coverage": 0.453241,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 5.605987,
+            "predictionDrift": 5.519641,
+            "lightingMAE": 14.256466,
+            "quantileLoss": 6.222516,
+            "coverage": 0.413079,
+            "changedCases": 80
+          },
+          "1.20.0": {
+            "sourceMAE": 5.627128,
+            "predictionDrift": 5.507041,
+            "lightingMAE": 14.243858,
+            "quantileLoss": 6.21562,
+            "coverage": 0.412384,
+            "changedCases": 80
+          },
+          "1.21.0": {
+            "sourceMAE": 5.626287,
+            "predictionDrift": 5.515066,
+            "lightingMAE": 14.257508,
+            "quantileLoss": 6.222566,
+            "coverage": 0.412616,
+            "changedCases": 58
+          }
+        },
+        "activeFraction": 0.275671
+      },
+      "carpet": {
+        "cases": 21,
+        "cameras": 3,
+        "activeCases": 6,
+        "unchangedFallbackCases": 15,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 4.886667,
+            "predictionDrift": 12.496507,
+            "lightingMAE": 17.344396,
+            "quantileLoss": 7.677713,
+            "coverage": 0.133333,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 4.986667,
+            "predictionDrift": 12.464377,
+            "lightingMAE": 17.312266,
+            "quantileLoss": 7.661962,
+            "coverage": 0.133333,
+            "changedCases": 4
+          },
+          "1.20.0": {
+            "sourceMAE": 4.988148,
+            "predictionDrift": 12.464377,
+            "lightingMAE": 17.312266,
+            "quantileLoss": 7.661962,
+            "coverage": 0.133333,
+            "changedCases": 4
+          },
+          "1.21.0": {
+            "sourceMAE": 4.82,
+            "predictionDrift": 12.464377,
+            "lightingMAE": 17.312266,
+            "quantileLoss": 7.667377,
+            "coverage": 0.133333,
+            "changedCases": 1
+          }
+        },
+        "activeFraction": 0.4
+      },
+      "ceramic": {
+        "cases": 237,
+        "cameras": 51,
+        "activeCases": 108,
+        "unchangedFallbackCases": 129,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 6.83126,
+            "predictionDrift": 5.745233,
+            "lightingMAE": 12.821765,
+            "quantileLoss": 5.546085,
+            "coverage": 0.423016,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 4.619358,
+            "predictionDrift": 4.494092,
+            "lightingMAE": 11.863769,
+            "quantileLoss": 5.121365,
+            "coverage": 0.514757,
+            "changedCases": 99
+          },
+          "1.20.0": {
+            "sourceMAE": 4.624998,
+            "predictionDrift": 4.463206,
+            "lightingMAE": 11.880236,
+            "quantileLoss": 5.118863,
+            "coverage": 0.517568,
+            "changedCases": 99
+          },
+          "1.21.0": {
+            "sourceMAE": 4.538775,
+            "predictionDrift": 4.409458,
+            "lightingMAE": 11.487517,
+            "quantileLoss": 4.952138,
+            "coverage": 0.52443,
+            "changedCases": 70
+          }
+        },
+        "activeFraction": 0.47009
+      },
+      "clearPlastic": {
+        "cases": 330,
+        "cameras": 64,
+        "activeCases": 139,
+        "unchangedFallbackCases": 191,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 5.432296,
+            "predictionDrift": 5.546682,
+            "lightingMAE": 14.440191,
+            "quantileLoss": 6.238137,
+            "coverage": 0.394475,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 5.058322,
+            "predictionDrift": 5.248361,
+            "lightingMAE": 14.519013,
+            "quantileLoss": 6.251898,
+            "coverage": 0.385052,
+            "changedCases": 113
+          },
+          "1.20.0": {
+            "sourceMAE": 5.058971,
+            "predictionDrift": 5.254043,
+            "lightingMAE": 14.467009,
+            "quantileLoss": 6.217899,
+            "coverage": 0.385052,
+            "changedCases": 113
+          },
+          "1.21.0": {
+            "sourceMAE": 4.850716,
+            "predictionDrift": 5.147423,
+            "lightingMAE": 14.484088,
+            "quantileLoss": 6.257434,
+            "coverage": 0.384387,
+            "changedCases": 95
+          }
+        },
+        "activeFraction": 0.36521
+      },
+      "fabric": {
+        "cases": 471,
+        "cameras": 77,
+        "activeCases": 145,
+        "unchangedFallbackCases": 326,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 5.831303,
+            "predictionDrift": 8.322785,
+            "lightingMAE": 13.757797,
+            "quantileLoss": 6.188066,
+            "coverage": 0.490849,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 5.903612,
+            "predictionDrift": 8.761084,
+            "lightingMAE": 13.219081,
+            "quantileLoss": 6.023769,
+            "coverage": 0.503822,
+            "changedCases": 125
+          },
+          "1.20.0": {
+            "sourceMAE": 5.8791,
+            "predictionDrift": 8.611582,
+            "lightingMAE": 13.140478,
+            "quantileLoss": 5.997932,
+            "coverage": 0.5066,
+            "changedCases": 125
+          },
+          "1.21.0": {
+            "sourceMAE": 5.721023,
+            "predictionDrift": 8.44195,
+            "lightingMAE": 13.434598,
+            "quantileLoss": 6.085518,
+            "coverage": 0.499324,
+            "changedCases": 92
+          }
+        },
+        "activeFraction": 0.414679
+      },
+      "foliage": {
+        "cases": 63,
+        "cameras": 16,
+        "activeCases": 52,
+        "unchangedFallbackCases": 11,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 4.67365,
+            "predictionDrift": 7.036889,
+            "lightingMAE": 16.071409,
+            "quantileLoss": 7.310765,
+            "coverage": 0.476852,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 2.816204,
+            "predictionDrift": 4.311374,
+            "lightingMAE": 14.276989,
+            "quantileLoss": 6.346525,
+            "coverage": 0.466435,
+            "changedCases": 40
+          },
+          "1.20.0": {
+            "sourceMAE": 2.845448,
+            "predictionDrift": 4.468594,
+            "lightingMAE": 14.345221,
+            "quantileLoss": 6.377898,
+            "coverage": 0.466435,
+            "changedCases": 40
+          },
+          "1.21.0": {
+            "sourceMAE": 2.796875,
+            "predictionDrift": 4.401936,
+            "lightingMAE": 14.380868,
+            "quantileLoss": 6.390327,
+            "coverage": 0.476852,
+            "changedCases": 26
+          }
+        },
+        "activeFraction": 0.847222
+      },
+      "glass": {
+        "cases": 378,
+        "cameras": 72,
+        "activeCases": 82,
+        "unchangedFallbackCases": 296,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 4.52152,
+            "predictionDrift": 5.284849,
+            "lightingMAE": 13.183104,
+            "quantileLoss": 5.875797,
+            "coverage": 0.56292,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 4.524751,
+            "predictionDrift": 5.022416,
+            "lightingMAE": 12.803221,
+            "quantileLoss": 5.725772,
+            "coverage": 0.576545,
+            "changedCases": 77
+          },
+          "1.20.0": {
+            "sourceMAE": 4.523916,
+            "predictionDrift": 5.033592,
+            "lightingMAE": 12.781029,
+            "quantileLoss": 5.715486,
+            "coverage": 0.576545,
+            "changedCases": 77
+          },
+          "1.21.0": {
+            "sourceMAE": 4.467772,
+            "predictionDrift": 4.988998,
+            "lightingMAE": 12.807919,
+            "quantileLoss": 5.724939,
+            "coverage": 0.577471,
+            "changedCases": 51
+          }
+        },
+        "activeFraction": 0.116114
+      },
+      "leather": {
+        "cases": 90,
+        "cameras": 15,
+        "activeCases": 24,
+        "unchangedFallbackCases": 66,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 9.168022,
+            "predictionDrift": 21.61483,
+            "lightingMAE": 22.543634,
+            "quantileLoss": 9.954148,
+            "coverage": 0.524306,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 7.810784,
+            "predictionDrift": 18.425594,
+            "lightingMAE": 18.951296,
+            "quantileLoss": 8.354841,
+            "coverage": 0.538194,
+            "changedCases": 22
+          },
+          "1.20.0": {
+            "sourceMAE": 7.815291,
+            "predictionDrift": 18.440632,
+            "lightingMAE": 19.051368,
+            "quantileLoss": 8.410812,
+            "coverage": 0.538194,
+            "changedCases": 22
+          },
+          "1.21.0": {
+            "sourceMAE": 7.807065,
+            "predictionDrift": 18.428884,
+            "lightingMAE": 18.979401,
+            "quantileLoss": 8.3591,
+            "coverage": 0.538194,
+            "changedCases": 16
+          }
+        },
+        "activeFraction": 0.15
+      },
+      "linoleum": {
+        "cases": 39,
+        "cameras": 5,
+        "activeCases": 0,
+        "unchangedFallbackCases": 39,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 6.43933,
+            "predictionDrift": 9.414695,
+            "lightingMAE": 17.960145,
+            "quantileLoss": 7.720978,
+            "coverage": 0.380952,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 6.43933,
+            "predictionDrift": 9.414695,
+            "lightingMAE": 17.960145,
+            "quantileLoss": 7.720978,
+            "coverage": 0.380952,
+            "changedCases": 0
+          },
+          "1.20.0": {
+            "sourceMAE": 6.43933,
+            "predictionDrift": 9.414695,
+            "lightingMAE": 17.960145,
+            "quantileLoss": 7.720978,
+            "coverage": 0.380952,
+            "changedCases": 0
+          },
+          "1.21.0": {
+            "sourceMAE": 6.43933,
+            "predictionDrift": 9.414695,
+            "lightingMAE": 17.960145,
+            "quantileLoss": 7.720978,
+            "coverage": 0.380952,
+            "changedCases": 0
+          }
+        },
+        "activeFraction": 0.0
+      },
+      "marble": {
+        "cases": 381,
+        "cameras": 40,
+        "activeCases": 148,
+        "unchangedFallbackCases": 233,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 6.989194,
+            "predictionDrift": 9.310407,
+            "lightingMAE": 14.735167,
+            "quantileLoss": 6.608095,
+            "coverage": 0.340326,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 5.739155,
+            "predictionDrift": 7.275459,
+            "lightingMAE": 12.832835,
+            "quantileLoss": 5.726573,
+            "coverage": 0.382132,
+            "changedCases": 139
+          },
+          "1.20.0": {
+            "sourceMAE": 5.747273,
+            "predictionDrift": 7.289523,
+            "lightingMAE": 12.891085,
+            "quantileLoss": 5.761108,
+            "coverage": 0.380187,
+            "changedCases": 139
+          },
+          "1.21.0": {
+            "sourceMAE": 5.773115,
+            "predictionDrift": 7.177296,
+            "lightingMAE": 12.90682,
+            "quantileLoss": 5.753762,
+            "coverage": 0.379632,
+            "changedCases": 98
+          }
+        },
+        "activeFraction": 0.32713
+      },
+      "metal": {
+        "cases": 969,
+        "cameras": 158,
+        "activeCases": 422,
+        "unchangedFallbackCases": 547,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 5.612428,
+            "predictionDrift": 7.885074,
+            "lightingMAE": 19.206793,
+            "quantileLoss": 8.391153,
+            "coverage": 0.376099,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 5.932742,
+            "predictionDrift": 8.144003,
+            "lightingMAE": 19.097621,
+            "quantileLoss": 8.311335,
+            "coverage": 0.370226,
+            "changedCases": 327
+          },
+          "1.20.0": {
+            "sourceMAE": 5.916574,
+            "predictionDrift": 8.130868,
+            "lightingMAE": 19.109259,
+            "quantileLoss": 8.314164,
+            "coverage": 0.368033,
+            "changedCases": 327
+          },
+          "1.21.0": {
+            "sourceMAE": 5.581952,
+            "predictionDrift": 7.85086,
+            "lightingMAE": 18.910632,
+            "quantileLoss": 8.236685,
+            "coverage": 0.379751,
+            "changedCases": 233
+          }
+        },
+        "activeFraction": 0.40032
+      },
+      "painted": {
+        "cases": 1239,
+        "cameras": 182,
+        "activeCases": 486,
+        "unchangedFallbackCases": 753,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 7.435738,
+            "predictionDrift": 5.948224,
+            "lightingMAE": 13.691424,
+            "quantileLoss": 5.946019,
+            "coverage": 0.285141,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 5.793718,
+            "predictionDrift": 4.613291,
+            "lightingMAE": 11.437867,
+            "quantileLoss": 4.976036,
+            "coverage": 0.361437,
+            "changedCases": 452
+          },
+          "1.20.0": {
+            "sourceMAE": 5.774361,
+            "predictionDrift": 4.537567,
+            "lightingMAE": 11.545654,
+            "quantileLoss": 5.017265,
+            "coverage": 0.360124,
+            "changedCases": 452
+          },
+          "1.21.0": {
+            "sourceMAE": 5.719382,
+            "predictionDrift": 4.454694,
+            "lightingMAE": 11.34269,
+            "quantileLoss": 4.937944,
+            "coverage": 0.359928,
+            "changedCases": 349
+          }
+        },
+        "activeFraction": 0.480058
+      },
+      "paper": {
+        "cases": 570,
+        "cameras": 96,
+        "activeCases": 291,
+        "unchangedFallbackCases": 279,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 5.981002,
+            "predictionDrift": 4.988832,
+            "lightingMAE": 15.322162,
+            "quantileLoss": 6.67759,
+            "coverage": 0.414021,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 5.229586,
+            "predictionDrift": 4.054639,
+            "lightingMAE": 14.503743,
+            "quantileLoss": 6.325585,
+            "coverage": 0.453749,
+            "changedCases": 226
+          },
+          "1.20.0": {
+            "sourceMAE": 5.223952,
+            "predictionDrift": 4.036544,
+            "lightingMAE": 14.530052,
+            "quantileLoss": 6.338086,
+            "coverage": 0.45236,
+            "changedCases": 226
+          },
+          "1.21.0": {
+            "sourceMAE": 5.20363,
+            "predictionDrift": 4.025359,
+            "lightingMAE": 14.668473,
+            "quantileLoss": 6.369844,
+            "coverage": 0.448368,
+            "changedCases": 161
+          }
+        },
+        "activeFraction": 0.476917
+      },
+      "plastic": {
+        "cases": 1455,
+        "cameras": 181,
+        "activeCases": 514,
+        "unchangedFallbackCases": 941,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 6.220499,
+            "predictionDrift": 9.89541,
+            "lightingMAE": 20.069141,
+            "quantileLoss": 8.874244,
+            "coverage": 0.382965,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 5.68229,
+            "predictionDrift": 8.27671,
+            "lightingMAE": 18.284603,
+            "quantileLoss": 8.091243,
+            "coverage": 0.40747,
+            "changedCases": 447
+          },
+          "1.20.0": {
+            "sourceMAE": 5.673326,
+            "predictionDrift": 8.242834,
+            "lightingMAE": 18.283224,
+            "quantileLoss": 8.089549,
+            "coverage": 0.402466,
+            "changedCases": 447
+          },
+          "1.21.0": {
+            "sourceMAE": 5.582167,
+            "predictionDrift": 8.19182,
+            "lightingMAE": 18.235292,
+            "quantileLoss": 8.059967,
+            "coverage": 0.407448,
+            "changedCases": 350
+          }
+        },
+        "activeFraction": 0.373475
+      },
+      "rubber": {
+        "cases": 33,
+        "cameras": 6,
+        "activeCases": 0,
+        "unchangedFallbackCases": 33,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 11.199722,
+            "predictionDrift": 25.406652,
+            "lightingMAE": 29.902076,
+            "quantileLoss": 13.723066,
+            "coverage": 0.208333,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 11.199722,
+            "predictionDrift": 25.406652,
+            "lightingMAE": 29.902076,
+            "quantileLoss": 13.723066,
+            "coverage": 0.208333,
+            "changedCases": 0
+          },
+          "1.20.0": {
+            "sourceMAE": 11.199722,
+            "predictionDrift": 25.406652,
+            "lightingMAE": 29.902076,
+            "quantileLoss": 13.723066,
+            "coverage": 0.208333,
+            "changedCases": 0
+          },
+          "1.21.0": {
+            "sourceMAE": 11.199722,
+            "predictionDrift": 25.406652,
+            "lightingMAE": 29.902076,
+            "quantileLoss": 13.723066,
+            "coverage": 0.208333,
+            "changedCases": 0
+          }
+        },
+        "activeFraction": 0.0
+      },
+      "sponge": {
+        "cases": 45,
+        "cameras": 14,
+        "activeCases": 0,
+        "unchangedFallbackCases": 45,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 4.576905,
+            "predictionDrift": 6.457053,
+            "lightingMAE": 8.239961,
+            "quantileLoss": 4.178065,
+            "coverage": 0.664286,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 4.576905,
+            "predictionDrift": 6.457053,
+            "lightingMAE": 8.239961,
+            "quantileLoss": 4.178065,
+            "coverage": 0.664286,
+            "changedCases": 0
+          },
+          "1.20.0": {
+            "sourceMAE": 4.576905,
+            "predictionDrift": 6.457053,
+            "lightingMAE": 8.239961,
+            "quantileLoss": 4.178065,
+            "coverage": 0.664286,
+            "changedCases": 0
+          },
+          "1.21.0": {
+            "sourceMAE": 4.576905,
+            "predictionDrift": 6.457053,
+            "lightingMAE": 8.239961,
+            "quantileLoss": 4.178065,
+            "coverage": 0.664286,
+            "changedCases": 0
+          }
+        },
+        "activeFraction": 0.0
+      },
+      "tile": {
+        "cases": 81,
+        "cameras": 15,
+        "activeCases": 57,
+        "unchangedFallbackCases": 24,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 5.322395,
+            "predictionDrift": 9.43253,
+            "lightingMAE": 15.091991,
+            "quantileLoss": 6.822586,
+            "coverage": 0.376667,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 2.994864,
+            "predictionDrift": 4.664794,
+            "lightingMAE": 9.745736,
+            "quantileLoss": 4.436099,
+            "coverage": 0.530741,
+            "changedCases": 50
+          },
+          "1.20.0": {
+            "sourceMAE": 3.029778,
+            "predictionDrift": 4.639738,
+            "lightingMAE": 9.863451,
+            "quantileLoss": 4.461879,
+            "coverage": 0.497407,
+            "changedCases": 50
+          },
+          "1.21.0": {
+            "sourceMAE": 2.906457,
+            "predictionDrift": 4.516449,
+            "lightingMAE": 9.875936,
+            "quantileLoss": 4.472062,
+            "coverage": 0.493704,
+            "changedCases": 40
+          }
+        },
+        "activeFraction": 0.422222
+      },
+      "wicker": {
+        "cases": 60,
+        "cameras": 18,
+        "activeCases": 29,
+        "unchangedFallbackCases": 31,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 5.292019,
+            "predictionDrift": 3.434627,
+            "lightingMAE": 9.559105,
+            "quantileLoss": 4.350616,
+            "coverage": 0.5,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 4.238757,
+            "predictionDrift": 3.113899,
+            "lightingMAE": 9.403313,
+            "quantileLoss": 4.250224,
+            "coverage": 0.509259,
+            "changedCases": 17
+          },
+          "1.20.0": {
+            "sourceMAE": 4.258201,
+            "predictionDrift": 3.05754,
+            "lightingMAE": 9.364411,
+            "quantileLoss": 4.248912,
+            "coverage": 0.5,
+            "changedCases": 17
+          },
+          "1.21.0": {
+            "sourceMAE": 4.244621,
+            "predictionDrift": 3.122171,
+            "lightingMAE": 9.295556,
+            "quantileLoss": 4.228326,
+            "coverage": 0.518519,
+            "changedCases": 11
+          }
+        },
+        "activeFraction": 0.458995
+      },
+      "wood": {
+        "cases": 1059,
+        "cameras": 148,
+        "activeCases": 492,
+        "unchangedFallbackCases": 567,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 5.296399,
+            "predictionDrift": 8.738714,
+            "lightingMAE": 17.846773,
+            "quantileLoss": 7.892887,
+            "coverage": 0.276883,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 4.153545,
+            "predictionDrift": 5.927108,
+            "lightingMAE": 14.767077,
+            "quantileLoss": 6.511016,
+            "coverage": 0.339281,
+            "changedCases": 418
+          },
+          "1.20.0": {
+            "sourceMAE": 4.163112,
+            "predictionDrift": 5.941531,
+            "lightingMAE": 14.864544,
+            "quantileLoss": 6.546276,
+            "coverage": 0.328606,
+            "changedCases": 418
+          },
+          "1.21.0": {
+            "sourceMAE": 4.131041,
+            "predictionDrift": 5.937372,
+            "lightingMAE": 14.836592,
+            "quantileLoss": 6.538386,
+            "coverage": 0.333334,
+            "changedCases": 311
+          }
+        },
+        "activeFraction": 0.453352
+      }
+    }
+  },
+  "review": {
+    "population": {
+      "sourceFrames": 134,
+      "noEligibleTargetFrames": 8,
+      "targets": 1309,
+      "cases": 3927,
+      "active": 1733,
+      "allocatorPeakMiB": 460
+    },
+    "all": {
+      "cases": 3927,
+      "cameras": 126,
+      "activeCases": 1733,
+      "unchangedFallbackCases": 2194,
+      "sparse": false,
+      "byVersion": {
+        "whole": {
+          "sourceMAE": 6.269878,
+          "predictionDrift": 7.578934,
+          "lightingMAE": 17.756325,
+          "quantileLoss": 7.76505,
+          "coverage": 0.339292,
+          "changedCases": 0
+        },
+        "intersection": {
+          "sourceMAE": 5.128477,
+          "predictionDrift": 6.032055,
+          "lightingMAE": 16.225029,
+          "quantileLoss": 7.099065,
+          "coverage": 0.368873,
+          "changedCases": 1438
+        },
+        "1.20.0": {
+          "sourceMAE": 5.129797,
+          "predictionDrift": 6.057387,
+          "lightingMAE": 16.272966,
+          "quantileLoss": 7.120299,
+          "coverage": 0.368239,
+          "changedCases": 1438
+        },
+        "1.21.0": {
+          "sourceMAE": 5.0728,
+          "predictionDrift": 5.967029,
+          "lightingMAE": 16.23536,
+          "quantileLoss": 7.105552,
+          "coverage": 0.367836,
+          "changedCases": 1056
+        }
+      },
+      "activeFraction": 0.460893
+    },
+    "levels": {
+      "0": {
+        "cases": 1309,
+        "cameras": 126,
+        "activeCases": 597,
+        "unchangedFallbackCases": 712,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 0.0,
+            "predictionDrift": 0.0,
+            "lightingMAE": 12.671233,
+            "quantileLoss": 5.507086,
+            "coverage": 0.414441,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 0.904976,
+            "predictionDrift": 1.016124,
+            "lightingMAE": 12.758077,
+            "quantileLoss": 5.562139,
+            "coverage": 0.422471,
+            "changedCases": 400
+          },
+          "1.20.0": {
+            "sourceMAE": 0.886831,
+            "predictionDrift": 0.94895,
+            "lightingMAE": 12.751929,
+            "quantileLoss": 5.559504,
+            "coverage": 0.424345,
+            "changedCases": 400
+          },
+          "1.21.0": {
+            "sourceMAE": 0.638203,
+            "predictionDrift": 0.716219,
+            "lightingMAE": 12.710821,
+            "quantileLoss": 5.539908,
+            "coverage": 0.426648,
+            "changedCases": 210
+          }
+        },
+        "activeFraction": 0.474737
+      },
+      "10": {
+        "cases": 1309,
+        "cameras": 126,
+        "activeCases": 585,
+        "unchangedFallbackCases": 724,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 5.260715,
+            "predictionDrift": 6.465254,
+            "lightingMAE": 16.123091,
+            "quantileLoss": 7.053597,
+            "coverage": 0.333388,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 4.295011,
+            "predictionDrift": 4.991053,
+            "lightingMAE": 14.912117,
+            "quantileLoss": 6.518963,
+            "coverage": 0.364516,
+            "changedCases": 521
+          },
+          "1.20.0": {
+            "sourceMAE": 4.286209,
+            "predictionDrift": 5.015979,
+            "lightingMAE": 14.934776,
+            "quantileLoss": 6.530482,
+            "coverage": 0.365422,
+            "changedCases": 521
+          },
+          "1.21.0": {
+            "sourceMAE": 4.250026,
+            "predictionDrift": 5.001056,
+            "lightingMAE": 14.955348,
+            "quantileLoss": 6.542091,
+            "coverage": 0.361374,
+            "changedCases": 391
+          }
+        },
+        "activeFraction": 0.466121
+      },
+      "25": {
+        "cases": 1309,
+        "cameras": 126,
+        "activeCases": 551,
+        "unchangedFallbackCases": 758,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 13.548918,
+            "predictionDrift": 16.271547,
+            "lightingMAE": 24.474653,
+            "quantileLoss": 10.734467,
+            "coverage": 0.270047,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 10.185444,
+            "predictionDrift": 12.088989,
+            "lightingMAE": 21.004893,
+            "quantileLoss": 9.216094,
+            "coverage": 0.319632,
+            "changedCases": 517
+          },
+          "1.20.0": {
+            "sourceMAE": 10.216349,
+            "predictionDrift": 12.207232,
+            "lightingMAE": 21.132194,
+            "quantileLoss": 9.270911,
+            "coverage": 0.31495,
+            "changedCases": 517
+          },
+          "1.21.0": {
+            "sourceMAE": 10.330169,
+            "predictionDrift": 12.183812,
+            "lightingMAE": 21.03991,
+            "quantileLoss": 9.234657,
+            "coverage": 0.315485,
+            "changedCases": 455
+          }
+        },
+        "activeFraction": 0.44182
+      }
+    },
+    "byMaterial": {
+      "cardboard": {
+        "cases": 171,
+        "cameras": 37,
+        "activeCases": 12,
+        "unchangedFallbackCases": 159,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 5.981131,
+            "predictionDrift": 6.545026,
+            "lightingMAE": 17.254248,
+            "quantileLoss": 7.322473,
+            "coverage": 0.309309,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 5.992643,
+            "predictionDrift": 6.817519,
+            "lightingMAE": 17.762563,
+            "quantileLoss": 7.500204,
+            "coverage": 0.297297,
+            "changedCases": 11
+          },
+          "1.20.0": {
+            "sourceMAE": 5.99044,
+            "predictionDrift": 6.776708,
+            "lightingMAE": 17.708957,
+            "quantileLoss": 7.485641,
+            "coverage": 0.297297,
+            "changedCases": 11
+          },
+          "1.21.0": {
+            "sourceMAE": 5.890541,
+            "predictionDrift": 6.636773,
+            "lightingMAE": 17.615569,
+            "quantileLoss": 7.446185,
+            "coverage": 0.306306,
+            "changedCases": 11
+          }
+        },
+        "activeFraction": 0.063063
+      },
+      "carpet": {
+        "cases": 48,
+        "cameras": 8,
+        "activeCases": 14,
+        "unchangedFallbackCases": 34,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 2.913194,
+            "predictionDrift": 3.378388,
+            "lightingMAE": 9.75122,
+            "quantileLoss": 4.00406,
+            "coverage": 0.652778,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 2.017361,
+            "predictionDrift": 2.334544,
+            "lightingMAE": 8.523383,
+            "quantileLoss": 3.677483,
+            "coverage": 0.694444,
+            "changedCases": 12
+          },
+          "1.20.0": {
+            "sourceMAE": 2.040972,
+            "predictionDrift": 2.432674,
+            "lightingMAE": 8.621513,
+            "quantileLoss": 3.691777,
+            "coverage": 0.694444,
+            "changedCases": 12
+          },
+          "1.21.0": {
+            "sourceMAE": 1.961806,
+            "predictionDrift": 2.285574,
+            "lightingMAE": 8.553026,
+            "quantileLoss": 3.682816,
+            "coverage": 0.694444,
+            "changedCases": 9
+          }
+        },
+        "activeFraction": 0.416667
+      },
+      "ceramic": {
+        "cases": 144,
+        "cameras": 26,
+        "activeCases": 59,
+        "unchangedFallbackCases": 85,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 6.309471,
+            "predictionDrift": 9.463962,
+            "lightingMAE": 16.955101,
+            "quantileLoss": 7.309399,
+            "coverage": 0.392582,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 5.376057,
+            "predictionDrift": 8.678218,
+            "lightingMAE": 16.065159,
+            "quantileLoss": 6.89755,
+            "coverage": 0.448077,
+            "changedCases": 47
+          },
+          "1.20.0": {
+            "sourceMAE": 5.383435,
+            "predictionDrift": 8.694827,
+            "lightingMAE": 16.098064,
+            "quantileLoss": 6.909548,
+            "coverage": 0.448077,
+            "changedCases": 47
+          },
+          "1.21.0": {
+            "sourceMAE": 5.376059,
+            "predictionDrift": 8.614641,
+            "lightingMAE": 16.165316,
+            "quantileLoss": 6.936853,
+            "coverage": 0.435256,
+            "changedCases": 37
+          }
+        },
+        "activeFraction": 0.341941
+      },
+      "clearPlastic": {
+        "cases": 216,
+        "cameras": 43,
+        "activeCases": 49,
+        "unchangedFallbackCases": 167,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 3.76348,
+            "predictionDrift": 3.836859,
+            "lightingMAE": 15.126544,
+            "quantileLoss": 6.419947,
+            "coverage": 0.358527,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 4.271059,
+            "predictionDrift": 4.381116,
+            "lightingMAE": 14.684772,
+            "quantileLoss": 6.221214,
+            "coverage": 0.352713,
+            "changedCases": 47
+          },
+          "1.20.0": {
+            "sourceMAE": 4.255297,
+            "predictionDrift": 4.309903,
+            "lightingMAE": 14.646697,
+            "quantileLoss": 6.210277,
+            "coverage": 0.368217,
+            "changedCases": 47
+          },
+          "1.21.0": {
+            "sourceMAE": 4.078639,
+            "predictionDrift": 4.129772,
+            "lightingMAE": 14.95115,
+            "quantileLoss": 6.328151,
+            "coverage": 0.339793,
+            "changedCases": 37
+          }
+        },
+        "activeFraction": 0.194444
+      },
+      "fabric": {
+        "cases": 243,
+        "cameras": 45,
+        "activeCases": 70,
+        "unchangedFallbackCases": 173,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 7.912193,
+            "predictionDrift": 12.231105,
+            "lightingMAE": 19.396341,
+            "quantileLoss": 8.592401,
+            "coverage": 0.394198,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 6.33886,
+            "predictionDrift": 9.158316,
+            "lightingMAE": 16.1665,
+            "quantileLoss": 7.180703,
+            "coverage": 0.431235,
+            "changedCases": 61
+          },
+          "1.20.0": {
+            "sourceMAE": 6.363963,
+            "predictionDrift": 9.235856,
+            "lightingMAE": 16.229415,
+            "quantileLoss": 7.220062,
+            "coverage": 0.423827,
+            "changedCases": 61
+          },
+          "1.21.0": {
+            "sourceMAE": 6.379272,
+            "predictionDrift": 9.226203,
+            "lightingMAE": 16.234521,
+            "quantileLoss": 7.211776,
+            "coverage": 0.43,
+            "changedCases": 52
+          }
+        },
+        "activeFraction": 0.312346
+      },
+      "foliage": {
+        "cases": 27,
+        "cameras": 8,
+        "activeCases": 14,
+        "unchangedFallbackCases": 13,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 4.583333,
+            "predictionDrift": 7.449153,
+            "lightingMAE": 12.678853,
+            "quantileLoss": 5.520045,
+            "coverage": 0.5625,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 3.763889,
+            "predictionDrift": 4.430463,
+            "lightingMAE": 10.612367,
+            "quantileLoss": 4.776404,
+            "coverage": 0.604167,
+            "changedCases": 12
+          },
+          "1.20.0": {
+            "sourceMAE": 3.780556,
+            "predictionDrift": 4.673834,
+            "lightingMAE": 10.368996,
+            "quantileLoss": 4.755671,
+            "coverage": 0.604167,
+            "changedCases": 12
+          },
+          "1.21.0": {
+            "sourceMAE": 2.725,
+            "predictionDrift": 4.2944,
+            "lightingMAE": 10.97225,
+            "quantileLoss": 4.833232,
+            "coverage": 0.604167,
+            "changedCases": 9
+          }
+        },
+        "activeFraction": 0.583333
+      },
+      "glass": {
+        "cases": 174,
+        "cameras": 36,
+        "activeCases": 41,
+        "unchangedFallbackCases": 133,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 4.946399,
+            "predictionDrift": 5.970311,
+            "lightingMAE": 17.8786,
+            "quantileLoss": 7.783552,
+            "coverage": 0.320216,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 4.960545,
+            "predictionDrift": 6.039838,
+            "lightingMAE": 18.087221,
+            "quantileLoss": 7.872312,
+            "coverage": 0.302469,
+            "changedCases": 35
+          },
+          "1.20.0": {
+            "sourceMAE": 4.958513,
+            "predictionDrift": 6.029072,
+            "lightingMAE": 18.094546,
+            "quantileLoss": 7.872209,
+            "coverage": 0.308642,
+            "changedCases": 35
+          },
+          "1.21.0": {
+            "sourceMAE": 4.991101,
+            "predictionDrift": 6.083361,
+            "lightingMAE": 18.05403,
+            "quantileLoss": 7.864398,
+            "coverage": 0.304784,
+            "changedCases": 19
+          }
+        },
+        "activeFraction": 0.200617
+      },
+      "leather": {
+        "cases": 36,
+        "cameras": 10,
+        "activeCases": 7,
+        "unchangedFallbackCases": 29,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 7.442778,
+            "predictionDrift": 15.56429,
+            "lightingMAE": 27.153069,
+            "quantileLoss": 11.783535,
+            "coverage": 0.183333,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 7.347222,
+            "predictionDrift": 15.451962,
+            "lightingMAE": 26.787678,
+            "quantileLoss": 11.574244,
+            "coverage": 0.183333,
+            "changedCases": 7
+          },
+          "1.20.0": {
+            "sourceMAE": 7.346111,
+            "predictionDrift": 15.426713,
+            "lightingMAE": 26.812927,
+            "quantileLoss": 11.583399,
+            "coverage": 0.183333,
+            "changedCases": 7
+          },
+          "1.21.0": {
+            "sourceMAE": 7.319444,
+            "predictionDrift": 15.471931,
+            "lightingMAE": 26.823776,
+            "quantileLoss": 11.615003,
+            "coverage": 0.183333,
+            "changedCases": 3
+          }
+        },
+        "activeFraction": 0.133333
+      },
+      "linoleum": {
+        "cases": 12,
+        "cameras": 3,
+        "activeCases": 0,
+        "unchangedFallbackCases": 12,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 6.085185,
+            "predictionDrift": 17.397829,
+            "lightingMAE": 27.557537,
+            "quantileLoss": 12.19936,
+            "coverage": 0.055556,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 6.085185,
+            "predictionDrift": 17.397829,
+            "lightingMAE": 27.557537,
+            "quantileLoss": 12.19936,
+            "coverage": 0.055556,
+            "changedCases": 0
+          },
+          "1.20.0": {
+            "sourceMAE": 6.085185,
+            "predictionDrift": 17.397829,
+            "lightingMAE": 27.557537,
+            "quantileLoss": 12.19936,
+            "coverage": 0.055556,
+            "changedCases": 0
+          },
+          "1.21.0": {
+            "sourceMAE": 6.085185,
+            "predictionDrift": 17.397829,
+            "lightingMAE": 27.557537,
+            "quantileLoss": 12.19936,
+            "coverage": 0.055556,
+            "changedCases": 0
+          }
+        },
+        "activeFraction": 0.0
+      },
+      "marble": {
+        "cases": 96,
+        "cameras": 14,
+        "activeCases": 42,
+        "unchangedFallbackCases": 54,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 5.172513,
+            "predictionDrift": 8.831877,
+            "lightingMAE": 16.423216,
+            "quantileLoss": 7.365219,
+            "coverage": 0.261111,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 4.246455,
+            "predictionDrift": 6.798418,
+            "lightingMAE": 14.586051,
+            "quantileLoss": 6.526001,
+            "coverage": 0.284921,
+            "changedCases": 29
+          },
+          "1.20.0": {
+            "sourceMAE": 4.247712,
+            "predictionDrift": 6.835572,
+            "lightingMAE": 14.638406,
+            "quantileLoss": 6.547497,
+            "coverage": 0.278968,
+            "changedCases": 29
+          },
+          "1.21.0": {
+            "sourceMAE": 4.262063,
+            "predictionDrift": 6.835444,
+            "lightingMAE": 14.590862,
+            "quantileLoss": 6.547935,
+            "coverage": 0.284921,
+            "changedCases": 23
+          }
+        },
+        "activeFraction": 0.454365
+      },
+      "metal": {
+        "cases": 453,
+        "cameras": 68,
+        "activeCases": 218,
+        "unchangedFallbackCases": 235,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 5.92337,
+            "predictionDrift": 7.982585,
+            "lightingMAE": 20.278428,
+            "quantileLoss": 8.714474,
+            "coverage": 0.344281,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 5.581325,
+            "predictionDrift": 7.529291,
+            "lightingMAE": 19.773691,
+            "quantileLoss": 8.479781,
+            "coverage": 0.359314,
+            "changedCases": 187
+          },
+          "1.20.0": {
+            "sourceMAE": 5.581882,
+            "predictionDrift": 7.557737,
+            "lightingMAE": 19.798281,
+            "quantileLoss": 8.491081,
+            "coverage": 0.360948,
+            "changedCases": 187
+          },
+          "1.21.0": {
+            "sourceMAE": 5.552433,
+            "predictionDrift": 7.414076,
+            "lightingMAE": 19.697558,
+            "quantileLoss": 8.450334,
+            "coverage": 0.356699,
+            "changedCases": 117
+          }
+        },
+        "activeFraction": 0.412296
+      },
+      "painted": {
+        "cases": 507,
+        "cameras": 79,
+        "activeCases": 171,
+        "unchangedFallbackCases": 336,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 7.489466,
+            "predictionDrift": 5.062824,
+            "lightingMAE": 15.456445,
+            "quantileLoss": 6.807929,
+            "coverage": 0.349648,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 6.493211,
+            "predictionDrift": 4.842849,
+            "lightingMAE": 15.079849,
+            "quantileLoss": 6.659116,
+            "coverage": 0.367932,
+            "changedCases": 156
+          },
+          "1.20.0": {
+            "sourceMAE": 6.46662,
+            "predictionDrift": 4.81121,
+            "lightingMAE": 15.085031,
+            "quantileLoss": 6.659726,
+            "coverage": 0.368987,
+            "changedCases": 156
+          },
+          "1.21.0": {
+            "sourceMAE": 6.507471,
+            "predictionDrift": 4.749883,
+            "lightingMAE": 15.053991,
+            "quantileLoss": 6.655024,
+            "coverage": 0.368987,
+            "changedCases": 121
+          }
+        },
+        "activeFraction": 0.278551
+      },
+      "paper": {
+        "cases": 327,
+        "cameras": 57,
+        "activeCases": 186,
+        "unchangedFallbackCases": 141,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 7.182801,
+            "predictionDrift": 7.824615,
+            "lightingMAE": 21.854795,
+            "quantileLoss": 9.37899,
+            "coverage": 0.361014,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 5.546492,
+            "predictionDrift": 6.037542,
+            "lightingMAE": 21.187367,
+            "quantileLoss": 9.161368,
+            "coverage": 0.374798,
+            "changedCases": 155
+          },
+          "1.20.0": {
+            "sourceMAE": 5.552656,
+            "predictionDrift": 6.133125,
+            "lightingMAE": 21.213807,
+            "quantileLoss": 9.181953,
+            "coverage": 0.371874,
+            "changedCases": 155
+          },
+          "1.21.0": {
+            "sourceMAE": 5.454961,
+            "predictionDrift": 6.067938,
+            "lightingMAE": 21.128744,
+            "quantileLoss": 9.137741,
+            "coverage": 0.374798,
+            "changedCases": 107
+          }
+        },
+        "activeFraction": 0.489571
+      },
+      "plastic": {
+        "cases": 795,
+        "cameras": 88,
+        "activeCases": 447,
+        "unchangedFallbackCases": 348,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 6.895421,
+            "predictionDrift": 10.24743,
+            "lightingMAE": 19.593025,
+            "quantileLoss": 8.701848,
+            "coverage": 0.381728,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 5.217527,
+            "predictionDrift": 7.195442,
+            "lightingMAE": 16.252758,
+            "quantileLoss": 7.199282,
+            "coverage": 0.417087,
+            "changedCases": 325
+          },
+          "1.20.0": {
+            "sourceMAE": 5.231064,
+            "predictionDrift": 7.263566,
+            "lightingMAE": 16.393792,
+            "quantileLoss": 7.249831,
+            "coverage": 0.411434,
+            "changedCases": 325
+          },
+          "1.21.0": {
+            "sourceMAE": 5.111149,
+            "predictionDrift": 7.091305,
+            "lightingMAE": 16.255524,
+            "quantileLoss": 7.206643,
+            "coverage": 0.418981,
+            "changedCases": 249
+          }
+        },
+        "activeFraction": 0.554891
+      },
+      "rubber": {
+        "cases": 18,
+        "cameras": 5,
+        "activeCases": 0,
+        "unchangedFallbackCases": 18,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 7.08,
+            "predictionDrift": 12.395102,
+            "lightingMAE": 17.773271,
+            "quantileLoss": 7.738302,
+            "coverage": 0.266667,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 7.08,
+            "predictionDrift": 12.395102,
+            "lightingMAE": 17.773271,
+            "quantileLoss": 7.738302,
+            "coverage": 0.266667,
+            "changedCases": 0
+          },
+          "1.20.0": {
+            "sourceMAE": 7.08,
+            "predictionDrift": 12.395102,
+            "lightingMAE": 17.773271,
+            "quantileLoss": 7.738302,
+            "coverage": 0.266667,
+            "changedCases": 0
+          },
+          "1.21.0": {
+            "sourceMAE": 7.08,
+            "predictionDrift": 12.395102,
+            "lightingMAE": 17.773271,
+            "quantileLoss": 7.738302,
+            "coverage": 0.266667,
+            "changedCases": 0
+          }
+        },
+        "activeFraction": 0.0
+      },
+      "sponge": {
+        "cases": 3,
+        "cameras": 1,
+        "activeCases": 0,
+        "unchangedFallbackCases": 3,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 7.0,
+            "predictionDrift": 4.468386,
+            "lightingMAE": 16.696759,
+            "quantileLoss": 8.028672,
+            "coverage": 0.0,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 7.0,
+            "predictionDrift": 4.468386,
+            "lightingMAE": 16.696759,
+            "quantileLoss": 8.028672,
+            "coverage": 0.0,
+            "changedCases": 0
+          },
+          "1.20.0": {
+            "sourceMAE": 7.0,
+            "predictionDrift": 4.468386,
+            "lightingMAE": 16.696759,
+            "quantileLoss": 8.028672,
+            "coverage": 0.0,
+            "changedCases": 0
+          },
+          "1.21.0": {
+            "sourceMAE": 7.0,
+            "predictionDrift": 4.468386,
+            "lightingMAE": 16.696759,
+            "quantileLoss": 8.028672,
+            "coverage": 0.0,
+            "changedCases": 0
+          }
+        },
+        "activeFraction": 0.0
+      },
+      "tile": {
+        "cases": 21,
+        "cameras": 4,
+        "activeCases": 18,
+        "unchangedFallbackCases": 3,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 3.180556,
+            "predictionDrift": 4.843554,
+            "lightingMAE": 10.056033,
+            "quantileLoss": 4.917197,
+            "coverage": 0.166667,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 2.218519,
+            "predictionDrift": 3.181885,
+            "lightingMAE": 8.421294,
+            "quantileLoss": 4.154998,
+            "coverage": 0.25,
+            "changedCases": 13
+          },
+          "1.20.0": {
+            "sourceMAE": 2.240741,
+            "predictionDrift": 3.236717,
+            "lightingMAE": 8.449196,
+            "quantileLoss": 4.165244,
+            "coverage": 0.25,
+            "changedCases": 13
+          },
+          "1.21.0": {
+            "sourceMAE": 2.222222,
+            "predictionDrift": 3.181885,
+            "lightingMAE": 8.421294,
+            "quantileLoss": 4.154113,
+            "coverage": 0.25,
+            "changedCases": 9
+          }
+        },
+        "activeFraction": 0.75
+      },
+      "wicker": {
+        "cases": 18,
+        "cameras": 4,
+        "activeCases": 9,
+        "unchangedFallbackCases": 9,
+        "sparse": true,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 3.358333,
+            "predictionDrift": 5.109263,
+            "lightingMAE": 15.017675,
+            "quantileLoss": 6.845405,
+            "coverage": 0.375,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 3.069444,
+            "predictionDrift": 5.462709,
+            "lightingMAE": 15.322085,
+            "quantileLoss": 6.924788,
+            "coverage": 0.291667,
+            "changedCases": 8
+          },
+          "1.20.0": {
+            "sourceMAE": 3.070833,
+            "predictionDrift": 5.326029,
+            "lightingMAE": 15.185405,
+            "quantileLoss": 6.905351,
+            "coverage": 0.291667,
+            "changedCases": 8
+          },
+          "1.21.0": {
+            "sourceMAE": 2.941667,
+            "predictionDrift": 4.840199,
+            "lightingMAE": 15.560099,
+            "quantileLoss": 6.952211,
+            "coverage": 0.333333,
+            "changedCases": 4
+          }
+        },
+        "activeFraction": 0.5
+      },
+      "wood": {
+        "cases": 618,
+        "cameras": 77,
+        "activeCases": 376,
+        "unchangedFallbackCases": 242,
+        "sparse": false,
+        "byVersion": {
+          "whole": {
+            "sourceMAE": 6.19799,
+            "predictionDrift": 9.707757,
+            "lightingMAE": 19.040159,
+            "quantileLoss": 8.374366,
+            "coverage": 0.279396,
+            "changedCases": 0
+          },
+          "intersection": {
+            "sourceMAE": 3.990292,
+            "predictionDrift": 5.809823,
+            "lightingMAE": 14.728102,
+            "quantileLoss": 6.480385,
+            "coverage": 0.367965,
+            "changedCases": 333
+          },
+          "1.20.0": {
+            "sourceMAE": 4.002642,
+            "predictionDrift": 5.859763,
+            "lightingMAE": 14.895555,
+            "quantileLoss": 6.555047,
+            "coverage": 0.364997,
+            "changedCases": 333
+          },
+          "1.21.0": {
+            "sourceMAE": 3.887888,
+            "predictionDrift": 5.829192,
+            "lightingMAE": 14.799542,
+            "quantileLoss": 6.506702,
+            "coverage": 0.366522,
+            "changedCases": 249
+          }
+        },
+        "activeFraction": 0.580107
+      }
+    }
+  },
+  "screen": {
+    "1.20.0": {
+      "concerns": [
+        "sourceMAE worse by over 0.5 at 0",
+        "predictionDrift worse by over 0.5 at 0"
+      ],
+      "unresolved": [],
+      "clearedForDeployment": false
+    },
+    "1.21.0": {
+      "concerns": [
+        "sourceMAE worse by over 0.5 at 0",
+        "predictionDrift worse by over 0.5 at 0"
+      ],
+      "unresolved": [],
+      "clearedForDeployment": false
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": "1.2.0-hand.dev.5",
+  "enabled": false,
+  "plan": "A controlled test of explicit hand-over-face cues. No new claims on previously opened COS or provider holdouts. Preserve all 1.2.0-occ.dev.4 thresholds. No application integration, no editing, no identity inference and no per-image or per-subject reports.",
+  "source": "VLM-HandOverFace by Sakher Ghanem, Ashiq Imran and Vassilis Athitsos, PETRA 2019. Original documentation describes manually annotated RGB-aligned hand masks. The local public Kaggle V1 copy has 4385 RGB/mask filename pairs over 42 volunteers and 84 sessions versus 4384 frames in the original description. It is not claimed to be byte-identical to the original publication. Verify masks before using them. Do not publish images, subject codes, descriptors, private weights or single-frame data.",
+  "archiveBytes": 1636824611,
+  "centralOffset": 1635950091,
+  "centralToEndSHA256": "d2f0796a2dce0992de20b9a510e09801260013696baf65b09be68e284067d53d",
+  "references": [
+    "https://sites.google.com/view/sghanem/vlm-handoverface",
+    "https://www.kaggle.com/datasets/jvite0/handoverface",
+    "https://crystal.uta.edu/~athitsos/publications/ghanem_petra2019.pdf"
+  ],
+  "prior": "22c36d1523c4f482a51f57548601eb801cd589d6c9deb8d0d757503414cc2e4e",
+  "split": "Primary pilot covers the first 20 volunteer numbers in this exact archive. Rank entire volunteers by the seeded digest below. First 11 fit, next 4 tune, last 5 confirm once. If all 42 arrive, validate remaining 22 volunteers separately with unchanged weights and threshold. Both backgrounds and all frames of a volunteer remain together. Exact frame duplicates are removed without replacement across and within groups in that order. Report counts and skip non-projected masks or ambiguous overlap. Adjacent frames are correlated.",
+  "seed": "VLM-Pyrois-Contact-Split-20261223",
+  "target": "Use the hand annotation foreground after nearest-neighbour placement in the original overview. The face footprint is the fixed inner ellipse centred on the dominant detection (x, y + .04*h), radius (.39*w, .42*h), after reducing long edge to 1024. Require one face width >=48. Positive if >=.05 of this ellipse intersects an annotated hand. Negative if <.005 intersects. Ignore the band between these bounds. This is a projected overlap proxy, not a depth or physical contact label. Entire detection failures remain outside both rates.",
+  "features": "Frozen MobileNetV3 Large RGB features, same views and normalization as 1.2.0-occ.dev.4. No detector scores, mask pixels, image names, timestamps, session or subject tags enter the predictors. Only volunteer balance weights affect training. All fit negatives come from this source.",
+  "candidates": "Compare contexts (whole crop, centre, both). Fit binary weighted ridge, regularization 0.3, 3 and 30, using actual hand masks to define labels. Mean and deviation from training only. Equal total mass for each class and each volunteer within a class. CUDA preferred under the prior resource caps. Confirm CPU parameter parity.",
+  "selection": "For each candidate choose best average of frame- and volunteer-wise validation sensitivity subject to frame- and volunteer-wise VLM validation negative alert rates <=10%, plus <=10% frame alerts on each of the old 102 COS development-only controls and the old 131 provider-validation medical masks as distractors. Medical masks may have hands as well. Treat this only as a specificity proxy, not as definitive hand labels. Ties break by lower sum of these four rates then defined candidate and threshold order. No access to primary test or optional independent volunteers during selection.",
+  "confirmation": "Each group reports the text-only broad classifier from 1.2.0-occ.dev.4 and the new hand-only detector separately, on the same eligible frames. Never fuse their signals on the test. A promising hand result needs at least 35 labelled positives and 35 negatives from >=4 volunteers in each class, >=50% recall and <=15% false alerts by both frame and volunteer. Do not enable if passed. This is controlled evidence only, not a claim of improved COS or clinical utility."
+}

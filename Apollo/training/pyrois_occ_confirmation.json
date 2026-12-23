@@ -1,0 +1,328 @@
+{
+  "version": "1.2.0-occ.dev.4",
+  "enabled": false,
+  "lock": {
+    "choice": "close/binary/30.0",
+    "development": "22c36d1523c4f482a51f57548601eb801cd589d6c9deb8d0d757503414cc2e4e",
+    "head": "d7e4e9753bfa13551035352e43d8bead947ee11d9607d5c93d41e93eca27b02c",
+    "groups": "6411381f9ce8932ca69fd85b212d0617f2e9bc4214a7e569bb5a43946db39b2c"
+  },
+  "script": "1ba6cf322e8a0db26408c96c4cbc68cc0b2d72428c98429d1db3e6c2f45b9a87",
+  "metrics": "325e9ce5b77152c770238444dc0a84055fa4cf1b44e8555fc2c900c95a590152",
+  "features": {
+    "plan": "6d9e785e88834b5bca4471baf753198bb3129ec9af4ce792066a9294fe072bdd",
+    "groups": "6411381f9ce8932ca69fd85b212d0617f2e9bc4214a7e569bb5a43946db39b2c",
+    "source": {
+      "pyrois_occ_plan.json": "6d9e785e88834b5bca4471baf753198bb3129ec9af4ce792066a9294fe072bdd",
+      "pyrois_occ_cos.py": "921d27d60d4cb9d91f8c62448c49e10812f7db946618ff9638e6333a45cadc3b",
+      "pyrois_occ_baseline.py": "1e8ffbfb4d8072da63c3b1d4ae5245edc141bfd2ecfbe13c0e82c8d17925c5bd",
+      "pyrois_occ_data.py": "8fc374f478d02ea65bf3d7e910f2e31356ba3e7c590651e30ed20963079c9cec",
+      "pyrois_occ_model.py": "d803408540a4dd9c39c72704f28f92d5ae7aac712c9cdc8a93714a0c20b4d678",
+      "pyrois_occ_fit.py": "42b6081c7042cea2f58b8368817b96036e447f2d8d66b51d78c48f585b1401a1"
+    },
+    "weight": "5c1a416349c4cf298f2a6a5e2600ed0ee55e604713578f5e74e6bc8bcaef7997",
+    "cache": "3377ced8bd711edb61c601a46cb9ab43a702ce45ef1e48e2cc788a433be036ae",
+    "rows": 887,
+    "timingSeconds": 16.358,
+    "backend": {
+      "device": "cuda:0",
+      "torch": "2.10.0+cu128",
+      "torchvision": "0.25.0+cpu",
+      "opencv": "5.1.0",
+      "cudaInitialFreeMiB": 4569,
+      "tensorCapMiB": 150,
+      "peakAllocatedMiB": 71.227,
+      "peakReservedMiB": 108.0,
+      "sampledTotalChangeMiB": 233,
+      "hardware": "NVIDIA GeForce RTX 5060 Ti"
+    },
+    "parityFrames": 18,
+    "maxDescriptorDifference": 1.049041748046875e-05
+  },
+  "sourceCounts": {
+    "protocol": "6d9e785e88834b5bca4471baf753198bb3129ec9af4ce792066a9294fe072bdd",
+    "total": 908,
+    "filtered": {},
+    "afterFilter": 908,
+    "accounts": 316,
+    "detection": {
+      "single": 549,
+      "multiple": 68,
+      "missing": 164,
+      "small": 127
+    },
+    "cards": 617,
+    "visual": {
+      "0": 457,
+      "?": 106,
+      "2": 10,
+      "3": 20,
+      "4": 7,
+      "1": 17
+    }
+  },
+  "outcomes": {
+    "provider_test": {
+      "bare": {
+        "scheduled": 106,
+        "matched": 106,
+        "missing": 0,
+        "alerts": 3,
+        "silent": 103,
+        "frameRate": 0.02830188679245283,
+        "frameWilson95": [
+          0.009671283865559842,
+          0.07992565818488565
+        ]
+      },
+      "beard": {
+        "scheduled": 113,
+        "matched": 113,
+        "missing": 0,
+        "alerts": 0,
+        "silent": 113,
+        "frameRate": 0.0,
+        "frameWilson95": [
+          0.0,
+          0.03287753216595198
+        ]
+      },
+      "blocked": {
+        "scheduled": 123,
+        "matched": 123,
+        "missing": 0,
+        "alerts": 97,
+        "silent": 26,
+        "frameRate": 0.7886178861788617,
+        "frameWilson95": [
+          0.7082879047861809,
+          0.8514659853071769
+        ]
+      },
+      "mask": {
+        "scheduled": 131,
+        "matched": 131,
+        "missing": 0,
+        "alerts": 131,
+        "silent": 0,
+        "frameRate": 1.0,
+        "frameWilson95": [
+          0.9715112929340054,
+          1.0
+        ]
+      },
+      "positive": {
+        "scheduled": 254,
+        "matched": 254,
+        "missing": 0,
+        "alerts": 228,
+        "silent": 26,
+        "frameRate": 0.8976377952755905,
+        "frameWilson95": [
+          0.8542431124290897,
+          0.9291840405349846
+        ]
+      },
+      "negative": {
+        "scheduled": 219,
+        "matched": 219,
+        "missing": 0,
+        "alerts": 3,
+        "silent": 216,
+        "frameRate": 0.0136986301369863,
+        "frameWilson95": [
+          0.004669510943476704,
+          0.039493989299146014
+        ]
+      }
+    },
+    "mask": {
+      "scheduled": 199,
+      "matched": 199,
+      "missing": 0,
+      "alerts": 167,
+      "silent": 32,
+      "frameRate": 0.8391959798994975,
+      "frameWilson95": [
+        0.7818123672781804,
+        0.8837320474823938
+      ]
+    },
+    "cos": {
+      "control": {
+        "scheduled": 162,
+        "matched": 162,
+        "missing": 0,
+        "alerts": 18,
+        "silent": 144,
+        "frameRate": 0.1111111111111111,
+        "frameWilson95": [
+          0.07144785748868557,
+          0.16879037427801788
+        ],
+        "accounts": 162,
+        "accountRate": 0.1111111111111111
+      },
+      "held": {
+        "scheduled": 17,
+        "matched": 17,
+        "missing": 0,
+        "alerts": 9,
+        "silent": 8,
+        "frameRate": 0.5294117647058824,
+        "frameWilson95": [
+          0.3096323506000443,
+          0.7383489355759056
+        ],
+        "accounts": 14,
+        "accountRate": 0.5
+      },
+      "worn": {
+        "scheduled": 10,
+        "matched": 10,
+        "missing": 0,
+        "alerts": 4,
+        "silent": 6,
+        "frameRate": 0.4,
+        "frameWilson95": [
+          0.16818032970623617,
+          0.6873262302663417
+        ],
+        "accounts": 8,
+        "accountRate": 0.5
+      },
+      "hand": {
+        "scheduled": 19,
+        "matched": 19,
+        "missing": 0,
+        "alerts": 7,
+        "silent": 12,
+        "frameRate": 0.3684210526315789,
+        "frameWilson95": [
+          0.19149512745135075,
+          0.5896046683519693
+        ],
+        "accounts": 19,
+        "accountRate": 0.3684210526315789
+      },
+      "multiple": {
+        "scheduled": 7,
+        "matched": 7,
+        "missing": 0,
+        "alerts": 5,
+        "silent": 2,
+        "frameRate": 0.7142857142857143,
+        "frameWilson95": [
+          0.35893445183261935,
+          0.9177810759959434
+        ],
+        "accounts": 4,
+        "accountRate": 0.7916666666666666
+      },
+      "positive": {
+        "scheduled": 53,
+        "matched": 53,
+        "missing": 0,
+        "alerts": 25,
+        "silent": 28,
+        "frameRate": 0.4716981132075472,
+        "frameWilson95": [
+          0.34382243478196156,
+          0.6033991872129368
+        ],
+        "accounts": 43,
+        "accountRate": 0.4821705426356589
+      },
+      "negative": {
+        "scheduled": 162,
+        "matched": 162,
+        "missing": 0,
+        "alerts": 18,
+        "silent": 144,
+        "frameRate": 0.1111111111111111,
+        "frameWilson95": [
+          0.07144785748868557,
+          0.16879037427801788
+        ],
+        "accounts": 162,
+        "accountRate": 0.1111111111111111
+      }
+    }
+  },
+  "platforms": {
+    "dy": {
+      "positive": {
+        "scheduled": 36,
+        "matched": 36,
+        "missing": 0,
+        "alerts": 18,
+        "silent": 18,
+        "frameRate": 0.5,
+        "frameWilson95": [
+          0.34474325409626827,
+          0.6552567459037317
+        ],
+        "accounts": 28,
+        "accountRate": 0.5142857142857142
+      },
+      "negative": {
+        "scheduled": 116,
+        "matched": 116,
+        "missing": 0,
+        "alerts": 15,
+        "silent": 101,
+        "frameRate": 0.12931034482758622,
+        "frameWilson95": [
+          0.07995391352718764,
+          0.20243132405013073
+        ],
+        "accounts": 116,
+        "accountRate": 0.12931034482758622
+      }
+    },
+    "xhs": {
+      "positive": {
+        "scheduled": 17,
+        "matched": 17,
+        "missing": 0,
+        "alerts": 7,
+        "silent": 10,
+        "frameRate": 0.4117647058823529,
+        "frameWilson95": [
+          0.21611056790214814,
+          0.6399455735700021
+        ],
+        "accounts": 15,
+        "accountRate": 0.4222222222222222
+      },
+      "negative": {
+        "scheduled": 46,
+        "matched": 46,
+        "missing": 0,
+        "alerts": 3,
+        "silent": 43,
+        "frameRate": 0.06521739130434782,
+        "frameWilson95": [
+          0.022427861429288588,
+          0.1750274108190422
+        ],
+        "accounts": 46,
+        "accountRate": 0.06521739130434782
+      }
+    }
+  },
+  "gates": {
+    "targetSupport": true,
+    "controlSupport": true,
+    "targetCoverage": true,
+    "controlCoverage": true,
+    "frameSensitivity": false,
+    "accountSensitivity": false,
+    "frameFalseAlert": true,
+    "accountFalseAlert": true,
+    "maskSupport": true,
+    "maskSensitivity": true
+  },
+  "promising": false,
+  "scope": "This study of RGB-only face contact alerts uses enriched controls. Only the COS materials are checked by posting account. Aggregated intervals are photo-based Wilson 95%. Repeated subjects, multiple contributors, visual judgement errors, missed face detection and source differences remain possible."
+}

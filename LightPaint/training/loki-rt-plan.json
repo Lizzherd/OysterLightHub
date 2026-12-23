@@ -1,0 +1,53 @@
+{
+  "protocol": "Loki/DiLiGenRT/1",
+  "scope": "One controlled material-transfer diagnostic on nine same-shape silicone hemispheres. Not an indoor benchmark and not nine independent geometries. No selection, fitting, calibration, repeated test use, user photo, private corpus or image redistribution. No runtime change.",
+  "history": "Previous industrial, tabletop and indoor evaluations are known and remain sealed. DiLiGenRT has a related capture setup and some of the same authors. The public ZIP directory was inspected for layout and size. Only a single lamp, the mask and metadata of one excluded cell informed file-format checks. Exclude that whole cell.",
+  "source": "https://www.kaggle.com/datasets/zaiyanyang/diligentrt",
+  "paper": "https://photometricstereo.github.io/imgs/diligentrt/CameraPaper.pdf",
+  "citation": "Heng Guo, Jieji Ren, Feishi Wang, Mingjun Ren, Boxin Shi, Yasuyuki Matsushita, DiLiGenRT, CVPR 2024. Kaggle lists CC BY-SA 4.0. Preserve attribution. Do not include media or masks in reports.",
+  "archiveBytes": 12663578272,
+  "directoryBlockSha256": "a267c459f6e3763855f6abd70071822353110e76a9d80ad2dd315da6b05f37ac",
+  "version": 1,
+  "rangeBytes": 532858877,
+  "fixedModelSha256": "a4f2947593a60e119e7141e4bb194573859474381e86dc949f3ca2b36c396a8e",
+  "modelPlan": "1a3d090c0389ef191140732eab035c2dc4d3e3513e653ca96c424c1452353223",
+  "versions": [
+    "1.2.0",
+    "1.8.0",
+    "1.18.0",
+    "1.19.0"
+  ],
+  "pilot": "T16R100",
+  "translucencyCodes": [
+    1,
+    8,
+    64
+  ],
+  "gritCodes": [
+    20,
+    180,
+    3000
+  ],
+  "design": "Cross the two endpoints and a middle level of the two manufacturing controls. Three color-paste concentration denominators and three polishing grits. Higher T is more translucent and higher R is smoother. Codes are not continuous optical measurements. All cells use the rubber category for cured silicone independent of appearance. T and R are never model inputs.",
+  "materialKeys": {
+    "silicone": "rubber"
+  },
+  "starts": [
+    1,
+    17,
+    39,
+    56,
+    96
+  ],
+  "inputs": [
+    3,
+    19,
+    41,
+    58,
+    98
+  ],
+  "split": "Use five blocks of five directions, spanning frontal through grazing. Within each block the central lamp is a standalone single-image input. The other four lamps are target only. Use the identical assignment in all nine cells. Report missing valid inputs explicitly. Never replace photographs or change brightness by lamp.",
+  "measure": "Follow the fixed 16-bit shot procedure used for Pi. Apply the sRGB transfer to unscaled 0..65535, clip and round to byte RGB. Crop to the source mask with 5 percent padding each side and resize to longest side 320. Use nearest exact mask and one pixel erosion. In each of the 20 target lights compute grayscale P95 minus P50 on at most 1024 stratified interior pixels, then take the median across lights. Use the unchanged model context and never inspect reference images to calibrate predictions. The app indoor scene gate is intentionally omitted for diagnostic inputs only.",
+  "metrics": "Calculate absolute error of the median, mean three-quantile loss, P25 to P75 reference coverage and population SD across valid input-light medians. Average over inputs per object, then give equal weight to every represented cell. Report all cells, marginal means by T and R and overall. For each fixed T compare R3000 against R20 and for fixed R compare T64 against T1. Subtract endpoint target and mean prediction differences in display gray levels. Direction agreement counts only when the target difference has magnitude at least 2. A predicted tie does not count. Treat missing rows explicitly. Do not pool these contrasts with other data.",
+  "decision": "No promotion. For each research candidate separately flag a transfer problem when any input is invalid or when compared with either 1.2 or 1.8 its macro MAE improvement is under 3 percent, any row or column marginal MAE increases, overall quantile loss or across-light SD increases, overall coverage drops, a resolved endpoint contrast reverses or ties, or any cell has an MAE increase above 5 gray levels. Keep all failures and unscored cells in the public report."
+}

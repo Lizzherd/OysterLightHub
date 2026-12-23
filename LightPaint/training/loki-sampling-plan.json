@@ -1,0 +1,88 @@
+{
+  "protocol": "Loki/MaterialSampling/1",
+  "scope": "Diagnose region contamination with real DMS decisions on whole photographs. Controlled construction from adjacent connected annotated material patches. Not evidence the two patches belong to one object or that a change improves final photographs. No release, no calibration of Apollo, no retraining of conditional lighting. No external or earlier test data. Existing Loki 1.2 estimator was already trained on this development split, including the review building. This is a sampling diagnostic only.",
+  "fit": [
+    "fulkerson",
+    "memorial",
+    "state",
+    "summer",
+    "willow"
+  ],
+  "review": "kingston",
+  "directory": {
+    "fulkerson": [
+      15739,
+      18820
+    ],
+    "memorial": [
+      0,
+      2245
+    ],
+    "state": [
+      40332,
+      42887
+    ],
+    "summer": [
+      42887,
+      47442
+    ],
+    "willow": [
+      47442,
+      58237
+    ],
+    "kingston": [
+      18820,
+      29276
+    ]
+  },
+  "cameraOrder": {
+    "fulkerson": "2668767d61ec8fa3e74c611974411eec6d36431d6fdd4a0b4eba528a605ba841",
+    "memorial": "cf8d55bff72f2a018b4dd5fdbf60beecd909ee7476e3277fc43ccc67734301ab",
+    "state": "43226388c4c3c49dac5571585070866c4c8c1fda1ae20c01145d06e90de52bb5",
+    "summer": "99abb978fa0c22a9a6fbd0f66a0d89f71221dd7a5033e764ccecc91fd452ffb8",
+    "willow": "cb5d1f0f26cd8ff4b5eac83853e2a1909ce1d699e8713d3305769b91f7ba8f52",
+    "kingston": "899758657de18092f34e48b5bcc3a49f14d08578a5d8c834bb82529ffb5eae9a"
+  },
+  "readRule": "Read only the declared contiguous blocks in the stored numeric training cache. Verify camera order before observations. Check building and camera labels, source q and clean luminance parity. No source or response photographs or annotations outside this allowlist. No individual ids in results. Read only authorized source JPEGs and their material maps from train.zip. Use cached clean-patch answers for secondary lighting diagnostics. Never read response JPEGs.",
+  "pilot": "007a0dc7125fdb6e",
+  "excludeFirst": 8,
+  "selection": "Exclude the previous projection pilot and the same first 8 eligible camera hashes per building used in the projection study. Select the smallest valid input index in every remaining camera, no substitution. Use pre-existing 375 by 250 image and component protocol. Preserve zero-case cameras, all dropped supports and the same 3 cases for each accepted target. Do not inspect the review results before fitting and freezing both estimators.",
+  "source": "https://projects.csail.mit.edu/illumination/",
+  "materials": "Use default Apollo DMS on each original 375 by 250 overview. No post-hoc score or optional adapter. CUDA only with at least 2.5 GiB device and 4.7 GiB system RAM left available, small batches. No photo, score map or label raster retained. Training and review crops are never sent back to DMS. Nominate the known subject label to isolate support estimation downstream of classification. Count all missed support as fallback, not an error-free selection.",
+  "dmsSha256": "4261c0d88922c48116c4f5c4d5a04f6be25077d5b6840b2ff7f0aa068b5d9421",
+  "lightingSha256": "2df095e0fd61730316e49aafee63e0f83ccbb055bbba4941786ed54336df27c7",
+  "minArea": 240,
+  "maxArea": 9600,
+  "maxDistance": 24,
+  "percent": [
+    0,
+    10,
+    25
+  ],
+  "construction": "Per connected target within the registered inclusive area limits, find the different-class connected component with the most pixels at Manhattan distance at most 24. Break ties by class name then component index. Require enough for the largest mixture. Keep all target pixels, add the nearest neighbors in distance and raster order until the requested fraction of the resulting region, rounding to nearest integer. No change to the photograph itself. These controlled masks need not occur as Apollo objects.",
+  "minSupport": 120,
+  "support": "Use the exact material id on the controlled object. Require at least 120 matching pixels, with that label constituting an absolute majority of the region including unknowns. Otherwise return the whole-region measurement for all alternatives. All-active results are diagnostic. No true shape, true contamination level, source or target brightness label, physical properties or human map may enter predictors. Conditional estimates apply to known eligible materials only.",
+  "versions": [
+    "whole",
+    "intersection",
+    "1.20.0",
+    "1.21.0"
+  ],
+  "signals": [
+    "matchingShare",
+    "meanMatchingConfidence",
+    "bias10",
+    "bias50",
+    "bias90",
+    "shift10",
+    "shift50",
+    "shift90",
+    "wholeSpan",
+    "supportSpan",
+    "supportMeanRGBDistance",
+    "logRegionSize"
+  ],
+  "models": "For each region compute grayscale P10/P50/P90 with the same rounding as the bridge. Compare whole region and unconditional matching support when eligible. Fit 1.20.0 as a single convex interpolation coefficient shared by all quantiles and all materials. Minimize weighted absolute clean-region source percentile error using the clipped weighted median of target deltas divided by observed deltas. Fit 1.21.0 by the same objective using up to two binary splits along each path. Test the training deciles of observed signals, exclude empty or small branches, require at least 30 cameras from 3 buildings and 90 active rows on each side and at least 1 percent loss reduction at each split. Iterate in feature and threshold order, retain earliest tied threshold. Round the compact parameters to 8 decimals before prediction. Never use a lighting target to fit either model. Same locked weights for all lamps and materials.",
+  "aggregation": "Uniform weight per included building, then camera, then intended component and controlled level. For subgroups recompute weights on eligible rows. Log missing opportunities, unaltered predictions and minority labels. Mark fewer than 20 cameras sparse. Report mean absolute error across the clean P10/P50/P90, change in predicted median highlight relative to clean inputs, and actual 20-light component MAE, pinball loss, interval coverage. The clean and contaminated cases are repeated measures, not independent regions or scenes.",
+  "decision": "No rollout. In a single registered review on the remaining development building, compare both frozen attempts on all and on each of the three levels separately, with the whole region as primary reference. Require 20 review cameras in each group, at least 5 percent aggregate reduction in percentile error and 3 percent less aggregate prediction drift, nonincreasing overall lighting MAE and pinball loss, coverage no more than 1 percentage point lower, and no increase greater than 0.5 gray in any level's percentile error, median prediction drift or lighting MAE. Additionally flag ordinary plastic and metal when at least 20 cameras show >1 gray worsening of mean absolute lighting error, and do not clear sparse groups. Report all candidates with no selection or subsequent adaptation."
+}

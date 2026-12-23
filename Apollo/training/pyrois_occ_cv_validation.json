@@ -1,0 +1,112 @@
+{
+  "version": "1.2.0-hand.dev.6",
+  "enabled": false,
+  "developmentOnly": true,
+  "source": {
+    "plan": "317b617f138507a8149d6272927861e65d46a2cc252bbd17bcef9c24d60ff94a",
+    "code": "1473c6cc861deaeaad26ef5e7b1ec4a3d5bf328cfee511dab706986aa29e7886",
+    "base": {
+      "plan": "11e08a5fb5837276ef8784e79b68280446025f22053b9a3277cabe754f32d745",
+      "procedure": "b9a7ead6bea766f267d497d2772bd261aff204f324a2f68c8148c6872bd0d8b7",
+      "preprocess": "4abf48bb68e928ae5748b78e63211a16c8abd143216abe6bd43e986c1bc74ac0",
+      "frozenFeatures": "d803408540a4dd9c39c72704f28f92d5ae7aac712c9cdc8a93714a0c20b4d678",
+      "learning": "42b6081c7042cea2f58b8368817b96036e447f2d8d66b51d78c48f585b1401a1"
+    }
+  },
+  "device": {
+    "device": "cpu",
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cpu",
+    "opencv": "5.1.0",
+    "cudaInitialFreeMiB": 0,
+    "tensorCapMiB": 150,
+    "peakAllocatedMiB": 0,
+    "peakReservedMiB": 0,
+    "sampledTotalChangeMiB": 0
+  },
+  "numpy": "2.3.5",
+  "featureSeconds": 31.856,
+  "fitSeconds": 4.007,
+  "maximumRelativeResidual": 4.7597194611875986e-15,
+  "development": {
+    "frames": 849,
+    "participants": 15,
+    "positive": 767,
+    "negative": 82,
+    "negativeParticipants": 12,
+    "oldCOSControls": 102,
+    "medicalDistractors": 131
+  },
+  "outer": {
+    "pooled": {
+      "choices": {
+        "context/0.3": 4,
+        "both/0.3": 1
+      },
+      "foldsWithinRateBounds": 4,
+      "results": {
+        "negative": {
+          "frames": 82,
+          "people": 12,
+          "alerts": 6,
+          "frameRate": 0.07317073170731707,
+          "personRate": 0.08469308469308469
+        },
+        "positive": {
+          "frames": 767,
+          "people": 15,
+          "alerts": 613,
+          "frameRate": 0.7992177314211213,
+          "personRate": 0.8089935145006554
+        }
+      },
+      "checks": {
+        "positiveSupport": true,
+        "negativeSupport": true,
+        "frameSensitivity": true,
+        "personSensitivity": true,
+        "frameFalseRate": true,
+        "personFalseRate": true
+      }
+    },
+    "conservative": {
+      "choices": {
+        "both/0.3": 3,
+        "context/0.3": 2
+      },
+      "foldsWithinRateBounds": 4,
+      "results": {
+        "negative": {
+          "frames": 82,
+          "people": 12,
+          "alerts": 5,
+          "frameRate": 0.06097560975609756,
+          "personRate": 0.07828282828282827
+        },
+        "positive": {
+          "frames": 767,
+          "people": 15,
+          "alerts": 555,
+          "frameRate": 0.7235984354628422,
+          "personRate": 0.7438844679290196
+        }
+      },
+      "checks": {
+        "positiveSupport": true,
+        "negativeSupport": true,
+        "frameSensitivity": true,
+        "personSensitivity": true,
+        "frameFalseRate": true,
+        "personFalseRate": true
+      }
+    }
+  },
+  "privateCandidate": {
+    "scheme": "conservative",
+    "choice": "both/0.3",
+    "cutoff": 0.009674049749535254,
+    "head": "757e9a88ca2556f699901d6f9dfed5750d1cd89abf4e6bf87424a8599dd2ba5a",
+    "evaluatedOnFreshData": false
+  },
+  "scope": "Planned after the hand.dev.5 primary result. This is an exploratory study on the original development volunteers. No fresh test of the final combined head, no product use and no application to any held participant."
+}
