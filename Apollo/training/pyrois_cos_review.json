@@ -1,0 +1,937 @@
+{
+  "protocol": "0e33f3a0d051ce2102f693abf0ac21c4fe7c064dcbbd4cab2e304c35b6955ce0",
+  "lock": {
+    "faces.json": "27b7d6d63188533b44211501cf5b8f53a2e216a283862f66caefeebb0636b15c",
+    "marks.json": "e84772150f1312c6fccaa1185e0bc7d5b2943d2c4c1161166fc0a02a394ba56c"
+  },
+  "version": "Apollo/Pyrois/1.1.0-cos-review.1",
+  "candidate": "1.1.0-rc.1",
+  "candidateSha256": "f1798c3d4ec349f54b50ae797e442bcb9d31f6cafc1e084d13cec43058e0dbc6",
+  "source": "Private, author-disjoint public MiYouShe COS holdouts. No user photographs.",
+  "screened": 404,
+  "detected": 334,
+  "excluded": {
+    "small": 41,
+    "noDetection": 29
+  },
+  "reviewedCrops": 334,
+  "markedPhotos": 56,
+  "disks": {
+    "fringe": 76,
+    "cheekControl": 56,
+    "glasses": 18,
+    "headpiece": 28,
+    "hand": 36,
+    "heldObject": 11,
+    "other": 6
+  },
+  "emptyDisks": 0,
+  "devices": {
+    "face": "CPU"
+  },
+  "weightsChanged": false,
+  "runtimeDefault": false,
+  "meaning": "Fraction of visually sampled occluder interiors assigned face labels, not segmentation accuracy. Face labels include skin and features. Count unknown assignments separately. Missing labels, transparent lenses, tiny frame alignment, absent detections and body fusion are outside this test.",
+  "summary": {
+    "base": {
+      "allOcclusions": {
+        "images": 56,
+        "authors": 45,
+        "pixels": {
+          "total": 21808,
+          "face": 4286,
+          "skin": 3874,
+          "hair": 14137,
+          "glasses": 2298,
+          "headwear": 103,
+          "unknown": 978
+        },
+        "facePixelShare": 0.19653338224504768,
+        "faceShareAuthorMean": 0.30080172327578875,
+        "faceShareImageMean": 0.3289677803417036,
+        "unknownShare": 0.0448459280997799,
+        "matchedClass": null,
+        "matchedShare": null
+      },
+      "fringe": {
+        "images": 31,
+        "authors": 28,
+        "pixels": {
+          "total": 11378,
+          "face": 299,
+          "skin": 250,
+          "hair": 11078,
+          "glasses": 0,
+          "headwear": 0,
+          "unknown": 1
+        },
+        "facePixelShare": 0.026278783617507472,
+        "faceShareAuthorMean": 0.05598810306584405,
+        "faceShareImageMean": 0.05869505113199206,
+        "unknownShare": 8.788890841975742e-05,
+        "matchedClass": "hair",
+        "matchedShare": 0.9736333274740727
+      },
+      "headpiece": {
+        "images": 11,
+        "authors": 9,
+        "pixels": {
+          "total": 3092,
+          "face": 840,
+          "skin": 766,
+          "hair": 2140,
+          "glasses": 61,
+          "headwear": 3,
+          "unknown": 48
+        },
+        "facePixelShare": 0.2716688227684347,
+        "faceShareAuthorMean": 0.4262123683072487,
+        "faceShareImageMean": 0.44152743860543564,
+        "unknownShare": 0.015523932729624839,
+        "matchedClass": "headwear",
+        "matchedShare": 0.0009702457956015524
+      },
+      "glasses": {
+        "images": 7,
+        "authors": 4,
+        "pixels": {
+          "total": 1791,
+          "face": 38,
+          "skin": 8,
+          "hair": 7,
+          "glasses": 1746,
+          "headwear": 0,
+          "unknown": 0
+        },
+        "facePixelShare": 0.02121719709659408,
+        "faceShareAuthorMean": 0.5,
+        "faceShareImageMean": 0.5714285714285714,
+        "unknownShare": 0.0,
+        "matchedClass": "glasses",
+        "matchedShare": 0.9748743718592965
+      },
+      "heldObject": {
+        "images": 4,
+        "authors": 4,
+        "pixels": {
+          "total": 1103,
+          "face": 626,
+          "skin": 611,
+          "hair": 0,
+          "glasses": 0,
+          "headwear": 0,
+          "unknown": 477
+        },
+        "facePixelShare": 0.5675430643699003,
+        "faceShareAuthorMean": 0.7866726296958855,
+        "faceShareImageMean": 0.7866726296958855,
+        "unknownShare": 0.43245693563009974,
+        "matchedClass": null,
+        "matchedShare": null
+      },
+      "hand": {
+        "images": 15,
+        "authors": 15,
+        "pixels": {
+          "total": 3473,
+          "face": 2276,
+          "skin": 2032,
+          "hair": 912,
+          "glasses": 56,
+          "headwear": 0,
+          "unknown": 223
+        },
+        "facePixelShare": 0.6553412035704003,
+        "faceShareAuthorMean": 0.6442170765249923,
+        "faceShareImageMean": 0.6442170765249923,
+        "unknownShare": 0.06420961704578175,
+        "matchedClass": null,
+        "matchedShare": null
+      },
+      "other": {
+        "images": 2,
+        "authors": 2,
+        "pixels": {
+          "total": 971,
+          "face": 207,
+          "skin": 207,
+          "hair": 0,
+          "glasses": 435,
+          "headwear": 100,
+          "unknown": 229
+        },
+        "facePixelShare": 0.21318228630278063,
+        "faceShareAuthorMean": 0.5639269406392694,
+        "faceShareImageMean": 0.5639269406392694,
+        "unknownShare": 0.23583934088568487,
+        "matchedClass": null,
+        "matchedShare": null
+      },
+      "cheekControl": {
+        "images": 56,
+        "authors": 45,
+        "pixels": {
+          "total": 8242,
+          "face": 8124,
+          "skin": 8056,
+          "hair": 106,
+          "glasses": 0,
+          "headwear": 0,
+          "unknown": 12
+        },
+        "facePixelShare": 0.9856830866294589,
+        "faceShareAuthorMean": 0.9647120858805487,
+        "faceShareImageMean": 0.9656220457553414,
+        "unknownShare": 0.001455957291919437,
+        "matchedClass": "skin",
+        "matchedShare": 0.9774326619752487
+      }
+    },
+    "candidate": {
+      "allOcclusions": {
+        "images": 56,
+        "authors": 45,
+        "pixels": {
+          "total": 21808,
+          "face": 4266,
+          "skin": 3827,
+          "hair": 14137,
+          "glasses": 2298,
+          "headwear": 103,
+          "unknown": 998
+        },
+        "facePixelShare": 0.1956162876008804,
+        "faceShareAuthorMean": 0.3000744741085314,
+        "faceShareImageMean": 0.32838338368944314,
+        "unknownShare": 0.045763022743947175,
+        "matchedClass": null,
+        "matchedShare": null
+      },
+      "fringe": {
+        "images": 31,
+        "authors": 28,
+        "pixels": {
+          "total": 11378,
+          "face": 299,
+          "skin": 250,
+          "hair": 11078,
+          "glasses": 0,
+          "headwear": 0,
+          "unknown": 1
+        },
+        "facePixelShare": 0.026278783617507472,
+        "faceShareAuthorMean": 0.05598810306584405,
+        "faceShareImageMean": 0.05869505113199206,
+        "unknownShare": 8.788890841975742e-05,
+        "matchedClass": "hair",
+        "matchedShare": 0.9736333274740727
+      },
+      "headpiece": {
+        "images": 11,
+        "authors": 9,
+        "pixels": {
+          "total": 3092,
+          "face": 840,
+          "skin": 766,
+          "hair": 2140,
+          "glasses": 61,
+          "headwear": 3,
+          "unknown": 48
+        },
+        "facePixelShare": 0.2716688227684347,
+        "faceShareAuthorMean": 0.4262123683072487,
+        "faceShareImageMean": 0.44152743860543564,
+        "unknownShare": 0.015523932729624839,
+        "matchedClass": "headwear",
+        "matchedShare": 0.0009702457956015524
+      },
+      "glasses": {
+        "images": 7,
+        "authors": 4,
+        "pixels": {
+          "total": 1791,
+          "face": 38,
+          "skin": 9,
+          "hair": 7,
+          "glasses": 1746,
+          "headwear": 0,
+          "unknown": 0
+        },
+        "facePixelShare": 0.02121719709659408,
+        "faceShareAuthorMean": 0.5,
+        "faceShareImageMean": 0.5714285714285714,
+        "unknownShare": 0.0,
+        "matchedClass": "glasses",
+        "matchedShare": 0.9748743718592965
+      },
+      "heldObject": {
+        "images": 4,
+        "authors": 4,
+        "pixels": {
+          "total": 1103,
+          "face": 626,
+          "skin": 611,
+          "hair": 0,
+          "glasses": 0,
+          "headwear": 0,
+          "unknown": 477
+        },
+        "facePixelShare": 0.5675430643699003,
+        "faceShareAuthorMean": 0.7866726296958855,
+        "faceShareImageMean": 0.7866726296958855,
+        "unknownShare": 0.43245693563009974,
+        "matchedClass": null,
+        "matchedShare": null
+      },
+      "hand": {
+        "images": 15,
+        "authors": 15,
+        "pixels": {
+          "total": 3473,
+          "face": 2256,
+          "skin": 1984,
+          "hair": 912,
+          "glasses": 56,
+          "headwear": 0,
+          "unknown": 243
+        },
+        "facePixelShare": 0.6495824935214511,
+        "faceShareAuthorMean": 0.64203532902322,
+        "faceShareImageMean": 0.64203532902322,
+        "unknownShare": 0.06996832709473078,
+        "matchedClass": null,
+        "matchedShare": null
+      },
+      "other": {
+        "images": 2,
+        "authors": 2,
+        "pixels": {
+          "total": 971,
+          "face": 207,
+          "skin": 207,
+          "hair": 0,
+          "glasses": 435,
+          "headwear": 100,
+          "unknown": 229
+        },
+        "facePixelShare": 0.21318228630278063,
+        "faceShareAuthorMean": 0.5639269406392694,
+        "faceShareImageMean": 0.5639269406392694,
+        "unknownShare": 0.23583934088568487,
+        "matchedClass": null,
+        "matchedShare": null
+      },
+      "cheekControl": {
+        "images": 56,
+        "authors": 45,
+        "pixels": {
+          "total": 8242,
+          "face": 8124,
+          "skin": 8041,
+          "hair": 106,
+          "glasses": 0,
+          "headwear": 0,
+          "unknown": 12
+        },
+        "facePixelShare": 0.9856830866294589,
+        "faceShareAuthorMean": 0.9647120858805487,
+        "faceShareImageMean": 0.9656220457553414,
+        "unknownShare": 0.001455957291919437,
+        "matchedClass": "skin",
+        "matchedShare": 0.9756127153603494
+      }
+    }
+  },
+  "withinSource": {
+    "side-dev2": {
+      "base": {
+        "allOcclusions": {
+          "images": 37,
+          "authors": 28,
+          "pixels": {
+            "total": 12787,
+            "face": 2360,
+            "skin": 2205,
+            "hair": 9336,
+            "glasses": 505,
+            "headwear": 103,
+            "unknown": 477
+          },
+          "facePixelShare": 0.18456244623445686,
+          "faceShareAuthorMean": 0.30132269215352697,
+          "faceShareImageMean": 0.3450126612251075,
+          "unknownShare": 0.037303511378744034,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "fringe": {
+          "images": 19,
+          "authors": 17,
+          "pixels": {
+            "total": 8583,
+            "face": 131,
+            "skin": 102,
+            "hair": 8451,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 1
+          },
+          "facePixelShare": 0.015262728649656297,
+          "faceShareAuthorMean": 0.04191803569824018,
+          "faceShareImageMean": 0.03750561088789911,
+          "unknownShare": 0.0001165093790050099,
+          "matchedClass": "hair",
+          "matchedShare": 0.9846207619713387
+        },
+        "headpiece": {
+          "images": 8,
+          "authors": 7,
+          "pixels": {
+            "total": 1124,
+            "face": 805,
+            "skin": 731,
+            "hair": 211,
+            "glasses": 59,
+            "headwear": 3,
+            "unknown": 46
+          },
+          "facePixelShare": 0.7161921708185054,
+          "faceShareAuthorMean": 0.5450029721243833,
+          "faceShareImageMean": 0.6018776006088354,
+          "unknownShare": 0.04092526690391459,
+          "matchedClass": "headwear",
+          "matchedShare": 0.0026690391459074734
+        },
+        "glasses": {
+          "images": 5,
+          "authors": 2,
+          "pixels": {
+            "total": 38,
+            "face": 20,
+            "skin": 8,
+            "hair": 7,
+            "glasses": 11,
+            "headwear": 0,
+            "unknown": 0
+          },
+          "facePixelShare": 0.5263157894736842,
+          "faceShareAuthorMean": 0.5,
+          "faceShareImageMean": 0.6,
+          "unknownShare": 0.0,
+          "matchedClass": "glasses",
+          "matchedShare": 0.2894736842105263
+        },
+        "heldObject": {
+          "images": 2,
+          "authors": 2,
+          "pixels": {
+            "total": 146,
+            "face": 146,
+            "skin": 146,
+            "hair": 0,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 0
+          },
+          "facePixelShare": 1.0,
+          "faceShareAuthorMean": 1.0,
+          "faceShareImageMean": 1.0,
+          "unknownShare": 0.0,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "hand": {
+          "images": 9,
+          "authors": 9,
+          "pixels": {
+            "total": 1925,
+            "face": 1051,
+            "skin": 1011,
+            "hair": 667,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 201
+          },
+          "facePixelShare": 0.545974025974026,
+          "faceShareAuthorMean": 0.5888791479549582,
+          "faceShareImageMean": 0.5888791479549582,
+          "unknownShare": 0.10441558441558442,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "other": {
+          "images": 2,
+          "authors": 2,
+          "pixels": {
+            "total": 971,
+            "face": 207,
+            "skin": 207,
+            "hair": 0,
+            "glasses": 435,
+            "headwear": 100,
+            "unknown": 229
+          },
+          "facePixelShare": 0.21318228630278063,
+          "faceShareAuthorMean": 0.5639269406392694,
+          "faceShareImageMean": 0.5639269406392694,
+          "unknownShare": 0.23583934088568487,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "cheekControl": {
+          "images": 37,
+          "authors": 28,
+          "pixels": {
+            "total": 4532,
+            "face": 4503,
+            "skin": 4436,
+            "hair": 17,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 12
+          },
+          "facePixelShare": 0.9936010591350397,
+          "faceShareAuthorMean": 0.9879568106312292,
+          "faceShareImageMean": 0.981772470144563,
+          "unknownShare": 0.00264783759929391,
+          "matchedClass": "skin",
+          "matchedShare": 0.9788172992056487
+        }
+      },
+      "candidate": {
+        "allOcclusions": {
+          "images": 37,
+          "authors": 28,
+          "pixels": {
+            "total": 12787,
+            "face": 2361,
+            "skin": 2197,
+            "hair": 9336,
+            "glasses": 505,
+            "headwear": 103,
+            "unknown": 476
+          },
+          "facePixelShare": 0.1846406506608274,
+          "faceShareAuthorMean": 0.30098354486670525,
+          "faceShareImageMean": 0.34475600922426947,
+          "unknownShare": 0.037225306952373506,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "fringe": {
+          "images": 19,
+          "authors": 17,
+          "pixels": {
+            "total": 8583,
+            "face": 131,
+            "skin": 102,
+            "hair": 8451,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 1
+          },
+          "facePixelShare": 0.015262728649656297,
+          "faceShareAuthorMean": 0.04191803569824018,
+          "faceShareImageMean": 0.03750561088789911,
+          "unknownShare": 0.0001165093790050099,
+          "matchedClass": "hair",
+          "matchedShare": 0.9846207619713387
+        },
+        "headpiece": {
+          "images": 8,
+          "authors": 7,
+          "pixels": {
+            "total": 1124,
+            "face": 805,
+            "skin": 731,
+            "hair": 211,
+            "glasses": 59,
+            "headwear": 3,
+            "unknown": 46
+          },
+          "facePixelShare": 0.7161921708185054,
+          "faceShareAuthorMean": 0.5450029721243833,
+          "faceShareImageMean": 0.6018776006088354,
+          "unknownShare": 0.04092526690391459,
+          "matchedClass": "headwear",
+          "matchedShare": 0.0026690391459074734
+        },
+        "glasses": {
+          "images": 5,
+          "authors": 2,
+          "pixels": {
+            "total": 38,
+            "face": 20,
+            "skin": 9,
+            "hair": 7,
+            "glasses": 11,
+            "headwear": 0,
+            "unknown": 0
+          },
+          "facePixelShare": 0.5263157894736842,
+          "faceShareAuthorMean": 0.5,
+          "faceShareImageMean": 0.6,
+          "unknownShare": 0.0,
+          "matchedClass": "glasses",
+          "matchedShare": 0.2894736842105263
+        },
+        "heldObject": {
+          "images": 2,
+          "authors": 2,
+          "pixels": {
+            "total": 146,
+            "face": 146,
+            "skin": 146,
+            "hair": 0,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 0
+          },
+          "facePixelShare": 1.0,
+          "faceShareAuthorMean": 1.0,
+          "faceShareImageMean": 1.0,
+          "unknownShare": 0.0,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "hand": {
+          "images": 9,
+          "authors": 9,
+          "pixels": {
+            "total": 1925,
+            "face": 1052,
+            "skin": 1002,
+            "hair": 667,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 200
+          },
+          "facePixelShare": 0.5464935064935065,
+          "faceShareAuthorMean": 0.5878240230626239,
+          "faceShareImageMean": 0.5878240230626239,
+          "unknownShare": 0.1038961038961039,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "other": {
+          "images": 2,
+          "authors": 2,
+          "pixels": {
+            "total": 971,
+            "face": 207,
+            "skin": 207,
+            "hair": 0,
+            "glasses": 435,
+            "headwear": 100,
+            "unknown": 229
+          },
+          "facePixelShare": 0.21318228630278063,
+          "faceShareAuthorMean": 0.5639269406392694,
+          "faceShareImageMean": 0.5639269406392694,
+          "unknownShare": 0.23583934088568487,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "cheekControl": {
+          "images": 37,
+          "authors": 28,
+          "pixels": {
+            "total": 4532,
+            "face": 4503,
+            "skin": 4424,
+            "hair": 17,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 12
+          },
+          "facePixelShare": 0.9936010591350397,
+          "faceShareAuthorMean": 0.9879568106312292,
+          "faceShareImageMean": 0.981772470144563,
+          "unknownShare": 0.00264783759929391,
+          "matchedClass": "skin",
+          "matchedShare": 0.9761694616063548
+        }
+      }
+    },
+    "check-776": {
+      "base": {
+        "allOcclusions": {
+          "images": 19,
+          "authors": 17,
+          "pixels": {
+            "total": 9021,
+            "face": 1926,
+            "skin": 1669,
+            "hair": 4801,
+            "glasses": 1793,
+            "headwear": 0,
+            "unknown": 501
+          },
+          "facePixelShare": 0.2135018290655138,
+          "faceShareAuthorMean": 0.29994365688892577,
+          "faceShareImageMean": 0.2977224859898116,
+          "unknownShare": 0.05553708014632524,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "fringe": {
+          "images": 12,
+          "authors": 11,
+          "pixels": {
+            "total": 2795,
+            "face": 168,
+            "skin": 148,
+            "hair": 2627,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 0
+          },
+          "facePixelShare": 0.06010733452593918,
+          "faceShareAuthorMean": 0.07773275263395915,
+          "faceShareImageMean": 0.09224499818513925,
+          "unknownShare": 0.0,
+          "matchedClass": "hair",
+          "matchedShare": 0.9398926654740608
+        },
+        "headpiece": {
+          "images": 3,
+          "authors": 2,
+          "pixels": {
+            "total": 1968,
+            "face": 35,
+            "skin": 35,
+            "hair": 1929,
+            "glasses": 2,
+            "headwear": 0,
+            "unknown": 2
+          },
+          "facePixelShare": 0.017784552845528455,
+          "faceShareAuthorMean": 0.010445254947277192,
+          "faceShareImageMean": 0.01392700659636959,
+          "unknownShare": 0.0010162601626016261,
+          "matchedClass": "headwear",
+          "matchedShare": 0.0
+        },
+        "glasses": {
+          "images": 2,
+          "authors": 2,
+          "pixels": {
+            "total": 1753,
+            "face": 18,
+            "skin": 0,
+            "hair": 0,
+            "glasses": 1735,
+            "headwear": 0,
+            "unknown": 0
+          },
+          "facePixelShare": 0.01026811180832858,
+          "faceShareAuthorMean": 0.5,
+          "faceShareImageMean": 0.5,
+          "unknownShare": 0.0,
+          "matchedClass": "glasses",
+          "matchedShare": 0.9897318881916715
+        },
+        "heldObject": {
+          "images": 2,
+          "authors": 2,
+          "pixels": {
+            "total": 957,
+            "face": 480,
+            "skin": 465,
+            "hair": 0,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 477
+          },
+          "facePixelShare": 0.5015673981191222,
+          "faceShareAuthorMean": 0.5733452593917711,
+          "faceShareImageMean": 0.5733452593917711,
+          "unknownShare": 0.49843260188087773,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "hand": {
+          "images": 6,
+          "authors": 6,
+          "pixels": {
+            "total": 1548,
+            "face": 1225,
+            "skin": 1021,
+            "hair": 245,
+            "glasses": 56,
+            "headwear": 0,
+            "unknown": 22
+          },
+          "facePixelShare": 0.791343669250646,
+          "faceShareAuthorMean": 0.7272239693800433,
+          "faceShareImageMean": 0.7272239693800433,
+          "unknownShare": 0.014211886304909561,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "other": {
+          "images": 0,
+          "authors": 0
+        },
+        "cheekControl": {
+          "images": 19,
+          "authors": 17,
+          "pixels": {
+            "total": 3710,
+            "face": 3621,
+            "skin": 3620,
+            "hair": 89,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 0
+          },
+          "facePixelShare": 0.9760107816711591,
+          "faceShareAuthorMean": 0.9264266568794279,
+          "faceShareImageMean": 0.9341712193131724,
+          "unknownShare": 0.0,
+          "matchedClass": "skin",
+          "matchedShare": 0.9757412398921833
+        }
+      },
+      "candidate": {
+        "allOcclusions": {
+          "images": 19,
+          "authors": 17,
+          "pixels": {
+            "total": 9021,
+            "face": 1905,
+            "skin": 1630,
+            "hair": 4801,
+            "glasses": 1793,
+            "headwear": 0,
+            "unknown": 522
+          },
+          "facePixelShare": 0.21117392750249417,
+          "faceShareAuthorMean": 0.29857718109506837,
+          "faceShareImageMean": 0.29649984975320237,
+          "unknownShare": 0.05786498170934486,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "fringe": {
+          "images": 12,
+          "authors": 11,
+          "pixels": {
+            "total": 2795,
+            "face": 168,
+            "skin": 148,
+            "hair": 2627,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 0
+          },
+          "facePixelShare": 0.06010733452593918,
+          "faceShareAuthorMean": 0.07773275263395915,
+          "faceShareImageMean": 0.09224499818513925,
+          "unknownShare": 0.0,
+          "matchedClass": "hair",
+          "matchedShare": 0.9398926654740608
+        },
+        "headpiece": {
+          "images": 3,
+          "authors": 2,
+          "pixels": {
+            "total": 1968,
+            "face": 35,
+            "skin": 35,
+            "hair": 1929,
+            "glasses": 2,
+            "headwear": 0,
+            "unknown": 2
+          },
+          "facePixelShare": 0.017784552845528455,
+          "faceShareAuthorMean": 0.010445254947277192,
+          "faceShareImageMean": 0.01392700659636959,
+          "unknownShare": 0.0010162601626016261,
+          "matchedClass": "headwear",
+          "matchedShare": 0.0
+        },
+        "glasses": {
+          "images": 2,
+          "authors": 2,
+          "pixels": {
+            "total": 1753,
+            "face": 18,
+            "skin": 0,
+            "hair": 0,
+            "glasses": 1735,
+            "headwear": 0,
+            "unknown": 0
+          },
+          "facePixelShare": 0.01026811180832858,
+          "faceShareAuthorMean": 0.5,
+          "faceShareImageMean": 0.5,
+          "unknownShare": 0.0,
+          "matchedClass": "glasses",
+          "matchedShare": 0.9897318881916715
+        },
+        "heldObject": {
+          "images": 2,
+          "authors": 2,
+          "pixels": {
+            "total": 957,
+            "face": 480,
+            "skin": 465,
+            "hair": 0,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 477
+          },
+          "facePixelShare": 0.5015673981191222,
+          "faceShareAuthorMean": 0.5733452593917711,
+          "faceShareImageMean": 0.5733452593917711,
+          "unknownShare": 0.49843260188087773,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "hand": {
+          "images": 6,
+          "authors": 6,
+          "pixels": {
+            "total": 1548,
+            "face": 1204,
+            "skin": 982,
+            "hair": 245,
+            "glasses": 56,
+            "headwear": 0,
+            "unknown": 43
+          },
+          "facePixelShare": 0.7777777777777778,
+          "faceShareAuthorMean": 0.7233522879641141,
+          "faceShareImageMean": 0.7233522879641141,
+          "unknownShare": 0.027777777777777776,
+          "matchedClass": null,
+          "matchedShare": null
+        },
+        "other": {
+          "images": 0,
+          "authors": 0
+        },
+        "cheekControl": {
+          "images": 19,
+          "authors": 17,
+          "pixels": {
+            "total": 3710,
+            "face": 3621,
+            "skin": 3617,
+            "hair": 89,
+            "glasses": 0,
+            "headwear": 0,
+            "unknown": 0
+          },
+          "facePixelShare": 0.9760107816711591,
+          "faceShareAuthorMean": 0.9264266568794279,
+          "faceShareImageMean": 0.9341712193131724,
+          "unknownShare": 0.0,
+          "matchedClass": "skin",
+          "matchedShare": 0.974932614555256
+        }
+      }
+    }
+  }
+}

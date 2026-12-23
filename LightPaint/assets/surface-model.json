@@ -1,0 +1,1366 @@
+{
+  "name": "Yggdrasil",
+  "version": "1.0.0",
+  "format": "OysterLightLab/SurfaceLight/1",
+  "units": "display-0-255 except Percent",
+  "quantiles": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "background": {
+    "features": [
+      "relativeLuma",
+      "highlightSpan",
+      "shadowSpan",
+      "relativeRB",
+      "vsPerson"
+    ],
+    "classes": {
+      "building": {
+        "regions": 662,
+        "groups": 390,
+        "bands": {
+          "relativeLuma": [
+            -29.378,
+            -10.776,
+            10.71
+          ],
+          "highlightSpan": [
+            35.384,
+            57.961,
+            87.659
+          ],
+          "shadowSpan": [
+            25.01,
+            47.981,
+            71.363
+          ],
+          "relativeRB": [
+            -9.0,
+            -1.0,
+            7.0
+          ],
+          "vsPerson": [
+            -75.501,
+            -32.597,
+            19.049
+          ]
+        }
+      },
+      "ceiling": {
+        "regions": 949,
+        "groups": 504,
+        "bands": {
+          "relativeLuma": [
+            -42.312,
+            -17.692,
+            -0.219
+          ],
+          "highlightSpan": [
+            13.566,
+            28.897,
+            59.373
+          ],
+          "shadowSpan": [
+            8.128,
+            17.36,
+            33.76
+          ],
+          "relativeRB": [
+            -7.0,
+            0.0,
+            6.0
+          ],
+          "vsPerson": [
+            -95.51,
+            -45.995,
+            -1.083
+          ]
+        }
+      },
+      "curtain": {
+        "regions": 558,
+        "groups": 274,
+        "bands": {
+          "relativeLuma": [
+            -17.465,
+            0.688,
+            17.9
+          ],
+          "highlightSpan": [
+            17.23,
+            30.074,
+            48.648
+          ],
+          "shadowSpan": [
+            18.606,
+            33.476,
+            54.242
+          ],
+          "relativeRB": [
+            -13.7,
+            -2.603,
+            6.0
+          ],
+          "vsPerson": [
+            -54.932,
+            -5.828,
+            34.056
+          ]
+        }
+      },
+      "door": {
+        "regions": 70,
+        "groups": 61,
+        "bands": {
+          "relativeLuma": [
+            -79.746,
+            -12.656,
+            16.698
+          ],
+          "highlightSpan": [
+            9.656,
+            21.926,
+            36.173
+          ],
+          "shadowSpan": [
+            12.28,
+            23.203,
+            42.626
+          ],
+          "relativeRB": [
+            -7.914,
+            2.0,
+            16.985
+          ],
+          "vsPerson": [
+            -93.58,
+            -23.195,
+            52.788
+          ]
+        }
+      },
+      "earth": {
+        "regions": 210,
+        "groups": 165,
+        "bands": {
+          "relativeLuma": [
+            -19.179,
+            -0.904,
+            30.354
+          ],
+          "highlightSpan": [
+            23.418,
+            36.777,
+            64.126
+          ],
+          "shadowSpan": [
+            23.0,
+            37.821,
+            53.792
+          ],
+          "relativeRB": [
+            -3.0,
+            6.0,
+            25.0
+          ],
+          "vsPerson": [
+            -62.813,
+            -14.263,
+            31.458
+          ]
+        }
+      },
+      "floor": {
+        "regions": 1963,
+        "groups": 772,
+        "bands": {
+          "relativeLuma": [
+            -25.55,
+            -1.533,
+            18.159
+          ],
+          "highlightSpan": [
+            19.637,
+            33.572,
+            56.436
+          ],
+          "shadowSpan": [
+            18.672,
+            34.905,
+            56.373
+          ],
+          "relativeRB": [
+            -5.0,
+            1.0,
+            12.0
+          ],
+          "vsPerson": [
+            -69.606,
+            -18.672,
+            28.986
+          ]
+        }
+      },
+      "flower": {
+        "regions": 240,
+        "groups": 168,
+        "bands": {
+          "relativeLuma": [
+            -13.146,
+            6.608,
+            37.626
+          ],
+          "highlightSpan": [
+            44.672,
+            60.829,
+            76.589
+          ],
+          "shadowSpan": [
+            49.513,
+            67.904,
+            89.322
+          ],
+          "relativeRB": [
+            -2.427,
+            12.765,
+            29.545
+          ],
+          "vsPerson": [
+            -45.704,
+            -15.248,
+            13.327
+          ]
+        }
+      },
+      "furniture": {
+        "regions": 363,
+        "groups": 245,
+        "bands": {
+          "relativeLuma": [
+            -36.847,
+            -4.277,
+            17.488
+          ],
+          "highlightSpan": [
+            21.28,
+            36.38,
+            70.456
+          ],
+          "shadowSpan": [
+            20.207,
+            33.237,
+            54.847
+          ],
+          "relativeRB": [
+            -6.0,
+            3.0,
+            14.182
+          ],
+          "vsPerson": [
+            -83.455,
+            -24.168,
+            28.285
+          ]
+        }
+      },
+      "grass": {
+        "regions": 251,
+        "groups": 181,
+        "bands": {
+          "relativeLuma": [
+            -30.767,
+            -9.59,
+            8.84
+          ],
+          "highlightSpan": [
+            24.676,
+            38.293,
+            56.199
+          ],
+          "shadowSpan": [
+            27.393,
+            41.575,
+            59.47
+          ],
+          "relativeRB": [
+            5.0,
+            17.0,
+            37.0
+          ],
+          "vsPerson": [
+            -76.999,
+            -44.368,
+            2.487
+          ]
+        }
+      },
+      "mirror": {
+        "regions": 107,
+        "groups": 85,
+        "bands": {
+          "relativeLuma": [
+            -34.018,
+            -6.744,
+            21.035
+          ],
+          "highlightSpan": [
+            36.747,
+            54.799,
+            78.781
+          ],
+          "shadowSpan": [
+            29.918,
+            49.11,
+            88.594
+          ],
+          "relativeRB": [
+            -11.0,
+            -1.0,
+            16.269
+          ],
+          "vsPerson": [
+            -50.467,
+            -16.155,
+            24.78
+          ]
+        }
+      },
+      "mountain": {
+        "regions": 133,
+        "groups": 105,
+        "bands": {
+          "relativeLuma": [
+            -29.715,
+            -1.683,
+            21.298
+          ],
+          "highlightSpan": [
+            20.764,
+            38.701,
+            59.63
+          ],
+          "shadowSpan": [
+            19.18,
+            31.22,
+            52.248
+          ],
+          "relativeRB": [
+            -10.677,
+            -1.0,
+            7.0
+          ],
+          "vsPerson": [
+            -44.199,
+            8.472,
+            44.114
+          ]
+        }
+      },
+      "path": {
+        "regions": 290,
+        "groups": 199,
+        "bands": {
+          "relativeLuma": [
+            -7.145,
+            13.119,
+            43.436
+          ],
+          "highlightSpan": [
+            16.116,
+            27.922,
+            44.988
+          ],
+          "shadowSpan": [
+            20.159,
+            32.853,
+            57.765
+          ],
+          "relativeRB": [
+            -7.0,
+            0.0,
+            7.756
+          ],
+          "vsPerson": [
+            -43.116,
+            3.515,
+            44.074
+          ]
+        }
+      },
+      "pillar": {
+        "regions": 59,
+        "groups": 47,
+        "bands": {
+          "relativeLuma": [
+            -10.2,
+            15.657,
+            42.956
+          ],
+          "highlightSpan": [
+            14.719,
+            21.877,
+            42.393
+          ],
+          "shadowSpan": [
+            13.517,
+            26.148,
+            38.942
+          ],
+          "relativeRB": [
+            -5.0,
+            2.757,
+            17.689
+          ],
+          "vsPerson": [
+            -40.641,
+            10.488,
+            37.188
+          ]
+        }
+      },
+      "plant": {
+        "regions": 363,
+        "groups": 240,
+        "bands": {
+          "relativeLuma": [
+            -55.318,
+            -28.777,
+            -7.073
+          ],
+          "highlightSpan": [
+            39.847,
+            56.27,
+            77.315
+          ],
+          "shadowSpan": [
+            27.747,
+            42.393,
+            55.717
+          ],
+          "relativeRB": [
+            -1.0,
+            7.0,
+            22.0
+          ],
+          "vsPerson": [
+            -97.843,
+            -65.415,
+            -15.552
+          ]
+        }
+      },
+      "railing": {
+        "regions": 152,
+        "groups": 108,
+        "bands": {
+          "relativeLuma": [
+            -24.652,
+            -2.523,
+            17.384
+          ],
+          "highlightSpan": [
+            31.406,
+            46.814,
+            70.3
+          ],
+          "shadowSpan": [
+            28.228,
+            44.275,
+            70.172
+          ],
+          "relativeRB": [
+            -6.942,
+            2.0,
+            9.408
+          ],
+          "vsPerson": [
+            -71.365,
+            -16.793,
+            32.85
+          ]
+        }
+      },
+      "rock": {
+        "regions": 84,
+        "groups": 65,
+        "bands": {
+          "relativeLuma": [
+            -36.153,
+            -8.935,
+            9.896
+          ],
+          "highlightSpan": [
+            43.376,
+            59.709,
+            81.218
+          ],
+          "shadowSpan": [
+            31.47,
+            50.624,
+            70.772
+          ],
+          "relativeRB": [
+            0.0,
+            8.042,
+            16.284
+          ],
+          "vsPerson": [
+            -73.874,
+            -46.789,
+            -6.543
+          ]
+        }
+      },
+      "sky": {
+        "regions": 674,
+        "groups": 394,
+        "bands": {
+          "relativeLuma": [
+            1.5,
+            30.472,
+            78.536
+          ],
+          "highlightSpan": [
+            4.594,
+            13.324,
+            29.166
+          ],
+          "shadowSpan": [
+            7.216,
+            16.609,
+            29.872
+          ],
+          "relativeRB": [
+            -40.0,
+            -13.0,
+            -1.0
+          ],
+          "vsPerson": [
+            8.448,
+            66.158,
+            110.09
+          ]
+        }
+      },
+      "stairs": {
+        "regions": 44,
+        "groups": 39,
+        "bands": {
+          "relativeLuma": [
+            -15.753,
+            -1.021,
+            14.51
+          ],
+          "highlightSpan": [
+            21.03,
+            34.81,
+            65.721
+          ],
+          "shadowSpan": [
+            21.683,
+            36.6,
+            51.06
+          ],
+          "relativeRB": [
+            -6.0,
+            0.5,
+            7.5
+          ],
+          "vsPerson": [
+            -62.418,
+            -19.821,
+            43.18
+          ]
+        }
+      },
+      "table": {
+        "regions": 238,
+        "groups": 173,
+        "bands": {
+          "relativeLuma": [
+            -15.502,
+            13.937,
+            38.697
+          ],
+          "highlightSpan": [
+            16.637,
+            35.385,
+            64.006
+          ],
+          "shadowSpan": [
+            21.169,
+            38.991,
+            70.842
+          ],
+          "relativeRB": [
+            -10.0,
+            4.0,
+            22.0
+          ],
+          "vsPerson": [
+            -53.492,
+            -8.14,
+            34.914
+          ]
+        }
+      },
+      "tree": {
+        "regions": 631,
+        "groups": 356,
+        "bands": {
+          "relativeLuma": [
+            -53.662,
+            -25.476,
+            -4.388
+          ],
+          "highlightSpan": [
+            44.896,
+            64.897,
+            84.53
+          ],
+          "shadowSpan": [
+            26.37,
+            40.939,
+            57.132
+          ],
+          "relativeRB": [
+            -4.0,
+            2.0,
+            11.0
+          ],
+          "vsPerson": [
+            -94.272,
+            -49.784,
+            -4.912
+          ]
+        }
+      },
+      "vehicle": {
+        "regions": 167,
+        "groups": 126,
+        "bands": {
+          "relativeLuma": [
+            -51.167,
+            -29.388,
+            -7.018
+          ],
+          "highlightSpan": [
+            56.211,
+            84.971,
+            120.749
+          ],
+          "shadowSpan": [
+            15.218,
+            28.048,
+            57.952
+          ],
+          "relativeRB": [
+            -14.0,
+            -3.0,
+            2.0
+          ],
+          "vsPerson": [
+            -111.897,
+            -62.351,
+            -24.768
+          ]
+        }
+      },
+      "wall": {
+        "regions": 4043,
+        "groups": 1198,
+        "bands": {
+          "relativeLuma": [
+            -19.282,
+            -0.452,
+            18.759
+          ],
+          "highlightSpan": [
+            18.292,
+            36.618,
+            65.804
+          ],
+          "shadowSpan": [
+            17.06,
+            34.079,
+            58.915
+          ],
+          "relativeRB": [
+            -7.0,
+            0.0,
+            5.0
+          ],
+          "vsPerson": [
+            -67.678,
+            -13.044,
+            38.278
+          ]
+        }
+      },
+      "water": {
+        "regions": 361,
+        "groups": 232,
+        "bands": {
+          "relativeLuma": [
+            -18.514,
+            0.224,
+            21.373
+          ],
+          "highlightSpan": [
+            20.837,
+            40.662,
+            65.169
+          ],
+          "shadowSpan": [
+            20.339,
+            38.873,
+            54.567
+          ],
+          "relativeRB": [
+            -28.0,
+            -10.0,
+            -0.464
+          ],
+          "vsPerson": [
+            -55.974,
+            -10.051,
+            37.586
+          ]
+        }
+      },
+      "window": {
+        "regions": 215,
+        "groups": 159,
+        "bands": {
+          "relativeLuma": [
+            -7.034,
+            41.668,
+            90.245
+          ],
+          "highlightSpan": [
+            9.268,
+            31.457,
+            57.785
+          ],
+          "shadowSpan": [
+            26.776,
+            50.361,
+            96.507
+          ],
+          "relativeRB": [
+            -31.142,
+            -13.0,
+            -1.0
+          ],
+          "vsPerson": [
+            -23.393,
+            50.219,
+            98.642
+          ]
+        }
+      }
+    }
+  },
+  "materials": {
+    "features": [
+      "directionRange",
+      "directionRangeTail",
+      "highlightSpan",
+      "temporaryBrightPercent",
+      "medianLuma"
+    ],
+    "classes": {
+      "cardboard": {
+        "regions": 271,
+        "groups": 8,
+        "bands": {
+          "directionRange": [
+            52.779,
+            63.8,
+            76.421
+          ],
+          "directionRangeTail": [
+            77.327,
+            92.424,
+            108.2
+          ],
+          "highlightSpan": [
+            32.393,
+            55.127,
+            80.0
+          ],
+          "temporaryBrightPercent": [
+            25.604,
+            45.703,
+            59.535
+          ],
+          "medianLuma": [
+            83.0,
+            110.814,
+            144.0
+          ]
+        }
+      },
+      "carpet": {
+        "regions": 80,
+        "groups": 6,
+        "bands": {
+          "directionRange": [
+            28.478,
+            40.037,
+            61.859
+          ],
+          "directionRangeTail": [
+            37.88,
+            54.944,
+            77.845
+          ],
+          "highlightSpan": [
+            12.0,
+            22.769,
+            31.0
+          ],
+          "temporaryBrightPercent": [
+            12.769,
+            34.349,
+            61.854
+          ],
+          "medianLuma": [
+            44.0,
+            71.626,
+            104.946
+          ]
+        }
+      },
+      "ceramic": {
+        "regions": 176,
+        "groups": 8,
+        "bands": {
+          "directionRange": [
+            43.824,
+            55.503,
+            72.905
+          ],
+          "directionRangeTail": [
+            64.698,
+            83.292,
+            99.645
+          ],
+          "highlightSpan": [
+            24.0,
+            42.372,
+            66.5
+          ],
+          "temporaryBrightPercent": [
+            26.15,
+            41.749,
+            57.119
+          ],
+          "medianLuma": [
+            87.648,
+            130.0,
+            177.0
+          ]
+        }
+      },
+      "clearPlastic": {
+        "regions": 263,
+        "groups": 8,
+        "bands": {
+          "directionRange": [
+            46.932,
+            58.767,
+            70.682
+          ],
+          "directionRangeTail": [
+            68.417,
+            87.598,
+            103.934
+          ],
+          "highlightSpan": [
+            37.056,
+            51.0,
+            70.0
+          ],
+          "temporaryBrightPercent": [
+            30.754,
+            47.666,
+            58.281
+          ],
+          "medianLuma": [
+            85.0,
+            114.527,
+            140.965
+          ]
+        }
+      },
+      "fabric": {
+        "regions": 424,
+        "groups": 8,
+        "bands": {
+          "directionRange": [
+            37.253,
+            50.0,
+            62.262
+          ],
+          "directionRangeTail": [
+            58.354,
+            76.417,
+            92.715
+          ],
+          "highlightSpan": [
+            24.0,
+            43.127,
+            70.0
+          ],
+          "temporaryBrightPercent": [
+            33.765,
+            55.957,
+            72.301
+          ],
+          "medianLuma": [
+            64.0,
+            91.339,
+            136.361
+          ]
+        }
+      },
+      "foliage": {
+        "regions": 51,
+        "groups": 7,
+        "bands": {
+          "directionRange": [
+            40.8,
+            48.8,
+            58.581
+          ],
+          "directionRangeTail": [
+            61.158,
+            68.558,
+            85.022
+          ],
+          "highlightSpan": [
+            38.715,
+            48.689,
+            60.63
+          ],
+          "temporaryBrightPercent": [
+            33.551,
+            54.834,
+            66.549
+          ],
+          "medianLuma": [
+            70.0,
+            76.0,
+            89.857
+          ]
+        }
+      },
+      "glass": {
+        "regions": 205,
+        "groups": 8,
+        "bands": {
+          "directionRange": [
+            41.0,
+            54.733,
+            67.891
+          ],
+          "directionRangeTail": [
+            64.751,
+            85.049,
+            101.553
+          ],
+          "highlightSpan": [
+            28.0,
+            46.0,
+            68.0
+          ],
+          "temporaryBrightPercent": [
+            29.102,
+            46.093,
+            59.798
+          ],
+          "medianLuma": [
+            56.615,
+            93.0,
+            116.916
+          ]
+        }
+      },
+      "leather": {
+        "regions": 69,
+        "groups": 7,
+        "bands": {
+          "directionRange": [
+            29.184,
+            34.689,
+            50.339
+          ],
+          "directionRangeTail": [
+            47.809,
+            59.763,
+            70.809
+          ],
+          "highlightSpan": [
+            23.0,
+            32.656,
+            47.875
+          ],
+          "temporaryBrightPercent": [
+            24.686,
+            41.831,
+            57.001
+          ],
+          "medianLuma": [
+            40.504,
+            48.0,
+            68.0
+          ]
+        }
+      },
+      "linoleum": {
+        "regions": 34,
+        "groups": 7,
+        "bands": {
+          "directionRange": [
+            44.684,
+            60.16,
+            79.158
+          ],
+          "directionRangeTail": [
+            62.871,
+            78.527,
+            100.877
+          ],
+          "highlightSpan": [
+            13.183,
+            26.567,
+            37.03
+          ],
+          "temporaryBrightPercent": [
+            11.586,
+            58.105,
+            72.789
+          ],
+          "medianLuma": [
+            53.032,
+            90.0,
+            135.63
+          ]
+        }
+      },
+      "marble": {
+        "regions": 120,
+        "groups": 8,
+        "bands": {
+          "directionRange": [
+            39.687,
+            48.18,
+            63.854
+          ],
+          "directionRangeTail": [
+            54.635,
+            70.001,
+            87.569
+          ],
+          "highlightSpan": [
+            21.0,
+            31.0,
+            47.035
+          ],
+          "temporaryBrightPercent": [
+            39.254,
+            61.913,
+            77.374
+          ],
+          "medianLuma": [
+            57.854,
+            82.781,
+            133.0
+          ]
+        }
+      },
+      "metal": {
+        "regions": 486,
+        "groups": 8,
+        "bands": {
+          "directionRange": [
+            42.131,
+            54.6,
+            69.913
+          ],
+          "directionRangeTail": [
+            72.0,
+            95.266,
+            119.145
+          ],
+          "highlightSpan": [
+            44.0,
+            61.85,
+            82.817
+          ],
+          "temporaryBrightPercent": [
+            40.332,
+            52.352,
+            64.817
+          ],
+          "medianLuma": [
+            60.0,
+            85.0,
+            113.0
+          ]
+        }
+      },
+      "painted": {
+        "regions": 697,
+        "groups": 8,
+        "bands": {
+          "directionRange": [
+            61.0,
+            73.9,
+            90.692
+          ],
+          "directionRangeTail": [
+            86.211,
+            99.998,
+            116.54
+          ],
+          "highlightSpan": [
+            19.0,
+            32.0,
+            54.072
+          ],
+          "temporaryBrightPercent": [
+            38.625,
+            65.234,
+            82.324
+          ],
+          "medianLuma": [
+            113.0,
+            148.0,
+            178.899
+          ]
+        }
+      },
+      "paper": {
+        "regions": 341,
+        "groups": 8,
+        "bands": {
+          "directionRange": [
+            54.022,
+            65.6,
+            79.677
+          ],
+          "directionRangeTail": [
+            75.908,
+            92.4,
+            108.425
+          ],
+          "highlightSpan": [
+            28.026,
+            53.0,
+            81.85
+          ],
+          "temporaryBrightPercent": [
+            20.474,
+            40.182,
+            56.093
+          ],
+          "medianLuma": [
+            99.0,
+            131.0,
+            173.891
+          ]
+        }
+      },
+      "plastic": {
+        "regions": 595,
+        "groups": 8,
+        "bands": {
+          "directionRange": [
+            41.2,
+            54.2,
+            65.826
+          ],
+          "directionRangeTail": [
+            64.781,
+            82.187,
+            101.939
+          ],
+          "highlightSpan": [
+            41.936,
+            63.857,
+            95.36
+          ],
+          "temporaryBrightPercent": [
+            35.865,
+            50.919,
+            61.945
+          ],
+          "medianLuma": [
+            56.0,
+            83.0,
+            129.0
+          ]
+        }
+      },
+      "rubber": {
+        "regions": 41,
+        "groups": 5,
+        "bands": {
+          "directionRange": [
+            38.04,
+            47.537,
+            60.314
+          ],
+          "directionRangeTail": [
+            51.927,
+            66.041,
+            82.246
+          ],
+          "highlightSpan": [
+            16.0,
+            31.085,
+            66.251
+          ],
+          "temporaryBrightPercent": [
+            10.292,
+            31.904,
+            50.711
+          ],
+          "medianLuma": [
+            43.473,
+            57.285,
+            91.259
+          ]
+        }
+      },
+      "sponge": {
+        "regions": 30,
+        "groups": 8,
+        "bands": {
+          "directionRange": [
+            34.31,
+            42.194,
+            65.586
+          ],
+          "directionRangeTail": [
+            47.476,
+            66.343,
+            81.568
+          ],
+          "highlightSpan": [
+            16.243,
+            21.0,
+            29.029
+          ],
+          "temporaryBrightPercent": [
+            10.977,
+            20.074,
+            27.037
+          ],
+          "medianLuma": [
+            51.464,
+            74.0,
+            115.871
+          ]
+        }
+      },
+      "tile": {
+        "regions": 77,
+        "groups": 8,
+        "bands": {
+          "directionRange": [
+            31.724,
+            44.638,
+            64.942
+          ],
+          "directionRangeTail": [
+            47.745,
+            64.112,
+            80.193
+          ],
+          "highlightSpan": [
+            13.0,
+            21.639,
+            32.0
+          ],
+          "temporaryBrightPercent": [
+            24.945,
+            48.916,
+            79.688
+          ],
+          "medianLuma": [
+            88.808,
+            115.899,
+            159.736
+          ]
+        }
+      },
+      "wicker": {
+        "regions": 34,
+        "groups": 6,
+        "bands": {
+          "directionRange": [
+            46.094,
+            62.265,
+            80.717
+          ],
+          "directionRangeTail": [
+            62.404,
+            82.372,
+            102.062
+          ],
+          "highlightSpan": [
+            27.069,
+            35.0,
+            40.416
+          ],
+          "temporaryBrightPercent": [
+            19.154,
+            39.971,
+            50.599
+          ],
+          "medianLuma": [
+            72.208,
+            96.171,
+            136.648
+          ]
+        }
+      },
+      "wood": {
+        "regions": 438,
+        "groups": 8,
+        "bands": {
+          "directionRange": [
+            43.4,
+            55.6,
+            69.99
+          ],
+          "directionRangeTail": [
+            65.112,
+            82.457,
+            96.8
+          ],
+          "highlightSpan": [
+            24.0,
+            41.0,
+            62.0
+          ],
+          "temporaryBrightPercent": [
+            38.494,
+            60.966,
+            74.794
+          ],
+          "medianLuma": [
+            54.647,
+            81.0,
+            116.595
+          ]
+        }
+      }
+    }
+  }
+}

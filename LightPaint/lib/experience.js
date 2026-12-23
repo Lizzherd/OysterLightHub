@@ -4,7 +4,8 @@
 const os=require('node:os'),fs=require('node:fs/promises'),path=require('node:path');
 const {randomUUID,createHash}=require('node:crypto');
 const R=require('../review'),P=require('../paint'),png=require('./png');
-const Portrait=require('./portrait');
+const Portrait=require('./portrait'),Surfaces=require('./surfaces');
+const branches=require('../assets/yggdrasil-branches.json');
 const directory=()=>process.env.OYSTER_EXPERIENCE_DIR||path.join(process.env.LOCALAPPDATA||path.join(os.homedir(),'.local','share'),'OysterLightLab','LightPaint');
 const digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 function fileError(){return Error('经验库无法读写，已保留原文件。请检查本机的 experience.json 与目录权限。');}
@@ -53,7 +54,7 @@ class Experience {
   }
   async snapshot(){
     const profile=await this.read();
-    return {profile,revision:digest(profile),file:this.file,log:this.log,study:Portrait.summary,trials:await this.tail()};
+    return {profile,revision:digest(profile),file:this.file,log:this.log,study:{...Portrait.summary,surfaces:Surfaces.summary,branches},trials:await this.tail()};
   }
   save(data,revision){
     return this.serial(async()=>{
@@ -68,13 +69,17 @@ class Experience {
     try{profile=await this.read();}
     catch(e){warning=e.message;profile=R.empty();profile.record=false;}
     const choice=Object.hasOwn(R.scopes,body.scope)&&typeof body.scope==='string'?body.scope:'auto';
-    const match=digest([token,input.message,input.scene?{...input.scene,selected:undefined}:null,input.clip,!!input.references.length,choice]);
+    const match=digest([token,input.message,input.scene?{...input.scene,selected:undefined}:null,input.clip,!!input.references.length,choice,input.apollo||null]);
     const prior=this.last?.key===match&&body.previousTrial===this.last.id?this.last:null;
     const scope=R.scopeFor(choice,input.message,input.scene,prior?.points);
     const experience=R.select(profile,scope,prior?.reading);
     if(profile.enabled&&profile.study&&scope==='portrait'&&src){
-      const advice=Portrait.guidance(src.image||png.decode(src.pixels),input.message,input.scene);
+      const advice=Portrait.guidance(src.image||png.decode(src.pixels),input.message,input.scene,!!input.apollo);
       if(advice)experience.portraitStudy=advice;
+    }
+    if(profile.enabled&&profile.study&&input.apollo&&src){
+      const fromMap=Surfaces.guidance(src.image||png.decode(src.pixels),input.apollo,scope);
+      if(fromMap)experience.surfaceStudy=fromMap;
     }
     const feedback=typeof body.feedback==='string'?body.feedback.trim().slice(0,480):'';
     input.experience=experience;
@@ -114,7 +119,9 @@ class Experience {
       selection:input.clip,referenceCount:input.references.length,feedback:ctx.feedback,
       parameters:R.parameters(plan),reading,comparison,retry:used,
       guidance:{builtin:!!ctx.experience.principles.length,lessons:ctx.experience.lessons.length,
-        patterns:ctx.experience.patterns.map(p=>p.code),portrait:ctx.experience.portraitStudy?.version||null}
+        versions:{...ctx.experience.portraitStudy?.versions,...ctx.experience.surfaceStudy?.versions},
+        patterns:ctx.experience.patterns.map(p=>p.code),portrait:ctx.experience.portraitStudy?.version||null,
+          ...(ctx.experience.surfaceStudy?{surfaces:ctx.experience.surfaceStudy.version}:{}),...(input.apollo?{apollo:input.apollo.version}:{})}
     };
     this.last={key:ctx.key,id:ctx.id,points,reading};
     let warning=ctx.warning,recorded=false;
@@ -128,7 +135,7 @@ class Experience {
         if(before!==digest(latest))await this.write(latest);
       });
     }catch(e){warning=e.message;}
-    return {plan,trial:row,recorded,warning,portraitStudy:ctx.experience.portraitStudy||null};
+    return {plan,trial:row,recorded,warning,portraitStudy:ctx.experience.portraitStudy||null,surfaceStudy:ctx.experience.surfaceStudy||null};
   }
 }
 module.exports={Experience,directory};

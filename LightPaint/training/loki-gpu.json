@@ -1,0 +1,471 @@
+{
+  "branch": "Loki",
+  "version": "1.3.0",
+  "status": "validationOnly",
+  "deployed": "1.2.0",
+  "scope": "Three validation buildings only. No test was opened by this candidate.",
+  "training": {
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "seeds": [
+      743,
+      1129,
+      2019
+    ],
+    "epochsEach": 80,
+    "batch": 1024,
+    "stepsEach": 1760,
+    "trainingRows": 22097,
+    "validationRows": 4315,
+    "layers": [
+      38,
+      64,
+      48,
+      15
+    ],
+    "peakAllocatedMiB": 71.749512,
+    "peakReservedMiB": 90.0,
+    "maxExportDifference": 2.1e-05
+  },
+  "targets": [
+    "directionRange",
+    "directionRangeTail",
+    "highlightSpan",
+    "temporaryBrightPercent",
+    "medianLuma"
+  ],
+  "audit": {
+    "train": {
+      "sha256": "71cb7c10d226e817ee169884dcc59ae6096c4fc25e799092d6facd41f21d4fa0",
+      "scenes": 822,
+      "buildings": 8,
+      "regions": 4576,
+      "sourceFrames": 4110,
+      "targetFrames": 16440,
+      "sceneSources": 22880
+    },
+    "validation": {
+      "sha256": "d1f7923392a1f5d896b42a7cbdaace785e9d77cc21a859c690ff9ac17bcbf97d",
+      "scenes": 163,
+      "buildings": 3,
+      "regions": 902,
+      "sourceFrames": 815,
+      "targetFrames": 3260,
+      "sceneSources": 4510
+    }
+  },
+  "validation": {
+    "1.0.0": {
+      "mae": [
+        16.009978,
+        21.533801,
+        24.460949,
+        21.920229,
+        38.971303
+      ],
+      "pinball": [
+        6.947994,
+        9.192235,
+        10.572904,
+        9.273805,
+        16.575056
+      ],
+      "coverage": [
+        0.461348,
+        0.459849,
+        0.451849,
+        0.478197,
+        0.494982
+      ],
+      "gainVsOldPct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "meanGainVsOldPct": 0.0,
+      "meanGainVsRecomputedPct": -2.681984,
+      "meanPinballGainVsOldPct": 0.0,
+      "meanPinballGainVsRecomputedPct": -2.1655,
+      "gainByBuildingVsOldPct": {
+        "joy": 0.0,
+        "marlborough": 0.0,
+        "west": 0.0
+      }
+    },
+    "1.0.1": {
+      "mae": [
+        15.362642,
+        21.29465,
+        24.470209,
+        20.254622,
+        39.015135
+      ],
+      "pinball": [
+        6.743344,
+        9.111414,
+        10.585111,
+        8.671074,
+        16.563479
+      ],
+      "coverage": [
+        0.479225,
+        0.50973,
+        0.450542,
+        0.472977,
+        0.497225
+      ],
+      "gainVsOldPct": [
+        4.043331,
+        1.110587,
+        -0.037858,
+        7.598494,
+        -0.112473
+      ],
+      "meanGainVsOldPct": 2.520416,
+      "meanGainVsRecomputedPct": 0.0,
+      "meanPinballGainVsOldPct": 2.055672,
+      "meanPinballGainVsRecomputedPct": 0.0,
+      "gainByBuildingVsOldPct": {
+        "joy": 1.603687,
+        "marlborough": 4.294064,
+        "west": 1.257093
+      }
+    },
+    "1.2.0": {
+      "mae": [
+        14.202862,
+        18.801263,
+        13.948693,
+        17.110685,
+        18.020995
+      ],
+      "pinball": [
+        6.146898,
+        8.13078,
+        6.083129,
+        7.359725,
+        7.895651
+      ],
+      "coverage": [
+        0.466187,
+        0.473395,
+        0.50702,
+        0.462369,
+        0.51954
+      ],
+      "gainVsOldPct": [
+        11.287435,
+        12.68953,
+        42.975667,
+        21.941122,
+        53.758294
+      ],
+      "meanGainVsOldPct": 28.53041,
+      "meanGainVsRecomputedPct": 26.317579,
+      "meanPinballGainVsOldPct": 27.7092,
+      "meanPinballGainVsRecomputedPct": 25.918629,
+      "gainByBuildingVsOldPct": {
+        "joy": 27.445639,
+        "marlborough": 30.43798,
+        "west": 27.110705
+      },
+      "checks": {
+        "threePercentVsOld": true,
+        "threePercentVsRecomputed": true,
+        "noTargetWorseVsOld": true,
+        "allBuildingsImproveVsOld": true,
+        "pinballNoWorseVsOld": true,
+        "pinballNoWorseVsRecomputed": true
+      },
+      "passed": true
+    },
+    "1.3.0": {
+      "mae": [
+        13.958949,
+        18.238306,
+        13.75951,
+        17.220819,
+        18.176334
+      ],
+      "pinball": [
+        6.063703,
+        7.948983,
+        5.994273,
+        7.381827,
+        7.916703
+      ],
+      "coverage": [
+        0.445739,
+        0.446175,
+        0.471421,
+        0.431219,
+        0.466769
+      ],
+      "gainVsOldPct": [
+        12.810942,
+        15.303826,
+        43.749074,
+        21.43869,
+        53.359697
+      ],
+      "meanGainVsOldPct": 29.332446,
+      "meanGainVsRecomputedPct": 27.130094,
+      "meanPinballGainVsOldPct": 28.43924,
+      "meanPinballGainVsRecomputedPct": 26.65592,
+      "gainByBuildingVsOldPct": {
+        "joy": 27.76663,
+        "marlborough": 30.548888,
+        "west": 29.264998
+      },
+      "checks": {
+        "threePercentVsOld": true,
+        "threePercentVsRecomputed": true,
+        "noTargetWorseVsOld": true,
+        "allBuildingsImproveVsOld": true,
+        "pinballNoWorseVsOld": true,
+        "pinballNoWorseVsRecomputed": true
+      },
+      "passed": true
+    }
+  },
+  "candidateSha256": "7406b4d88dc3292fc6d06cc21b2d95a4b2e1d4a2e91dc21910b61e4f5f8a97fa",
+  "deployedSha256": "2df095e0fd61730316e49aafee63e0f83ccbb055bbba4941786ed54336df27c7",
+  "versusDeployed": {
+    "meanGainPct": 0.912447,
+    "gainByTargetPct": [
+      1.717352,
+      2.994252,
+      1.356275,
+      -0.643657,
+      -0.861986
+    ],
+    "gainByBuildingPct": {
+      "joy": 0.519313,
+      "marlborough": -0.56821,
+      "west": 2.91227
+    },
+    "meanPinballGainPct": 0.896625,
+    "checksWithDeployedAsOld": {
+      "threePercentVsOld": false,
+      "threePercentVsRecomputed": true,
+      "noTargetWorseVsOld": false,
+      "allBuildingsImproveVsOld": false,
+      "pinballNoWorseVsOld": true,
+      "pinballNoWorseVsRecomputed": true
+    }
+  },
+  "validationByMaterial": {
+    "cardboard": {
+      "regionCount": 46,
+      "gainVsOldPct": 25.27102,
+      "byTargetPct": [
+        4.043137,
+        12.87234,
+        51.66458,
+        13.127504,
+        44.64754
+      ]
+    },
+    "carpet": {
+      "regionCount": 4,
+      "gainVsOldPct": 46.613679,
+      "byTargetPct": [
+        56.874518,
+        62.81043,
+        51.984764,
+        -14.150005,
+        75.548687
+      ]
+    },
+    "ceramic": {
+      "regionCount": 42,
+      "gainVsOldPct": 41.330143,
+      "byTargetPct": [
+        30.366198,
+        43.018875,
+        51.733908,
+        11.840055,
+        69.691681
+      ]
+    },
+    "clearPlastic": {
+      "regionCount": 29,
+      "gainVsOldPct": 28.257287,
+      "byTargetPct": [
+        17.340932,
+        18.536348,
+        48.482648,
+        13.56954,
+        43.356968
+      ]
+    },
+    "fabric": {
+      "regionCount": 105,
+      "gainVsOldPct": 32.213406,
+      "byTargetPct": [
+        9.794313,
+        10.643491,
+        53.21823,
+        29.992618,
+        57.418378
+      ]
+    },
+    "foliage": {
+      "regionCount": 9,
+      "gainVsOldPct": -11.791386,
+      "byTargetPct": [
+        -69.552461,
+        -57.737171,
+        -5.732298,
+        28.082723,
+        45.982278
+      ]
+    },
+    "glass": {
+      "regionCount": 52,
+      "gainVsOldPct": 22.771095,
+      "byTargetPct": [
+        -3.027681,
+        4.423405,
+        49.463676,
+        13.929728,
+        49.06635
+      ]
+    },
+    "leather": {
+      "regionCount": 26,
+      "gainVsOldPct": 21.747666,
+      "byTargetPct": [
+        10.303565,
+        5.920556,
+        29.554149,
+        12.03101,
+        50.929048
+      ]
+    },
+    "linoleum": {
+      "regionCount": 5,
+      "gainVsOldPct": 29.441117,
+      "byTargetPct": [
+        13.177513,
+        -9.050166,
+        49.657959,
+        30.966455,
+        62.453825
+      ]
+    },
+    "marble": {
+      "regionCount": 25,
+      "gainVsOldPct": 21.21906,
+      "byTargetPct": [
+        -9.578705,
+        -6.602201,
+        29.534016,
+        28.424364,
+        64.317823
+      ]
+    },
+    "metal": {
+      "regionCount": 100,
+      "gainVsOldPct": 29.77985,
+      "byTargetPct": [
+        16.079688,
+        22.192215,
+        40.595359,
+        10.877647,
+        59.154341
+      ]
+    },
+    "painted": {
+      "regionCount": 141,
+      "gainVsOldPct": 25.190744,
+      "byTargetPct": [
+        21.473359,
+        14.277732,
+        41.80329,
+        12.457164,
+        35.942174
+      ]
+    },
+    "paper": {
+      "regionCount": 49,
+      "gainVsOldPct": 25.14408,
+      "byTargetPct": [
+        0.566331,
+        8.382392,
+        47.960138,
+        16.461542,
+        52.349999
+      ]
+    },
+    "plastic": {
+      "regionCount": 101,
+      "gainVsOldPct": 33.652085,
+      "byTargetPct": [
+        8.168752,
+        13.696447,
+        55.59709,
+        23.586435,
+        67.211702
+      ]
+    },
+    "rubber": {
+      "regionCount": 7,
+      "gainVsOldPct": 24.746198,
+      "byTargetPct": [
+        24.295951,
+        28.747095,
+        -12.132768,
+        22.531675,
+        60.289038
+      ]
+    },
+    "sponge": {
+      "regionCount": 12,
+      "gainVsOldPct": 18.533986,
+      "byTargetPct": [
+        -40.128872,
+        3.312134,
+        57.784783,
+        13.847054,
+        57.854832
+      ]
+    },
+    "tile": {
+      "regionCount": 28,
+      "gainVsOldPct": 36.907967,
+      "byTargetPct": [
+        22.521734,
+        13.118631,
+        32.638505,
+        39.045262,
+        77.215704
+      ]
+    },
+    "wicker": {
+      "regionCount": 28,
+      "gainVsOldPct": 38.155006,
+      "byTargetPct": [
+        24.82724,
+        28.148417,
+        47.883056,
+        36.906421,
+        53.009897
+      ]
+    },
+    "wood": {
+      "regionCount": 62,
+      "gainVsOldPct": 41.392401,
+      "byTargetPct": [
+        19.750089,
+        30.139454,
+        39.272457,
+        51.420921,
+        66.379086
+      ]
+    }
+  }
+}

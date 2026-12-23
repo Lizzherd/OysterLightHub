@@ -1,0 +1,95 @@
+{
+  "id": "Apollo/Eous/1.0.0",
+  "baseSha256": "819c15e6af8c4de3359c1de7ab0a17d0dde495df1d16f8908a7163f8038e0fa0",
+  "dataset": "MIT Scene Parsing Benchmark ADEChallengeData2016 validation only. Image split within this public benchmark for non-commercial research.",
+  "excludedValidationIds": [
+    35,
+    153,
+    156,
+    182,
+    198,
+    201,
+    217,
+    234,
+    258,
+    286,
+    298,
+    306,
+    382,
+    424,
+    543,
+    653,
+    739,
+    755,
+    917,
+    985,
+    1030,
+    1033,
+    1066,
+    1157,
+    1433,
+    1501,
+    1515,
+    1531,
+    1631,
+    1704,
+    1732,
+    1885,
+    1890,
+    1989
+  ],
+  "source": "Exclude all 34 inspected ADE candidates, incl. the previous 12. Never sample Open Images, user photographs or MIT Multi-Illumination. Reject annotated support below 25%, short side below 192, ratio above 3.5, repeated mask bytes, duplicate RGB or original bytes and mirror dHash <=4. Order by SHA256('eous-1/' + four-digit index).",
+  "order": [
+    [
+      "train",
+      900
+    ],
+    [
+      "development",
+      300
+    ],
+    [
+      "audit",
+      300
+    ]
+  ],
+  "seed": 120727,
+  "protocol": "Original Apollo.scene with panorama handling, plus an independent view from a horizontal flip and 4 overlapping native crops (2/3 width and height) on a 192 grid. Bilinear logits, 0.50 flip and 0.50 tapered crop. Protect class 12 in either direction, never change RF-DETR or IDs outside disagreeing pixels.",
+  "learner": {
+    "hidden": 24,
+    "seed": 120727,
+    "epochs": 16,
+    "batch": 16384,
+    "lr": 0.005,
+    "weightDecay": 0.002,
+    "maxPerImage": 2048,
+    "trainOn": "Uniformly sample eligible disagreements where one source is correct. Separate linear and small two-layer SiLU gates for the conditional probability of the second choice. Only use geometry, label votes, raw scores and local RGB support, never the target as an input."
+  },
+  "versions": [
+    "1.0.0-fixed",
+    "1.0.0-linear",
+    "1.0.0-neural"
+  ],
+  "thresholds": [
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65
+  ],
+  "fixed": "Pick the alternative when it is more confident than the original. This reference is ineligible for adoption.",
+  "metrics": "Each entire image scored in native coordinates. Exclude ADE index 0. Mean per-image accuracy, global semantic mIoU over classes with nonempty union and mean per-image contour F1 using a Chebyshev tolerance of max(1, round(0.003 * min(width,height))). Report mean per-image Brier on correctness. Score nonperson labels explicitly.",
+  "gates": {
+    "minimumMeanAccuracyGain": 0.001,
+    "minimumContourF1Gain": 0.004,
+    "minimumMIoUGain": 0,
+    "maximumBrierIncrease": 0.001,
+    "minimumChangePrecision": 0.5,
+    "maximumPersonChanges": 0,
+    "minimumSupportImages": 25,
+    "maximumClassDrop": 0.04,
+    "bootstrapDraws": 2000
+  },
+  "decision": "Among trained candidates passing development gates choose highest (accuracy gain + contour F1 gain) then mIoU then higher threshold. Lock all chosen weights and decision before audit. Audit once only if eligible, require all gates again and lower 95% bounds on paired image accuracy and contour gains >0. No integration without separate review of the full assembly.",
+  "scope": "Weakness under study is local scene segmentation. No claims about final object ownership, high-resolution native tiles, other branches, aesthetics or masks after instance arbitration."
+}

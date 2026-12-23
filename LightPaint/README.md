@@ -6,9 +6,11 @@
 
 [安装与启动](#安装与启动) · [跟练七层绘光](#跟练七层绘光) · [用自己的照片](#用自己的照片) · [接入三维灯位](#接入三维灯位) · [微调蒙版](#微调蒙版) · [方案与导出](#方案与导出) · [给接手的-agent](#给接手的-agent)
 
+第一次用自己的照片，可以跟着 [人像绘光完整教程](guide/lighting-workflow.md) 练习。教程从检查原图光向开始，逐步演示分割、选层、曲线、取色、局部精修与 Photoshop 校样。
+
 ## 安装与启动
 
-1. **保留完整目录。** 解压项目，把 `LightPaint`、`3DLight` 两个文件夹并排放好。绘光会读取后者的光学计算、设备和电影光感目录。
+1. **保留完整目录。** 解压项目，保留并排的 `LightPaint`、`3DLight`、`Apollo`。布光导出来自 LuminPlanet。Apollo 目录提供面板与解析接口，若想进行本地分割，再按 [Apollo 安装与校验](../Apollo/README.md) 准备模型。
 2. **在 Windows 双击 [Start.cmd](Start.cmd)。** 启动器会优先查找 Codex 桌面运行环境，也可使用本机 [Node.js](https://nodejs.org/zh-cn/download) 22.15 或更新版本。运行面板无需安装 npm 依赖。使用期间保留启动窗口。浏览器未自动打开时访问[本机面板](http://127.0.0.1:18464/)。不要直接双击 `index.html`。
 3. **先看内置练习图。** 练习、手绘、导入方案和查看蒙版都可以离线进行。调用 Photoshop 还需要 [Python](https://www.python.org/downloads/windows/) 3.10+、Windows PowerShell 和支持 COM 的桌面版 Photoshop。启动器会优先查找本机 Codex 自带的 Python。
 4. **连接 Photoshop。** 启动 Photoshop，在绘光面板点右上角设置，选择「测试 Photoshop 连接」。看到版本和文档数量即可。MCP 已随项目附带，无需编辑 Codex 或 ChatGPT 的全局 MCP 设置。
@@ -102,6 +104,14 @@
 
 </details>
 
+## 分割与原尺寸精修
+
+1. 读取原图前，启用「Apollo 区域标注」。分割精度默认「自动」，长边超过 1800 像素时会读取完整照片，先看整图，再分块细化人物和背景。「全图精细」要求原图，「快速预览」只在概览上解析。详见 [全图分割技术图](../docs/architecture/06-apollo-detail.png)。
+2. 点区域标注，核对人物、背景和材质。逐层选择「仅绘制」和「保护」。保护区内不绘制，羽化向外过渡。透明物体、反光眼镜、手指和发丝需特别复核。
+3. 生成后点「PS 全图校样」。AgPicasso 在副本中按原尺寸重放蒙版和原生图层，回读 Photoshop 的合成概览。调整参数会使旧校样失效。需要复核肤色和遮挡时，点图层名后打开「精修」，选一个原片局部检查 100% 细节。
+4. 局部可以手动试画，或点「让 Astra 精修此处」提供该局部的原片、合成和蒙版。点「采用到预览」才纳入方案。点「Astra 复核」则提供整图的原片与 Photoshop 校样，模型可调整原层或借用相同蒙版增加最多两层。建议可放弃、可采用、可撤销。
+5. 仅在完成最终确认后「写入 Photoshop」。校样和复核不会替代这一步。
+
 ## 微调蒙版
 
 ![左脸暖柔光的蒙版，白色为受光区域，右侧调色和不透明度](guide/03-mask.webp)
@@ -112,11 +122,15 @@
 | 「＋」或眼睛 | 新建一层手绘光，或暂时关闭一层。最多 12 层，隐藏和没有有效笔触的层不写入 |
 | `M` 查看蒙版 | 白色表示作用强，黑色表示保护，灰色表示部分生效。再按一次返回 |
 | `B` 画笔、`E` 橡皮 | 在选中图层增加或扣除范围。先调小「流量」反复叠加，避免突然出现光斑 |
+| `G` 渐变 | 从作用最强处拖到消失处。可选线性、径向、对称或菱形。中点控制半强位置。切换画入和擦除可以叠加与扣回 |
+| `I` 原图取色 | 在选中层的「颜色范围」里限制或保护相似颜色。可采 6 色，调明度权重、色差容差和过渡 |
 | `H` 或按住空格拖动 | 移动画面。滚轮或下方加减键缩放，双击复位。窄面板可使用 `Ctrl` 加滚轮 |
 | `Ctrl+Z`、`Ctrl+Y` | 撤销、重做面板的图层调整。写入后回到 Photoshop 撤销真正的图层操作 |
 | 仅在 Photoshop 选区内绘制 | 读取到选区后默认开启。保留选区原有羽化并为整个绘光组创建蒙版。取消勾选会允许在整张画布绘制 |
 
-「滤色」适合加亮，「正片叠底」适合投影，「柔光」适合保留纹理的明暗塑形，「线性减淡」适合细小高光。「亮部」「中间调」「暗部」按照原预览的亮度限制蒙版，可以减少溢光。总强度控制整组，单层不透明度控制局部。
+「绘制方式」可以选择纯色、明度与 RGB 曲线、色阶、曝光度、亮度/对比度、色彩平衡、色相/饱和度、自然饱和度、照片滤镜、分通道曲线、可选颜色、渐变映射。[工具与用法对照](guide/lighting-workflow.md) 里给出了实操建议。
+
+「滤色」适合加亮，「正片叠底」适合投影，「柔光」适合保留纹理的明暗塑形，「线性减淡」适合细小高光。「亮部」「中间调」「暗部」按照原片的亮度限制蒙版，可以减少溢光。总强度控制整组，单层不透明度控制局部。
 
 ## 方案与导出
 
@@ -124,10 +138,11 @@
 |---|---|---|
 | LuminPlanet「导出示意 JSON」 | `OysterLightLab/3DLight/1`，灯位、光学分析、环境和电影光感 | 直接拖入或点「添加 3D 布光 → 导入场景 JSON」，再生成 |
 | AgPicasso「方案 → 导出绘光方案」 | `OysterLightLab/LightPaint/1`，尺寸、文字、灯位、图层和蒙版笔画。不含照片、参考图片或实际选区 | 在同一构图上「载入绘光方案」，不需要调用 Astra |
+| 「方案 → 导出方案和分割快照」 | 额外附带区域轮廓与分割数据，可能较大，含敏感轮廓 | 在同一照片上恢复分割，校验签名后复用。普通导出没有该快照，需要兼容的标注 |
 | 「方案 → 下载效果图」 | 当前效果的合成 PNG，最大长边 1800 像素 | 用于快速比较和交流 |
-| 「写入 Photoshop」 | 原尺寸的组、纯色填充层、图层蒙版及可选的组蒙版 | 在 Photoshop 另存 PSD。以后打开 PSD 即可修改 |
+| 「写入 Photoshop」 | 原尺寸的组、填充层或原生调整层、独立图层蒙版及可选的组蒙版 | 在 Photoshop 另存 PSD。以后打开 PSD 即可修改 |
 
-**注意配准。** 同一份方案会按新画幅缩放。换构图、裁剪或移动主体后，应重新生成。浏览器没有原始全分辨率图层，蒙版基于预览生成，写入大图时由 Photoshop 放大到文档尺寸。受色彩配置、位深和缩放影响，预览与实际结果可能有差别。发丝、透明物体、镜面反射和复杂遮挡要放大检查。最终建议在 Photoshop 中修正蒙版。
+**注意配准。** 换构图、裁剪、移动主体或改变原片后，建议重新读取并生成。绑定 Apollo 的图层要求相同标注签名。浏览器使用快速预览。写入时按文档宽高分块重算蒙版，支持每通道 8 位及 16 位文档，最多 1.2 亿像素、最长边 30000 像素。蒙版精度与文档位深对应，原片的色域及明度采样来自 8 位合成图。预览、色彩配置与实际合成之间可能有偏差，请以 Photoshop 校样和最终图层为准。
 
 ## 模型与环境
 
@@ -169,6 +184,9 @@
 | 模型 | [lib/astra.js](lib/astra.js) | `POST /api/generate` 使用 `token`、`id`、`message`、可选 `scene`、`clip`、`useReferences`。取消时向 `/api/cancel` 传相同的 `id`。模型不接收 Photoshop 执行接口 |
 | 图层 | [paint.js](paint.js) | `schema` 约束模型输出，`validate` 检查枚举、尺寸、笔画复杂度和颜色。预览及写入共享 `mask`。仅当图层与有效范围重叠时才写入 |
 | 复盘 | [review.js](review.js)、[lib/experience.js](lib/experience.js)、[lib/portrait.js](lib/portrait.js) | 生成时可传 `scope`、`feedback`、同快照的 `previousTrial`。生成结果附 `trial`、`recorded`、`warning`、`portraitStudy`。`POST /api/experience` 读取本机经验，`POST /api/experience/save` 需携带读取的 `revision` 和待保存的 `profile`。两者都需 `X-Oyster-Paint` 请求头 |
+| 原尺寸蒙版 | [precision.js](precision.js)、[lib/native.js](lib/native.js)、[adjustments.js](adjustments.js) | 在同一个文档坐标系分块计算笔触、曝光保护、色域、局部补画和 Apollo 限制。选区独立用作组蒙版 |
+| 区域标注 | [Apollo/bridge.js](../Apollo/bridge.js)、[Apollo/atlas.js](../Apollo/atlas.js) | `POST /api/segment` 接收快照与精度。归档与还原使用 `/api/archive` 和 `/api/restore` |
+| 校样与复核 | [lib/proof.js](lib/proof.js)、[lib/critique.js](lib/critique.js)、[lib/techniques.js](lib/techniques.js) | `/api/proof` 局部校样，`/api/overview` 整图校样。模型请求使用 `/api/refine` 和 `/api/critique`，都需要明确确认 |
 | 写入 | [lib/ps-client.js](lib/ps-client.js)、[lib/photoshop.jsx](lib/photoshop.jsx) | 由用户明确确认后，`POST /api/apply` 携带 `confirm`、`token`、`plan`、`gain`、`clip`。核对文档 ID、历史记录、尺寸、位深和选区。整组共用一条历史操作，中途失败尝试回滚 |
 
 - 传入灯位时，`message` 可以为空。Astra 会收到归一化后的设备设置、灯位、光距与单位、光源尺寸、软硬、光照效果描述、开启的环境参数和电影光感。照片用于定位实际场景。参考图默认不随 JSON 发送。
@@ -176,10 +194,16 @@
 - `plan.probes` 是可选圆形取样点。每个 `role` 最多一个，位置与半径同笔触单位。可见接触处保留主体表面，近、远反射点只在同一朝向和材质的漫反射面上比较。取样点只作检查，不写入图片。旧版方案没有此字段仍可载入。
 - 每层的 `purpose` 描述受光范围或保护目的。`color` 为 `#RRGGBB`。`opacity`、`gain` 和区域 `flow` 都是百分数。`blend` 和 `tones` 使用 [paint.js](paint.js) 枚举。`pendingInput` 为真时说明最近修改的指令尚未用于当前预览。
 - `regions` 按顺序累积。`paint` 添加，`erase` 扣除。`ellipse` 用包围盒两角，`polygon` 用闭合轮廓，`stroke` 用连续笔触。`x`、`y` 分别按宽、高归一到 0 至 1000，原点为左上角。`radius`、`feather` 为图像短边的千分数。
-- 每次写入前用原始合成预览重算蒙版。颜色和强度留在 Photoshop 的填充层与组上。原始选区在文档原尺寸下用作组蒙版，避免重复套用羽化。
+- `brush` 逐点给 `radius`、`flow`、右侧 `feather` 和左侧 `featherLeft`。局部修正记录在 `patches`，`box` 是原图窗口，笔触坐标相对该窗口，`after` 是在第几条整图笔触之后插入。旧存档省略时排在当时所有常规笔触之后。
+- `gradient` 仅有两个端点和 `style`、`flow`、`midpoint`、`smoothness`。可选 `colorRange` 将原片色差转成选色或保护系数。所有限制只能收窄已画蒙版。
+- `finish` 定义曲线、亮度范围、沿边收敛和亮部保护。`adjustment` 定义额外原生调整工具，同一层不能同时有非空曲线和第二种调整。图层的 `supports` 可列出共同参与照明的其他有效光源。
+- 写入前按文档原始像素尺寸重新计算蒙版。图层可以在 Photoshop 里继续调节。选区保持原尺寸并用作组蒙版，只应用一次。
 - 本机的 Photoshop MCP 是 [kiki348/photoshop-beta-control](https://github.com/kiki348/photoshop-beta-control)，固定版本和 MIT 许可见[上游记录](vendor/photoshop-beta-control/UPSTREAM.md)。通过 stdio 调用 `photoshop_run_jsx`，只执行项目内固定模板。与负责摆灯的 [LuminPlanet MCP](../3DLight/mcp.js) 各自独立。
 
 ### 验证
+
+在项目根目录运行 `node --test LightPaint/tests/*.test.js Apollo/tests/*.test.js 3DLight/tests/*.test.js`。浏览器需要 Playwright 和 Chromium。用 `node LightPaint/tests/masks-browser.js` 验证渐变和取色，`proof-browser.js` 与 `critique-browser.js` 分别检查两种复核。它们均使用本机测试数据和模拟服务。
+
 
 在项目根目录运行。第一行使用 Node.js 内置测试框架，第二行需要 Playwright 与 Chromium，可用 `OYSTER_CHROME` 指定浏览器路径。两项都无需请求真实模型或读写 Photoshop。
 

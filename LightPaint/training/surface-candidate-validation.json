@@ -1,0 +1,645 @@
+{
+  "name": "Yggdrasil",
+  "format": "OysterLightLab/SurfaceConditional/1",
+  "version": "1.0.0",
+  "compatible": {
+    "surfaceFormat": "OysterLightLab/SurfaceLight/1",
+    "surfaceVersion": "1.0.0",
+    "portraitFormat": "OysterLightLab/PortraitLight/1",
+    "portraitVersion": "1.2.0"
+  },
+  "stage": "evaluated",
+  "audit": {
+    "images": 9436,
+    "accounts": 2455,
+    "works": 6712,
+    "hammingThreshold": 4,
+    "collisions": 0,
+    "overlappingGroups": 0,
+    "overlappingWorks": 0
+  },
+  "policy": {
+    "minimumMeanImprovementPct": 2.0,
+    "minimumPerTargetPct": 0.0,
+    "minimumWidthImprovementPct": 1.0,
+    "minimumCoverage": 0.4,
+    "maximumCoverage": 0.6
+  },
+  "background": {
+    "targets": [
+      "relativeLuma",
+      "highlightSpan",
+      "shadowSpan",
+      "relativeRB",
+      "vsPerson"
+    ],
+    "train": {
+      "regions": 12871,
+      "groups": 1495
+    },
+    "classes": 24,
+    "widths": {
+      "fixedPinball": [
+        13.1235,
+        11.1337,
+        10.1659,
+        7.2941,
+        16.8984
+      ],
+      "adaptivePinball": [
+        12.9301,
+        10.9724,
+        10.0028,
+        7.1514,
+        16.745
+      ],
+      "relativeGainPct": [
+        1.4737,
+        1.4488,
+        1.6044,
+        1.9564,
+        0.9078
+      ],
+      "choice": "adaptive"
+    },
+    "validation": {
+      "regions": 2816,
+      "groups": 323,
+      "covered": 2803,
+      "fixedMAE": [
+        36.4255,
+        28.5934,
+        25.1128,
+        16.8318,
+        65.5416
+      ],
+      "v1MAE": [
+        34.5598,
+        26.9672,
+        24.5468,
+        16.1512,
+        61.2391
+      ],
+      "v1ReductionVsFixedPct": 4.7342,
+      "conditionalRegions": 2788,
+      "candidateMAE": [
+        29.0214,
+        25.3659,
+        22.9079,
+        15.752,
+        38.4069
+      ],
+      "reductionVsV1Pct": [
+        16.0255,
+        5.9381,
+        6.6767,
+        2.472,
+        37.2838
+      ],
+      "meanReductionVsV1Pct": 13.6792,
+      "meanReductionVsFixedPct": 17.6421,
+      "v1Pinball": [
+        15.511,
+        11.738,
+        10.7726,
+        7.4528,
+        26.7126
+      ],
+      "candidatePinball": [
+        12.9301,
+        10.9724,
+        10.0028,
+        7.1514,
+        16.745
+      ],
+      "pinballReductionVsV1Pct": [
+        16.6388,
+        6.5223,
+        7.1458,
+        4.0435,
+        37.3142
+      ],
+      "meanPinballReductionVsV1Pct": 14.3329,
+      "v1Coverage": [
+        0.506,
+        0.4915,
+        0.5075,
+        0.5288,
+        0.5188
+      ],
+      "candidateCoverage": [
+        0.483,
+        0.4709,
+        0.4989,
+        0.5021,
+        0.5071
+      ],
+      "groupsImproved": [
+        250,
+        203,
+        211,
+        184,
+        267
+      ],
+      "paired95CIvsV1Pct": [
+        12.275,
+        14.992
+      ]
+    },
+    "test": {
+      "regions": 3456,
+      "groups": 399,
+      "covered": 3444,
+      "fixedMAE": [
+        30.7607,
+        27.6159,
+        24.7672,
+        15.1504,
+        57.8803
+      ],
+      "v1MAE": [
+        29.6885,
+        26.0311,
+        23.7801,
+        14.71,
+        55.3581
+      ],
+      "v1ReductionVsFixedPct": 4.0949,
+      "conditionalRegions": 3439,
+      "candidateMAE": [
+        24.8788,
+        24.0775,
+        20.8583,
+        14.4286,
+        36.0471
+      ],
+      "reductionVsV1Pct": [
+        16.2007,
+        7.5046,
+        12.2869,
+        1.9128,
+        34.8837
+      ],
+      "meanReductionVsV1Pct": 14.5578,
+      "meanReductionVsFixedPct": 18.0405,
+      "v1Pinball": [
+        13.3119,
+        11.2136,
+        10.3418,
+        6.778,
+        23.9259
+      ],
+      "candidatePinball": [
+        11.0157,
+        10.3318,
+        8.996,
+        6.5209,
+        15.6921
+      ],
+      "pinballReductionVsV1Pct": [
+        17.2488,
+        7.8632,
+        13.0132,
+        3.7939,
+        34.4136
+      ],
+      "meanPinballReductionVsV1Pct": 15.2665,
+      "v1Coverage": [
+        0.511,
+        0.4948,
+        0.4858,
+        0.5069,
+        0.5142
+      ],
+      "candidateCoverage": [
+        0.5043,
+        0.4922,
+        0.4959,
+        0.4878,
+        0.4887
+      ],
+      "groupsImproved": [
+        311,
+        268,
+        276,
+        241,
+        313
+      ],
+      "paired95CIvsV1Pct": [
+        13.1,
+        15.926
+      ]
+    },
+    "artHoldout": {
+      "regions": 254,
+      "groups": 81,
+      "covered": 254,
+      "fixedMAE": [
+        31.8197,
+        26.8056,
+        21.7866,
+        19.0748,
+        67.8481
+      ],
+      "v1MAE": [
+        28.6398,
+        22.2534,
+        20.2528,
+        17.2427,
+        61.7768
+      ],
+      "v1ReductionVsFixedPct": 10.5138,
+      "conditionalRegions": 254,
+      "candidateMAE": [
+        25.5558,
+        21.5157,
+        18.4783,
+        16.341,
+        45.4828
+      ],
+      "reductionVsV1Pct": [
+        10.7682,
+        3.3151,
+        8.762,
+        5.2294,
+        26.3756
+      ],
+      "meanReductionVsV1Pct": 10.89,
+      "meanReductionVsFixedPct": 20.3802,
+      "v1Pinball": [
+        12.8434,
+        9.8615,
+        8.6968,
+        7.8577,
+        27.3559
+      ],
+      "candidatePinball": [
+        11.1748,
+        9.4405,
+        8.0226,
+        7.3279,
+        19.9198
+      ],
+      "pinballReductionVsV1Pct": [
+        12.9916,
+        4.2698,
+        7.752,
+        6.7426,
+        27.1828
+      ],
+      "meanPinballReductionVsV1Pct": 11.7878,
+      "v1Coverage": [
+        0.5748,
+        0.5551,
+        0.5551,
+        0.5551,
+        0.4646
+      ],
+      "candidateCoverage": [
+        0.4961,
+        0.5197,
+        0.5197,
+        0.5433,
+        0.3819
+      ],
+      "groupsImproved": [
+        52,
+        47,
+        49,
+        49,
+        52
+      ],
+      "paired95CIvsV1Pct": [
+        6.648,
+        14.79
+      ]
+    },
+    "external": {
+      "regions": 416,
+      "groups": 80,
+      "covered": 415,
+      "fixedMAE": [
+        31.1887,
+        26.4037,
+        26.5651,
+        14.212,
+        54.3091
+      ],
+      "v1MAE": [
+        30.071,
+        25.5098,
+        25.0492,
+        13.777,
+        53.8269
+      ],
+      "v1ReductionVsFixedPct": 3.3248,
+      "conditionalRegions": 415,
+      "candidateMAE": [
+        24.633,
+        24.651,
+        23.7636,
+        13.4838,
+        34.4405
+      ],
+      "reductionVsV1Pct": [
+        18.0838,
+        3.3667,
+        5.1323,
+        2.1285,
+        36.0162
+      ],
+      "meanReductionVsV1Pct": 12.9455,
+      "meanReductionVsFixedPct": 15.9823,
+      "v1Pinball": [
+        13.4857,
+        11.0539,
+        10.7906,
+        6.235,
+        23.3074
+      ],
+      "candidatePinball": [
+        10.9611,
+        10.6366,
+        10.0846,
+        6.0239,
+        14.8249
+      ],
+      "pinballReductionVsV1Pct": [
+        18.7202,
+        3.7751,
+        6.5429,
+        3.3869,
+        36.394
+      ],
+      "meanPinballReductionVsV1Pct": 13.7638,
+      "v1Coverage": [
+        0.5409,
+        0.5048,
+        0.5168,
+        0.5048,
+        0.5457
+      ],
+      "candidateCoverage": [
+        0.5144,
+        0.476,
+        0.4952,
+        0.5192,
+        0.4663
+      ],
+      "groupsImproved": [
+        58,
+        47,
+        48,
+        51,
+        63
+      ],
+      "paired95CIvsV1Pct": [
+        9.832,
+        15.954
+      ]
+    }
+  },
+  "materials": {
+    "targets": [
+      "directionRange",
+      "directionRangeTail",
+      "highlightSpan",
+      "temporaryBrightPercent",
+      "medianLuma"
+    ],
+    "train": {
+      "regions": 4576,
+      "groups": 8
+    },
+    "classes": 19,
+    "validation": {
+      "regions": 902,
+      "groups": 3,
+      "covered": 871,
+      "fixedMAE": [
+        17.0332,
+        23.3151,
+        25.4426,
+        21.4169,
+        44.8244
+      ],
+      "v1MAE": [
+        15.4573,
+        20.8629,
+        24.4873,
+        20.7299,
+        39.1604
+      ],
+      "v1ReductionVsFixedPct": 7.8737
+    },
+    "test": {
+      "regions": 182,
+      "groups": 1,
+      "covered": 170,
+      "fixedMAE": [
+        22.0027,
+        25.0836,
+        23.7062,
+        18.8956,
+        36.1429
+      ],
+      "v1MAE": [
+        21.2007,
+        24.1219,
+        21.2551,
+        17.8636,
+        32.6085
+      ],
+      "v1ReductionVsFixedPct": 6.6118
+    }
+  },
+  "v1Digest": "432e18ace3a40329179d39fdf7671c5e409d0e4467efe05eead6a58b8b69cb48",
+  "validationPassed": true,
+  "modelDigest": "67224092cb127885417ef3a07d9bb33ea8b93bdadd3918091f4579c4af778b86",
+  "syntheticChecks": [
+    {
+      "label": "wall",
+      "scene": [
+        5,
+        40,
+        90,
+        163,
+        196,
+        230,
+        135,
+        68,
+        37,
+        20,
+        -5,
+        36,
+        91,
+        84
+      ],
+      "expected": [
+        [
+          -21.03547481,
+          -3.49914826,
+          14.09022362
+        ],
+        [
+          24.16895567,
+          43.91909019,
+          71.24601331
+        ],
+        [
+          25.41217848,
+          43.64279886,
+          66.63651732
+        ],
+        [
+          -8.6687425,
+          -0.07847034,
+          7.59840784
+        ],
+        [
+          -59.13966058,
+          -37.14475852,
+          -11.5505513
+        ]
+      ]
+    },
+    {
+      "label": "floor",
+      "scene": [
+        10,
+        37,
+        63,
+        84,
+        146,
+        177,
+        51,
+        82,
+        -35,
+        50,
+        2,
+        24,
+        63,
+        42
+      ],
+      "expected": [
+        [
+          4.80388156,
+          21.43339109,
+          36.3116316
+        ],
+        [
+          14.70284656,
+          27.03088074,
+          45.40494336
+        ],
+        [
+          24.11182187,
+          35.88210703,
+          53.31032415
+        ],
+        [
+          -5.07350619,
+          0.29186561,
+          7.89939693
+        ],
+        [
+          1.06381311,
+          30.94650446,
+          59.63201388
+        ]
+      ]
+    },
+    {
+      "label": "tree",
+      "scene": [
+        16,
+        51,
+        98,
+        158,
+        196,
+        236,
+        52,
+        77,
+        40,
+        8,
+        -8,
+        11,
+        56,
+        69
+      ],
+      "expected": [
+        [
+          -36.69492548,
+          -13.71098319,
+          6.50923463
+        ],
+        [
+          43.83467898,
+          60.91761417,
+          74.8779618
+        ],
+        [
+          23.63773699,
+          40.54784345,
+          55.51947428
+        ],
+        [
+          -1.90252439,
+          4.12399002,
+          11.09665789
+        ],
+        [
+          -24.90570991,
+          4.27974628,
+          31.02366298
+        ]
+      ]
+    },
+    {
+      "label": "sky",
+      "scene": [
+        15,
+        31,
+        77,
+        144,
+        213,
+        251,
+        63,
+        90,
+        85,
+        14,
+        33,
+        41,
+        83,
+        105
+      ],
+      "expected": [
+        [
+          36.81998636,
+          55.70255592,
+          85.59121924
+        ],
+        [
+          11.46272653,
+          21.49138811,
+          39.34120928
+        ],
+        [
+          12.87542084,
+          23.18287025,
+          36.85385372
+        ],
+        [
+          -44.78484102,
+          -20.28110054,
+          -4.72745445
+        ],
+        [
+          35.89643582,
+          76.58912922,
+          122.11299019
+        ]
+      ]
+    }
+  ]
+}

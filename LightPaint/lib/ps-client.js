@@ -4,7 +4,8 @@ const {spawn,execFileSync}=require('node:child_process');
 const path=require('node:path'),fs=require('node:fs');
 const readline=require('node:readline');
 const base=path.join(__dirname,'..','vendor','photoshop-beta-control');
-const driver=fs.readFileSync(path.join(__dirname,'photoshop.jsx'),'utf8');
+const adjustmentCode=fs.readFileSync(path.join(__dirname,'adjustments.jsx'),'utf8');
+const driver=fs.readFileSync(path.join(__dirname,'photoshop.jsx'),'utf8').replace('/*OYSTER_ADJUSTMENTS*/',()=>adjustmentCode);
 const backend='photoshop-beta-control';
 function findPython(){
   if(process.env.OYSTER_PYTHON)return process.env.OYSTER_PYTHON;
@@ -72,7 +73,7 @@ class PhotoshopMCP {
     });
   }
   script(job){
-    if(!['status','capture','apply','sample'].includes(job.action))throw Error('不支持该操作');
+    if(!['status','capture','apply','sample','source','proof','verify'].includes(job.action))throw Error('不支持该操作');
     return ascii(driver.replace('/*OYSTER_INPUT*/',()=>JSON.stringify(job)));
   }
   run(job){

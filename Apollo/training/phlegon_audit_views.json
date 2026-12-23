@@ -1,0 +1,87 @@
+{
+  "adapterSha256": "6c77ba9e8dd540c9946b7209bf8479ad605d5513c0a87ffe8c507dc39cec2335",
+  "cachedGridComparison": {
+    "differentTopIds": 39,
+    "maxConfidenceGap": 0.003636479377746582,
+    "meanConfidenceGap": 0.0002787271805573255,
+    "sampledPixels": 92160
+  },
+  "deployment": {
+    "changedNodes": 797,
+    "changedPreviewPixels": 19850609,
+    "changedSuggestionScores": 1060,
+    "firstSuggestionChanged": 13,
+    "gridLabelChanges": 39,
+    "identicalMasks": 60,
+    "newCertain": 0,
+    "newUncertain": 195,
+    "nodes": 2436,
+    "nodesWithMaterials": 2433,
+    "suggestions": 3318,
+    "viewsScanned": 60,
+    "viewsWithChangedNodes": 24,
+    "viewsWithChangedScores": 24,
+    "viewsWithPersonSeed": 24,
+    "viewsWithZone": 24
+  },
+  "devices": {
+    "ade2": "CUDA",
+    "clothes": "CUDA",
+    "face": "CUDA",
+    "human": "CUDA",
+    "locator": "CPU",
+    "material": "CUDA",
+    "objects": "CUDA"
+  },
+  "experiment": "OYSTER_PHLEGON_ADAPTER",
+  "format": "OysterLightLab/Apollo/PhlegonAudit/1",
+  "liveSample": {
+    "accepted": {
+      "correct": 0.6605357946870779,
+      "gain": -0.004183323765158509,
+      "improvedScenes": 6,
+      "newBrier": 0.20227958137036817,
+      "pixels": 88840,
+      "rawBrier": 0.20143690557609173,
+      "sceneBootstrap95": [
+        -0.07378952101885564,
+        0.05099900880028435
+      ],
+      "scenes": 30
+    },
+    "activeZone": {
+      "correct": 0.7302547620172992,
+      "gain": -0.021350298178294924,
+      "improvedScenes": 6,
+      "newBrier": 0.1692722465605845,
+      "pixels": 21157,
+      "rawBrier": 0.16573378091973204,
+      "sceneBootstrap95": [
+        -0.44462306182162425,
+        0.2004993797446815
+      ],
+      "scenes": 14
+    },
+    "adjusted": {
+      "correct": 0.7321580892806369,
+      "gain": -0.0214451057569518,
+      "improvedScenes": 6,
+      "newBrier": 0.16897882650736823,
+      "pixels": 21102,
+      "rawBrier": 0.1654311382520599,
+      "sceneBootstrap95": [
+        -0.44669884850392105,
+        0.20113324775956304
+      ],
+      "scenes": 14
+    }
+  },
+  "ort": "1.24.4",
+  "preview": [
+    1500,
+    1000
+  ],
+  "scope": "Phlegon indoor MIT test preview replay, post hoc only",
+  "torch": "2.10.0+cu128",
+  "views": 60
+}

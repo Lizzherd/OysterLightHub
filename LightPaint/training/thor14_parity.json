@@ -1,0 +1,19 @@
+{
+  "version": "1.4.0",
+  "digest": "6219a1d63a691e746d4a3086ba73d4c9d9659b88fa012e3d91e6a580408b115e",
+  "split": "development",
+  "columns": 15,
+  "node": "v24.22.3",
+  "portrait": {
+    "pictures": 1277,
+    "supported": 2803,
+    "enabled": 2772,
+    "maximumAbsoluteDifference": 3.418078992467599e-05
+  },
+  "ade": {
+    "pictures": 2060,
+    "supported": 9637,
+    "enabled": 9583,
+    "maximumAbsoluteDifference": 5.597774676857625e-05
+  }
+}

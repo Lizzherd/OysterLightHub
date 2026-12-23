@@ -1,0 +1,67 @@
+{
+  "id": "Yggdrasil/Thor/1.4.0",
+  "format": "OysterLightLab/ThorSpatial/1",
+  "baseline": "1.3.1",
+  "sha256": "1e00ad4d560a79415943b9c01fd8f1bfded9e4ace189a33c89a375fc4e202ae6",
+  "data": {
+    "portraits": "Reuse only the 1.3.1 train split and the same development split. A separate batch of 244 COS photos, disjoint by account and work, is audit-only for Thor. Never train or choose using an older holdout.",
+    "public": "MIT Scene Parsing ADEChallengeData2016 training, first 8000 image entries in official ZIP order. Published manual masks for measurement and training-only auxiliary spatial supervision. No validation photo enters this pool. No private image inputs.",
+    "grouping": "Portrait author split inherited. Public data grouped by full scene category, SHA256('thor14/group/'+category) mod 100 assigns <65 train, <82 development, remainder audit. Keep only the first instance after excluding byte or mirrored dHash overlaps <=4.",
+    "targets": [
+      "relativeLuma",
+      "highlightSpan",
+      "shadowSpan",
+      "relativeRB",
+      "vsPerson"
+    ],
+    "person": "Only portrait measurements have the fifth target. No person contrast inferred for scenery.",
+    "regions": "Same class interiors as Thor 1.3.1. Never supply target class masks, location, area or extracted region statistics to prediction. Full grid samples may include the object."
+  },
+  "training": {
+    "variants": [
+      "soft",
+      "guided"
+    ],
+    "seeds": [
+      25101,
+      25102
+    ],
+    "grid": 8,
+    "localUnits": 32,
+    "hidden": 64,
+    "epochs": 24,
+    "batch": 512,
+    "learningRate": 0.003,
+    "weightDecay": 0.015,
+    "scales": [
+      32,
+      40,
+      40,
+      20,
+      36
+    ],
+    "auxiliary": 0.12,
+    "publicWeight": 0.42,
+    "blend": [
+      0.35,
+      0.65,
+      1
+    ],
+    "controls": "Identical architectures. Soft learns attention from photometric errors. Guided adds a loss against interior coverage maps. Average normalized predictions over both seeds. Existing 1.3.1 intervals move with predicted medians."
+  },
+  "gates": {
+    "minimumPortraitMAEGainPct": 1,
+    "minimumPortraitLumaGainPct": 1,
+    "minimumPortraitPinballGainPct": 0.4,
+    "minimumPerTargetGainPct": -1.5,
+    "minimumPublicMAEGainPct": 0,
+    "minimumPublicLumaGainPct": 0,
+    "minimumWatchGroupGainPct": -2,
+    "minimumCoverage": 0.4,
+    "maximumCoverage": 0.6,
+    "minimumPairedLowerPortrait": 0,
+    "bootstrapDraws": 2000
+  },
+  "decision": "All development gates must hold. Rank by 0.5 portrait mean MAE improvement + 0.25 portrait relative-luma improvement + 0.25 public mean MAE improvement. Freeze the chosen model and fraction before inspecting audit targets. Require the same checks on the new COS author and public category holdouts, except watch support below 30 regions is descriptive only. Remain optional until independent review.",
+  "scope": "Inference uses only the existing global grid and the supplied class name. Compared with the installed portrait background model, including its existing fallback. The public corpus is a transfer check and cannot establish improvement on finished photographs."
+}

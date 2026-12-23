@@ -1,0 +1,109 @@
+{
+  "version": "1.2.0",
+  "acceptedArt": {
+    "images": 294,
+    "works": 236,
+    "authors": 236,
+    "sources": {
+      "ppr": 215,
+      "dy": 79
+    }
+  },
+  "artFaceTraining": {
+    "images": 72,
+    "works": 64,
+    "authors": 64,
+    "sources": {
+      "ppr": 56,
+      "dy": 16
+    }
+  },
+  "cosFaceTraining": {
+    "images": 4213,
+    "works": 3204,
+    "authors": 1120,
+    "sources": {
+      "xhs": 73,
+      "dy": 198,
+      "mys": 3942
+    }
+  },
+  "auxiliaryWeightPercent": 1.574,
+  "selected": "cos+art",
+  "requiredGainPP": 0.2,
+  "maxRegressionPP": 1.0,
+  "baseline": "COS weighted medians",
+  "validation": {
+    "cos": 3.58,
+    "cosAndArt": 4.04,
+    "deltaPP": 0.46,
+    "targetDeltaPP": {
+      "cheekGap": 0.0,
+      "eyeContrast": 0.0,
+      "edgeRange": 0.34,
+      "sideDifference": 0.0,
+      "faceWarmth": -0.16,
+      "edgeColorDifference": 3.25,
+      "faceSeparation": 0.12,
+      "cheekReserve": 0.16
+    },
+    "candidate": {
+      "cheekGap": {
+        "globalMAE": 11.773,
+        "learnedMAE": 11.773,
+        "reductionPercent": 0.0,
+        "bandCoverage": 0.4945
+      },
+      "eyeContrast": {
+        "globalMAE": 27.848,
+        "learnedMAE": 27.848,
+        "reductionPercent": 0.0,
+        "bandCoverage": 0.5035
+      },
+      "edgeRange": {
+        "globalMAE": 25.0,
+        "learnedMAE": 24.023,
+        "reductionPercent": 3.91,
+        "bandCoverage": 0.5245
+      },
+      "sideDifference": {
+        "globalMAE": 23.117,
+        "learnedMAE": 23.117,
+        "reductionPercent": 0.0,
+        "bandCoverage": 0.4895
+      },
+      "faceWarmth": {
+        "globalMAE": 27.564,
+        "learnedMAE": 24.942,
+        "reductionPercent": 9.51,
+        "bandCoverage": 0.4925
+      },
+      "edgeColorDifference": {
+        "globalMAE": 14.785,
+        "learnedMAE": 14.305,
+        "reductionPercent": 3.25,
+        "bandCoverage": 0.5025
+      },
+      "faceSeparation": {
+        "globalMAE": 42.896,
+        "learnedMAE": 39.185,
+        "reductionPercent": 8.65,
+        "bandCoverage": 0.5015
+      },
+      "cheekReserve": {
+        "globalMAE": 22.351,
+        "learnedMAE": 20.787,
+        "reductionPercent": 7.0,
+        "bandCoverage": 0.4665
+      }
+    }
+  },
+  "test": {
+    "cos": 3.94,
+    "cosAndArt": 4.28
+  },
+  "external": {
+    "cos": 3.0,
+    "cosAndArt": 3.3
+  }
+}

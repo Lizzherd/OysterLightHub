@@ -1,0 +1,51 @@
+{
+  "format": "OysterLightLab/Apollo/Eous/1",
+  "integration": "Models.scene",
+  "provider": "CPU",
+  "sourceDigest": "edb3cc576f0dc7f0888de09ae75dc154f0f90a471240cfa058c3b89a214dace9",
+  "stage": "development-runtime-check",
+  "summary": [
+    {
+      "changedPixels": 5354,
+      "height": 512,
+      "kind": "landscape",
+      "maxScoreGap": 3.159046173095703e-06,
+      "mismatchWithCuda": 0,
+      "width": 683
+    },
+    {
+      "changedPixels": 196,
+      "height": 240,
+      "kind": "small",
+      "maxScoreGap": 3.874301910400391e-06,
+      "mismatchWithCuda": 0,
+      "width": 320
+    },
+    {
+      "changedPixels": 5609,
+      "height": 771,
+      "kind": "portrait",
+      "maxScoreGap": 4.112720489501953e-06,
+      "mismatchWithCuda": 0,
+      "width": 512
+    },
+    {
+      "changedPixels": 1216,
+      "height": 256,
+      "kind": "square",
+      "maxScoreGap": 3.2186508178710938e-06,
+      "mismatchWithCuda": 0,
+      "width": 256
+    },
+    {
+      "changedPixels": 2622,
+      "height": 392,
+      "kind": "panorama",
+      "maxScoreGap": 2.771615982055664e-06,
+      "mismatchWithCuda": 0,
+      "width": 729
+    }
+  ],
+  "tileIdentity": true,
+  "version": "1.0.0-linear"
+}

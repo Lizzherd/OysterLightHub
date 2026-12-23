@@ -3,7 +3,7 @@ const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:pa
 const {randomUUID}=require('node:crypto');
 const {PhotoshopMCP}=require('./ps-client');
 const png=require('./png');
-const Paint=require('../paint');
+const Paint=require('../paint'),Native=require('./native');
 async function temporary(task){
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'OysterLight-'));
   try{return await task(dir);}
@@ -47,27 +47,64 @@ class Studio {
     if(!this.current||this.current.token!==token)throw Error('照片预览已过期，请重新读取 Photoshop。');
     return this.current;
   }
+  async verify(token){
+    return this.run(()=>this.client.run({action:'verify',document:this.snapshot(token).document}));
+  }
+  async original(token){
+    return this.run(()=>temporary(dir=>Native.nativeSource(this.client,this.snapshot(token),dir)));
+  }
+  async overview({token,plan,gain=100,clip=false}){
+    const clean=Paint.validate(plan);
+    if(!Number.isFinite(gain)||gain<=0||gain>100||typeof clip!=='boolean')throw Error('请检查整体强度与选区。');
+    return this.run(()=>temporary(async dir=>{
+      const src=this.snapshot(token),{document,image}=src;
+      Paint.bindAreas(clean,src.image.apollo);
+      const key=JSON.stringify([clean.layers,gain,clip,src.image.apollo?.signature]);
+      if(src.overview?.key===key){
+        await this.client.run({action:'verify',document});
+        return {...src.overview.result};
+      }
+      const original=await Native.nativeSource(this.client,src,dir);
+      const layers=await Native.renderFiles(src,original,clean,dir,clip);
+      if(!layers.length)throw Error('当前范围没有可见的绘光效果。');
+      const output=path.join(dir,'proof-all.png'),rect={left:0,top:0,width:document.width,height:document.height};
+      await this.client.run({action:'proof',document,rect,output,layers,gain,clip,
+        groupName:'OysterLight · 全图校样',resize:{width:image.width,height:image.height}});
+      const after=png.decode(await fs.readFile(output),image);
+      const result={engine:'photoshop',width:after.width,height:after.height,
+        pixels:png.encode(after).toString('base64'),layers:layers.length};
+      src.overview={key,result};
+      return {...result};
+    }));
+  }
+  async proof({token,plan,index,rect,gain=100,clip=false}){
+    const clean=Paint.validate(plan);
+    if(!Number.isFinite(gain)||gain<=0||gain>100||typeof clip!=='boolean'||
+       !Number.isInteger(index)||!clean.layers[index])throw Error('请检查试画图层和强度。');
+    return this.run(()=>temporary(async dir=>{
+      const src=this.snapshot(token),{document}=src;
+      const original=await Native.nativeSource(this.client,src,dir);
+      const view=Native.localRender(src,original,clean,rect,index,gain,clip);
+      const layers=await Native.renderFiles(src,original,clean,dir,clip,rect);
+      const output=path.join(dir,'proof.png');
+      await this.client.run({action:'proof',document,rect,output,layers,gain,clip,groupName:'OysterLight · 试画'});
+      const after=png.decode(await fs.readFile(output),rect);
+      return {...view,after,engine:'photoshop'};
+    }));
+  }
   async apply({token,plan,gain=100,clip=false}){
     const clean=Paint.validate(plan);
     if(!Number.isFinite(gain)||gain<=0||gain>100||typeof clip!=='boolean')throw Error('请设置 1 至 100% 的整体强度。');
     return this.run(()=>temporary(async dir=>{
-      const {document,image,selected}=this.snapshot(token);
+      const src=this.snapshot(token),{document}=src;
       if(clip&&!document.selection)throw Error('当前文档没有选区。');
-      const selection=clip?png.decode(selected).data.filter((_,i)=>i%4===0):null;
-      const layers=[];
-      for(const l of clean.layers){
-        if(!l.visible||!l.opacity)continue;
-        const a=Paint.mask(l,image);
-        if(!Paint.hasCoverage(a,selection))continue;
-        const file=path.join(dir,'mask-'+layers.length+'.png');
-        await fs.writeFile(file,png.encode(image,a));
-        layers.push({file,name:Paint.photoshopName(l),opacity:l.opacity,blend:l.blend,color:l.color});
-      }
+      const original=await Native.nativeSource(this.client,src,dir);
+      const layers=await Native.renderFiles(src,original,clean,dir,clip);
       if(!layers.length)throw Error(clip?'可见光层与选区没有重叠。':'目前没有可见且有内容的绘光图层。');
       const groupName='OysterLight · 绘光 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
       const out=await this.client.run({action:'apply',document,groupName,layers,gain,clip});
       this.current=null;
-      return out;
+      return {...out,maskSize:[document.width,document.height],maskDepth:document.depth};
     }));
   }
   close(){this.current=null;this.client.close();}

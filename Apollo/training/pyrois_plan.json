@@ -1,0 +1,51 @@
+{
+  "id": "Apollo/Pyrois/1.0.0-rc.1",
+  "purpose": "Research only. Learn local residual logits on frozen BiSeNet scores. Do not train on personal images or pseudo-labels.",
+  "source": {
+    "LaPa": "https://github.com/jd-opensource/lapa-dataset",
+    "archive": "https://huggingface.co/datasets/kiyoonkim/LaPa",
+    "sha256": "15d3a4fc58d008f79ec2c22c1042fcda200c0198daf567665a3781852c603ed8",
+    "synthetic": "https://github.com/microsoft/FaceSynthetics",
+    "syntheticSha256": "8db2a60ed2c01f308e0986637bc956f9409be8875c5f8254c82502ecdd0e5f23",
+    "base": "https://github.com/yakhyo/face-parsing",
+    "baseSha256": "e2be78c67f667d59d2ab4a21071b00954824c4c3b329dd92593afd319dd70a16",
+    "detectorSha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+  },
+  "splits": "Preserve official folds. Source image id priority test, val, train. Remove exact, dHash and mirrored dHash duplicates at <=4 bits. Key order SHA256('123217/'+key). At most one crop/source for first 6000 train, 500 val, use all deduplicated test and synthetic images. No identity labels. Evaluate each detected main face with the same YuNet detector and crop. Report misses separately.",
+  "labels": "Real LaPa labels 1..9, pool left and right eye or brow. Use only eligible facial tissue pixels for fitting. Synthetic rendered truth held out for glasses and facewear stress checks. Ignore synthetic ID 255.",
+  "adapter": {
+    "seed": 123217,
+    "samplesPerFace": 1024,
+    "features": 18,
+    "classes": 7,
+    "hidden": [
+      0,
+      32
+    ],
+    "fraction": [
+      0.5,
+      1
+    ],
+    "maxDelta": 2.25,
+    "epochs": 10,
+    "learningRate": 0.004,
+    "batchSize": 16384,
+    "optimizer": "AdamW",
+    "policy": "Only edit uncertain in-face pixels if two grouped face scores are within 5 and the original best is >0.75 above non-face alternatives and >4 above glasses. Hold the winning score fixed and apply tied deltas to both eye and brow pairs."
+  },
+  "evaluation": "Replay raw 512 scores through the production paste_scores, geometric face region and confidence gate >0.38. Compare the native face crop. Outside the face gate counts as no prediction. Excludes downstream body and availability masks. Mean IoU over brow, eye, nose, mouth, upper and lower lips with pooled confusion. Boundary F1 is the macro mean of per-class edge F1 with tolerance 1% of the maximum detected side, at least one pixel. Primary mIoU paired bootstrap by source photo, 2000 resamples.",
+  "gates": {
+    "minimumValidationFaces": 300,
+    "minimumTestFaces": 1200,
+    "minimumGain": 0.005,
+    "minimumBoundaryGain": 0,
+    "maximumSinglePartDrop": 0.01,
+    "maximumSkinDrop": 0.005,
+    "minimumSyntheticGlasses": 30,
+    "minimumSyntheticFacewear": 15,
+    "maximumGlassesDrop": 0.003,
+    "maximumSpillIncrease": 0.0025,
+    "minimumBootstrapLow": 0
+  },
+  "selection": "Choose highest validation macro-IoU passing all real point guards. If none qualifies, evaluate the highest score once for diagnosis and never accept. Freeze threshold and weights before test or synthetic evaluation. Require test point guards, paired bootstrap lower bound >0, synthetic support and guards. No application change in this task."
+}

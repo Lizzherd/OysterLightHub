@@ -1,0 +1,643 @@
+{
+  "adapterSha256": "6c77ba9e8dd540c9946b7209bf8479ad605d5513c0a87ffe8c507dc39cec2335",
+  "device": "cuda",
+  "format": "OysterLightLab/Apollo/PhlegonLightSweep/1",
+  "referencePairSameLocations": {
+    "accuracy": 0.662055691871328,
+    "bootstrap95": [
+      0.0326645140601755,
+      0.30134701959132804
+    ],
+    "byMaterial": {
+      "cardboard": {
+        "accuracy": 0.6035950804162725,
+        "newBrier": 0.20943929585197393,
+        "pixels": 2114,
+        "rawBrier": 0.20950467977992826,
+        "relativeGain": 0.0003120881501215145,
+        "scenes": 12,
+        "uniqueLocations": 1313
+      },
+      "carpet": {
+        "accuracy": 0.0,
+        "newBrier": 0.1167530869617998,
+        "pixels": 406,
+        "rawBrier": 0.35480128323054017,
+        "relativeGain": 0.6709338650110326,
+        "scenes": 10,
+        "uniqueLocations": 285
+      },
+      "ceramic": {
+        "accuracy": 0.2442622950819672,
+        "newBrier": 0.2968602857857195,
+        "pixels": 610,
+        "rawBrier": 0.43079755637501266,
+        "relativeGain": 0.3109053628723458,
+        "scenes": 6,
+        "uniqueLocations": 402
+      },
+      "clearPlastic": {
+        "accuracy": 0.5950871632329635,
+        "newBrier": 0.18535226683027015,
+        "pixels": 6310,
+        "rawBrier": 0.2223867632723896,
+        "relativeGain": 0.16653192796712402,
+        "scenes": 16,
+        "uniqueLocations": 4011
+      },
+      "concrete": {
+        "accuracy": 0.4818181818181818,
+        "newBrier": 0.36977351631157507,
+        "pixels": 220,
+        "rawBrier": 0.3224637414972405,
+        "relativeGain": -0.14671347108567678,
+        "scenes": 7,
+        "uniqueLocations": 167
+      },
+      "fabric": {
+        "accuracy": 0.8771841679227377,
+        "newBrier": 0.09122399721533962,
+        "pixels": 17913,
+        "rawBrier": 0.0807543598265757,
+        "relativeGain": -0.12964795227462678,
+        "scenes": 17,
+        "uniqueLocations": 9865
+      },
+      "food": {
+        "accuracy": 0.0,
+        "newBrier": 0.013834547952187894,
+        "pixels": 129,
+        "rawBrier": 0.46531788135596636,
+        "relativeGain": 0.9702686088231273,
+        "scenes": 5,
+        "uniqueLocations": 113
+      },
+      "glass": {
+        "accuracy": 0.78269517652909,
+        "newBrier": 0.32272077387710063,
+        "pixels": 2011,
+        "rawBrier": 0.13413034896660878,
+        "relativeGain": -1.4060235164037387,
+        "scenes": 11,
+        "uniqueLocations": 1548
+      },
+      "leather": {
+        "accuracy": 0.8071216617210683,
+        "newBrier": 0.1455276704893561,
+        "pixels": 1685,
+        "rawBrier": 0.10100185280850295,
+        "relativeGain": -0.44084159292872593,
+        "scenes": 8,
+        "uniqueLocations": 920
+      },
+      "marble": {
+        "accuracy": 0.45605700712589076,
+        "newBrier": 0.2596747890583248,
+        "pixels": 421,
+        "rawBrier": 0.2774773213641464,
+        "relativeGain": 0.0641585129130553,
+        "scenes": 6,
+        "uniqueLocations": 252
+      },
+      "metal": {
+        "accuracy": 0.43000914913083255,
+        "newBrier": 0.2417054950954304,
+        "pixels": 7651,
+        "rawBrier": 0.3579602197748885,
+        "relativeGain": 0.3247699555905055,
+        "scenes": 24,
+        "uniqueLocations": 4462
+      },
+      "mirror": {
+        "accuracy": 0.3646373056994819,
+        "newBrier": 0.20083022760749816,
+        "pixels": 1544,
+        "rawBrier": 0.43921491312962785,
+        "relativeGain": 0.5427518018992536,
+        "scenes": 4,
+        "uniqueLocations": 1148
+      },
+      "painted": {
+        "accuracy": 0.8332721263312522,
+        "newBrier": 0.13439919656419952,
+        "pixels": 13615,
+        "rawBrier": 0.12299781485734694,
+        "relativeGain": -0.0926958069952375,
+        "scenes": 24,
+        "uniqueLocations": 7864
+      },
+      "paper": {
+        "accuracy": 0.31373074346952445,
+        "newBrier": 0.2166790014525498,
+        "pixels": 7465,
+        "rawBrier": 0.42918708742818235,
+        "relativeGain": 0.4951409122046161,
+        "scenes": 24,
+        "uniqueLocations": 4522
+      },
+      "plastic": {
+        "accuracy": 0.3357036547048123,
+        "newBrier": 0.24381398191838582,
+        "pixels": 6047,
+        "rawBrier": 0.3478651223361371,
+        "relativeGain": 0.29911346017956963,
+        "scenes": 27,
+        "uniqueLocations": 3921
+      },
+      "rubber": {
+        "accuracy": 0.6084701815038893,
+        "newBrier": 0.2965406012913228,
+        "pixels": 2314,
+        "rawBrier": 0.14418335353651052,
+        "relativeGain": -1.056690970336128,
+        "scenes": 18,
+        "uniqueLocations": 1362
+      },
+      "tile": {
+        "accuracy": 0.7358916478555305,
+        "newBrier": 0.1345246621087085,
+        "pixels": 5316,
+        "rawBrier": 0.14911896729683566,
+        "relativeGain": 0.09787021364677095,
+        "scenes": 18,
+        "uniqueLocations": 3047
+      },
+      "wallpaper": {
+        "accuracy": 0.0,
+        "newBrier": 0.016278418390912104,
+        "pixels": 593,
+        "rawBrier": 0.43345986163477385,
+        "relativeGain": 0.9624453846095027,
+        "scenes": 3,
+        "uniqueLocations": 593
+      },
+      "wicker": {
+        "accuracy": 0.3108108108108108,
+        "newBrier": 0.27580227247187916,
+        "pixels": 518,
+        "rawBrier": 0.4402678099221414,
+        "relativeGain": 0.37355794301506373,
+        "scenes": 3,
+        "uniqueLocations": 320
+      },
+      "wood": {
+        "accuracy": 0.8447685144513749,
+        "newBrier": 0.09884907604601767,
+        "pixels": 11383,
+        "rawBrier": 0.10478903667831305,
+        "relativeGain": 0.056684943583651615,
+        "scenes": 24,
+        "uniqueLocations": 6275
+      }
+    },
+    "improvedScenes": 18,
+    "newBrier": 0.1638546972338635,
+    "newECE": 0.031052863665561255,
+    "pixels": 88846,
+    "rawBrier": 0.20064617260559015,
+    "rawECE": 0.16204913823376432,
+    "relativeGain": 0.18336494982163243,
+    "sampledPixels": 92160,
+    "threshold80": {
+      "gainedCorrect": 0,
+      "gainedWrong": 0,
+      "lostCorrect": 16520,
+      "lostWrong": 8973,
+      "newAccuracy": 0.943991593962937,
+      "newCoverage": 0.3534880579879792,
+      "newPixels": 31406,
+      "rawAccuracy": 0.8113850858538815,
+      "rawCoverage": 0.6404227539787948,
+      "rawPixels": 56899,
+      "rawTopNAccuracy": 0.9459975800802395
+    },
+    "views": 60
+  },
+  "scope": "DMS46 grid, held-out light directions, post hoc only",
+  "torch": "2.10.0+cu128",
+  "unselected": {
+    "accuracy": 0.6589143648812614,
+    "alwaysAccepted": 33051,
+    "bootstrap95": [
+      0.10364046663224563,
+      0.31032393318555623
+    ],
+    "byDirection": {
+      "0": {
+        "accuracy": 0.6636993076162215,
+        "newBrier": 0.16482921673013548,
+        "pixels": 40440,
+        "rawBrier": 0.19922237841117527,
+        "relativeGain": 0.17263703985129475,
+        "scenes": 27
+      },
+      "1": {
+        "accuracy": 0.6943648298816568,
+        "newBrier": 0.1578619753267271,
+        "pixels": 43264,
+        "rawBrier": 0.18466654245605557,
+        "relativeGain": 0.14515118316956122,
+        "scenes": 29
+      },
+      "10": {
+        "accuracy": 0.6764408260889564,
+        "newBrier": 0.1602426566698991,
+        "pixels": 43482,
+        "rawBrier": 0.19531536363975627,
+        "relativeGain": 0.1795696268653295,
+        "scenes": 29
+      },
+      "11": {
+        "accuracy": 0.7171514834813911,
+        "newBrier": 0.14063803621097012,
+        "pixels": 34446,
+        "rawBrier": 0.16944170761756902,
+        "relativeGain": 0.16999162609721186,
+        "scenes": 23
+      },
+      "12": {
+        "accuracy": 0.6756283145031128,
+        "newBrier": 0.15496143906276563,
+        "pixels": 43370,
+        "rawBrier": 0.19552192606633093,
+        "relativeGain": 0.20744725576099898,
+        "scenes": 29
+      },
+      "13": {
+        "accuracy": 0.6603717175743684,
+        "newBrier": 0.15950852402720506,
+        "pixels": 40138,
+        "rawBrier": 0.20866876532347262,
+        "relativeGain": 0.23558984124941118,
+        "scenes": 27
+      },
+      "14": {
+        "accuracy": 0.6679212843567761,
+        "newBrier": 0.1586905157597603,
+        "pixels": 43041,
+        "rawBrier": 0.1960737620970981,
+        "relativeGain": 0.1906590965436017,
+        "scenes": 29
+      },
+      "15": {
+        "accuracy": 0.659394212025791,
+        "newBrier": 0.15551383106912325,
+        "pixels": 40014,
+        "rawBrier": 0.20255464675342885,
+        "relativeGain": 0.2322376525953942,
+        "scenes": 27
+      },
+      "16": {
+        "accuracy": 0.6961172741679873,
+        "newBrier": 0.1491185318269502,
+        "pixels": 40384,
+        "rawBrier": 0.1858086396048288,
+        "relativeGain": 0.1974617964800227,
+        "scenes": 27
+      },
+      "17": {
+        "accuracy": 0.6844239996042935,
+        "newBrier": 0.15156361383637926,
+        "pixels": 40434,
+        "rawBrier": 0.18760057872523686,
+        "relativeGain": 0.1920941029805563,
+        "scenes": 27
+      },
+      "18": {
+        "accuracy": 0.6614932986837989,
+        "newBrier": 0.1587131383746593,
+        "pixels": 41559,
+        "rawBrier": 0.20310870363209657,
+        "relativeGain": 0.2185803191273069,
+        "scenes": 28
+      },
+      "19": {
+        "accuracy": 0.6629820920017377,
+        "newBrier": 0.15071607581697694,
+        "pixels": 41434,
+        "rawBrier": 0.2004163456627701,
+        "relativeGain": 0.24798511160073322,
+        "scenes": 28
+      },
+      "2": {
+        "accuracy": 0.5941425614862589,
+        "newBrier": 0.16466278750998897,
+        "pixels": 41554,
+        "rawBrier": 0.23299771623779666,
+        "relativeGain": 0.29328583057039626,
+        "scenes": 29
+      },
+      "20": {
+        "accuracy": 0.6112539012300349,
+        "newBrier": 0.1649178625207831,
+        "pixels": 43576,
+        "rawBrier": 0.21407659242604435,
+        "relativeGain": 0.2296315040713467,
+        "scenes": 30
+      },
+      "21": {
+        "accuracy": 0.558203977537458,
+        "newBrier": 0.17733972001683285,
+        "pixels": 40779,
+        "rawBrier": 0.24155292023874445,
+        "relativeGain": 0.2658349158372625,
+        "scenes": 28
+      },
+      "22": {
+        "accuracy": 0.6464186738165514,
+        "newBrier": 0.15545454797570807,
+        "pixels": 44383,
+        "rawBrier": 0.20078837444802658,
+        "relativeGain": 0.22577913983786457,
+        "scenes": 30
+      },
+      "23": {
+        "accuracy": 0.6746530945407404,
+        "newBrier": 0.14679810108395983,
+        "pixels": 41654,
+        "rawBrier": 0.18653425053481898,
+        "relativeGain": 0.2130233420239459,
+        "scenes": 28
+      },
+      "24": {
+        "accuracy": 0.6476865428478332,
+        "newBrier": 0.15656362472493474,
+        "pixels": 36828,
+        "rawBrier": 0.20311908638853768,
+        "relativeGain": 0.22920279177777036,
+        "scenes": 25
+      },
+      "3": {
+        "accuracy": 0.5940546715192732,
+        "newBrier": 0.15763852616357504,
+        "pixels": 37643,
+        "rawBrier": 0.21953193984962063,
+        "relativeGain": 0.2819335251555768,
+        "scenes": 26
+      },
+      "4": {
+        "accuracy": 0.6871961475542038,
+        "newBrier": 0.15492880470544043,
+        "pixels": 43401,
+        "rawBrier": 0.18907587120824368,
+        "relativeGain": 0.18059981046018547,
+        "scenes": 29
+      },
+      "5": {
+        "accuracy": 0.6620060790273556,
+        "newBrier": 0.1629183229244979,
+        "pixels": 44415,
+        "rawBrier": 0.2008809040102345,
+        "relativeGain": 0.18898053686478078,
+        "scenes": 30
+      },
+      "6": {
+        "accuracy": 0.6756882512601784,
+        "newBrier": 0.14839569272838823,
+        "pixels": 38685,
+        "rawBrier": 0.19133060665830298,
+        "relativeGain": 0.22440170278972738,
+        "scenes": 26
+      },
+      "7": {
+        "accuracy": 0.6725780704379927,
+        "newBrier": 0.14747732539808472,
+        "pixels": 40092,
+        "rawBrier": 0.19343292699639456,
+        "relativeGain": 0.23757900121713205,
+        "scenes": 27
+      },
+      "8": {
+        "accuracy": 0.6626147955768561,
+        "newBrier": 0.15559387616303402,
+        "pixels": 37349,
+        "rawBrier": 0.2000320402603454,
+        "relativeGain": 0.2221552309293766,
+        "scenes": 25
+      },
+      "9": {
+        "accuracy": 0.6696596418323933,
+        "newBrier": 0.16009967128658728,
+        "pixels": 40428,
+        "rawBrier": 0.20082465857803347,
+        "relativeGain": 0.20278877892687608,
+        "scenes": 27
+      }
+    },
+    "byMaterial": {
+      "cardboard": {
+        "accuracy": 0.6432101111850232,
+        "newBrier": 0.21107223153894594,
+        "pixels": 21046,
+        "rawBrier": 0.19270395594971718,
+        "relativeGain": -0.09531862228101673,
+        "scenes": 17,
+        "uniqueLocations": 2134
+      },
+      "carpet": {
+        "accuracy": 0.0,
+        "newBrier": 0.11819491963703006,
+        "pixels": 4495,
+        "rawBrier": 0.3798438692886902,
+        "relativeGain": 0.6888328884750298,
+        "scenes": 19,
+        "uniqueLocations": 861
+      },
+      "ceramic": {
+        "accuracy": 0.24311338885329917,
+        "newBrier": 0.2734969932985102,
+        "pixels": 6244,
+        "rawBrier": 0.3934790927019228,
+        "relativeGain": 0.30492623783267736,
+        "scenes": 13,
+        "uniqueLocations": 1161
+      },
+      "clearPlastic": {
+        "accuracy": 0.5746334211771066,
+        "newBrier": 0.18984909585318224,
+        "pixels": 73995,
+        "rawBrier": 0.2508453010397037,
+        "relativeGain": 0.24316263822245965,
+        "scenes": 22,
+        "uniqueLocations": 7305
+      },
+      "concrete": {
+        "accuracy": 0.44837758112094395,
+        "newBrier": 0.3348510180014033,
+        "pixels": 2373,
+        "rawBrier": 0.3156650895251466,
+        "relativeGain": -0.060779380149759366,
+        "scenes": 11,
+        "uniqueLocations": 650
+      },
+      "fabric": {
+        "accuracy": 0.8892266843022194,
+        "newBrier": 0.08803368858370601,
+        "pixels": 202621,
+        "rawBrier": 0.07338581558175608,
+        "relativeGain": -0.19960087498968182,
+        "scenes": 26,
+        "uniqueLocations": 12418
+      },
+      "foliage": {
+        "accuracy": 0.0,
+        "newBrier": 0.12697568300110618,
+        "pixels": 1,
+        "rawBrier": 0.1397305021228954,
+        "relativeGain": 0.09128156650128638,
+        "scenes": 1,
+        "uniqueLocations": 1
+      },
+      "food": {
+        "accuracy": 0.0,
+        "newBrier": 0.010067251160696747,
+        "pixels": 952,
+        "rawBrier": 0.431004906900546,
+        "relativeGain": 0.9766423746005756,
+        "scenes": 13,
+        "uniqueLocations": 236
+      },
+      "glass": {
+        "accuracy": 0.6955784932984131,
+        "newBrier": 0.2826899711964172,
+        "pixels": 25964,
+        "rawBrier": 0.17537667912751656,
+        "relativeGain": -0.6119017226393768,
+        "scenes": 20,
+        "uniqueLocations": 4485
+      },
+      "leather": {
+        "accuracy": 0.7731635849247247,
+        "newBrier": 0.15206167823655867,
+        "pixels": 19794,
+        "rawBrier": 0.11982394218092791,
+        "relativeGain": -0.26904252579967247,
+        "scenes": 11,
+        "uniqueLocations": 1718
+      },
+      "marble": {
+        "accuracy": 0.3542706964520368,
+        "newBrier": 0.308822618548326,
+        "pixels": 3805,
+        "rawBrier": 0.34879902072782815,
+        "relativeGain": 0.11461156655796978,
+        "scenes": 8,
+        "uniqueLocations": 466
+      },
+      "metal": {
+        "accuracy": 0.41789875315118896,
+        "newBrier": 0.2324785266629777,
+        "pixels": 88062,
+        "rawBrier": 0.35472732054233824,
+        "relativeGain": 0.34462751189408214,
+        "scenes": 29,
+        "uniqueLocations": 7327
+      },
+      "mirror": {
+        "accuracy": 0.3225946049911045,
+        "newBrier": 0.17206963874668438,
+        "pixels": 20797,
+        "rawBrier": 0.43212617112921403,
+        "relativeGain": 0.601806948426569,
+        "scenes": 5,
+        "uniqueLocations": 1457
+      },
+      "painted": {
+        "accuracy": 0.8542309520038017,
+        "newBrier": 0.10893928095442829,
+        "pixels": 157825,
+        "rawBrier": 0.09733946707092796,
+        "relativeGain": -0.11916866028296558,
+        "scenes": 29,
+        "uniqueLocations": 10707
+      },
+      "paper": {
+        "accuracy": 0.29922852133255406,
+        "newBrier": 0.2160166729658416,
+        "pixels": 85550,
+        "rawBrier": 0.41842080835662293,
+        "relativeGain": 0.48373343616857334,
+        "scenes": 26,
+        "uniqueLocations": 9094
+      },
+      "plastic": {
+        "accuracy": 0.32646686244026024,
+        "newBrier": 0.24727763283966886,
+        "pixels": 69468,
+        "rawBrier": 0.36297450309942286,
+        "relativeGain": 0.3187465490601231,
+        "scenes": 27,
+        "uniqueLocations": 7491
+      },
+      "rubber": {
+        "accuracy": 0.5391608391608391,
+        "newBrier": 0.211337927606297,
+        "pixels": 30030,
+        "rawBrier": 0.19626269131375573,
+        "relativeGain": -0.07681152332941976,
+        "scenes": 22,
+        "uniqueLocations": 2976
+      },
+      "tile": {
+        "accuracy": 0.6971438719989667,
+        "newBrier": 0.1503225321963855,
+        "pixels": 61937,
+        "rawBrier": 0.18180459463082652,
+        "relativeGain": 0.173164283875051,
+        "scenes": 22,
+        "uniqueLocations": 6114
+      },
+      "wallpaper": {
+        "accuracy": 0.0,
+        "newBrier": 0.018404538242118074,
+        "pixels": 2312,
+        "rawBrier": 0.4235320809008846,
+        "relativeGain": 0.9565451141198791,
+        "scenes": 11,
+        "uniqueLocations": 1563
+      },
+      "wicker": {
+        "accuracy": 0.2651844691477364,
+        "newBrier": 0.22964974654030829,
+        "pixels": 6207,
+        "rawBrier": 0.4494595420822792,
+        "relativeGain": 0.48905357426304674,
+        "scenes": 8,
+        "uniqueLocations": 684
+      },
+      "wood": {
+        "accuracy": 0.8408775257239288,
+        "newBrier": 0.09886096339799642,
+        "pixels": 133922,
+        "rawBrier": 0.10455615184462767,
+        "relativeGain": 0.054470142083025475,
+        "scenes": 26,
+        "uniqueLocations": 8642
+      }
+    },
+    "fixedLocations": 46080,
+    "improvedScenes": 19,
+    "newBrier": 0.1567731964495382,
+    "newECE": 0.031335748670193224,
+    "pixels": 1022793,
+    "rawBrier": 0.20020723754194497,
+    "rawECE": 0.17294310155519607,
+    "relativeGain": 0.21694540929524098,
+    "sampledPixels": 1059840,
+    "stableAcceptedLabel": 17599,
+    "threshold80": {
+      "gainedCorrect": 0,
+      "gainedWrong": 0,
+      "lostCorrect": 196484,
+      "lostWrong": 106478,
+      "newAccuracy": 0.9493358206729374,
+      "newCoverage": 0.36058224880303247,
+      "newPixels": 368801,
+      "rawAccuracy": 0.8136798245809906,
+      "rawCoverage": 0.656792723454306,
+      "rawPixels": 671763,
+      "rawTopNAccuracy": 0.9494388572699098
+    },
+    "views": 690
+  }
+}

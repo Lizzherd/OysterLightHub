@@ -1,0 +1,48 @@
+{
+  "id": "Apollo/Pyrois/1.1.0-rc.1",
+  "prior": "abfc467e3e41643cb313e21e8c9e780202bb8e59b9c5774b33a0dcdbe2ef8bdf",
+  "purpose": "Research candidate only. Preserve the previous rejection. Compare frozen baseline and prior candidate against new mixed supervision without scoring any model on its own predictions. No application default switch.",
+  "seed": 123218,
+  "sources": {
+    "real": "JD LaPa, prior archive and isolation",
+    "synthetic": "https://github.com/microsoft/FaceSynthetics",
+    "centralSha256": "8aa624d97756d18d400ba00f664eafd85b61661ca91360a7fdd4a7cbb7f59c2c",
+    "firstRender": 57400,
+    "count": 4096
+  },
+  "split": {
+    "realTrain": "Original precomputed Pyrois training features only",
+    "realDev": "Next 420 unique source photographs after training",
+    "realHoldout": "All remaining unused train source photographs plus first 719 unused val source photographs. Each is used once for main scoring.",
+    "appearance": "Review the first 360 of the 719 new val photographs before prediction. Mark obvious cosmetic styling and strongly directional light visually. These are appearance cues, not verified makeup history or measured light directions. Use original pixel masks only.",
+    "stress": "Last 360 unused val photos, separated from holdout and training. Fixed clean detection for original, one warm/cool side-light perturbation and one simulated occluder per photograph. Each intervention records defined reference pixels. This does not qualify as real facial occlusion evidence.",
+    "render": "Exclude previous renders by file digest and mirrored dHash at <=4 bits. Exclude duplicate frames by dHash and exact data across splits. Deterministic SHA ordering of new frames, first 1700 for fitting, next 350 for validation, remainder for independent test. No reliable identity field."
+  },
+  "training": {
+    "base": "Keep original YuNet and BiSeNet weights, residual architecture and feature protocol from 1.0.0-rc.1.",
+    "hidden": 32,
+    "maxSamplesPerFace": 1024,
+    "epochs": 10,
+    "batchSize": 16384,
+    "learningRate": 0.004,
+    "syntheticLossMultipliers": [
+      1,
+      2.8,
+      5.6
+    ],
+    "fraction": 1,
+    "optimizer": "AdamW, weight decay 0.005, cosine schedule to 0.0003, deterministic CPU-shuffled order, CUDA forward/backward"
+  },
+  "selection": "Evaluate all three candidates on disjoint real and render development sets. Require real gain >=0.5pp, synthetic gain >=0, boundary F1 nonnegative, no single class losing more than 1pp and no skin loss over 0.5pp, both domains. Each validation >=300. Lexicographic best by min(realGain,renderGain), then realGain. If none pass, freeze the highest minimum gain for diagnosis only. The candidate is compared to the same original model per image throughout. Repeat no selection after exposure to independent results.",
+  "confirmation": {
+    "sameRealThresholds": true,
+    "minimumReal": 1200,
+    "minimumRender": 1000,
+    "pairedBootstrapSamples": 2000,
+    "minimumCI": "paired IoU gain lower 95% bound >0 in real, >=0 in render",
+    "renderGlasses": "At least 30 images and no loss greater than 0.3pp",
+    "controlled": "At least 250 simulated interventions. Occluder spill into skin or parts increases by <=0.25pp. Lighting stress mIoU and boundary F1 not below baseline. Report absolute error and observed conditions separately.",
+    "appearance": "Report visible cosmetic or directional-light subgroup support and results. Require at least 30 images and no aggregate mIoU decline in each. Never infer actual cosmetics or lighting calibrations.",
+    "release": "Experimental only. Actual facewear evidence remains mandatory before considering a default release; simulated masks and glasses are inadequate. Do not reuse v1.0 holdout for selection or scoring."
+  }
+}

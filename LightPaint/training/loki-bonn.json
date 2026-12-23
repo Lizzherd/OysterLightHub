@@ -1,0 +1,141 @@
+{
+  "protocol": "Loki/Bonn-stress/1",
+  "lockedModel": "2df095e0fd61730316e49aafee63e0f83ccbb055bbba4941786ed54336df27c7",
+  "candidate": "1.2.0",
+  "reference": "1.0.0",
+  "targets": [
+    "directionRange",
+    "directionRangeTail",
+    "highlightSpan",
+    "temporaryBrightPercent",
+    "medianLuma"
+  ],
+  "viewsPerSwatch": 81,
+  "lightingDirectionsAvailable": 81,
+  "packetsPerView": 3,
+  "sourceCountPerPacket": 5,
+  "responseCountPerPacket": 20,
+  "unusedDirectionsPerView": 6,
+  "resizeTo": 256,
+  "use": "stress only, full-frame material photographs outside indoor deployment conditions",
+  "excludedCorruptFrames": 3,
+  "swatches": {
+    "CORDUROY": {
+      "material": "fabric",
+      "archiveSha256": "51953172ee3ed4e501200c77b35ce6048f3802e631d9abc4ed4487669b5a6abb",
+      "excludedPackets": 0,
+      "inputs": {
+        "inputs": 1215,
+        "unseenLabels": 0,
+        "conditionalInputs": 1204
+      },
+      "measuredMedian": [
+        40.5,
+        63.87,
+        34.5,
+        34.863,
+        88.25
+      ],
+      "referenceMAE": [
+        10.781996,
+        13.844436,
+        9.768909,
+        20.818848,
+        18.533255
+      ],
+      "candidateMAE": [
+        7.642163,
+        11.887336,
+        12.876587,
+        25.886753,
+        22.339231
+      ],
+      "gainByTargetPct": [
+        29.121069,
+        14.136364,
+        -31.811917,
+        -24.342871,
+        -20.535927
+      ],
+      "meanGainPct": -6.686657
+    },
+    "FLOORTILE": {
+      "material": "tile",
+      "archiveSha256": "f713e4c0a765a1acf08f1563921e8a5ec5122cbe7fc96ae2664bd25a5155e926",
+      "excludedPackets": 2,
+      "inputs": {
+        "inputs": 1205,
+        "unseenLabels": 0,
+        "conditionalInputs": 1205
+      },
+      "measuredMedian": [
+        27.4,
+        46.97,
+        32.925,
+        18.945,
+        96.0
+      ],
+      "referenceMAE": [
+        17.466631,
+        17.153212,
+        10.595129,
+        28.516079,
+        20.706054
+      ],
+      "candidateMAE": [
+        18.872891,
+        27.461065,
+        4.167359,
+        38.957248,
+        25.651354
+      ],
+      "gainByTargetPct": [
+        -8.051128,
+        -60.092847,
+        60.667215,
+        -36.615025,
+        -23.883352
+      ],
+      "meanGainPct": -13.595027
+    },
+    "PINKTILE": {
+      "material": "tile",
+      "archiveSha256": "05e94ada7a375fc9e3525d6e76b866175d2d93823fb7a95cd2740cfb270d8ff6",
+      "excludedPackets": 1,
+      "inputs": {
+        "inputs": 1210,
+        "unseenLabels": 0,
+        "conditionalInputs": 0
+      },
+      "measuredMedian": [
+        5.0,
+        7.035,
+        5.0,
+        0.0,
+        149.5
+      ],
+      "referenceMAE": [
+        39.697091,
+        56.834603,
+        16.693545,
+        48.91438,
+        30.437455
+      ],
+      "candidateMAE": [
+        39.697091,
+        56.834603,
+        16.693545,
+        48.91438,
+        30.437455
+      ],
+      "gainByTargetPct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "meanGainPct": 0.0
+    }
+  }
+}

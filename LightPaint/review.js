@@ -19,6 +19,7 @@
     detail:['局部纹理反差下降','优先用柔光保留局部反差，避免大面积高流量覆盖材质。'],
     tint:['保护色偏移','分离染色光与亮度层，减弱保护区内的有色漫反射，避免全局串色。'],
     emptyMask:['生成了空蒙版','每层先画出受光面，再在这一层扣除遮挡。不要将擦除笔触单独放在新图层。'],
+    contactEdge:['接触边缘出现较强暗带','放大核对接触点附近的指尖、鞋面或物体轮廓。如果阴影越界，保护主体并提高「保护区羽化」，或用低流量橡皮擦修正。保留合理的贴地投影。'],
     contact:['接触影可能压到主体','核查手指、鞋面或产品底边。接触影只留在承接面的缝隙，已有深影时减小流量，擦回物体表面。'],
     bounce:['局部反光的远处增亮更强','检查近处和远处是否确为同材质、同朝向且无遮挡。核实后再按距离、遮挡和面朝向调整范围，保留原有纹理和镜面高光。'],
     still:['几乎看不到变化','先核对蒙版与选区交集、灯位和目标，确认有效覆盖后再调整强度。']
@@ -51,6 +52,30 @@
     return {role:p.role,n,before:round(a/n),after:round(b/n),delta:round((b-a)/n),
       sdBefore:sd(a,u),sdAfter:sd(b,v),cast:round(Math.max(Math.abs(rg),Math.abs(bg))/n)};
   }
+  // A single well-preserved contact probe can miss an adjacent finger.
+  // Measure the 90th percentile of darkening just outside the same object.
+  // This is a review hint; a real cast shadow can legitimately be dark.
+  function contactEdge(img,out,p){
+    const {width:w,height:h,apollo,data}=img;
+    if(!apollo||!p||apollo.data?.length!==w*h*4)return;
+    const ox=Math.min(w-1,Math.floor(p.x*w/1000)),oy=Math.min(h-1,Math.floor(p.y*h/1000));
+    const raw=apollo.data,id=raw[4*(oy*w+ox)];
+    if(!id)return;
+    const unit=Math.min(w,h)/1000,r=Math.max(5,Math.ceil(Math.max(14,3*p.radius)*unit));
+    const drops=[];
+    for(let y=Math.max(1,oy-r);y<=Math.min(h-2,oy+r);y++){
+      for(let x=Math.max(1,ox-r);x<=Math.min(w-2,ox+r);x++){
+        if((x-ox)**2+(y-oy)**2>r*r)continue;
+        const j=4*(y*w+x);
+        if(!data[j+3]||raw[j]===id)continue;
+        if(raw[j-4]!==id&&raw[j+4]!==id&&raw[j-w*4]!==id&&raw[j+w*4]!==id)continue;
+        drops.push(luma(data,j)-luma(out,j));
+      }
+    }
+    if(drops.length<5)return;
+    drops.sort((a,b)=>a-b);
+    return round(drops[Math.floor((drops.length-1)*.9)]);
+  }
   function evaluate(img,out,points){
     const probes=P.validProbes(points),values=probes.map(p=>sample(img,out,p)).filter(Boolean);
     const d=Object.fromEntries(values.map(s=>[s.role,s]));
@@ -78,9 +103,13 @@
     if(d.highlight?.before>=210)tests.white=d.highlight.delta;
     if(d.texture?.sdBefore>=6)tests.detail=round(100*(1-d.texture.sdAfter/d.texture.sdBefore));
     if(d.neutral)tests.tint=d.neutral.cast;
-    if(d.contact)tests.contact=-d.contact.delta;
+    if(d.contact){
+      tests.contact=-d.contact.delta;
+      const drop=contactEdge(img,out,probes.find(p=>p.role==='contact'));
+      if(drop!==undefined)tests.contactEdge=drop;
+    }
     if(d.nearBounce&&d.farBounce)tests.bounce=round(d.farBounce.delta-d.nearBounce.delta);
-    const limits={clip:.05,nearwhite:.01,face:16,skin:28,eye:12,lip:16,spill:6,contrast:6,white:3,detail:24,tint:10,contact:12,bounce:8};
+    const limits={clip:.05,nearwhite:.01,face:16,skin:28,eye:12,lip:16,spill:6,contrast:6,white:3,detail:24,tint:10,contact:12,contactEdge:20,bounce:8};
     const flags=Object.keys(tests).filter(k=>k==='still'?tests[k]<.005:tests[k]>limits[k]&&(k!=='nearwhite'||near>=4));
     return {values,tests,flags,brighter:pct(brighter),darker:pct(darker),newClips:clipped,newNearWhites:near};
   }
@@ -160,11 +189,31 @@
   }
   function parameters(plan){
     const visible=plan.layers.filter(l=>l.visible!==false&&l.opacity>0);
-    const strokes=visible.flatMap(l=>l.regions.filter(r=>r.op==='paint'&&r.flow>0));
-    const range=k=>strokes.length?[Math.min(...strokes.map(r=>r[k])),Math.max(...strokes.map(r=>r[k]))]:[];
-    const blends={};
-    for(const l of visible)blends[l.blend]=(blends[l.blend]||0)+1;
-    return {layers:visible.length,blends,strokes:strokes.length,flow:range('flow'),feather:range('feather')};
+    const flow=[],feather=[],localFeather=[],blends={},methods={};
+    let strokes=0,erasers=0,gradients=0,local=0,colors=0;
+    for(const l of visible){
+      const method=l.adjustment?.kind||(l.finish?.curve?.length?'curves':'solid');
+      methods[method]=(methods[method]||0)+1;
+      blends[l.blend]=(blends[l.blend]||0)+1;
+      if(l.colorRange)colors++;
+      for(const part of [l,...(l.patches||[])])for(const r of part.regions){
+        const controls=r.shape==='brush'?r.points:[r];
+        if(!controls.some(p=>p.flow>0))continue;
+        if(r.op==='erase'){erasers++;continue;}
+        strokes++;
+        if(part!==l)local++;
+        if(r.shape==='gradient')gradients++;
+        const soft=part===l?feather:localFeather;
+        for(const p of controls){
+          if(p.flow<=0)continue;
+          flow.push(p.flow);
+          for(const width of [p.feather,p.featherLeft])if(Number.isFinite(width))soft.push(width);
+        }
+      }
+    }
+    const range=a=>a.length?[Math.min(...a),Math.max(...a)].map(n=>Math.round(n*100)/100):[];
+    return {layers:visible.length,blends,methods,strokes,erasers,gradients,local,colors,
+      flow:range(flow),feather:range(feather),localFeather:range(localFeather)};
   }
   return {format,empty,validate,portrait,scopes,scopeFor,guides,inspect,evaluate,compare,update,select,activePattern,parameters};
 });

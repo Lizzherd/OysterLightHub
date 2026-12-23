@@ -1,0 +1,123 @@
+{
+  "release": "1.3.0",
+  "version": "1.3.1-side.dev.2",
+  "usage": "Post-hoc descriptive ranges only. Never convert quantiles to brush flow, color temperature or exposure.",
+  "aggregation": "Across images, equal author weights. medianBand is the median of image P25, P50, P75 respectively.",
+  "sourceSha256": "f1194f86628cccdfab1d955e96cf3c7fdac8ffa105bd82c0b1b9baac32192e9b",
+  "images": 165,
+  "authors": 83,
+  "signals": {
+    "cheekGap": {
+      "medianBand": [
+        5.25,
+        10.25,
+        17.92
+      ],
+      "observedP25P50P75": [
+        4.28,
+        10.71,
+        19.03
+      ],
+      "belowBand": 0.31526,
+      "aboveBand": 0.29839
+    },
+    "eyeContrast": {
+      "medianBand": [
+        79.04,
+        99.84,
+        119.52
+      ],
+      "observedP25P50P75": [
+        75.11,
+        102.02,
+        121.36
+      ],
+      "belowBand": 0.249,
+      "aboveBand": 0.27088
+    },
+    "edgeRange": {
+      "medianBand": [
+        40.02,
+        54.41,
+        72.81
+      ],
+      "observedP25P50P75": [
+        35.91,
+        52.66,
+        79.28
+      ],
+      "belowBand": 0.23333,
+      "aboveBand": 0.27349
+    },
+    "sideDifference": {
+      "medianBand": [
+        11.09,
+        23.81,
+        42.68
+      ],
+      "observedP25P50P75": [
+        7.54,
+        20.4,
+        50.0
+      ],
+      "belowBand": 0.29116,
+      "aboveBand": 0.22068
+    },
+    "faceWarmth": {
+      "medianBand": [
+        25.72,
+        33.38,
+        40.77
+      ],
+      "observedP25P50P75": [
+        9.59,
+        33.92,
+        51.12
+      ],
+      "belowBand": 0.23835,
+      "aboveBand": 0.33233
+    },
+    "edgeColorDifference": {
+      "medianBand": [
+        5.14,
+        11.45,
+        22.08
+      ],
+      "observedP25P50P75": [
+        5.0,
+        11.12,
+        25.93
+      ],
+      "belowBand": 0.24438,
+      "aboveBand": 0.24337
+    },
+    "faceSeparation": {
+      "medianBand": [
+        30.35,
+        46.17,
+        67.94
+      ],
+      "observedP25P50P75": [
+        10.52,
+        45.45,
+        109.37
+      ],
+      "belowBand": 0.31667,
+      "aboveBand": 0.2257
+    },
+    "cheekReserve": {
+      "medianBand": [
+        47.83,
+        54.51,
+        60.8
+      ],
+      "observedP25P50P75": [
+        37.67,
+        52.43,
+        74.65
+      ],
+      "belowBand": 0.24478,
+      "aboveBand": 0.24398
+    }
+  }
+}

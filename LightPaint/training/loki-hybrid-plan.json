@@ -1,0 +1,66 @@
+{
+  "protocol": "Loki/train-LOBO/1",
+  "version": "1.5.0",
+  "status": "experimental; no upgrade from cross-validation alone",
+  "scope": "Eight original training buildings only, leave one building out. No validation, Everett, Bonn or user photos.",
+  "eligibility": "Only supported original source images with valid measurements eligible for conditioning. Exclude identical static fallbacks.",
+  "baseline": "1.2.0 refitted on the other seven buildings within each fold",
+  "network": {
+    "trainLayers": [
+      46,
+      48,
+      32,
+      15
+    ],
+    "exportLayers": [
+      46,
+      48,
+      32,
+      2
+    ],
+    "seeds": [
+      743,
+      1129
+    ],
+    "epochs": 48,
+    "batch": 1024,
+    "optimization": "Same as 1.4.0. Prune all outputs except first two medians for inference. Round retained weights to seven decimals."
+  },
+  "editedTargets": [
+    "directionRange",
+    "directionRangeTail"
+  ],
+  "preservedTargets": [
+    "highlightSpan",
+    "temporaryBrightPercent",
+    "medianLuma"
+  ],
+  "intervals": "Interpolate both medians by one shared weight and translate each old interval by that median shift. Clamp to [0,510] and raise tail to range if needed.",
+  "weights": [
+    0.5,
+    0.75,
+    1
+  ],
+  "units": "Equal buildings for MAE, interval coverage, pinball loss, and within each material. Test the active target pair versus 1.2.0. Other outputs must be bitwise unchanged.",
+  "gates": {
+    "meanActiveMAEGainMinPct": 3,
+    "eachActiveMAEGainMinPct": 1,
+    "improvedBuildingMinCount": 6,
+    "worstBuildingGainMinPct": -3,
+    "eachActivePinballGainMinPct": 0,
+    "calibratedCoverageMin": 0.4,
+    "calibratedCoverageMax": 0.6,
+    "maxIncreaseInDeviationFromHalf": 0.015,
+    "commonMaterialMinRegionCount": 20,
+    "commonMaterialMinBuildingCount": 4,
+    "minShareImprovedCommonMaterials": 0.66666666,
+    "worstCommonMaterialGainMinPct": -3,
+    "monotoneAndBounded": true,
+    "untouchedOtherTargets": true,
+    "positiveLowerBootstrapBound": true
+  },
+  "uncertainty": "Resample the eight held-out building error vectors with replacement, 2000 samples, seed 743. Lower bound is the 2.5th percentile of mean active gain.",
+  "choice": "Largest passing mean active gain. Prefer the smaller neural weight if within 0.25 percentage points of that gain. Otherwise keep trees.",
+  "application": "No automatic promotion. Next independent evaluation should require all original gates, no degradation on untouched outputs and >=3% MAE gain across five targets vs deployed version.",
+  "performance": "Benchmark only in a separate Node process. Add at most 160 KiB, estimated median cost for five conditional material calls below 2 ms and P95 below 5 ms. No edits to current runtime."
+}

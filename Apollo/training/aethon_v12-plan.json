@@ -1,0 +1,78 @@
+{
+  "id": "Apollo/Aethon/ATR-fusion/v1.2.0",
+  "purpose": "Compare CUDA-trained clothing adapters with frozen 1.0.0 using new ATR images. No install.",
+  "seed": 12073,
+  "inputs": [
+    "train-00000-of-00002.parquet",
+    "validation-00000-of-00001.parquet"
+  ],
+  "neverOpen": [
+    "test-00000-of-00001.parquet",
+    "gear-pixels/*.npz contents"
+  ],
+  "partition": "Exclude all 1000 prior RGB hashes from gear-pixels file names. Reject exact RGB matches and horizontal/mirror 64-bit dHash distance <=4 among train and validation images, with prior, new validation, new train priority. Within each group sort by seeded SHA256 of RGB key. Alternate validation keys between development and sealed audit. Every twentieth new train key is for temperature calibration only.",
+  "identity": "No author field. No shared detected image between partitions, not an author or subject split. Original clothing encoders may have seen ATR.",
+  "program": "clothing_samples.py normalization, order, mirror averaging, raw logits and label mapping. CUDA required on both frozen encoders. 128x176, each class bilinear logits and nearest labels. Float16 cache. Same 2048 uniformly sampled pixels per image as ATR-fusion/v1.",
+  "rareIds": [
+    1,
+    3,
+    8,
+    14
+  ],
+  "trainAugmentation": "For each rare class in each image, sample up to 64 additional distinct labeled pixels. Give all rows of that class in that image the original expected uniform mass divided by its final sampled count. Never oversample evaluation.",
+  "model": {
+    "input": 36,
+    "hidden": 64,
+    "output": 15,
+    "activation": "SiLU",
+    "dropout": 0.05,
+    "base": "1.0.0 scores with frozen temperature",
+    "residual": "zero final layer initialization",
+    "seeds": [
+      12073,
+      31079
+    ],
+    "epochs": 12,
+    "batch": 49152,
+    "lr": 0.004,
+    "etaMin": 0.0004,
+    "optimizer": "AdamW",
+    "weightDecay": 0.005,
+    "classPowers": [
+      0,
+      0.15,
+      0.3
+    ],
+    "classWeightCap": 4,
+    "fractions": [
+      0.5,
+      0.75,
+      1
+    ],
+    "combine": "Average residual logits over two seeds. Calibrate one positive scalar per blend using every fourth uniform calibration pixel only."
+  },
+  "primary": "All 22528 pixels in each held-out image. Foreground mIoU across 14 classes, excluding empty unions only. Compare on identical pixels with 1.0.0 and record changed classes and calibration.",
+  "secondary": "Original 2048 uniform pixels in the same images.",
+  "gates": {
+    "minDenseGain": 0.003,
+    "minSampleGain": 0,
+    "maximumAccuracyDrop": 0.001,
+    "coreIds": [
+      2,
+      4,
+      9,
+      10,
+      12
+    ],
+    "coreMinPixels": 500,
+    "coreMaxDrop": 0.01,
+    "rareMeanMinGain": 0,
+    "minimumImagesForClassGuard": 20,
+    "anyClassMaxDrop": 0.02,
+    "maxNllIncrease": 0,
+    "auditBootstrapMinGain": 0,
+    "auditResamples": 2000
+  },
+  "selection": "Require all non-bootstrap gates on development. Highest dense foreground mIoU wins, then higher accuracy, then smaller blend and lower class power. Save selection and weights before loading audit scores. No audit if none eligible. Never tune on audit.",
+  "review": "Require all gates again on sealed audit, including strictly positive 2.5th percentile paired image bootstrap mIoU gain. Report results to human reviewer. No automatic change to Apollo."
+}

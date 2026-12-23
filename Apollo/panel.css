@@ -1,0 +1,97 @@
+/* Local semantic map and region editor inside AgPicasso. */
+#apStrip{display:flex;align-items:center;gap:2px;margin:9px 0 11px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#apOpen{padding:6px 4px 6px 9px;gap:7px;flex:1;justify-content:flex-start;font-size:13px;font-weight:600;color:var(--ink);min-width:0}
+#apOpen b{font-weight:500;margin-left:3px}
+#apOpen small{margin-left:auto;font-weight:400;color:var(--blue);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+#apUse{display:flex;align-items:center;cursor:pointer;padding:8px 11px 8px 5px}
+#apUse input{appearance:none;position:relative;width:30px;height:18px;border-radius:14px;background:#d6dbe3}
+#apUse input:checked{background:var(--blue)}
+#apUse input::after{content:"";position:absolute;width:12px;height:12px;top:2px;left:2px;border-radius:50%;background:white}
+#apUse input:checked::after{left:14px}
+#apUse input:disabled{opacity:.45}
+#apEdit{font-size:12px;border:1px solid #dae4f8;max-width:100%;white-space:normal;color:var(--blue);margin:0 0 7px}
+#atlas{padding:0;width:min(1390px,96vw);height:min(910px,92dvh);max-height:96dvh;background:white;overflow:hidden}
+#atlas[open]{display:flex;flex-direction:column}
+.apTitle{display:flex;align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.apTitle h2{font-size:17px;line-height:1.5}
+#apSummary,.apNotes p,#apHint{font-size:12px;color:var(--muted);line-height:1.65}
+.apTitle button:not(.icon){background:var(--subtle);color:var(--blue);font-weight:500}
+.apWork{display:grid;grid-template-columns:minmax(0,1fr) minmax(327px,27%);min-height:0;flex:1}
+.apImage{min-width:0;min-height:0;background:#151a24;display:flex;flex-direction:column;align-items:stretch;color:#eef3fd}
+#apStage{display:flex;align-items:center;justify-content:center;min-height:0;flex:1;padding:14px 14px 4px}
+#apMap{max-width:100%;max-height:100%;cursor:crosshair;display:block}
+.apTools,.apTools label,#apModes{display:flex;align-items:center;gap:6px;justify-content:center}
+.apTools{margin-top:9px;gap:13px;flex-wrap:wrap;padding:0 8px}
+#apModes{border-radius:13px;background:#ffffff15;padding:3px;gap:2px}
+.apTools label{font-size:12px;color:#cbd3df}
+#atlas .apTools button{color:#e1e8f5;font-size:12px;min-height:30px}
+#atlas .apTools button[aria-pressed=true]{background:white;color:#1b509e;font-weight:600}
+#atlas .apTools button:hover{background:#ffffff20;color:white}
+#apMix{width:82px}
+#apHint{color:#c1cee3;text-align:center;margin:7px 9px 12px;min-height:19px}
+.apNotes{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:16px;background:white}
+#apTeams{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#apTeams button{padding:6px 6px;gap:5px;border:1px solid var(--line);text-align:left;justify-content:flex-start;border-radius:13px}
+#apTeams button img{width:39px;height:39px}
+#apTeams strong,#apTeams small{display:block}
+#apTeams strong{font-weight:600;color:var(--ink);font-size:13px}
+#apTeams small{font-size:11px;line-height:1.6}
+#apTeams button[aria-pressed=true],#apLayer button[aria-pressed=true]{border-color:#86b2fc;background:#eef4ff;color:#0b57d0}
+#apRegions,#apMaterial,#apName{width:100%;height:35px;padding:6px 7px;border-color:var(--line);background:white;font-size:13px;color:var(--ink)}
+.apRow{display:grid;align-items:center;grid-template-columns:56px minmax(0,1fr);gap:6px;font-size:12px;color:var(--muted);margin:12px 0}
+#apDetail,#apLayer,#apAbout{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+#apSignal{color:#375172;font-size:13px}
+#apSignal.review{color:#9d4d0a}
+#apGuess{min-height:22px}
+#apAck{color:#147358;margin-top:4px}
+.apBtns{display:flex;align-items:center;gap:6px;margin:10px 0 4px;flex-wrap:wrap}
+#apDetail .apBtns{justify-content:flex-end}
+#apGuard{margin:11px 0}
+#apGuard label{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:13px}
+#apFeather{width:100%;margin:6px 0}
+#apWidth{font-weight:500;font-variant-numeric:tabular-nums;color:var(--blue)}
+#apLayerName{font-weight:600;overflow-wrap:anywhere}
+#apLayerInfo{margin-top:5px;overflow-wrap:anywhere}
+#apLayer button{border:1px solid var(--line);font-size:12px;color:var(--blue)}
+#apLayer button:last-child{color:var(--muted)}
+#apAbout{font-size:12px}
+#atlas:focus-visible{outline:0}
+@media(max-width:1090px){#openLocal span{display:none}#openLocal{padding:0;width:31px}}
+@media(max-width:800px){
+ #atlas{height:96dvh;width:97vw;max-width:97vw;overflow:auto}
+ .apTitle{padding:6px 9px;gap:5px}
+ .apTitle h2{font-size:15px}
+ .apTitle img{width:35px}
+ #apSummary{display:none}
+ .apTitle button{font-size:12px;padding:3px 7px;gap:3px}
+ .apWork{display:block}
+ .apImage{height:55dvh;min-height:270px}
+ #apStage{padding:6px 6px 0}
+ .apTools{margin-top:5px;gap:5px}
+ .apNotes{padding:12px 15px;overflow:visible}
+ #apHint{margin:3px 5px 7px}
+ #apModes button{padding:3px 8px}
+ #apTeams button{justify-content:center}
+}
+@media(max-width:490px){
+ .apTitle button svg:not(#apClose svg){display:none}
+ .apTitle button{padding:4px}
+ .apTitle img{width:30px;height:32px}
+ #apMix{width:65px}
+ .apTools label{font-size:0}
+ #apUnselect{padding:3px 6px}
+ #openLocal{padding:0;width:26px}
+ #apTeams button img{width:32px;height:32px}
+}
+@media(max-width:359px){#openStage span,#apOpen b,.apTitle img{display:none}#apTeams button{gap:3px;padding:4px}}
+#apPrecisionRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 12px;padding:4px 1px}
+#apPrecisionRow[hidden]{display:none}
+#apPrecisionRow>div{min-width:0}
+#apPrecisionRow label{color:var(--ink);font-size:13px;line-height:1.6;font-weight:550;display:block}
+#apResolution{display:block;color:var(--muted);font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+#apPrecision{flex:0 0 106px;font-size:12px;border:1px solid var(--line);border-radius:10px;height:35px;padding:0 6px 0 9px;background-color:white;color:var(--ink);cursor:pointer}
+#apPrecision:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#apPrecision:disabled{opacity:.65}
+#apReviewNote{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+#apReviewNote:empty{display:none}
+@media(max-width:620px){#apReviewNote{font-size:11px;max-width:55vw;line-height:1.4}}

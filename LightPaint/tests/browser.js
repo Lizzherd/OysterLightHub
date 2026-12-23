@@ -67,8 +67,13 @@ async function main(){
     await page.mouse.move(photo.x+295,photo.y+365,{steps:6});await page.mouse.up();
     await click('#files');
     const [brushFile]=await Promise.all([page.waitForEvent('download'),click('#dialogBody .entry')]);
-    const brush=JSON.parse(fs.readFileSync(await brushFile.path(),'utf8')).plan.layers.flatMap(l=>l.regions).find(r=>r.flow===19&&r.shape==='stroke');
-    assert.equal(brush.feather,brush.radius*1.25);
+    const brush=JSON.parse(fs.readFileSync(await brushFile.path(),'utf8')).plan.layers.flatMap(l=>l.regions).find(r=>r.shape==='brush'&&r.points[0].flow===19);
+    assert.ok(brush?.points.length>1,'A freehand brush keeps the sampled path');
+    for(const point of brush.points){
+      assert.equal(point.flow,19);
+      assert.equal(point.feather,point.radius*1.25);
+      assert.equal(point.featherLeft,point.feather);
+    }
     await click('#mask');
     const painted=await q('#after').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===0&&v>35));
     assert.ok(painted);
@@ -171,6 +176,11 @@ async function main(){
     const profile=JSON.parse(fs.readFileSync(await profileFile.path(),'utf8'));
     assert.equal(await q('#modelGuide').isVisible(),false);
     assert.equal(profile.lessons[0].action,'按遮挡中断');assert.equal(profile.trials,undefined);
+    const branches=page.locator('.labBranches img');
+    assert.equal(await branches.count(),4);
+    assert.deepEqual(await branches.evaluateAll(els=>Promise.all(els.map(async el=>{
+      await el.decode();return el.src.split('/').pop();
+    }))),['odin.svg','sif.svg','thor.svg','loki.svg']);
     await click('#studyPortrait');await page.waitForFunction(()=>!document.querySelector('#labBody').inert);
     assert.equal(await q('#studyPortrait').isChecked(),false);
     const [choose]=await Promise.all([page.waitForEvent('filechooser'),click('#importExperience')]);
@@ -189,6 +199,7 @@ async function main(){
     assert.equal(await q('#nextFeedback').inputValue(),'');
     const logo=q('#portraitReading summary img');await logo.evaluate(el=>el.decode());
     assert.equal(await logo.evaluate(el=>el.naturalWidth),128);
+    assert.equal(await page.locator('#portraitReading .labBranch img').count(),2);
     const tables=page.locator('#portraitReading table');
     assert.equal(await tables.count(),2);
     assert.equal(await tables.nth(0).locator('tr').count(),8);

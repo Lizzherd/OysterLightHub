@@ -1,0 +1,115 @@
+{
+  "protocol": "Loki/HighlightTransfer/1",
+  "version": "1.8.0",
+  "status": "Exploratory revision following the failed 1.7.0 transfer. The training-only folds and the earlier SyncLight results motivate this revision. Neither is independent external confirmation for 1.8.0.",
+  "purpose": "Treat highlightSpan as a separate effect. Preserve the old four other quantities and all previous room/quality gates.",
+  "modelSource": "Use the exact 1.7.0, 0.65 blend locked by Loki/ConnectedSurface/1, only output 2. No new fitting, calibration, thresholds, feature selection, or weighting from external images. Preserve 1.2.0 outputs byte-for-byte except for highlightSpan. No user photos.",
+  "observedWeightSHA256": "7ea809b241b8842d3c6ffcbad65f4bdbd5da243dcd11655fcc66f81254337e27",
+  "knownBeforeFreeze": "Three MIT training-building conditions already known: all eight holdbacks improve highlight-span MAE, all 19 materials improve, mean gain 14.322605%. SyncLight location-mean highlightSpan gain was 20.971428%; medianLuma regressed 14.070261%. No OpenIllumination scores available. No Middlebury scoring, one excluded Aloe archive validated for layout only.",
+  "externalStudy": "Middlebury Stereo Datasets, official website. All listed scenes, excluding pilot Aloe, repeated scene families counted once. Never use altered imagery or disparity estimates. Same camera for both the input and the targets. 2005 and 2006 use view1 at the official default exposure (1 and 2 respectively) for all three illumination settings. 2014 uses right-view im1 and im1L under the published different lighting. 2021 uses first capture per room, left camera, all light conditions at one shared exposure (prefer e2, then nearest/lower). Honor this fixed plan even when external scores are poor.",
+  "collections": {
+    "2005": [
+      "Art",
+      "Books",
+      "Computer",
+      "Dolls",
+      "Drumsticks",
+      "Dwarves",
+      "Laundry",
+      "Moebius",
+      "Reindeer"
+    ],
+    "2006": [
+      "Baby1",
+      "Baby2",
+      "Baby3",
+      "Bowling1",
+      "Bowling2",
+      "Cloth1",
+      "Cloth2",
+      "Cloth3",
+      "Cloth4",
+      "Flowerpots",
+      "Lampshade1",
+      "Lampshade2",
+      "Midd1",
+      "Midd2",
+      "Monopoly",
+      "Plastic",
+      "Rocks1",
+      "Rocks2",
+      "Wood1",
+      "Wood2"
+    ],
+    "2014": [
+      "Adirondack",
+      "Backpack",
+      "Bicycle1",
+      "Cable",
+      "Classroom1",
+      "Couch",
+      "Flowers",
+      "Jadeplant",
+      "Mask",
+      "Motorcycle",
+      "Piano",
+      "Pipes",
+      "Playroom",
+      "Playtable",
+      "Recycle",
+      "Shelves",
+      "Shopvac",
+      "Sticks",
+      "Storage",
+      "Sword1",
+      "Sword2",
+      "Umbrella",
+      "Vintage"
+    ],
+    "2021": [
+      "artroom",
+      "bandsaw",
+      "chess",
+      "curule",
+      "ladder",
+      "octogons",
+      "pendulum",
+      "podium",
+      "skates",
+      "skiboots",
+      "traproom"
+    ]
+  },
+  "annotation": "Inspect a model-free contact sheet. On a 400 by 300 grid, outline coherent surface areas and interiors free from adjacent objects. Exclude person parts, labels not in Loki and uncertain composition. Use half-open boxes or filled polygons. Require 120 to 95999 pixels; no overlap. Seal these before predictions. Only then run the frozen candidate once. Use existing valid() for source brightness.",
+  "estimator": "Use RGB pixels at 400 by 300. For a given zone and source light, the target is median across all other conditions of P95-P50 over a deterministic subsample of at most 1024 positions. Approximate transfer only, not ground truth for 20 new lights. Calculate MAE and pinball over the new target. Equal mean within capture, then family grouped by lowercase name without trailing digits, then family means. Group-bootstrap pairs. Report each era separately and each material with at least five families.",
+  "gates": {
+    "minFamilies": 25,
+    "minZones": 80,
+    "minMeanGainPct": 5,
+    "minPositiveShare": 0.6,
+    "minEraGainPct": 0,
+    "minMaterialGainPct": -5,
+    "minPinballGainPct": 0,
+    "minLower95Pct": 0,
+    "bootstrap": 4000,
+    "seed": 743,
+    "eras": [
+      [
+        2005,
+        2006
+      ],
+      [
+        2014
+      ],
+      [
+        2021
+      ]
+    ],
+    "materialMinFamilies": 5,
+    "otherTargetsMustMatch": true,
+    "requireBounded": true
+  },
+  "stress": "Also inspect the original locked OpenIllumination 20-light diagnostic. It is shared across revisions and checks generalization to isolated objects with black backgrounds, not deployment input. Require at least seven physical objects with valid sources, highlightSpan MAE and pinball gains each at least -4%. Calculate the extra pinball diagnostic in the single run of 1.7.0, no rescoring or adjustment. Never call this an independent repeat of OpenIllumination.",
+  "followUp": "If all gates pass, arrange a separate real Apollo execution check and review with the supervising agent. No automatic deployment. If not, preserve the old release and record all failures. Data access failures are reported separately and never replaced by selected scenes.",
+  "rawScope": "No new downloads except the publisher's public metadata and the listed openly available images. No redistribution of raw photographs. Cite Scharstein & Pal (2007) and Scharstein et al. (2014)."
+}

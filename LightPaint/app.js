@@ -51,11 +51,95 @@
   const current=()=>plan.layers[at];
   const selectedOnly=()=>!!clip&&$('clip').checked;
   const placeholder=$('message').placeholder;
-  const requestKey=()=>JSON.stringify([$('message').value.trim(),scene?{...scene.scene,selected:undefined}:null,$('refs').checked]);
+  const requestKey=()=>JSON.stringify([$('message').value.trim(),scene?{...scene.scene,selected:undefined}:null,$('refs').checked,apollo.request()]);
   let plannedFor=null,initialPractice=false;
-  const review=window.OysterReviewPanel({call,download,context:()=>({img,plan,masks,gain,scene:scene?.scene,
+  let proofPhoto=null;
+  function proofKey(){
+    return JSON.stringify([source?.token,plan.layers,gain,selectedOnly()]);
+  }
+  const isProof=()=>drag?.type!=='gradient'&&!!proofPhoto&&proofPhoto.key===proofKey();
+  $('verifyPS').onclick=async()=>{
+    if(!current()||applied||busy||source.document.local||source.token==='sample')return;
+    await task('正在 Photoshop 副本上校样，原文档保持不变',async()=>{
+      const key=proofKey(),result=await call('overview',{token:source.token,plan,gain,clip:selectedOnly()});
+      const full=await data('data:image/png;base64,'+result.pixels);
+      if(key!==proofKey()||full.width!==img.width||full.height!==img.height)throw Error('画面已变化，请重新校样。');
+      proofPhoto={key,data:full.data};
+      maskMode=false;setMode('compare');draw();
+      notice('已切换为 Photoshop 合成结果。调整图层后自动恢复快速预览。');
+    });
+  };
+
+  function modalChoice(id){
+    return new Promise(resolve=>{
+      const modal=$(id);modal.returnValue='cancel';
+      modal.addEventListener('close',()=>resolve(modal.returnValue==='ok'),{once:true});
+      modal.showModal();
+    });
+  }
+  $('quitCritique').onclick=()=>$('critiqueDialog').close('cancel');
+  $('critiqueSplit').oninput=()=>$('critiquePhotos').style.setProperty('--position',$('critiqueSplit').value+'%');
+  const critiquePhoto=(id,bytes)=>{$(id).src='data:image/png;base64,'+bytes;};
+  async function compareSuggestion(result,key){
+    const {changed,summary,log,before,after,previous,reading}=result;
+    $('critiqueHeading').textContent=changed?'建议修改 '+log.length+' 处':'建议保留当前效果';
+    $('critiqueSummary').textContent=summary;
+    $('critiqueLog').replaceChildren();
+    for(const item of log){
+      const line=el('section'),name=P.adjustments.kinds[item.tool]?.name||(item.tool==='curves'?'曲线':'纯色');
+      const detail=item.from===null?'新增 · '+item.to+'%':item.from===item.to?'微调参数':item.from+'% → '+item.to+'%';
+      line.append(el('b','',item.name+' · '+name+' · '+detail),el('p','',item.purpose));
+      $('critiqueLog').append(line);
+    }
+    const metric=(r,title)=>title+'新增近白 '+r.newNearWhites+' 个像素，新增通道触顶 '+r.newClips+' 个像素';
+    $('critiqueStats').textContent=metric(previous,'当前')+(changed?'。'+metric(reading,'建议方案'):'')+'。数值取自校样预览。';
+    const extra=reading.flags.filter(key=>!previous.flags.includes(key));
+    $('critiqueRisks').textContent=extra.length?'建议方案新增 '+extra.length+' 项提醒，请核对照片后决定是否采用。':'';
+    $('critiqueCompare').hidden=$('critiqueAfter').hidden=$('takeCritique').hidden=!changed;
+    $('critiquePhotos').classList.toggle('split',changed);
+    $('critiqueSplit').value=50;$('critiqueSplit').oninput();
+    critiquePhoto('critiqueBefore',before);
+    if(changed)critiquePhoto('critiqueAfter',after);
+    try{
+      const adopt=await modalChoice('critiqueDialog')&&changed;
+      if(key!==proofKey())throw Error('画面已变化，本次复核结果没有载入。');
+      const pixels=await data('data:image/png;base64,'+(adopt?after:before));
+      if(pixels.width!==img.width||pixels.height!==img.height)throw Error('校样尺寸与当前照片不一致。');
+      if(adopt){
+        const checked=P.validate(result.plan);
+        const selected=at+log.filter(item=>item.action==='add'&&item.layer<=at).length;
+        mark();plan=checked;at=selected;editing=true;
+      }
+      proofPhoto={key:proofKey(),data:pixels.data};
+      maskMode=false;render();setMode('compare');
+      notice(adopt?'已采用建议，随时可以撤销。Photoshop 原片未修改。':'已保留原方案，显示 Photoshop 合成效果。');
+    }finally{
+      for(const id of ['critiqueBefore','critiqueAfter'])$(id).removeAttribute('src');
+    }
+  }
+  $('openCritique').onclick=async()=>{
+    if(!current()||applied||busy||hasDraft()||source.document.local||source.token==='sample')return;
+    const key=proofKey();
+    if(!await modalChoice('critiqueRequest')||key!==proofKey()||hasDraft())return;
+    cancelId=crypto.randomUUID();
+    await task('正在校样并请 Astra 检查明暗和光色',async()=>{
+      const res=await call('critique',{id:cancelId,token:source.token,plan,gain,clip:selectedOnly(),confirm:true,
+        scene:scene?.scene,message:$('message').value.trim(),detail:$('critiqueDetail').value.trim()});
+      if(key!==proofKey())throw Error('画面已变化，本次复核已丢弃。');
+      $('progress').hidden=true;
+      await compareSuggestion(res,key);
+    },true);
+  };
+
+  const review=window.OysterReviewPanel({call,download,context:()=>({img,plan,masks,gain,proof:isProof()?proofPhoto.data:null,scene:scene?.scene,
     clip:selectedOnly()?clip:null,message:$('message').value.trim(),applied})});
+  const apollo=window.OysterApollo({call,data,download,mark,render,dialog,locks,notice,task,
+    context:()=>({img,source,layer:current(),applied,clip:selectedOnly()?clip:null,
+      bound:!![plan,initial?.plan,...undo.map(x=>x.plan),...redo.map(x=>x.plan)].some(p=>p?.layers.some(l=>l.areas))})});
   const hasDraft=()=>!!current()&&plannedFor!==null&&plannedFor!==requestKey();
+  const fine=window.OysterProofPanel({call,mark,render,setRange,notice,
+    state:()=>({source,img,at,plan,gain,clip:selectedOnly(),scene:scene?.scene,message:$('message').value.trim(),draft:hasDraft()}),
+    accept:(value,index)=>{mark();plan=value;at=index;editing=true;maskMode=false;render();setMode('after');}});
   const coverage=new WeakMap();
   function writable(l,i){
     const mask=masks[i],within=selectedOnly();
@@ -95,21 +179,28 @@
   $('close').onclick=()=>$('dialog').close('');
   const ask=(title,ps,ok)=>dialog(title,ps,[],[['','取消',''],['yes',ok,'primary']]);
   function locks(){
-    const fromPS=!!source&&source.token!=='sample';
+    const local=!!source?.document.local,fromPS=!!source&&source.token!=='sample'&&!local;
+    apollo.lock(!!busy);$('openLocal').disabled=!!busy;
     const ink=plan.layers.some(writable),pending=hasDraft()&&!applied;
     $('pendingInput').hidden=!pending;
     refreshLampEyes();
-    $('apply').disabled=!!busy||applied||!gain||!current()||!ink;
-    $('apply').title=applied?'继续绘光前，请重新读取照片。':!ink&&selectedOnly()?'可见光层与选区没有重叠。':pending?'新指令尚未应用，写入时只使用当前预览。':'';
+    $('apply').disabled=local||!!busy||applied||!gain||!current()||!ink;
+    $('apply').title=local?'本机照片只供预览。请从 Photoshop 读取后绘制。':applied?'继续绘光前，请重新读取照片。':!ink&&selectedOnly()?'可见光层与选区没有重叠。':pending?'新指令尚未应用，写入时只使用当前预览。':'';
     $('generate').disabled=!!busy||!source||(!scene&&!$('message').value.trim())||applied;
     $('undo').disabled=!!busy||!undo.length;$('redo').disabled=!!busy||!redo.length;
+    $('proofBar').hidden=!fromPS||!current()||applied;
+    $('verifyPS').disabled=!!busy||!ink||!gain||applied||!fromPS;
+    $('openCritique').disabled=$('verifyPS').disabled||pending;
+    $('openCritique').title=pending?'请先应用已更改的指令或布光':'比较原片和 Photoshop 校样，先看建议再决定是否采用';
+    $('proofQuality').textContent=isProof()?'Photoshop 已校样':'快速预览 · 局部颜色可能有差别';
+    $('openProof').disabled=!!busy||applied||!current()?.visible||!current()?.opacity||!gain;
     $('mask').disabled=!current();$('readPlan').disabled=!plan.summary;
     $('reset').disabled=!!busy||!initial;
     $('read').lastElementChild.textContent=fromPS?'重新读取':'读取 Photoshop';
     $('read').disabled=!!busy;
     for(const id of ['files','addLayer','pickScene','removeScene','followStage','gain','clip','refs','prompts','message','clearPrompt','openReview'])$(id).disabled=!!busy;
     $('layerPanel').inert=!!busy;
-    $('apply').lastChild.textContent=applied?'已写入 Photoshop':'写入 Photoshop';
+    $('apply').lastChild.textContent=local?'本机照片仅预览':applied?'已写入 Photoshop':'写入 Photoshop';
     for(const b of all('[data-tool]'))b.disabled=b.dataset.tool!=='move'&&(!current()||!!busy);
   }
   async function task(text,fn,canStop=false){
@@ -137,7 +228,8 @@
     const pixels=await data(demo?'/assets/studio.png':url+next.image);
     clip=next.selection?(await data(url+next.selection)).data.filter((_,i)=>i%4===0):null;
     const keepPrompt=!demo&&source?.token==='sample'&&$('message').value!==sample.message;
-    source={token:next.token,document:next.document,version:next.version};img=pixels;review.reset();
+    proofPhoto=null;$('critiqueDetail').value='';
+    source={token:next.token,document:next.document,version:next.version};img=pixels;review.reset();apollo.clear();
     applied=false;$('clip').checked=!!clip;$('clip').parentElement.hidden=!clip;
     $('fileTitle').textContent=source.document.name;$('fileTitle').title=source.document.name;
     $('fileSize').textContent=source.document.width+' × '+source.document.height;
@@ -147,6 +239,7 @@
     setPlan(demo?sample.plan:{summary:'',layers:[]},demo?1:0);
     setMode(demo?'compare':'before');fit();
     $('loading').hidden=true;
+    await apollo.load();
   }
   function setPlan(input,index=0,strength=100){
     plan=structuredClone(input);at=index;gain=strength;editing=false;maskMode=false;
@@ -174,7 +267,8 @@
     if(maskMode&&masks[at]){
       const m=masks[at];out=new Uint8ClampedArray(img.data.length);
       for(let i=0;i<m.length;i++){const a=m[i]*(selectedOnly()?clip[i]/255:1),p=i*4;out[p]=out[p+1]=out[p+2]=a;out[p+3]=255;}
-    }else out=P.composite(img,plan.layers,masks,gain,selectedOnly()?clip:null);
+    }else if(isProof())out=proofPhoto.data;
+    else out=P.composite(img,plan.layers,masks,gain,selectedOnly()?clip:null);
     after.getContext('2d').putImageData(new ImageData(out,img.width,img.height),0,0);
     locks();viewState();
   }
@@ -183,14 +277,22 @@
     before.hidden=maskMode||mode==='after';after.hidden=!maskMode&&mode==='before';
     after.style.clipPath=compare?'inset(0 0 0 '+split*100+'%)':'none';
     $('tagBefore').hidden=!compare||split<.13;$('tagAfter').hidden=!maskMode&&(!compare||split>.83);
-    $('tagAfter').textContent=maskMode?(current()?.name||'')+' · 蒙版':'绘光后';
+    $('tagAfter').textContent=maskMode?(current()?.name||'')+' · 蒙版':isProof()?'PS 校样':'绘光后';
     $('divider').hidden=!compare;$('divider').style.left=split*100+'%';
     $('divider').setAttribute('aria-valuenow',Math.round(split*100));
     pressed($('mask'),maskMode);
     for(const b of all('[data-mode]'))pressed(b,b.dataset.mode===mode&&!maskMode);
     for(const b of all('[data-tool]'))pressed(b,b.dataset.tool===tool);
-    view.dataset.cursor=tool==='move'||space?'move':'brush';
-    document.querySelector('.brushTools').hidden=tool==='move';
+    const grad=$('brushKind').value!=='brush';
+    view.dataset.cursor=tool==='move'||space?'move':tool==='pick'||grad?'crosshair':'brush';
+    document.querySelector('.brushTools').hidden=tool==='move'||tool==='pick';
+    for(const id of ['radius','softness','midpoint']){
+      const hidden=id==='midpoint'?!grad:grad;
+      $(id).hidden=hidden;
+      document.querySelector('label[for="'+id+'"]').hidden=hidden;
+      if($(id+'Tag'))$(id+'Tag').hidden=hidden;
+    }
+    pressed($('samplePick'),tool==='pick');
     if(view.dataset.cursor!=='brush')$('cursor').hidden=true;
   }
   function setMode(next){
@@ -234,54 +336,102 @@
     e.preventDefault();const r=view.getBoundingClientRect();
     magnify(zoom*Math.exp(-e.deltaY*.0012),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
   },{passive:false});
-  const locationOnPhoto=e=>{const r=photo.getBoundingClientRect();return {x:Math.round((e.clientX-r.left)*1000/r.width),y:Math.round((e.clientY-r.top)*1000/r.height)};};
+  const locationOnPhoto=e=>{const r=photo.getBoundingClientRect();return {x:+((e.clientX-r.left)*1000/r.width).toFixed(3),y:+((e.clientY-r.top)*1000/r.height).toFixed(3)};};
   function shiftSplit(e){split=P.clamp(locationOnPhoto(e).x/1000,.015,.985);viewState();}
   $('divider').onkeydown=e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
     e.preventDefault();split=P.clamp(split+(e.key==='ArrowLeft'?-.02:.02),.015,.985);viewState();
   };
   function cursor(e){
-    if(tool==='move'||space||busy){$('cursor').hidden=true;return;}
+    if(view.dataset.cursor!=='brush'||busy){$('cursor').hidden=true;return;}
     const c=$('cursor'),r=view.getBoundingClientRect();
     const px=Math.min(photo.clientWidth,photo.clientHeight)*$('radius').value/500;
     c.hidden=false;Object.assign(c.style,{width:px+'px',height:px+'px',left:e.clientX-r.left+'px',top:e.clientY-r.top+'px'});
   }
   let frame;
-  function paintFrame(){
-    if(!current())return;
-    masks[at]=P.mask(current(),img);draw();frame=null;
+  function dragGradient(e){
+    const r=photo.getBoundingClientRect(),v=view.getBoundingClientRect();
+    const [start,end]=drag.line.points,p=locationOnPhoto(e);
+    end.x=P.clamp(p.x,-1000,2000);end.y=P.clamp(p.y,-1000,2000);
+    const dx=(end.x-start.x)*r.width/1000,dy=(end.y-start.y)*r.height/1000;
+    const length=Math.hypot(dx,dy),guide=$('gradientLine');
+    drag.valid=length>=2&&Math.hypot(end.x-start.x,end.y-start.y)>=.001;
+    guide.hidden=!drag.valid;
+    Object.assign(guide.style,{left:r.left-v.left+start.x*r.width/1000+'px',top:r.top-v.top+start.y*r.height/1000+'px',
+      width:length+'px',transform:'rotate('+Math.atan2(dy,dx)+'rad)'});
+    if(!frame)frame=requestAnimationFrame(paintFrame);
   }
+  function paintFrame(){
+    frame=null;
+    if(!current())return;
+    let l=current();
+    if(drag?.type==='gradient'&&drag.valid){
+      l=structuredClone(l);
+      P.appendStroke(l,drag.line);
+    }
+    masks[at]=P.mask(l,img);draw();
+  }
+  $('brushKind').onchange=viewState;
+  $('samplePick').onclick=()=>{
+    if(tool==='pick'){setTool('move');setMode('after');return;}
+    if(!current()||busy||drag)return;
+    tool='pick';mode='before';maskMode=false;draw();
+    notice('点按原图取色，Esc 取消。');
+  };
   view.onpointerdown=e=>{
     if(!img||e.button>1||busy||drag)return;
     if(e.target.closest('#divider'))drag={type:'split'};
     else if(space||tool==='move'||e.button===1)drag={type:'pan',dx:panX-e.clientX,dy:panY-e.clientY};
     else if(current()&&e.target.closest('#photo')){
-      if(current().regions.length>=P.limits.perLayer){notice('本层笔画较多，请新建图层。');return;}
+      if(tool==='pick'){
+        fine.sampleAt(locationOnPhoto(e));setTool('move');setMode('after');return;
+      }
+      if(P.strokeCount(current())>=P.limits.perLayer){notice('本层笔画较多，请新建图层。');return;}
       const maxPoints=canPaint();if(!maxPoints)return;
-      mark();
-      const line={op:tool,shape:'stroke',radius:+$('radius').value,feather:+$('radius').value*+$('softness').value/100,flow:+$('flow').value,points:[locationOnPhoto(e)]};
-      current().regions.push(line);drag={type:'draw',line,maxPoints};frame=requestAnimationFrame(paintFrame);
+      if($('brushKind').value!=='brush'){
+        if(maxPoints<2){notice('渐变需要两个可用端点。');return;}
+        const start=locationOnPhoto(e);
+        drag={type:'gradient',valid:false,layer:current(),line:{op:tool,shape:'gradient',style:$('brushKind').value,
+          flow:+$('flow').value,midpoint:+$('midpoint').value,smoothness:100,points:[start,{...start}]}};
+      }else{
+        mark();
+        const line={op:tool,shape:'brush',points:[fine.penPoint(e,locationOnPhoto(e))]};
+        P.appendStroke(current(),line);drag={type:'draw',line,maxPoints};frame=requestAnimationFrame(paintFrame);
+      }
     }else return;
     view.setPointerCapture(e.pointerId);drag.id=e.pointerId;
   };
   view.onpointermove=e=>{
     cursor(e);if(!drag||drag.id!==e.pointerId)return;
     if(drag.type==='split')shiftSplit(e);
+    else if(drag.type==='gradient')dragGradient(e);
     else if(drag.type==='pan'){panX=e.clientX+drag.dx;panY=e.clientY+drag.dy;layout();}
     else{
       const p=locationOnPhoto(e),pts=drag.line.points,prev=pts.at(-1);
       p.x=P.clamp(p.x,-1000,2000);p.y=P.clamp(p.y,-1000,2000);
-      if(Math.hypot(p.x-prev.x,p.y-prev.y)<Math.max(2,drag.line.radius*.09))return;
+      if(Math.hypot(p.x-prev.x,p.y-prev.y)<Math.max(.25,prev.radius*.06))return;
       if(drag.maxPoints===1)return;
-      if(pts.length>=drag.maxPoints)drag.line.points=pts.filter((_,i)=>i%2===0);
-      drag.line.points.push(p);
+      if(pts.length>=drag.maxPoints)
+        drag.line.points=P.precision.simplify(pts,Math.max(1,Math.floor(drag.maxPoints*.75)),img.width,img.height);
+      drag.line.points.push(fine.penPoint(e,p));
       if(!frame)frame=requestAnimationFrame(paintFrame);
     }
   };
   view.onpointerleave=()=>$('cursor').hidden=true;
+  view.onpointerup=e=>{if(drag?.type==='gradient'&&drag.id===e.pointerId)dragGradient(e);};
+  view.onpointercancel=e=>{if(drag?.type==='gradient'&&drag.id===e.pointerId)drag.valid=false;};
   view.onlostpointercapture=e=>{
     if(!drag||e.pointerId!==drag.id)return;
-    if(drag.type==='draw'){cancelAnimationFrame(frame);paintFrame();list();}
+    if(drag.type==='gradient'){
+      $('gradientLine').hidden=true;
+      cancelAnimationFrame(frame);frame=null;
+      if(drag.valid&&current()===drag.layer){mark();P.appendStroke(current(),P.precision.validGradient(drag.line));}
+      drag=null;render();return;
+    }
+    if(drag.type==='draw'){
+      drag.line.points=P.precision.smoothStroke(drag.line.points,img.width,img.height,{limit:drag.maxPoints});
+      cancelAnimationFrame(frame);paintFrame();list();
+    }
     drag=null;
   };
   function resize(x){if(innerWidth>790)document.documentElement.style.setProperty('--side',P.clamp(x,324,Math.min(548,innerWidth*.5))+'px');}
@@ -313,7 +463,9 @@
       pick.setAttribute('aria-expanded',String(at===i&&editing));
       eye.title=(l.visible?'隐藏':'显示')+' '+l.name;eye.setAttribute('aria-label',eye.title);
       t.style.backgroundColor=l.color;holder.append(thumb(i),t);eye.append(icon(l.visible?'eye':'off'));
-      d.append(el('strong','',l.name),el('small','',P.blends[l.blend]+(l.source?' · 光源'+l.source:'')));
+      const sources=[l.source,...(l.supports||[])].filter(Boolean);
+      d.append(el('strong','',l.name),el('small','',(l.adjustment?P.adjustments.kinds[l.adjustment.kind].name:l.finish?.curve?.length?(l.finish.luminosity?'明度曲线':'RGB 曲线'):P.blends[l.blend])+
+        (sources.length?' · 光源'+sources.join('+'):'')+(l.patches?.length?' · 精修 '+l.patches.length:'')));
       const arrow=el('span','openArrow');arrow.append(icon(at===i&&editing?'up':'next'));
       pick.append(holder,d,el('span','amount',Math.round(l.opacity)+'%'),arrow);
       eye.onclick=()=>{mark();l.visible=!l.visible;list();draw();};
@@ -331,6 +483,8 @@
     const l=current(),f=$('layerFields');
     f.hidden=!editing||!l;
     if(f.hidden)return;
+    apollo.field(l);
+    fine.fields(l);
     $('layerName').value=l.name;$('purpose').textContent=l.purpose;
     $('blend').value=l.blend;$('tones').value=l.tones;
     $('color').value=l.color;$('color').nextElementSibling.style.background=l.color;
@@ -400,7 +554,8 @@
     return dialog('光源 '+l.source+' · '+l.name,[
       (cfg.model||l.type)+size+' · '+color+' · '+l.intensity+'%',
       l.direction+' · 水平 '+cfg.horizontalAngle+'° · 垂直 '+cfg.verticalAngle+'° · 距离 '+cfg.distance,
-      '##'+l.quality,l.description
+      '##'+l.quality,l.description,l.setup||'',
+      '本灯提供方向与光质参考。Astra 可按原图拆分受光面或与其他灯共同形成一处反射。共同图层会随任一关联灯一起显隐。'
     ]);
   }
   function lampRow(l){
@@ -416,7 +571,7 @@
     const line=el('div','lampLine'),eye=el('button','icon lampEye');
     eye.dataset.source=l.source;eye.hidden=true;
     eye.onclick=()=>{
-      const related=plan.layers.filter(layer=>layer.source===l.source);
+      const related=plan.layers.filter(layer=>layer.source===l.source||layer.supports?.includes(l.source));
       if(!related.length||busy||hasDraft())return;
       mark();const turnOn=!related.some(layer=>layer.visible);
       for(const layer of related)layer.visible=turnOn;
@@ -429,7 +584,7 @@
   function refreshLampEyes(){
     const stale=hasDraft();
     for(const eye of all('.lampEye')){
-      const id=+eye.dataset.source,layers=plan.layers.filter(l=>l.source===id);
+      const id=+eye.dataset.source,layers=plan.layers.filter(l=>l.source===id||l.supports?.includes(id));
       eye.hidden=stale||!layers.length;
       if(eye.hidden)continue;
       const on=layers.some(l=>l.visible),label=(on?'隐藏':'显示')+'光源'+id+' 的 '+layers.length+' 个图层';
@@ -505,7 +660,7 @@
     if(linkJob)return linkJob;
     const target=scene;
     linkJob=call('scene',{since:target.revision}).then(next=>{
-      if(target!==scene||!$('followStage').checked||next.unchanged||busy||$('dialog').open||$('lab').open)return;
+      if(target!==scene||!$('followStage').checked||next.unchanged||busy||document.querySelector('dialog[open]'))return;
       showScene(next,'联动',true);locks();
     }).catch(()=>{
       if(scene===target&&$('followStage').checked){
@@ -519,7 +674,7 @@
   }
   function tick(){
     if(!$('followStage').checked)return;
-    if(busy||document.hidden||$('dialog').open){linkTimer=setTimeout(tick,1400);return;}
+    if(busy||document.hidden||document.querySelector('dialog[open]')){linkTimer=setTimeout(tick,1400);return;}
     followLights();
   }
   $('followStage').onchange=()=>{clearTimeout(linkTimer);if($('followStage').checked)tick();};
@@ -529,7 +684,7 @@
     if(!stageTab||e.source!==stageTab||e.origin!==stageOrigin)return;
     if(e.data==='OysterLightLab/3DLight/ready')stageTab.postMessage('OysterLightLab/LightPaint/ready',stageOrigin);
     if(e.data?.type==='OysterLightLab/3DLight/scene'){
-      if(busy||$('dialog').open)return notice('面板正在使用，请稍后再从 3D 打光带回灯位。');
+      if(busy||document.querySelector('dialog[open]'))return notice('面板正在使用，请稍后再从 3D 打光带回灯位。');
       loadScene(e.data.scene,'联动');
     }
   });
@@ -542,6 +697,59 @@
       else await dialog('3D 打光',['请在浏览器打开 '+url+'，布光后回到此处，点「添加 3D 布光」读取场景。']);
     }catch(e){tab?.close();notice(e.message,true);}
   };
+  $('openLocal').onclick=()=>{$('localPhoto').value='';$('localPhoto').click();};
+  $('localPhoto').onchange=()=>openPhoto($('localPhoto').files[0]);
+  async function importOriginal(bitmap,preview,name){
+    const {width,height}=bitmap;
+    if(width>30000||height>30000||width*height>120000000)throw Error('本机原图最多 1.2 亿像素，长边不超过 30000。');
+    const png=await new Promise(resolve=>preview.toBlob(resolve,'image/png'));
+    if(!png)throw Error('无法读取预览。');
+    const header=new DataView(new ArrayBuffer(12));
+    header.setUint32(0,width);header.setUint32(4,height);header.setUint32(8,png.size);
+    const c=el('canvas'),rows=Math.min(height,Math.max(1,Math.floor(2500000/width)));
+    c.width=width;c.height=rows;
+    const ctx=c.getContext('2d',{alpha:false,willReadFrequently:true});
+    if(!ctx)throw Error('无法读取原图像素，请在 Photoshop 中打开。');
+    const chunks=[header.buffer,png];
+    for(let y=0;y<height;y+=rows){
+      const n=Math.min(rows,height-y);
+      ctx.fillStyle='white';ctx.fillRect(0,0,width,n);
+      ctx.drawImage(bitmap,0,y,width,n,0,0,width,n);
+      chunks.push(new Blob([ctx.getImageData(0,0,width,n).data]));
+    }
+    c.width=c.height=1;
+    const res=await fetch('/api/import-native',{method:'POST',
+      headers:{'Content-Type':'application/octet-stream','X-Oyster-Paint':config.key,
+        'X-Oyster-Name':encodeURIComponent(name.slice(0,120))},body:new Blob(chunks)});
+    const result=await res.json();
+    if(!res.ok)throw Error(result.error||'无法导入原图。');
+    return result;
+  }
+  async function openPhoto(file){
+    if(!file||!source||busy||document.querySelector('dialog[open]'))return;
+    if(!/\.(jpe?g|png|webp)$/i.test(file.name)&&!/^image\/(jpeg|png|webp)$/i.test(file.type))return notice('请选择 JPEG、PNG 或 WebP 图片。');
+    if((!initialPractice||undo.length)&&!applied&&current()&&
+       !await ask('打开本机照片',['当前预览和图层将被替换。需要保留时，请先导出方案。'],'打开照片'))return;
+    await task('正在本机读取照片',async()=>{
+      let bitmap;
+      try{bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});}
+      catch{throw Error('无法解码图片，请换用 JPEG、PNG 或 WebP。');}
+      const c=el('canvas');
+      let next;
+      try{
+        const scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
+        c.width=Math.round(bitmap.width*scale);c.height=Math.round(bitmap.height*scale);
+        if(Math.min(c.width,c.height)<32)throw Error('照片短边至少需要 32 像素。');
+        const ctx=c.getContext('2d',{alpha:false});
+        ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);
+        ctx.imageSmoothingQuality='high';ctx.drawImage(bitmap,0,0,c.width,c.height);
+        next=scale<1?await importOriginal(bitmap,c,file.name):
+          await call('import',{name:file.name,image:c.toDataURL('image/png').split(',')[1]});
+      }finally{bitmap.close();}
+      await loadPhoto(next);
+      notice('本机照片仅供预览。要写入图层，请在 Photoshop 中打开照片再点「读取 Photoshop」。');
+    });
+  }
   $('read').onclick=async()=>{
     if((!initialPractice||undo.length)&&!applied&&current()&&
       !await ask('重新读取 Photoshop',['读取当前活动文档将替换面板里的方案。需要留存时，可先在「方案」中导出。'],'继续读取'))return;
@@ -557,11 +765,15 @@
       if(!$('followStage').checked||busy||$('dialog').open)return;
     }
     if(undo.length&&!await ask('重新生成预览',['生成完成后将替换当前调整，Photoshop 文档保持不变。'],'继续生成'))return;
+    if(apollo.request().enabled&&!img.apollo){
+      await task('Apollo 正在本机解析照片',()=>apollo.ensure());
+      if(!img.apollo)return;
+    }
     cancelId=crypto.randomUUID();
     await task('Astra 正在分析光线',async()=>{
       const r=await call('generate',{token:source.token,id:cancelId,message:$('message').value.trim()||P.sceneInstruction,scene:scene?.scene,
-        useReferences:$('refs').checked,clip:selectedOnly(),...review.request()});
-      setPlan(P.validate(r.plan));setMode('compare');
+        useReferences:$('refs').checked,clip:selectedOnly(),apollo:apollo.request(),...review.request()});
+      setPlan(P.bindAreas(P.validate(r.plan),img.apollo));setMode('compare');
       review.receive(r);
       if(scene&&scene.lights.length>3)expandLights(false);
       $('model').querySelector('i').className='verified';
@@ -576,7 +788,7 @@
       demo?'将在 Photoshop 中新建「小牡蛎」练习文档，保留其他已打开的照片。':'目标文档 · '+source.document.name+'（'+source.document.width+' × '+source.document.height+'）',
       ...(pending?['指令或灯光设置已更改。当前预览尚未使用这些修改。要让新设置生效，请取消并生成绘光预览。']:[]),
       ...review.applyNotes(),
-      count+' 个可见填充层 · 整体强度 '+gain+'% · '+(selectedOnly()?'仅限当前选区':'整幅画布'),
+      count+' 个可见图层 · 原尺寸蒙版 · 整体强度 '+gain+'% · '+(selectedOnly()?'仅限当前选区':'整幅画布'),
       '写入独立的绘光组，每层都有可编辑蒙版。不会合并或保存原文件。完成后可以在 Photoshop 中按 Ctrl+Z 一次撤销。'
     ],pending?'仅写入当前预览':demo?'新建练习并写入':'确认写入');
     if(!ok)return;
@@ -584,7 +796,7 @@
       const r=await call('apply',{confirm:true,token:source.token,plan,clip:selectedOnly(),gain});
       applied=true;
       await dialog('已经写入 Photoshop',['「'+r.document.name+'」中已新增图层组「'+r.groupName+'」，含 '+r.layers.length+' 个可编辑图层。',
-        '回到 Photoshop 双击颜色缩略图可以调色，点蒙版缩略图可以修改范围。继续绘光时，请重新读取当前文档。'],[],[['done','完成','primary']]);
+        '回到 Photoshop 双击图层缩略图调整颜色或曲线，点蒙版缩略图修改范围。继续绘光时，请重新读取当前文档。'],[],[['done','完成','primary']]);
     });
   };
   function download(obj){
@@ -596,9 +808,10 @@
     if(!f)return;
     if(!source||busy||$('dialog').open)return notice('请等待当前操作结束，再导入文件。');
     try{
-      if(f.size>2000000)throw Error('请使用小于 2 MB 的 JSON 文件。');
+      if(f.size>32000000)throw Error('请使用小于 32 MB 的方案文件。');
       if(!/\.json$/i.test(f.name)&&f.type!=='application/json')throw Error('请拖入 3D 打光场景或绘光方案的 JSON 文件。');
       const j=JSON.parse(await f.text());
+      if(f.size>2000000&&(!j?.apollo?.archive||j?.format!=='OysterLightLab/LightPaint/1'))throw Error('普通方案请使用小于 2 MB 的 JSON 文件。');
       if(Array.isArray(j?.lights))return loadScene(j);
       if(action==='scene'){
         if(j?.format==='OysterLightLab/LightPaint/1'&&j.scene)return loadScene(j.scene);
@@ -611,6 +824,7 @@
       if(!await ask('载入绘光方案',['将按照当前画布大小调整蒙版，替换面板里的图层。','方案画布 '+j.width+' × '+j.height+'，当前画布 '+source.document.width+' × '+source.document.height+'。请确认画面内容和构图一致。'],'载入方案'))return;
       return task('正在载入绘光方案',async()=>{
         const nextScene=j.scene?await call('scene',{scene:j.scene}):null;
+        await apollo.restore(checked,j.apollo);
         showScene(nextScene);$('message').value=typeof j.message==='string'?j.message.slice(0,2200):'';
         if(clip)$('clip').checked=!!j.clip;
         setPlan(checked,0,j.gain);review.reset();if(j.pendingInput===true)plannedFor='';
@@ -626,7 +840,7 @@
   function dragging(e){
     if(!e.dataTransfer?.types.includes('Files')||$('lab').open)return;
     e.preventDefault();
-    const blocked=!!busy||!source||$('dialog').open;
+    const blocked=!!busy||!source||!!document.querySelector('dialog[open]');
     e.dataTransfer.dropEffect=blocked?'none':'copy';
     $('dropHint').hidden=blocked;
   }
@@ -638,24 +852,31 @@
     $('dropHint').hidden=true;
     if(!e.dataTransfer?.types.includes('Files'))return;
     e.preventDefault();
-    if(e.dataTransfer.files.length!==1)return notice('请一次拖入一个 JSON 文件。');
+    if(e.dataTransfer.files.length!==1)return notice('请一次拖入一个文件。');
+    if(document.querySelector('dialog[open]'))return;
+    if(/\.(jpe?g|png|webp)$/i.test(e.dataTransfer.files[0].name))return openPhoto(e.dataTransfer.files[0]);
     importJSON(e.dataTransfer.files[0]);
   });
   $('files').onclick=async()=>{
     const items=[['load','folder','载入绘光方案','在当前预览上恢复光层、颜色和蒙版。']];
     if(current())items.unshift(['save','save','导出绘光方案','保存指令、3D 布光参数和图层数据，不含照片。'],
       ['png','photo','下载效果图','保存当前绘光后的 PNG 预览。']);
+    if(current()&&img.apollo&&!applied)items.push(['archive','mask','导出方案和分割快照','保留区域轮廓和原图蒙版，便于同一照片复现。含人物轮廓，请妥善保管。']);
     items.push(['sample','orbit','重新打开练习图','使用随项目附带的 Astra 七层示例。']);
     const k=await dialog('方案与预览',[],items);
     if(k==='load')pickFile('plan');
-    if(k==='save'){
+    if(k==='save'||k==='archive'){
       const out={format:'OysterLightLab/LightPaint/1',width:source.document.width,height:source.document.height,
-        message:$('message').value,scene:scene?.scene,plan,gain,clip:selectedOnly(),pendingInput:hasDraft()};
-      download({name:'OysterLightLab-LightPaint.json',blob:new Blob([JSON.stringify(out,null,2)],{type:'application/json'})});
+        message:$('message').value,scene:scene?.scene,apollo:apollo.exportChanges(),plan,gain,clip:selectedOnly(),pendingInput:hasDraft()};
+      if(k==='archive'){
+        try{out.apollo.archive=await call('archive',{token:source.token,signature:img.apollo.signature});}
+        catch(e){notice(e.message,true);return;}
+      }
+      download({name:k==='archive'?'OysterLightLab-Apollo.lightpaint.json':'OysterLightLab-LightPaint.json',blob:new Blob([JSON.stringify(out,null,2)],{type:'application/json'})});
     }
     if(k==='png'){
       const c=el('canvas');c.width=img.width;c.height=img.height;
-      c.getContext('2d').putImageData(new ImageData(P.composite(img,plan.layers,masks,gain,selectedOnly()?clip:null),img.width,img.height),0,0);
+      c.getContext('2d').putImageData(new ImageData(isProof()?proofPhoto.data:P.composite(img,plan.layers,masks,gain,selectedOnly()?clip:null),img.width,img.height),0,0);
       c.toBlob(blob=>download({name:'OysterLightLab-preview.png',blob}),'image/png');
     }
     if(k==='sample'&&await ask('打开练习图',['当前方案将被示例替换，Photoshop 保持不变。'],'继续')){
@@ -665,7 +886,7 @@
   };
   function help(){
     return dialog('使用语义绘光',[
-      '##1　选择画面','点「读取 Photoshop」读取当前照片的可见合成图。内置练习图可以直接试用，写入时会单独新建练习文档。',
+      '##1　选择画面','点「读取 Photoshop」读取当前照片的可见合成图。也可以用「打开照片」或拖入单张图片做本机预览。已安装 Apollo 时会自动分割，点「区域标注」核对名称和材质，点马头筛选任务。练习图按需解析。',
       '##2　告诉 Astra 怎样打光','用文字描述光线，或直接拖入 3D 打光的「导出示意 JSON」文件。收到灯位后可留空文字，点单盏灯可查看详细参数。按 Ctrl+Enter 生成预览。',
       '##3　检查蒙版','拖动分隔线比较。点图层名调颜色、混合模式和不透明度。按 B 加笔触，E 擦除，M 查看蒙版，H 移动画面。滚轮缩放，按住空格拖动，Ctrl+Z 撤销面板操作。',
       '##4　复盘与经验','打开「复盘与经验」，检查取样点和提示。用「下轮参考」指定人像或场景。在「下轮反馈」写需要调整的细节。保留原图、灯位和指令，再次生成可对比相同位置。',
@@ -676,7 +897,7 @@
     const engine=config.engine==='codex'?'本机 Codex 登录':config.engine==='api'?'OpenAI API':'未找到可用连接';
     const k=await dialog('连接与隐私',['##GPT-6.3 Astra','调用方式 · '+engine+'。模型 ID 为 gpt-6.3-astra。'+(config.engine==='missing'?'请登录 Codex 或设置 OPENAI_API_KEY 后重启服务。':'实际可用性以生成结果为准。'),
       '##Photoshop MCP',config.mcp?.error||('本机 '+config.mcp?.name+' '+config.mcp?.version+' 已加载。点下方按钮检查 Photoshop。'),
-      '##发送范围','生成预览时会发送合成图（长边最多 1800 像素）、绘光要求、布光、勾选的参考图和本轮反馈。开启经验后还会发送匹配的问题、改法、复测提示及启用的光感统计。经验验证备注、选区蒙版和 PSD 文件留在本机。模型调用可能消耗账号额度。',
+      '##发送范围','生成预览时会发送合成图（长边最多 1800 像素）、绘光要求、布光、勾选的参考图和本轮反馈。启用 Apollo 时还会提供区域与材质摘要和手动修正，像素级标注图留在本机。开启经验后还会发送匹配的问题、改法、复测提示及启用的光感统计。经验验证备注、选区蒙版和 PSD 文件留在本机。模型调用可能消耗账号额度。',
       '预览由本机计算，色彩配置和蒙版缩放可能带来轻微差别。写入 Photoshop 后以实际图层为准。'
     ],[['check','check','测试 Photoshop 连接','必要时启动 Photoshop，只查看版本和文档数量。'],['help','help','查看操作说明','从读取原片到写入新图层组。']]);
     if(k==='check')task('正在连接 Photoshop',async()=>{
@@ -686,14 +907,17 @@
   }
   $('help').onclick=help;$('model').onclick=$('settings').onclick=connection;
   document.addEventListener('keydown',e=>{
-    if($('dialog').open||$('lab').open||busy||drag||!source||e.isComposing)return;
+    if(document.querySelector('dialog[open]')||busy||drag||!source||e.isComposing)return;
     const k=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey;
     if(ctrl&&k==='enter'){e.preventDefault();$('generate').click();return;}
     if(e.target.matches('textarea,input,select'))return;
     if(ctrl&&['z','y'].includes(k)){e.preventDefault();$(k==='y'||e.shiftKey?'redo':'undo').click();return;}
     if(ctrl||e.altKey)return;
     if(k===' '&&!e.target.closest('button')){e.preventDefault();space=true;viewState();}
-    if(k==='b')setTool('paint');if(k==='e')setTool('erase');
+    if(k==='b'){$('brushKind').value='brush';setTool('paint');}
+    if(k==='g'){if($('brushKind').value==='brush')$('brushKind').value='linear';setTool('paint');}
+    if(k==='e')setTool('erase');
+    if(k==='i')$('samplePick').click();
     if(k==='h')setTool('move');if(k==='m')$('mask').click();
     if(k==='escape'){setTool('move');setMode('after');}
   });
@@ -713,6 +937,7 @@
     }
     try{
       [config,sample]=await Promise.all([call('init'),fetch('/assets/example.json').then(r=>r.json())]);
+      apollo.setup(config.apollo);
       if(config.engine==='missing')$('model').querySelector('i').className='missing';
       await loadPhoto(demoSource());locks();
       document.querySelector('.titlebar').inert=false;$('workspace').inert=false;

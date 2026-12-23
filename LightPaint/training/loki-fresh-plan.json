@@ -1,0 +1,89 @@
+{
+  "protocol": "Loki/ConnectedSurface/1",
+  "purpose": "Estimate separately lit patches instead of pooling all objects of a material in one room.",
+  "scope": "Read only the eight original MIT training buildings for fitting and development. Never reopen Joy/Marlborough/West/Everett, old test archives, Bonn performance measurements or user photos.",
+  "tasks": [
+    "directionRange",
+    "directionRangeTail",
+    "highlightSpan",
+    "temporaryBrightPercent",
+    "medianLuma"
+  ],
+  "source": "Keep original Loki/MIT-5-20/1 inputs and held-back 20 lights. Reuse clamped quantile measurements, response definitions and fixed interior material masks.",
+  "component": "Each 8-connected material component on the calibrated 375 by 250 grid, area at least 120 pixels and below 80% of frame. All qualifying components, no sampled selection. Skip unsupported labels and invalid scene quantiles for all candidates and baselines equally.",
+  "features": "Exact original 14 scene terms and 3 Apollo luma terms. Geometry includes box, anchor and coverage. For context, compare 16x16 box, four-times-area surround, and interior anchor samples in the original source only. No labels, scene keys, coordinates from other frames or lights become inputs.",
+  "objective": "Use CUDA triangular quantile models on all five targets. Train with source-independent class labels, per-building inverse-square-root weights, inverse-square-root material multiplicity in a scene, and inverse-square-root count of eligible lights per region. No validation fitting.",
+  "models": [
+    {
+      "version": "1.6.0",
+      "mode": "geometry",
+      "widths": [
+        64,
+        48
+      ],
+      "seeds": [
+        743,
+        12073,
+        2019
+      ],
+      "epochs": 48,
+      "batch": 2048,
+      "dropout": 0.08,
+      "lr": 0.003
+    },
+    {
+      "version": "1.7.0",
+      "mode": "context",
+      "widths": [
+        80,
+        48
+      ],
+      "seeds": [
+        743,
+        12073,
+        2019
+      ],
+      "epochs": 48,
+      "batch": 2048,
+      "dropout": 0.1,
+      "lr": 0.003
+    }
+  ],
+  "blend": [
+    0.65,
+    1
+  ],
+  "development": "Eight leave-one-building-out folds. Refit 1.2.0 reference using pooled material training samples of seven buildings, score both on remaining building components. Equal buildings. Compute mean of per-target relative MAE reductions. One joint blend factor for all targets. Choose largest passing mean. Within 0.25 percentage points prefer geometry, then a smaller blend.",
+  "gates": {
+    "meanGainPct": 3,
+    "eachMinPct": 0,
+    "pinballMinPct": 0,
+    "improvedBuildingsMin": 6,
+    "worstBuildingPct": -3,
+    "minCommonScenes": 20,
+    "minCommonBuildings": 4,
+    "commonMinImprovedShare": 0.6666666666666666,
+    "commonWorstPct": -5,
+    "minCoverage": 0.4,
+    "maxCoverage": 0.6,
+    "maxIncreaseInAbsCoverageError": 0.025,
+    "bootstrapMin": 0,
+    "repetitions": 2000,
+    "seed": 743
+  },
+  "sealedRooms": "Independent SyncLight real train files, 34 scene IDs excluding scene35 pilot. Use first view (numerically smallest), all measured source lights separately, remaining lights scored individually. Fixed RAW processing per capture. Restrict to reviewed, unambiguous polygons selected in a preview of the first view before scoring. Include repeated locations as single room groups. Exclude duplicate, person or mixed regions. Equal room groups, then scenes. Evaluate only highlightSpan and medianLuma as sparse transfer diagnostics. Sparse lighting cannot validate 20-light targets.",
+  "sealedObjects": "OpenIllumination OLAT, obj IDs 4,5,6,7,8,10,11,12,13,16,18,19,20 with supplied labels, excluding pilot 1 and unsupported. Two cameras A4 and C1. Two mutually exclusive packets from Loki_fresh_data.packets using published mask. Crop to object bounding box with 5% padding each side, source and target at same 375x250 resolution. Equal physical objects with workably exposed inputs. This isolated-object stress test bypasses the deployment room gate.",
+  "externalGates": {
+    "minRoomGroups": 8,
+    "minRoomZones": 36,
+    "minRoomMeanGainPct": 2,
+    "worstRoomTaskGainPct": -1,
+    "minRoomImprovementShare": 0.6,
+    "minUsableObjects": 7,
+    "minObjectGainPct": 0,
+    "worstObjectTaskPct": -4,
+    "objectPinballGainMinPct": 0,
+    "costLimitBytes": 700000
+  },
+  "decision": "If no model passes internal gates, no external scoring. If any model passes, freeze one version, refit on all eight training buildings, seal weights, score room and object diagnostics once, and request review only if all gates pass. Never treat physical photo count as independent room count. Do not deploy solely on this evidence."
+}

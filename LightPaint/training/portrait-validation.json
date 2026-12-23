@@ -1,121 +1,121 @@
 {
-  "version": "1.2.0-rc.1",
+  "version": "1.2.0",
   "accepted": {
-    "images": 5681,
-    "works": 3828,
-    "authors": 1279,
+    "images": 8926,
+    "works": 6361,
+    "authors": 2141,
     "sources": {
-      "xhs": 273,
-      "dy": 319,
-      "mys": 5089
+      "xhs": 323,
+      "dy": 585,
+      "mys": 8018
     }
   },
-  "maxExportError": 8.820535413178732e-10,
+  "maxExportError": 1.085211920326401e-09,
   "sideEvidence": {
     "directionAgreement": {
-      "true": 527,
-      "measured": 761
+      "true": 823,
+      "measured": 1162
     },
     "edgeOpposed": {
-      "true": 286,
-      "measured": 803
+      "true": 418,
+      "measured": 1246
     }
   },
   "selection": {
-    "oldValidation": 24.86,
-    "newValidation": 38.7,
+    "oldValidation": 26.73,
+    "newValidation": 39.23,
     "field": {
       "highlightSpan": {
-        "globalMAE": 20.585,
-        "learnedMAE": 5.83,
-        "reductionPercent": 71.68,
-        "bandCoverage": 0.4625
+        "globalMAE": 20.086,
+        "learnedMAE": 5.719,
+        "reductionPercent": 71.53,
+        "bandCoverage": 0.4915
       },
       "brightPercent": {
-        "globalMAE": 3.401,
-        "learnedMAE": 0.829,
-        "reductionPercent": 75.63,
-        "bandCoverage": 0.5117
+        "globalMAE": 3.66,
+        "learnedMAE": 0.762,
+        "reductionPercent": 79.19,
+        "bandCoverage": 0.5063
       },
       "warmSplit": {
-        "globalMAE": 22.669,
-        "learnedMAE": 20.194,
-        "reductionPercent": 10.92,
-        "bandCoverage": 0.4719
+        "globalMAE": 23.137,
+        "learnedMAE": 20.267,
+        "reductionPercent": 12.4,
+        "bandCoverage": 0.4611
       },
       "shadowChroma": {
-        "globalMAE": 15.568,
-        "learnedMAE": 7.774,
-        "reductionPercent": 50.06,
-        "bandCoverage": 0.4707
+        "globalMAE": 16.076,
+        "learnedMAE": 8.337,
+        "reductionPercent": 48.14,
+        "bandCoverage": 0.4715
       },
       "sideHighlights": {
-        "globalMAE": 18.669,
-        "learnedMAE": 15.7,
-        "reductionPercent": 15.9,
-        "bandCoverage": 0.4754
+        "globalMAE": 17.376,
+        "learnedMAE": 14.79,
+        "reductionPercent": 14.88,
+        "bandCoverage": 0.4663
       },
       "verticalHighlights": {
-        "globalMAE": 34.371,
-        "learnedMAE": 27.191,
-        "reductionPercent": 20.89,
-        "bandCoverage": 0.4801
+        "globalMAE": 34.374,
+        "learnedMAE": 26.089,
+        "reductionPercent": 24.1,
+        "bandCoverage": 0.4715
       },
       "localContrast": {
-        "globalMAE": 10.529,
-        "learnedMAE": 7.814,
-        "reductionPercent": 25.79,
-        "bandCoverage": 0.507
+        "globalMAE": 10.757,
+        "learnedMAE": 8.139,
+        "reductionPercent": 24.34,
+        "bandCoverage": 0.5004
       }
     },
     "light": {
       "cheekGap": {
-        "globalMAE": 11.692,
-        "learnedMAE": 11.473,
-        "reductionPercent": 1.87,
-        "bandCoverage": 0.4848
+        "globalMAE": 11.773,
+        "learnedMAE": 11.589,
+        "reductionPercent": 1.56,
+        "bandCoverage": 0.5075
       },
       "eyeContrast": {
-        "globalMAE": 27.769,
-        "learnedMAE": 26.914,
-        "reductionPercent": 3.08,
-        "bandCoverage": 0.512
+        "globalMAE": 27.848,
+        "learnedMAE": 27.395,
+        "reductionPercent": 1.62,
+        "bandCoverage": 0.5215
       },
       "edgeRange": {
-        "globalMAE": 24.0,
-        "learnedMAE": 23.008,
-        "reductionPercent": 4.13,
-        "bandCoverage": 0.5312
+        "globalMAE": 25.0,
+        "learnedMAE": 24.023,
+        "reductionPercent": 3.91,
+        "bandCoverage": 0.5245
       },
       "sideDifference": {
-        "globalMAE": 22.245,
-        "learnedMAE": 22.024,
-        "reductionPercent": 0.99,
-        "bandCoverage": 0.4768
+        "globalMAE": 23.117,
+        "learnedMAE": 22.84,
+        "reductionPercent": 1.2,
+        "bandCoverage": 0.4845
       },
       "faceWarmth": {
-        "globalMAE": 27.355,
-        "learnedMAE": 25.18,
-        "reductionPercent": 7.95,
-        "bandCoverage": 0.512
+        "globalMAE": 27.564,
+        "learnedMAE": 24.942,
+        "reductionPercent": 9.51,
+        "bandCoverage": 0.4925
       },
       "edgeColorDifference": {
-        "globalMAE": 13.991,
-        "learnedMAE": 13.691,
-        "reductionPercent": 2.15,
-        "bandCoverage": 0.512
+        "globalMAE": 14.785,
+        "learnedMAE": 14.305,
+        "reductionPercent": 3.25,
+        "bandCoverage": 0.5025
       },
       "faceSeparation": {
-        "globalMAE": 38.387,
-        "learnedMAE": 35.411,
-        "reductionPercent": 7.75,
-        "bandCoverage": 0.5136
+        "globalMAE": 42.896,
+        "learnedMAE": 39.185,
+        "reductionPercent": 8.65,
+        "bandCoverage": 0.5015
       },
       "cheekReserve": {
-        "globalMAE": 20.021,
-        "learnedMAE": 18.369,
-        "reductionPercent": 8.25,
-        "bandCoverage": 0.4848
+        "globalMAE": 22.351,
+        "learnedMAE": 20.787,
+        "reductionPercent": 7.0,
+        "bandCoverage": 0.4665
       }
     }
   },
@@ -131,33 +131,33 @@
     ],
     "splits": {
       "train": {
-        "images": 3774,
-        "works": 2556,
-        "authors": 845,
+        "images": 5962,
+        "works": 4267,
+        "authors": 1398,
         "sources": {
-          "xhs": 132,
-          "dy": 240,
-          "mys": 3402
+          "xhs": 157,
+          "dy": 414,
+          "mys": 5391
         }
       },
       "validation": {
-        "images": 854,
-        "works": 573,
-        "authors": 201,
+        "images": 1349,
+        "works": 951,
+        "authors": 331,
         "sources": {
-          "xhs": 82,
-          "dy": 40,
-          "mys": 732
+          "xhs": 88,
+          "dy": 72,
+          "mys": 1189
         }
       },
       "test": {
-        "images": 1053,
-        "works": 699,
-        "authors": 233,
+        "images": 1615,
+        "works": 1143,
+        "authors": 412,
         "sources": {
-          "xhs": 59,
-          "dy": 39,
-          "mys": 955
+          "xhs": 78,
+          "dy": 99,
+          "mys": 1438
         }
       },
       "external": {
@@ -171,180 +171,180 @@
     },
     "validation": {
       "highlightSpan": {
-        "globalMAE": 20.585,
-        "learnedMAE": 5.83,
-        "reductionPercent": 71.68,
-        "bandCoverage": 0.4625
+        "globalMAE": 20.086,
+        "learnedMAE": 5.719,
+        "reductionPercent": 71.53,
+        "bandCoverage": 0.4915
       },
       "brightPercent": {
-        "globalMAE": 3.401,
-        "learnedMAE": 0.829,
-        "reductionPercent": 75.63,
-        "bandCoverage": 0.5117
+        "globalMAE": 3.66,
+        "learnedMAE": 0.762,
+        "reductionPercent": 79.19,
+        "bandCoverage": 0.5063
       },
       "warmSplit": {
-        "globalMAE": 22.669,
-        "learnedMAE": 20.194,
-        "reductionPercent": 10.92,
-        "bandCoverage": 0.4719
+        "globalMAE": 23.137,
+        "learnedMAE": 20.267,
+        "reductionPercent": 12.4,
+        "bandCoverage": 0.4611
       },
       "shadowChroma": {
-        "globalMAE": 15.568,
-        "learnedMAE": 7.774,
-        "reductionPercent": 50.06,
-        "bandCoverage": 0.4707
+        "globalMAE": 16.076,
+        "learnedMAE": 8.337,
+        "reductionPercent": 48.14,
+        "bandCoverage": 0.4715
       },
       "sideHighlights": {
-        "globalMAE": 18.669,
-        "learnedMAE": 15.7,
-        "reductionPercent": 15.9,
-        "bandCoverage": 0.4754
+        "globalMAE": 17.376,
+        "learnedMAE": 14.79,
+        "reductionPercent": 14.88,
+        "bandCoverage": 0.4663
       },
       "verticalHighlights": {
-        "globalMAE": 34.371,
-        "learnedMAE": 27.191,
-        "reductionPercent": 20.89,
-        "bandCoverage": 0.4801
+        "globalMAE": 34.374,
+        "learnedMAE": 26.089,
+        "reductionPercent": 24.1,
+        "bandCoverage": 0.4715
       },
       "localContrast": {
-        "globalMAE": 10.529,
-        "learnedMAE": 7.814,
-        "reductionPercent": 25.79,
-        "bandCoverage": 0.507
+        "globalMAE": 10.757,
+        "learnedMAE": 8.139,
+        "reductionPercent": 24.34,
+        "bandCoverage": 0.5004
       }
     },
-    "validationMeanReduction": 38.7,
-    "validationForestMeanReduction": 24.86,
+    "validationMeanReduction": 39.23,
+    "validationForestMeanReduction": 26.73,
     "test": {
       "highlightSpan": {
-        "globalMAE": 25.001,
-        "learnedMAE": 6.359,
-        "reductionPercent": 74.56,
-        "bandCoverage": 0.5223
+        "globalMAE": 23.441,
+        "learnedMAE": 6.711,
+        "reductionPercent": 71.37,
+        "bandCoverage": 0.5337
       },
       "brightPercent": {
-        "globalMAE": 2.551,
-        "learnedMAE": 0.436,
-        "reductionPercent": 82.9,
-        "bandCoverage": 0.5157
+        "globalMAE": 2.702,
+        "learnedMAE": 0.456,
+        "reductionPercent": 83.11,
+        "bandCoverage": 0.5207
       },
       "warmSplit": {
-        "globalMAE": 21.329,
-        "learnedMAE": 18.936,
-        "reductionPercent": 11.22,
-        "bandCoverage": 0.4682
+        "globalMAE": 21.373,
+        "learnedMAE": 18.647,
+        "reductionPercent": 12.75,
+        "bandCoverage": 0.4737
       },
       "shadowChroma": {
-        "globalMAE": 14.918,
-        "learnedMAE": 7.951,
-        "reductionPercent": 46.7,
-        "bandCoverage": 0.4691
+        "globalMAE": 14.814,
+        "learnedMAE": 8.266,
+        "reductionPercent": 44.2,
+        "bandCoverage": 0.465
       },
       "sideHighlights": {
-        "globalMAE": 21.758,
-        "learnedMAE": 17.368,
-        "reductionPercent": 20.18,
-        "bandCoverage": 0.4539
+        "globalMAE": 21.284,
+        "learnedMAE": 17.045,
+        "reductionPercent": 19.92,
+        "bandCoverage": 0.465
       },
       "verticalHighlights": {
-        "globalMAE": 37.864,
-        "learnedMAE": 30.111,
-        "reductionPercent": 20.47,
-        "bandCoverage": 0.472
+        "globalMAE": 37.541,
+        "learnedMAE": 27.012,
+        "reductionPercent": 28.05,
+        "bandCoverage": 0.478
       },
       "localContrast": {
-        "globalMAE": 10.928,
-        "learnedMAE": 8.308,
-        "reductionPercent": 23.98,
-        "bandCoverage": 0.4796
+        "globalMAE": 11.479,
+        "learnedMAE": 8.549,
+        "reductionPercent": 25.52,
+        "bandCoverage": 0.4656
       }
     },
-    "testMeanReduction": 40.0,
-    "testForestMeanReduction": 27.69,
+    "testMeanReduction": 40.7,
+    "testForestMeanReduction": 28.68,
     "external": {
       "highlightSpan": {
-        "globalMAE": 17.899,
-        "learnedMAE": 5.345,
-        "reductionPercent": 70.14,
-        "bandCoverage": 0.5185
+        "globalMAE": 17.792,
+        "learnedMAE": 5.275,
+        "reductionPercent": 70.35,
+        "bandCoverage": 0.5278
       },
       "brightPercent": {
         "globalMAE": 2.167,
-        "learnedMAE": 0.436,
-        "reductionPercent": 79.87,
-        "bandCoverage": 0.5324
+        "learnedMAE": 0.399,
+        "reductionPercent": 81.59,
+        "bandCoverage": 0.5648
       },
       "warmSplit": {
-        "globalMAE": 21.113,
-        "learnedMAE": 18.899,
-        "reductionPercent": 10.48,
-        "bandCoverage": 0.4722
+        "globalMAE": 21.196,
+        "learnedMAE": 18.646,
+        "reductionPercent": 12.03,
+        "bandCoverage": 0.5139
       },
       "shadowChroma": {
         "globalMAE": 13.565,
-        "learnedMAE": 7.417,
-        "reductionPercent": 45.32,
-        "bandCoverage": 0.4815
+        "learnedMAE": 7.36,
+        "reductionPercent": 45.75,
+        "bandCoverage": 0.463
       },
       "sideHighlights": {
         "globalMAE": 15.368,
-        "learnedMAE": 12.584,
-        "reductionPercent": 18.11,
-        "bandCoverage": 0.5324
+        "learnedMAE": 12.348,
+        "reductionPercent": 19.65,
+        "bandCoverage": 0.5093
       },
       "verticalHighlights": {
-        "globalMAE": 31.134,
-        "learnedMAE": 22.512,
-        "reductionPercent": 27.69,
-        "bandCoverage": 0.5046
+        "globalMAE": 31.16,
+        "learnedMAE": 22.933,
+        "reductionPercent": 26.4,
+        "bandCoverage": 0.5139
       },
       "localContrast": {
         "globalMAE": 8.701,
-        "learnedMAE": 7.004,
-        "reductionPercent": 19.5,
-        "bandCoverage": 0.5093
+        "learnedMAE": 6.998,
+        "reductionPercent": 19.57,
+        "bandCoverage": 0.5185
       }
     },
-    "externalMeanReduction": 38.73,
-    "externalForestMeanReduction": 26.94
+    "externalMeanReduction": 39.33,
+    "externalForestMeanReduction": 29.02
   },
   "light": {
     "conditional": [
-      "eyeContrast",
       "edgeRange",
       "faceWarmth",
+      "edgeColorDifference",
       "faceSeparation",
       "cheekReserve"
     ],
     "splits": {
       "train": {
-        "images": 2683,
-        "works": 1967,
-        "authors": 691,
+        "images": 4213,
+        "works": 3204,
+        "authors": 1120,
         "sources": {
-          "xhs": 57,
-          "dy": 105,
-          "mys": 2521
+          "xhs": 73,
+          "dy": 198,
+          "mys": 3942
         }
       },
       "validation": {
-        "images": 625,
-        "works": 456,
-        "authors": 174,
+        "images": 1001,
+        "works": 748,
+        "authors": 282,
         "sources": {
-          "xhs": 36,
-          "dy": 27,
-          "mys": 562
+          "xhs": 41,
+          "dy": 52,
+          "mys": 908
         }
       },
       "test": {
-        "images": 805,
-        "works": 578,
-        "authors": 197,
+        "images": 1178,
+        "works": 895,
+        "authors": 333,
         "sources": {
-          "xhs": 23,
-          "dy": 15,
-          "mys": 767
+          "xhs": 32,
+          "dy": 37,
+          "mys": 1109
         }
       },
       "external": {
@@ -358,156 +358,178 @@
     },
     "validation": {
       "cheekGap": {
-        "globalMAE": 11.692,
-        "learnedMAE": 11.692,
+        "globalMAE": 11.773,
+        "learnedMAE": 11.773,
         "reductionPercent": 0.0,
-        "bandCoverage": 0.4752
+        "bandCoverage": 0.4945
       },
       "eyeContrast": {
-        "globalMAE": 27.769,
-        "learnedMAE": 26.914,
-        "reductionPercent": 3.08,
-        "bandCoverage": 0.512
+        "globalMAE": 27.848,
+        "learnedMAE": 27.848,
+        "reductionPercent": 0.0,
+        "bandCoverage": 0.5035
       },
       "edgeRange": {
-        "globalMAE": 24.0,
-        "learnedMAE": 23.008,
-        "reductionPercent": 4.13,
-        "bandCoverage": 0.5312
+        "globalMAE": 25.0,
+        "learnedMAE": 24.023,
+        "reductionPercent": 3.91,
+        "bandCoverage": 0.5245
       },
       "sideDifference": {
-        "globalMAE": 22.245,
-        "learnedMAE": 22.245,
+        "globalMAE": 23.117,
+        "learnedMAE": 23.117,
         "reductionPercent": 0.0,
-        "bandCoverage": 0.4848
+        "bandCoverage": 0.4895
       },
       "faceWarmth": {
-        "globalMAE": 27.355,
-        "learnedMAE": 25.18,
-        "reductionPercent": 7.95,
-        "bandCoverage": 0.512
+        "globalMAE": 27.564,
+        "learnedMAE": 24.942,
+        "reductionPercent": 9.51,
+        "bandCoverage": 0.4925
       },
       "edgeColorDifference": {
-        "globalMAE": 13.991,
-        "learnedMAE": 13.991,
-        "reductionPercent": 0.0,
-        "bandCoverage": 0.536
+        "globalMAE": 14.785,
+        "learnedMAE": 14.305,
+        "reductionPercent": 3.25,
+        "bandCoverage": 0.5025
       },
       "faceSeparation": {
-        "globalMAE": 38.387,
-        "learnedMAE": 35.411,
-        "reductionPercent": 7.75,
-        "bandCoverage": 0.5136
+        "globalMAE": 42.896,
+        "learnedMAE": 39.185,
+        "reductionPercent": 8.65,
+        "bandCoverage": 0.5015
       },
       "cheekReserve": {
-        "globalMAE": 20.021,
-        "learnedMAE": 18.369,
-        "reductionPercent": 8.25,
-        "bandCoverage": 0.4848
+        "globalMAE": 22.351,
+        "learnedMAE": 20.787,
+        "reductionPercent": 7.0,
+        "bandCoverage": 0.4665
       }
     },
-    "validationMeanReduction": 3.9,
+    "validationMeanReduction": 4.04,
     "test": {
       "cheekGap": {
-        "globalMAE": 13.874,
-        "learnedMAE": 13.874,
+        "globalMAE": 13.082,
+        "learnedMAE": 13.082,
         "reductionPercent": 0.0,
-        "bandCoverage": 0.4807
+        "bandCoverage": 0.4805
       },
       "eyeContrast": {
-        "globalMAE": 28.921,
-        "learnedMAE": 28.365,
-        "reductionPercent": 1.92,
-        "bandCoverage": 0.4919
+        "globalMAE": 29.203,
+        "learnedMAE": 29.203,
+        "reductionPercent": 0.0,
+        "bandCoverage": 0.5068
       },
       "edgeRange": {
-        "globalMAE": 26.073,
-        "learnedMAE": 24.277,
-        "reductionPercent": 6.89,
-        "bandCoverage": 0.5019
+        "globalMAE": 26.367,
+        "learnedMAE": 24.488,
+        "reductionPercent": 7.13,
+        "bandCoverage": 0.5178
       },
       "sideDifference": {
-        "globalMAE": 24.405,
-        "learnedMAE": 24.405,
+        "globalMAE": 23.952,
+        "learnedMAE": 23.952,
         "reductionPercent": 0.0,
-        "bandCoverage": 0.487
+        "bandCoverage": 0.4881
       },
       "faceWarmth": {
-        "globalMAE": 27.167,
-        "learnedMAE": 23.852,
-        "reductionPercent": 12.2,
-        "bandCoverage": 0.518
+        "globalMAE": 26.041,
+        "learnedMAE": 23.155,
+        "reductionPercent": 11.08,
+        "bandCoverage": 0.5025
       },
       "edgeColorDifference": {
-        "globalMAE": 14.325,
-        "learnedMAE": 14.325,
-        "reductionPercent": 0.0,
-        "bandCoverage": 0.5801
+        "globalMAE": 12.743,
+        "learnedMAE": 12.652,
+        "reductionPercent": 0.71,
+        "bandCoverage": 0.5238
       },
       "faceSeparation": {
-        "globalMAE": 40.705,
-        "learnedMAE": 38.37,
-        "reductionPercent": 5.74,
-        "bandCoverage": 0.4807
+        "globalMAE": 41.177,
+        "learnedMAE": 37.915,
+        "reductionPercent": 7.92,
+        "bandCoverage": 0.5008
       },
       "cheekReserve": {
-        "globalMAE": 19.696,
-        "learnedMAE": 18.139,
-        "reductionPercent": 7.91,
-        "bandCoverage": 0.5516
+        "globalMAE": 21.058,
+        "learnedMAE": 19.508,
+        "reductionPercent": 7.36,
+        "bandCoverage": 0.528
       }
     },
-    "testMeanReduction": 4.33,
+    "testMeanReduction": 4.28,
     "external": {
       "cheekGap": {
-        "globalMAE": 10.491,
-        "learnedMAE": 10.491,
+        "globalMAE": 10.502,
+        "learnedMAE": 10.502,
         "reductionPercent": 0.0,
         "bandCoverage": 0.5
       },
       "eyeContrast": {
-        "globalMAE": 29.357,
-        "learnedMAE": 28.107,
-        "reductionPercent": 4.26,
-        "bandCoverage": 0.4101
+        "globalMAE": 29.348,
+        "learnedMAE": 29.348,
+        "reductionPercent": 0.0,
+        "bandCoverage": 0.3876
       },
       "edgeRange": {
-        "globalMAE": 24.822,
+        "globalMAE": 24.827,
         "learnedMAE": 22.812,
-        "reductionPercent": 8.1,
-        "bandCoverage": 0.5899
+        "reductionPercent": 8.12,
+        "bandCoverage": 0.5955
       },
       "sideDifference": {
-        "globalMAE": 22.388,
-        "learnedMAE": 22.388,
+        "globalMAE": 22.485,
+        "learnedMAE": 22.485,
         "reductionPercent": 0.0,
-        "bandCoverage": 0.4663
+        "bandCoverage": 0.4551
       },
       "faceWarmth": {
-        "globalMAE": 33.68,
-        "learnedMAE": 31.248,
-        "reductionPercent": 7.22,
-        "bandCoverage": 0.3764
+        "globalMAE": 33.705,
+        "learnedMAE": 31.615,
+        "reductionPercent": 6.2,
+        "bandCoverage": 0.3539
       },
       "edgeColorDifference": {
         "globalMAE": 13.049,
-        "learnedMAE": 13.049,
-        "reductionPercent": 0.0,
-        "bandCoverage": 0.5393
+        "learnedMAE": 12.667,
+        "reductionPercent": 2.93,
+        "bandCoverage": 0.4944
       },
       "faceSeparation": {
-        "globalMAE": 41.301,
-        "learnedMAE": 42.539,
-        "reductionPercent": -3.0,
-        "bandCoverage": 0.4157
+        "globalMAE": 41.605,
+        "learnedMAE": 42.761,
+        "reductionPercent": -2.78,
+        "bandCoverage": 0.4382
       },
       "cheekReserve": {
-        "globalMAE": 21.232,
-        "learnedMAE": 18.889,
-        "reductionPercent": 11.03,
-        "bandCoverage": 0.4719
+        "globalMAE": 21.157,
+        "learnedMAE": 18.636,
+        "reductionPercent": 11.92,
+        "bandCoverage": 0.4831
       }
     },
-    "externalMeanReduction": 3.45
+    "externalMeanReduction": 3.3
+  },
+  "supplement": {
+    "selected": "cos+art",
+    "acceptedArt": {
+      "images": 294,
+      "works": 236,
+      "authors": 236,
+      "sources": {
+        "ppr": 215,
+        "dy": 79
+      }
+    },
+    "artFaceTraining": {
+      "images": 72,
+      "works": 64,
+      "authors": 64,
+      "sources": {
+        "ppr": 56,
+        "dy": 16
+      }
+    },
+    "auxiliaryWeightPercent": 1.574
   }
 }

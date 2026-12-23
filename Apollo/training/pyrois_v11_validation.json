@@ -1,0 +1,1915 @@
+{
+  "fit": {
+    "protocol": "6afde9c2042120e72c6c6b6058dd6be04543c004a8a6212f401336e21edc344a",
+    "version": "1.1.0-rc.1",
+    "sources": [
+      {
+        "part": "train",
+        "protocol": "abfc467e3e41643cb313e21e8c9e780202bb8e59b9c5774b33a0dcdbe2ef8bdf",
+        "manifest": "3f6310410349265611cb6e052934d74b932942daf9cc0de35ed668bae8a94af7",
+        "images": 6000,
+        "located": 5991,
+        "trained": 5987,
+        "pixels": 6129276,
+        "classes": [
+          4699693,
+          235054,
+          130850,
+          654646,
+          109225,
+          113202,
+          186606
+        ],
+        "featuresVerifiedOn": 47,
+        "device": {
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "cuda": "12.8",
+          "torch": "2.10.0+cu128",
+          "onnx": "1.24.4",
+          "cv": "5.1.0",
+          "numpy": "2.3.5",
+          "torchAllocatedMiB": 47.0,
+          "torchReservedMiB": 58.0,
+          "freeMiB": 6630.0
+        },
+        "provider": "CUDA",
+        "elapsed": 419.61
+      },
+      {
+        "part": "renderfit",
+        "protocol": "6afde9c2042120e72c6c6b6058dd6be04543c004a8a6212f401336e21edc344a",
+        "manifest": "2de0569fe115e41b357fa764b5d2cd28a0aa5b2f840ea7c8dd01ade343d97a3f",
+        "images": 1700,
+        "located": 1683,
+        "trained": 1682,
+        "pixels": 1720583,
+        "classes": [
+          1310199,
+          51886,
+          23671,
+          202559,
+          27233,
+          48427,
+          56608
+        ],
+        "featuresVerifiedOn": 14,
+        "device": {
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "cuda": "12.8",
+          "torch": "2.10.0+cu128",
+          "onnx": "1.24.4",
+          "cv": "5.1.0",
+          "numpy": "2.3.5",
+          "torchAllocatedMiB": 47.0,
+          "torchReservedMiB": 58.0,
+          "freeMiB": 6630.0
+        },
+        "provider": "CUDA",
+        "elapsed": 169.47
+      }
+    ],
+    "candidates": [
+      {
+        "name": "mix-10",
+        "multiplier": 1,
+        "sha256": "f1798c3d4ec349f54b50ae797e442bcb9d31f6cafc1e084d13cec43058e0dbc6",
+        "maxParityError": 2.205371856689453e-06,
+        "weightedLoss": [
+          0.16743594408035278,
+          0.15865832567214966,
+          0.1566987782716751,
+          0.1553531140089035,
+          0.15435238182544708,
+          0.15370525419712067,
+          0.15310156345367432,
+          0.1526099592447281,
+          0.15226702392101288,
+          0.15198193490505219
+        ]
+      },
+      {
+        "name": "mix-28",
+        "multiplier": 2.8,
+        "sha256": "77233af06b981265dae9d962bcd8f5052f014497a22d87f56ff31bd47a9de425",
+        "maxParityError": 1.4901161193847656e-06,
+        "weightedLoss": [
+          0.16757787764072418,
+          0.15822364389896393,
+          0.15604433417320251,
+          0.1546521782875061,
+          0.15368396043777466,
+          0.15298165380954742,
+          0.15236462652683258,
+          0.15193495154380798,
+          0.15163861215114594,
+          0.15139661729335785
+        ]
+      },
+      {
+        "name": "mix-56",
+        "multiplier": 5.6,
+        "sha256": "b538d8f2b5bfcd12bbf6f0fb497d952b0f85ec626f3c47d08388ae62fcf0d6cd",
+        "maxParityError": 1.3113021850585938e-06,
+        "weightedLoss": [
+          0.16641367971897125,
+          0.15648086369037628,
+          0.15458880364894867,
+          0.15329615771770477,
+          0.152215838432312,
+          0.1513141393661499,
+          0.15050829946994781,
+          0.15007658302783966,
+          0.14974048733711243,
+          0.14949175715446472
+        ]
+      }
+    ],
+    "seconds": 130.0,
+    "device": {
+      "device": "NVIDIA GeForce RTX 5060 Ti",
+      "cuda": "12.8",
+      "torch": "2.10.0+cu128",
+      "onnx": "1.24.4",
+      "cv": "5.1.0",
+      "numpy": "2.3.5",
+      "torchAllocatedMiB": 73.98,
+      "torchReservedMiB": 90.0,
+      "freeMiB": 6826.0
+    }
+  },
+  "version": "1.1.0-rc.1",
+  "protocol": "6afde9c2042120e72c6c6b6058dd6be04543c004a8a6212f401336e21edc344a",
+  "dev": {
+    "split": "dev",
+    "images": 420,
+    "detected": 417,
+    "photoGroups": 417,
+    "validPixels": 185006869,
+    "counts": {
+      "noDetection": 3,
+      "fastNativeParityChecks": 20
+    },
+    "changedPixels": {
+      "mix-10": 757659,
+      "mix-28": 757451,
+      "mix-56": 822158
+    },
+    "scores": {
+      "base": {
+        "meanIoU": 0.646335563651717,
+        "meanBoundaryF1": 0.7483286616895208,
+        "skinIoU": 0.8089896567392312,
+        "parts": {
+          "brow": {
+            "iou": 0.5928632672084264,
+            "boundaryF1": 0.7585728512032716,
+            "pixels": 1297675
+          },
+          "eye": {
+            "iou": 0.6599835614274998,
+            "boundaryF1": 0.7623500398935678,
+            "pixels": 778441
+          },
+          "nose": {
+            "iou": 0.7944245677190958,
+            "boundaryF1": 0.694001510622731,
+            "pixels": 3428145
+          },
+          "mouth": {
+            "iou": 0.6005042091222554,
+            "boundaryF1": 0.6481725344550047,
+            "pixels": 657767
+          },
+          "upperLip": {
+            "iou": 0.5845659477863067,
+            "boundaryF1": 0.8410961665498683,
+            "pixels": 580411
+          },
+          "lowerLip": {
+            "iou": 0.6456718286467177,
+            "boundaryF1": 0.7857788674126822,
+            "pixels": 949591
+          }
+        }
+      },
+      "mix-10": {
+        "meanIoU": 0.6754296703143864,
+        "meanBoundaryF1": 0.7995912499070877,
+        "skinIoU": 0.8120632922722569,
+        "parts": {
+          "brow": {
+            "iou": 0.628146392128256,
+            "boundaryF1": 0.8092839096541209,
+            "pixels": 1297675
+          },
+          "eye": {
+            "iou": 0.6900746367125425,
+            "boundaryF1": 0.812553282419816,
+            "pixels": 778441
+          },
+          "nose": {
+            "iou": 0.8032375925348645,
+            "boundaryF1": 0.7098653900622135,
+            "pixels": 3428145
+          },
+          "mouth": {
+            "iou": 0.6482451407883177,
+            "boundaryF1": 0.7728482483450265,
+            "pixels": 657767
+          },
+          "upperLip": {
+            "iou": 0.6044699877484401,
+            "boundaryF1": 0.8610324436412581,
+            "pixels": 580411
+          },
+          "lowerLip": {
+            "iou": 0.6784042719738973,
+            "boundaryF1": 0.831964225320091,
+            "pixels": 949591
+          }
+        }
+      },
+      "mix-28": {
+        "meanIoU": 0.6669020398454965,
+        "meanBoundaryF1": 0.7881357686949982,
+        "skinIoU": 0.8109352543950382,
+        "parts": {
+          "brow": {
+            "iou": 0.6211070022680552,
+            "boundaryF1": 0.8058181685351208,
+            "pixels": 1297675
+          },
+          "eye": {
+            "iou": 0.6752247871677621,
+            "boundaryF1": 0.8025891146437534,
+            "pixels": 778441
+          },
+          "nose": {
+            "iou": 0.801810730938805,
+            "boundaryF1": 0.7090946506914445,
+            "pixels": 3428145
+          },
+          "mouth": {
+            "iou": 0.6433485775503557,
+            "boundaryF1": 0.7507244650269623,
+            "pixels": 657767
+          },
+          "upperLip": {
+            "iou": 0.5851990597153257,
+            "boundaryF1": 0.8370648040166931,
+            "pixels": 580411
+          },
+          "lowerLip": {
+            "iou": 0.6747220814326744,
+            "boundaryF1": 0.8235234092560152,
+            "pixels": 949591
+          }
+        }
+      },
+      "mix-56": {
+        "meanIoU": 0.6563436365298202,
+        "meanBoundaryF1": 0.7754922287993571,
+        "skinIoU": 0.8094775534571704,
+        "parts": {
+          "brow": {
+            "iou": 0.6119100647286126,
+            "boundaryF1": 0.799862494784697,
+            "pixels": 1297675
+          },
+          "eye": {
+            "iou": 0.6623381268402544,
+            "boundaryF1": 0.7918680804220531,
+            "pixels": 778441
+          },
+          "nose": {
+            "iou": 0.7983974485741715,
+            "boundaryF1": 0.704054271143218,
+            "pixels": 3428145
+          },
+          "mouth": {
+            "iou": 0.6361751946562743,
+            "boundaryF1": 0.7322171458606421,
+            "pixels": 657767
+          },
+          "upperLip": {
+            "iou": 0.5614644638256636,
+            "boundaryF1": 0.809880633444774,
+            "pixels": 580411
+          },
+          "lowerLip": {
+            "iou": 0.6677765205539444,
+            "boundaryF1": 0.8150707471407581,
+            "pixels": 949591
+          }
+        }
+      }
+    },
+    "delta": {
+      "mix-10": {
+        "meanIoU": 0.029094106662669428,
+        "meanBoundaryF1": 0.05126258821756691,
+        "skinIoU": 0.0030736355330257537,
+        "parts": {
+          "brow": 0.035283124919829545,
+          "eye": 0.030091075285042734,
+          "nose": 0.008813024815768733,
+          "mouth": 0.0477409316660623,
+          "upperLip": 0.019904039962133413,
+          "lowerLip": 0.03273244332717962
+        },
+        "pairedIoUGain95": [
+          0.024728281399263773,
+          0.03460934390827056
+        ],
+        "passesPoints": true
+      },
+      "mix-28": {
+        "meanIoU": 0.020566476193779493,
+        "meanBoundaryF1": 0.039807107005477405,
+        "skinIoU": 0.001945597655807041,
+        "parts": {
+          "brow": 0.02824373505962874,
+          "eye": 0.01524122574026232,
+          "nose": 0.007386163219709196,
+          "mouth": 0.042844368428100243,
+          "upperLip": 0.0006331119290190479,
+          "lowerLip": 0.029050252785956743
+        },
+        "pairedIoUGain95": [
+          0.01564723638536169,
+          0.026730110083066822
+        ],
+        "passesPoints": true
+      },
+      "mix-56": {
+        "meanIoU": 0.010008072878103236,
+        "meanBoundaryF1": 0.02716356710983625,
+        "skinIoU": 0.00048789671793925127,
+        "parts": {
+          "brow": 0.01904679752018623,
+          "eye": 0.0023545654127545834,
+          "nose": 0.003972880855075744,
+          "mouth": 0.03567098553401882,
+          "upperLip": -0.023101483960643043,
+          "lowerLip": 0.022104691907226748
+        },
+        "pairedIoUGain95": [
+          0.004851058808822958,
+          0.016252582886353038
+        ],
+        "passesPoints": false
+      }
+    },
+    "device": {
+      "device": "NVIDIA GeForce RTX 5060 Ti",
+      "cuda": "12.8",
+      "torch": "2.10.0+cu128",
+      "onnx": "1.24.4",
+      "cv": "5.1.0",
+      "numpy": "2.3.5",
+      "torchAllocatedMiB": 88.0,
+      "torchReservedMiB": 106.0,
+      "freeMiB": 6518.0
+    },
+    "provider": "CUDA",
+    "seconds": 120.53
+  },
+  "renderdev": {
+    "split": "renderdev",
+    "images": 350,
+    "detected": 347,
+    "photoGroups": 347,
+    "validPixels": 47845090,
+    "counts": {
+      "allGlassesFrames": 40,
+      "allFacewearFrames": 0,
+      "glassesFrames": 39,
+      "facewearFrames": 0,
+      "glassesPixels": 117649,
+      "facewearPixels": 0,
+      "noDetection": 3,
+      "fastNativeParityChecks": 16
+    },
+    "changedPixels": {
+      "mix-10": 146779,
+      "mix-28": 161871,
+      "mix-56": 175605
+    },
+    "scores": {
+      "base": {
+        "meanIoU": 0.6652603197957064,
+        "meanBoundaryF1": 0.7931233898255851,
+        "skinIoU": 0.8260024030154848,
+        "glassesIoU": 0.33568820416691075,
+        "facewearSpill": null,
+        "parts": {
+          "brow": {
+            "iou": 0.5506572159008308,
+            "boundaryF1": 0.7443719161704532,
+            "pixels": 213319
+          },
+          "eye": {
+            "iou": 0.6478066786848656,
+            "boundaryF1": 0.8632110192588062,
+            "pixels": 98320
+          },
+          "nose": {
+            "iou": 0.8074500709816912,
+            "boundaryF1": 0.7555690829945412,
+            "pixels": 696839
+          },
+          "mouth": {
+            "iou": 0.7073423614049936,
+            "boundaryF1": 0.7911160502418696,
+            "pixels": 88525
+          },
+          "upperLip": {
+            "iou": 0.5912673110765385,
+            "boundaryF1": 0.7582446848414109,
+            "pixels": 175637
+          },
+          "lowerLip": {
+            "iou": 0.687038280725319,
+            "boundaryF1": 0.846227585446429,
+            "pixels": 193735
+          }
+        }
+      },
+      "mix-10": {
+        "meanIoU": 0.690290418232776,
+        "meanBoundaryF1": 0.8251090400152834,
+        "skinIoU": 0.8287338194181543,
+        "glassesIoU": 0.33568820416691075,
+        "facewearSpill": null,
+        "parts": {
+          "brow": {
+            "iou": 0.5680446082600888,
+            "boundaryF1": 0.7718387007395291,
+            "pixels": 213319
+          },
+          "eye": {
+            "iou": 0.6800675221714593,
+            "boundaryF1": 0.8777294149123676,
+            "pixels": 98320
+          },
+          "nose": {
+            "iou": 0.8112945788840368,
+            "boundaryF1": 0.7695517098369783,
+            "pixels": 696839
+          },
+          "mouth": {
+            "iou": 0.752997173880708,
+            "boundaryF1": 0.8770605124008428,
+            "pixels": 88525
+          },
+          "upperLip": {
+            "iou": 0.6002905186219357,
+            "boundaryF1": 0.770521897535931,
+            "pixels": 175637
+          },
+          "lowerLip": {
+            "iou": 0.7290481075784273,
+            "boundaryF1": 0.8839520046660517,
+            "pixels": 193735
+          }
+        }
+      },
+      "mix-28": {
+        "meanIoU": 0.7107904981476508,
+        "meanBoundaryF1": 0.8428989351150239,
+        "skinIoU": 0.8310215569071178,
+        "glassesIoU": 0.33568820416691075,
+        "facewearSpill": null,
+        "parts": {
+          "brow": {
+            "iou": 0.576623456011859,
+            "boundaryF1": 0.7816068968400006,
+            "pixels": 213319
+          },
+          "eye": {
+            "iou": 0.702486795196342,
+            "boundaryF1": 0.8909187124989139,
+            "pixels": 98320
+          },
+          "nose": {
+            "iou": 0.8170448847764227,
+            "boundaryF1": 0.7829103571691883,
+            "pixels": 696839
+          },
+          "mouth": {
+            "iou": 0.775962403759624,
+            "boundaryF1": 0.889556590072061,
+            "pixels": 88525
+          },
+          "upperLip": {
+            "iou": 0.6518887856858522,
+            "boundaryF1": 0.820411359540499,
+            "pixels": 175637
+          },
+          "lowerLip": {
+            "iou": 0.7407366634558048,
+            "boundaryF1": 0.8919896945694803,
+            "pixels": 193735
+          }
+        }
+      },
+      "mix-56": {
+        "meanIoU": 0.7204511076393021,
+        "meanBoundaryF1": 0.8512777485634038,
+        "skinIoU": 0.8323014813142163,
+        "glassesIoU": 0.33568820416691075,
+        "facewearSpill": null,
+        "parts": {
+          "brow": {
+            "iou": 0.5809042133805119,
+            "boundaryF1": 0.7878281463545825,
+            "pixels": 213319
+          },
+          "eye": {
+            "iou": 0.7124395344036903,
+            "boundaryF1": 0.8954398823256375,
+            "pixels": 98320
+          },
+          "nose": {
+            "iou": 0.8197568159897256,
+            "boundaryF1": 0.7887108904691797,
+            "pixels": 696839
+          },
+          "mouth": {
+            "iou": 0.7841506173583692,
+            "boundaryF1": 0.8946738479490343,
+            "pixels": 88525
+          },
+          "upperLip": {
+            "iou": 0.6775406060729032,
+            "boundaryF1": 0.8453856499156708,
+            "pixels": 175637
+          },
+          "lowerLip": {
+            "iou": 0.7479148586306126,
+            "boundaryF1": 0.8956280743663182,
+            "pixels": 193735
+          }
+        }
+      }
+    },
+    "delta": {
+      "mix-10": {
+        "meanIoU": 0.025030098437069603,
+        "meanBoundaryF1": 0.031985650189698345,
+        "skinIoU": 0.0027314164026694954,
+        "glassesIoU": 0.0,
+        "facewearSpill": null,
+        "parts": {
+          "brow": 0.017387392359258014,
+          "eye": 0.03226084348659364,
+          "nose": 0.003844507902345584,
+          "mouth": 0.045654812475714346,
+          "upperLip": 0.009023207545397205,
+          "lowerLip": 0.04200982685310828
+        }
+      },
+      "mix-28": {
+        "meanIoU": 0.045530178351944395,
+        "meanBoundaryF1": 0.04977554528943884,
+        "skinIoU": 0.005019153891632988,
+        "glassesIoU": 0.0,
+        "facewearSpill": null,
+        "parts": {
+          "brow": 0.025966240111028216,
+          "eye": 0.05468011651147642,
+          "nose": 0.009594813794731483,
+          "mouth": 0.06862004235463037,
+          "upperLip": 0.060621474609313664,
+          "lowerLip": 0.05369838273048577
+        }
+      },
+      "mix-56": {
+        "meanIoU": 0.05519078784359566,
+        "meanBoundaryF1": 0.05815435873781871,
+        "skinIoU": 0.006299078298731553,
+        "glassesIoU": 0.0,
+        "facewearSpill": null,
+        "parts": {
+          "brow": 0.03024699747968107,
+          "eye": 0.06463285571882471,
+          "nose": 0.012306745008034414,
+          "mouth": 0.07680825595337559,
+          "upperLip": 0.08627329499636471,
+          "lowerLip": 0.06087657790529355
+        }
+      }
+    },
+    "device": {
+      "device": "NVIDIA GeForce RTX 5060 Ti",
+      "cuda": "12.8",
+      "torch": "2.10.0+cu128",
+      "onnx": "1.24.4",
+      "cv": "5.1.0",
+      "numpy": "2.3.5",
+      "torchAllocatedMiB": 88.0,
+      "torchReservedMiB": 106.0,
+      "freeMiB": 6518.0
+    },
+    "provider": "CUDA",
+    "seconds": 36.44
+  },
+  "choice": "mix-10",
+  "devPassed": true,
+  "frozenSha256": "f1798c3d4ec349f54b50ae797e442bcb9d31f6cafc1e084d13cec43058e0dbc6",
+  "optionalVisualReviewSha256": "62c4e72f68add973db5cb6cc518b85dc7f19a4e88e9cfdfa54f2c812bd031f2b",
+  "source": {
+    "protocol": "6afde9c2042120e72c6c6b6058dd6be04543c004a8a6212f401336e21edc344a",
+    "renders": "924845683020444319b3588122559a609b1ba6d82fc8888fb75a9e8f554ec20d",
+    "counts": {
+      "review": 360,
+      "stress": 360,
+      "dev": 420,
+      "hold": 2049,
+      "renderfit": 1700,
+      "renderdev": 350,
+      "rendertest": 2014
+    },
+    "excluded": {
+      "perceptual": 32
+    },
+    "renderLabelCounts": {
+      "0": 4096,
+      "1": 4094,
+      "2": 4078,
+      "3": 3678,
+      "4": 3674,
+      "5": 3961,
+      "6": 3958,
+      "7": 2196,
+      "8": 2163,
+      "9": 2851,
+      "10": 4055,
+      "11": 4066,
+      "12": 3977,
+      "13": 3822,
+      "15": 4095,
+      "255": 2345,
+      "16": 598,
+      "17": 602,
+      "14": 1626
+    }
+  },
+  "priorSha256": "9d0ce4e1ced528e4893d8474de8a022ee311f2f5d26bff6ba0fd004ac43f0983",
+  "test": {
+    "split": "test",
+    "images": 2409,
+    "detected": 2402,
+    "photoGroups": 2402,
+    "validPixels": 1191033244,
+    "counts": {
+      "noDetection": 7,
+      "fastNativeParityChecks": 75
+    },
+    "changedPixels": {
+      "prior": 4718102,
+      "mix-10": 4606066
+    },
+    "scores": {
+      "base": {
+        "meanIoU": 0.6453143004803786,
+        "meanBoundaryF1": 0.753748572164468,
+        "skinIoU": 0.8203741946801952,
+        "parts": {
+          "brow": {
+            "iou": 0.5974794757387144,
+            "boundaryF1": 0.7592055803494647,
+            "pixels": 7447468
+          },
+          "eye": {
+            "iou": 0.5525783193989461,
+            "boundaryF1": 0.7030315418712498,
+            "pixels": 4336221
+          },
+          "nose": {
+            "iou": 0.7956821421694401,
+            "boundaryF1": 0.6976683524628408,
+            "pixels": 20455091
+          },
+          "mouth": {
+            "iou": 0.6651530672358508,
+            "boundaryF1": 0.6908318231132113,
+            "pixels": 3683274
+          },
+          "upperLip": {
+            "iou": 0.6056086804353163,
+            "boundaryF1": 0.8639328710123324,
+            "pixels": 3308703
+          },
+          "lowerLip": {
+            "iou": 0.6553841179040042,
+            "boundaryF1": 0.8078212641777085,
+            "pixels": 5384537
+          }
+        }
+      },
+      "prior": {
+        "meanIoU": 0.6844334028391117,
+        "meanBoundaryF1": 0.8130816386457419,
+        "skinIoU": 0.8239784251726203,
+        "parts": {
+          "brow": {
+            "iou": 0.6382960712530134,
+            "boundaryF1": 0.8121059831721532,
+            "pixels": 7447468
+          },
+          "eye": {
+            "iou": 0.6148884361299476,
+            "boundaryF1": 0.7776231943179027,
+            "pixels": 4336221
+          },
+          "nose": {
+            "iou": 0.8013496852296499,
+            "boundaryF1": 0.7125233471161853,
+            "pixels": 20455091
+          },
+          "mouth": {
+            "iou": 0.7135026556305867,
+            "boundaryF1": 0.8186076301773608,
+            "pixels": 3683274
+          },
+          "upperLip": {
+            "iou": 0.6432510444952921,
+            "boundaryF1": 0.8996809569520898,
+            "pixels": 3308703
+          },
+          "lowerLip": {
+            "iou": 0.6953125242961805,
+            "boundaryF1": 0.8579487201387588,
+            "pixels": 5384537
+          }
+        }
+      },
+      "mix-10": {
+        "meanIoU": 0.6758658175741825,
+        "meanBoundaryF1": 0.8040140917864002,
+        "skinIoU": 0.8234622599300342,
+        "parts": {
+          "brow": {
+            "iou": 0.6314142098646277,
+            "boundaryF1": 0.8090667222071093,
+            "pixels": 7447468
+          },
+          "eye": {
+            "iou": 0.5986529400475807,
+            "boundaryF1": 0.7638299549339664,
+            "pixels": 4336221
+          },
+          "nose": {
+            "iou": 0.8020432415537306,
+            "boundaryF1": 0.7115573301651555,
+            "pixels": 20455091
+          },
+          "mouth": {
+            "iou": 0.7042234356077508,
+            "boundaryF1": 0.8021496579895192,
+            "pixels": 3683274
+          },
+          "upperLip": {
+            "iou": 0.624944976026624,
+            "boundaryF1": 0.8852784397758595,
+            "pixels": 3308703
+          },
+          "lowerLip": {
+            "iou": 0.6939161023447808,
+            "boundaryF1": 0.8522024456467909,
+            "pixels": 5384537
+          }
+        }
+      }
+    },
+    "delta": {
+      "prior": {
+        "meanIoU": 0.03911910235873306,
+        "meanBoundaryF1": 0.0593330664812739,
+        "skinIoU": 0.0036042304924250868,
+        "parts": {
+          "brow": 0.04081659551429895,
+          "eye": 0.06231011673100151,
+          "nose": 0.005667543060209779,
+          "mouth": 0.04834958839473591,
+          "upperLip": 0.037642364059975786,
+          "lowerLip": 0.03992840639217632
+        },
+        "pairedIoUGain95": [
+          0.03620456353040076,
+          0.04220456686970268
+        ],
+        "passesPoints": true
+      },
+      "mix-10": {
+        "meanIoU": 0.03055151709380388,
+        "meanBoundaryF1": 0.05026551962193215,
+        "skinIoU": 0.003088065249838956,
+        "parts": {
+          "brow": 0.0339347341259133,
+          "eye": 0.04607462064863466,
+          "nose": 0.006361099384290525,
+          "mouth": 0.03907036837190003,
+          "upperLip": 0.019336295591307673,
+          "lowerLip": 0.038531984440776657
+        },
+        "pairedIoUGain95": [
+          0.02760450855171883,
+          0.03362447239741064
+        ],
+        "passesPoints": true
+      }
+    },
+    "device": {
+      "device": "NVIDIA GeForce RTX 5060 Ti",
+      "cuda": "12.8",
+      "torch": "2.10.0+cu128",
+      "onnx": "1.24.4",
+      "cv": "5.1.0",
+      "numpy": "2.3.5",
+      "torchAllocatedMiB": 88.0,
+      "torchReservedMiB": 106.0,
+      "freeMiB": 6520.0
+    },
+    "provider": "CUDA",
+    "seconds": 417.27,
+    "confirmedSha256": "f1798c3d4ec349f54b50ae797e442bcb9d31f6cafc1e084d13cec43058e0dbc6"
+  },
+  "appearance": {
+    "cosmetic": {
+      "detected": 67,
+      "scores": {
+        "base": {
+          "meanIoU": 0.6972379207443239,
+          "meanBoundaryF1": 0.7964976836546181,
+          "skinIoU": 0.8456075602773344,
+          "parts": {
+            "brow": {
+              "iou": 0.6370782218635532,
+              "boundaryF1": 0.8277223473140023,
+              "pixels": 158767
+            },
+            "eye": {
+              "iou": 0.6494582441592531,
+              "boundaryF1": 0.7602832512608926,
+              "pixels": 123879
+            },
+            "nose": {
+              "iou": 0.8246509388541166,
+              "boundaryF1": 0.6928387787546152,
+              "pixels": 537421
+            },
+            "mouth": {
+              "iou": 0.7096441938016909,
+              "boundaryF1": 0.7388998710641216,
+              "pixels": 93021
+            },
+            "upperLip": {
+              "iou": 0.6453608790282946,
+              "boundaryF1": 0.8918920532611982,
+              "pixels": 85286
+            },
+            "lowerLip": {
+              "iou": 0.7172350467590345,
+              "boundaryF1": 0.8673498002728789,
+              "pixels": 140109
+            }
+          }
+        },
+        "prior": {
+          "meanIoU": 0.7383889357104686,
+          "meanBoundaryF1": 0.8463737557651507,
+          "skinIoU": 0.8488464033214385,
+          "parts": {
+            "brow": {
+              "iou": 0.6904625990138035,
+              "boundaryF1": 0.8801448141322039,
+              "pixels": 158767
+            },
+            "eye": {
+              "iou": 0.6990541342361524,
+              "boundaryF1": 0.8284809596525924,
+              "pixels": 123879
+            },
+            "nose": {
+              "iou": 0.8313579456645618,
+              "boundaryF1": 0.7026730058241166,
+              "pixels": 537421
+            },
+            "mouth": {
+              "iou": 0.7668034388432982,
+              "boundaryF1": 0.8337635376895547,
+              "pixels": 93021
+            },
+            "upperLip": {
+              "iou": 0.6814634734761671,
+              "boundaryF1": 0.9165712080870182,
+              "pixels": 85286
+            },
+            "lowerLip": {
+              "iou": 0.7611920230288288,
+              "boundaryF1": 0.9166090092054188,
+              "pixels": 140109
+            }
+          }
+        },
+        "mix-10": {
+          "meanIoU": 0.7317462213934928,
+          "meanBoundaryF1": 0.8454917420260256,
+          "skinIoU": 0.8488196246686149,
+          "parts": {
+            "brow": {
+              "iou": 0.680567889113804,
+              "boundaryF1": 0.8741005843556175,
+              "pixels": 158767
+            },
+            "eye": {
+              "iou": 0.6896630529488224,
+              "boundaryF1": 0.8284642027126878,
+              "pixels": 123879
+            },
+            "nose": {
+              "iou": 0.8337255751234673,
+              "boundaryF1": 0.7125151902365668,
+              "pixels": 537421
+            },
+            "mouth": {
+              "iou": 0.7610229536510927,
+              "boundaryF1": 0.8261985343873594,
+              "pixels": 93021
+            },
+            "upperLip": {
+              "iou": 0.6664078485822859,
+              "boundaryF1": 0.914583078996687,
+              "pixels": 85286
+            },
+            "lowerLip": {
+              "iou": 0.7590900089414843,
+              "boundaryF1": 0.9170888614672351,
+              "pixels": 140109
+            }
+          }
+        }
+      },
+      "meanIoUGain": 0.03450830064916888
+    },
+    "directional": {
+      "detected": 137,
+      "scores": {
+        "base": {
+          "meanIoU": 0.6695275697560112,
+          "meanBoundaryF1": 0.7619786815621062,
+          "skinIoU": 0.8207865558831507,
+          "parts": {
+            "brow": {
+              "iou": 0.6139125801725147,
+              "boundaryF1": 0.7466733471410768,
+              "pixels": 386847
+            },
+            "eye": {
+              "iou": 0.550453967175289,
+              "boundaryF1": 0.6900403271662695,
+              "pixels": 238106
+            },
+            "nose": {
+              "iou": 0.8328866857718225,
+              "boundaryF1": 0.7030558238803394,
+              "pixels": 1227975
+            },
+            "mouth": {
+              "iou": 0.6805524939614943,
+              "boundaryF1": 0.7216489169521433,
+              "pixels": 195833
+            },
+            "upperLip": {
+              "iou": 0.6224152004353347,
+              "boundaryF1": 0.8634885922185737,
+              "pixels": 199423
+            },
+            "lowerLip": {
+              "iou": 0.7169444910196124,
+              "boundaryF1": 0.846965082014235,
+              "pixels": 321523
+            }
+          }
+        },
+        "prior": {
+          "meanIoU": 0.70535084809617,
+          "meanBoundaryF1": 0.8211715461480796,
+          "skinIoU": 0.8243191955440444,
+          "parts": {
+            "brow": {
+              "iou": 0.635227933885652,
+              "boundaryF1": 0.8005791108132306,
+              "pixels": 386847
+            },
+            "eye": {
+              "iou": 0.6105033061915952,
+              "boundaryF1": 0.7678472400137076,
+              "pixels": 238106
+            },
+            "nose": {
+              "iou": 0.8372284253241201,
+              "boundaryF1": 0.717396175231485,
+              "pixels": 1227975
+            },
+            "mouth": {
+              "iou": 0.7376377287054651,
+              "boundaryF1": 0.8519924124098218,
+              "pixels": 195833
+            },
+            "upperLip": {
+              "iou": 0.6691731716438694,
+              "boundaryF1": 0.9044290385398357,
+              "pixels": 199423
+            },
+            "lowerLip": {
+              "iou": 0.7423345228263184,
+              "boundaryF1": 0.8847852998803969,
+              "pixels": 321523
+            }
+          }
+        },
+        "mix-10": {
+          "meanIoU": 0.6958455112053498,
+          "meanBoundaryF1": 0.8144108353894586,
+          "skinIoU": 0.8234070479978086,
+          "parts": {
+            "brow": {
+              "iou": 0.637238729047622,
+              "boundaryF1": 0.8039491994463424,
+              "pixels": 386847
+            },
+            "eye": {
+              "iou": 0.5936309959203988,
+              "boundaryF1": 0.7587419876595823,
+              "pixels": 238106
+            },
+            "nose": {
+              "iou": 0.8393591433983827,
+              "boundaryF1": 0.717680284711217,
+              "pixels": 1227975
+            },
+            "mouth": {
+              "iou": 0.7316918390658713,
+              "boundaryF1": 0.8408302700991936,
+              "pixels": 195833
+            },
+            "upperLip": {
+              "iou": 0.6317762388159165,
+              "boundaryF1": 0.8881847614162284,
+              "pixels": 199423
+            },
+            "lowerLip": {
+              "iou": 0.7413761209839065,
+              "boundaryF1": 0.877078509004188,
+              "pixels": 321523
+            }
+          }
+        }
+      },
+      "meanIoUGain": 0.026317941449338522
+    }
+  },
+  "photoDiagnostics": {
+    "photos": 2402,
+    "scorable": 2401,
+    "improved": 2139,
+    "worse": 253,
+    "dropOverTwoPoints": 64,
+    "quantiles5_50_95": [
+      -0.012017049714154515,
+      0.03333580179385839,
+      0.09398749045837242
+    ]
+  },
+  "rendertest": {
+    "split": "rendertest",
+    "images": 2014,
+    "detected": 1994,
+    "photoGroups": 1994,
+    "validPixels": 271518733,
+    "counts": {
+      "allGlassesFrames": 310,
+      "allFacewearFrames": 0,
+      "glassesFrames": 306,
+      "facewearFrames": 0,
+      "glassesPixels": 915323,
+      "facewearPixels": 0,
+      "noDetection": 20,
+      "fastNativeParityChecks": 60
+    },
+    "changedPixels": {
+      "prior": 867873,
+      "mix-10": 817997
+    },
+    "scores": {
+      "base": {
+        "meanIoU": 0.6703183026692168,
+        "meanBoundaryF1": 0.7858680165842143,
+        "skinIoU": 0.8245069824050462,
+        "glassesIoU": 0.37709187631608115,
+        "facewearSpill": null,
+        "parts": {
+          "brow": {
+            "iou": 0.5281621696071017,
+            "boundaryF1": 0.7189684957232984,
+            "pixels": 1165479
+          },
+          "eye": {
+            "iou": 0.638706817341631,
+            "boundaryF1": 0.846310900701749,
+            "pixels": 555458
+          },
+          "nose": {
+            "iou": 0.8178176174932766,
+            "boundaryF1": 0.745485767271273,
+            "pixels": 3934717
+          },
+          "mouth": {
+            "iou": 0.755292693119936,
+            "boundaryF1": 0.8038286642041657,
+            "pixels": 602664
+          },
+          "upperLip": {
+            "iou": 0.5914176680439084,
+            "boundaryF1": 0.7621043347502974,
+            "pixels": 976030
+          },
+          "lowerLip": {
+            "iou": 0.6905128504094465,
+            "boundaryF1": 0.8385099368545026,
+            "pixels": 1105991
+          }
+        }
+      },
+      "prior": {
+        "meanIoU": 0.6516992844892175,
+        "meanBoundaryF1": 0.7732503122330517,
+        "skinIoU": 0.8228914276153653,
+        "glassesIoU": 0.37709187631608115,
+        "facewearSpill": null,
+        "parts": {
+          "brow": {
+            "iou": 0.536530812952383,
+            "boundaryF1": 0.7375108292146962,
+            "pixels": 1165479
+          },
+          "eye": {
+            "iou": 0.6220594265095809,
+            "boundaryF1": 0.8296938729344984,
+            "pixels": 555458
+          },
+          "nose": {
+            "iou": 0.8127696045215338,
+            "boundaryF1": 0.7348414759988181,
+            "pixels": 3934717
+          },
+          "mouth": {
+            "iou": 0.721545516426038,
+            "boundaryF1": 0.8009547318381794,
+            "pixels": 602664
+          },
+          "upperLip": {
+            "iou": 0.5153417661163504,
+            "boundaryF1": 0.6776167022644537,
+            "pixels": 976030
+          },
+          "lowerLip": {
+            "iou": 0.7019485804094193,
+            "boundaryF1": 0.8588842611476649,
+            "pixels": 1105991
+          }
+        }
+      },
+      "mix-10": {
+        "meanIoU": 0.6950827864376716,
+        "meanBoundaryF1": 0.8174373766482267,
+        "skinIoU": 0.8273461222444859,
+        "glassesIoU": 0.37709187631608115,
+        "facewearSpill": null,
+        "parts": {
+          "brow": {
+            "iou": 0.5431027643853514,
+            "boundaryF1": 0.750589233466197,
+            "pixels": 1165479
+          },
+          "eye": {
+            "iou": 0.6717611643596725,
+            "boundaryF1": 0.8631147747765362,
+            "pixels": 555458
+          },
+          "nose": {
+            "iou": 0.8235177519344178,
+            "boundaryF1": 0.7606118484370488,
+            "pixels": 3934717
+          },
+          "mouth": {
+            "iou": 0.7972625713435582,
+            "boundaryF1": 0.8744727614533264,
+            "pixels": 602664
+          },
+          "upperLip": {
+            "iou": 0.6001474128118527,
+            "boundaryF1": 0.7733040245159145,
+            "pixels": 976030
+          },
+          "lowerLip": {
+            "iou": 0.7347050537911775,
+            "boundaryF1": 0.8825316172403372,
+            "pixels": 1105991
+          }
+        }
+      }
+    },
+    "delta": {
+      "prior": {
+        "meanIoU": -0.018619018179999225,
+        "meanBoundaryF1": -0.012617704351162606,
+        "skinIoU": -0.0016155547896808953,
+        "glassesIoU": 0.0,
+        "facewearSpill": null,
+        "parts": {
+          "brow": 0.008368643345281312,
+          "eye": -0.016647390832050135,
+          "nose": -0.0050480129717428435,
+          "mouth": -0.03374717669389793,
+          "upperLip": -0.07607590192755798,
+          "lowerLip": 0.011435729999972777
+        },
+        "pairedIoUGain95": [
+          -0.020041049534086846,
+          -0.01713501703420079
+        ]
+      },
+      "mix-10": {
+        "meanIoU": 0.02476448376845486,
+        "meanBoundaryF1": 0.03156936006401234,
+        "skinIoU": 0.0028391398394397305,
+        "glassesIoU": 0.0,
+        "facewearSpill": null,
+        "parts": {
+          "brow": 0.014940594778249716,
+          "eye": 0.03305434701804144,
+          "nose": 0.005700134441141147,
+          "mouth": 0.04196987822362219,
+          "upperLip": 0.008729744767944303,
+          "lowerLip": 0.04419220338173091
+        },
+        "pairedIoUGain95": [
+          0.02336360941766439,
+          0.026244266062346727
+        ]
+      }
+    },
+    "device": {
+      "device": "CPU",
+      "cv": "5.1.0",
+      "onnx": "1.32.0",
+      "numpy": "2.3.5",
+      "reason": "Desktop VRAM reserve, frozen verification only",
+      "matchedCuda": {
+        "frames": 24,
+        "maxAbsoluteError": {
+          "base": 0.0,
+          "prior": 0.0,
+          "mix-10": 0.0
+        }
+      }
+    },
+    "provider": "CPU",
+    "seconds": 306.12,
+    "confirmedSha256": "f1798c3d4ec349f54b50ae797e442bcb9d31f6cafc1e084d13cec43058e0dbc6"
+  },
+  "clean": {
+    "split": "clean",
+    "images": 360,
+    "detected": 360,
+    "photoGroups": 360,
+    "validPixels": 142754564,
+    "counts": {
+      "fastNativeParityChecks": 12
+    },
+    "changedPixels": {
+      "prior": 540418,
+      "mix-10": 513830
+    },
+    "scores": {
+      "base": {
+        "meanIoU": 0.6574188402442688,
+        "meanBoundaryF1": 0.7696425980689368,
+        "skinIoU": 0.8303806136840792,
+        "parts": {
+          "brow": {
+            "iou": 0.5903348416289593,
+            "boundaryF1": 0.7711210559655486,
+            "pixels": 825028
+          },
+          "eye": {
+            "iou": 0.5705476127217629,
+            "boundaryF1": 0.7129366928033856,
+            "pixels": 469855
+          },
+          "nose": {
+            "iou": 0.808366077275704,
+            "boundaryF1": 0.7009930681902449,
+            "pixels": 2308179
+          },
+          "mouth": {
+            "iou": 0.6987171771685491,
+            "boundaryF1": 0.7270278105497214,
+            "pixels": 461400
+          },
+          "upperLip": {
+            "iou": 0.6126996288576896,
+            "boundaryF1": 0.8742687763678537,
+            "pixels": 402781
+          },
+          "lowerLip": {
+            "iou": 0.6638477038129481,
+            "boundaryF1": 0.8315081845368667,
+            "pixels": 618997
+          }
+        }
+      },
+      "prior": {
+        "meanIoU": 0.6966474420653901,
+        "meanBoundaryF1": 0.8223690922044172,
+        "skinIoU": 0.8342733343630426,
+        "parts": {
+          "brow": {
+            "iou": 0.6277054429462615,
+            "boundaryF1": 0.8163430637086099,
+            "pixels": 825028
+          },
+          "eye": {
+            "iou": 0.6247749838667678,
+            "boundaryF1": 0.7788304667681463,
+            "pixels": 469855
+          },
+          "nose": {
+            "iou": 0.815472042136197,
+            "boundaryF1": 0.7178467886980343,
+            "pixels": 2308179
+          },
+          "mouth": {
+            "iou": 0.7400635646180767,
+            "boundaryF1": 0.8298919670787754,
+            "pixels": 461400
+          },
+          "upperLip": {
+            "iou": 0.6676304948423273,
+            "boundaryF1": 0.9110192588041816,
+            "pixels": 402781
+          },
+          "lowerLip": {
+            "iou": 0.7042381239827101,
+            "boundaryF1": 0.8802830081687564,
+            "pixels": 618997
+          }
+        }
+      },
+      "mix-10": {
+        "meanIoU": 0.6894442906040061,
+        "meanBoundaryF1": 0.8166748435060089,
+        "skinIoU": 0.8339386468711817,
+        "parts": {
+          "brow": {
+            "iou": 0.621497509339975,
+            "boundaryF1": 0.8121116035017627,
+            "pixels": 825028
+          },
+          "eye": {
+            "iou": 0.6145336514261138,
+            "boundaryF1": 0.7742433210275496,
+            "pixels": 469855
+          },
+          "nose": {
+            "iou": 0.8191048468703698,
+            "boundaryF1": 0.72319587599686,
+            "pixels": 2308179
+          },
+          "mouth": {
+            "iou": 0.7366127962371103,
+            "boundaryF1": 0.8226399436116667,
+            "pixels": 461400
+          },
+          "upperLip": {
+            "iou": 0.6485275199261035,
+            "boundaryF1": 0.8974247563803408,
+            "pixels": 402781
+          },
+          "lowerLip": {
+            "iou": 0.6963894198243643,
+            "boundaryF1": 0.8704335605178739,
+            "pixels": 618997
+          }
+        }
+      }
+    },
+    "delta": {
+      "prior": {
+        "meanIoU": 0.03922860182112131,
+        "meanBoundaryF1": 0.05272649413548047,
+        "skinIoU": 0.0038927206789634017,
+        "parts": {
+          "brow": 0.03737060131730219,
+          "eye": 0.054227371145004866,
+          "nose": 0.007105964860492975,
+          "mouth": 0.041346387449527566,
+          "upperLip": 0.0549308659846377,
+          "lowerLip": 0.04039042016976202
+        },
+        "pairedIoUGain95": [
+          0.034315384615054095,
+          0.04343899743457217
+        ],
+        "passesPoints": true
+      },
+      "mix-10": {
+        "meanIoU": 0.03202545035973736,
+        "meanBoundaryF1": 0.047032245437072184,
+        "skinIoU": 0.0035580331871024606,
+        "parts": {
+          "brow": 0.031162667711015724,
+          "eye": 0.043986038704350916,
+          "nose": 0.010738769594665798,
+          "mouth": 0.037895619068561204,
+          "upperLip": 0.035827891068413886,
+          "lowerLip": 0.0325417160114162
+        },
+        "pairedIoUGain95": [
+          0.028117281992215495,
+          0.03578220217541524
+        ],
+        "passesPoints": true
+      }
+    },
+    "device": {
+      "device": "CPU",
+      "cv": "5.1.0",
+      "onnx": "1.32.0",
+      "numpy": "2.3.5",
+      "reason": "Desktop VRAM reserve, frozen verification only",
+      "matchedCuda": {
+        "frames": 24,
+        "maxAbsoluteError": {
+          "base": 0.0,
+          "prior": 0.0,
+          "mix-10": 0.0
+        }
+      }
+    },
+    "provider": "CPU",
+    "seconds": 68.3,
+    "confirmedSha256": "f1798c3d4ec349f54b50ae797e442bcb9d31f6cafc1e084d13cec43058e0dbc6"
+  },
+  "light": {
+    "split": "light",
+    "images": 360,
+    "detected": 360,
+    "photoGroups": 360,
+    "validPixels": 142754564,
+    "counts": {
+      "fastNativeParityChecks": 12
+    },
+    "changedPixels": {
+      "prior": 545250,
+      "mix-10": 517907
+    },
+    "scores": {
+      "base": {
+        "meanIoU": 0.6578292240075918,
+        "meanBoundaryF1": 0.7677542488677064,
+        "skinIoU": 0.8309223409304504,
+        "parts": {
+          "brow": {
+            "iou": 0.5928177672253696,
+            "boundaryF1": 0.771610119169798,
+            "pixels": 825028
+          },
+          "eye": {
+            "iou": 0.5749997504367357,
+            "boundaryF1": 0.7122063982605157,
+            "pixels": 469855
+          },
+          "nose": {
+            "iou": 0.8089729720454529,
+            "boundaryF1": 0.6963890278486569,
+            "pixels": 2308179
+          },
+          "mouth": {
+            "iou": 0.694079834750237,
+            "boundaryF1": 0.7205218281202802,
+            "pixels": 461400
+          },
+          "upperLip": {
+            "iou": 0.6114301288141752,
+            "boundaryF1": 0.8740560178791877,
+            "pixels": 402781
+          },
+          "lowerLip": {
+            "iou": 0.6646748907735801,
+            "boundaryF1": 0.8317421019277995,
+            "pixels": 618997
+          }
+        }
+      },
+      "prior": {
+        "meanIoU": 0.696567446815378,
+        "meanBoundaryF1": 0.8204319169907448,
+        "skinIoU": 0.8347212522283959,
+        "parts": {
+          "brow": {
+            "iou": 0.6287364140827459,
+            "boundaryF1": 0.8143444874311332,
+            "pixels": 825028
+          },
+          "eye": {
+            "iou": 0.6279650601682902,
+            "boundaryF1": 0.7776637747410694,
+            "pixels": 469855
+          },
+          "nose": {
+            "iou": 0.8157360925328507,
+            "boundaryF1": 0.716141560548194,
+            "pixels": 2308179
+          },
+          "mouth": {
+            "iou": 0.7358436434687058,
+            "boundaryF1": 0.8266989470064136,
+            "pixels": 461400
+          },
+          "upperLip": {
+            "iou": 0.6702332325790377,
+            "boundaryF1": 0.9104236779591466,
+            "pixels": 402781
+          },
+          "lowerLip": {
+            "iou": 0.7008902380606373,
+            "boundaryF1": 0.8773190542585126,
+            "pixels": 618997
+          }
+        }
+      },
+      "mix-10": {
+        "meanIoU": 0.6876545415133132,
+        "meanBoundaryF1": 0.8118163425510656,
+        "skinIoU": 0.8342234020271061,
+        "parts": {
+          "brow": {
+            "iou": 0.6249666286310369,
+            "boundaryF1": 0.8089013723088072,
+            "pixels": 825028
+          },
+          "eye": {
+            "iou": 0.6141112188788463,
+            "boundaryF1": 0.7678779202555345,
+            "pixels": 469855
+          },
+          "nose": {
+            "iou": 0.8188180000164144,
+            "boundaryF1": 0.718768600457687,
+            "pixels": 2308179
+          },
+          "mouth": {
+            "iou": 0.7286247237675385,
+            "boundaryF1": 0.8130028102664487,
+            "pixels": 461400
+          },
+          "upperLip": {
+            "iou": 0.6455408757137907,
+            "boundaryF1": 0.8929520081916902,
+            "pixels": 402781
+          },
+          "lowerLip": {
+            "iou": 0.6938658020722528,
+            "boundaryF1": 0.8693953438262264,
+            "pixels": 618997
+          }
+        }
+      }
+    },
+    "delta": {
+      "prior": {
+        "meanIoU": 0.03873822280778616,
+        "meanBoundaryF1": 0.052677668123038424,
+        "skinIoU": 0.0037989112979455175,
+        "parts": {
+          "brow": 0.035918646857376335,
+          "eye": 0.052965309731554555,
+          "nose": 0.0067631204873978,
+          "mouth": 0.04176380871846874,
+          "upperLip": 0.05880310376486242,
+          "lowerLip": 0.03621534728705722
+        },
+        "pairedIoUGain95": [
+          0.034074244913963984,
+          0.043144917190998826
+        ],
+        "passesPoints": true
+      },
+      "mix-10": {
+        "meanIoU": 0.02982531750572137,
+        "meanBoundaryF1": 0.04406209368335923,
+        "skinIoU": 0.003301061096655733,
+        "parts": {
+          "brow": 0.032148861405667306,
+          "eye": 0.039111468442110664,
+          "nose": 0.009845027970961429,
+          "mouth": 0.03454488901730146,
+          "upperLip": 0.03411074689961546,
+          "lowerLip": 0.029190911298672684
+        },
+        "pairedIoUGain95": [
+          0.026526039583392152,
+          0.03279147566680109
+        ],
+        "passesPoints": true
+      }
+    },
+    "device": {
+      "device": "CPU",
+      "cv": "5.1.0",
+      "onnx": "1.32.0",
+      "numpy": "2.3.5",
+      "reason": "Desktop VRAM reserve, frozen verification only",
+      "matchedCuda": {
+        "frames": 24,
+        "maxAbsoluteError": {
+          "base": 0.0,
+          "prior": 0.0,
+          "mix-10": 0.0
+        }
+      }
+    },
+    "provider": "CPU",
+    "seconds": 81.92,
+    "confirmedSha256": "f1798c3d4ec349f54b50ae797e442bcb9d31f6cafc1e084d13cec43058e0dbc6",
+    "conditions": {
+      "coolFromLeft": {
+        "count": 99,
+        "meanIoU": {
+          "base": 0.6576707286867919,
+          "prior": 0.692978833877194,
+          "mix-10": 0.6829977540074618
+        }
+      },
+      "coolFromRight": {
+        "count": 85,
+        "meanIoU": {
+          "base": 0.6499408947810078,
+          "prior": 0.6839724279039601,
+          "mix-10": 0.6764104329478681
+        }
+      },
+      "warmFromLeft": {
+        "count": 82,
+        "meanIoU": {
+          "base": 0.6459564775960229,
+          "prior": 0.6883979524812117,
+          "mix-10": 0.6766293434164581
+        }
+      },
+      "warmFromRight": {
+        "count": 94,
+        "meanIoU": {
+          "base": 0.6748061550872149,
+          "prior": 0.71807993640232,
+          "mix-10": 0.7103169937211055
+        }
+      }
+    }
+  },
+  "cover": {
+    "split": "cover",
+    "images": 360,
+    "detected": 360,
+    "photoGroups": 360,
+    "validPixels": 142754564,
+    "counts": {
+      "allGlassesFrames": 0,
+      "allFacewearFrames": 360,
+      "glassesFrames": 0,
+      "facewearFrames": 360,
+      "glassesPixels": 0,
+      "facewearPixels": 15321285,
+      "fastNativeParityChecks": 12
+    },
+    "changedPixels": {
+      "prior": 224475,
+      "mix-10": 240605
+    },
+    "scores": {
+      "base": {
+        "meanIoU": 0.4800768172451983,
+        "meanBoundaryF1": 0.5956409782891164,
+        "skinIoU": 0.5091246004684776,
+        "glassesIoU": 0.0,
+        "facewearSpill": 0.47861710032807303,
+        "parts": {
+          "brow": {
+            "iou": 0.39869758905228553,
+            "boundaryF1": 0.550765518859947,
+            "pixels": 702888
+          },
+          "eye": {
+            "iou": 0.365498866732297,
+            "boundaryF1": 0.4549628912082076,
+            "pixels": 336595
+          },
+          "nose": {
+            "iou": 0.3456782042774384,
+            "boundaryF1": 0.3175368985717938,
+            "pixels": 770276
+          },
+          "mouth": {
+            "iou": 0.6519675188391902,
+            "boundaryF1": 0.6984056048623734,
+            "pixels": 150506
+          },
+          "upperLip": {
+            "iou": 0.5021586844035864,
+            "boundaryF1": 0.770191744263571,
+            "pixels": 124290
+          },
+          "lowerLip": {
+            "iou": 0.6164600401663919,
+            "boundaryF1": 0.7819832119688059,
+            "pixels": 201832
+          }
+        }
+      },
+      "prior": {
+        "meanIoU": 0.5058277064784956,
+        "meanBoundaryF1": 0.6364354121786775,
+        "skinIoU": 0.5104995644815494,
+        "glassesIoU": 0.0,
+        "facewearSpill": 0.47861311893878355,
+        "parts": {
+          "brow": {
+            "iou": 0.41994126803776693,
+            "boundaryF1": 0.5903100982472527,
+            "pixels": 702888
+          },
+          "eye": {
+            "iou": 0.4070891275987454,
+            "boundaryF1": 0.5069071581513473,
+            "pixels": 336595
+          },
+          "nose": {
+            "iou": 0.3380475268620584,
+            "boundaryF1": 0.32722502263400544,
+            "pixels": 770276
+          },
+          "mouth": {
+            "iou": 0.682506200598039,
+            "boundaryF1": 0.7691195987601936,
+            "pixels": 150506
+          },
+          "upperLip": {
+            "iou": 0.5361004100907171,
+            "boundaryF1": 0.8052943274394044,
+            "pixels": 124290
+          },
+          "lowerLip": {
+            "iou": 0.6512817056836465,
+            "boundaryF1": 0.8197562678398616,
+            "pixels": 201832
+          }
+        }
+      },
+      "mix-10": {
+        "meanIoU": 0.5046554985985142,
+        "meanBoundaryF1": 0.6353314994361673,
+        "skinIoU": 0.5103338987931926,
+        "glassesIoU": 0.0,
+        "facewearSpill": 0.47860939862420154,
+        "parts": {
+          "brow": {
+            "iou": 0.41089053089167143,
+            "boundaryF1": 0.5887314034004093,
+            "pixels": 702888
+          },
+          "eye": {
+            "iou": 0.40540767604351907,
+            "boundaryF1": 0.5099723485588344,
+            "pixels": 336595
+          },
+          "nose": {
+            "iou": 0.3475576020417269,
+            "boundaryF1": 0.331116346974224,
+            "pixels": 770276
+          },
+          "mouth": {
+            "iou": 0.6812309111464843,
+            "boundaryF1": 0.7652613792240437,
+            "pixels": 150506
+          },
+          "upperLip": {
+            "iou": 0.5252786237825898,
+            "boundaryF1": 0.7932151640902694,
+            "pixels": 124290
+          },
+          "lowerLip": {
+            "iou": 0.6575676476850943,
+            "boundaryF1": 0.8236923543692228,
+            "pixels": 201832
+          }
+        }
+      }
+    },
+    "delta": {
+      "prior": {
+        "meanIoU": 0.025750889233297325,
+        "meanBoundaryF1": 0.040794433889561055,
+        "skinIoU": 0.0013749640130718,
+        "glassesIoU": 0.0,
+        "facewearSpill": -3.9813892894757785e-06,
+        "parts": {
+          "brow": 0.021243678985481407,
+          "eye": 0.0415902608664484,
+          "nose": -0.007630677415379983,
+          "mouth": 0.030538681758848774,
+          "upperLip": 0.03394172568713072,
+          "lowerLip": 0.03482166551725463
+        }
+      },
+      "mix-10": {
+        "meanIoU": 0.024578681353315923,
+        "meanBoundaryF1": 0.03969052114705085,
+        "skinIoU": 0.001209298324714947,
+        "glassesIoU": 0.0,
+        "facewearSpill": -7.70170387148772e-06,
+        "parts": {
+          "brow": 0.012192941839385907,
+          "eye": 0.03990880931122209,
+          "nose": 0.0018793977642885262,
+          "mouth": 0.029263392307294023,
+          "upperLip": 0.023119939379003474,
+          "lowerLip": 0.04110760751870246
+        }
+      }
+    },
+    "device": {
+      "device": "CPU",
+      "cv": "5.1.0",
+      "onnx": "1.32.0",
+      "numpy": "2.3.5",
+      "reason": "Desktop VRAM reserve, frozen verification only",
+      "matchedCuda": {
+        "frames": 24,
+        "maxAbsoluteError": {
+          "base": 0.0,
+          "prior": 0.0,
+          "mix-10": 0.0
+        }
+      }
+    },
+    "provider": "CPU",
+    "seconds": 61.61,
+    "confirmedSha256": "f1798c3d4ec349f54b50ae797e442bcb9d31f6cafc1e084d13cec43058e0dbc6",
+    "conditions": {
+      "mask": {
+        "count": 135,
+        "spill": {
+          "base": 0.37743893577482157,
+          "prior": 0.3774386066031508,
+          "mix-10": 0.3774349857147724
+        }
+      },
+      "ribbon": {
+        "count": 112,
+        "spill": {
+          "base": 0.5584444858968947,
+          "prior": 0.5584197453292361,
+          "mix-10": 0.5584087495213879
+        }
+      },
+      "fan": {
+        "count": 113,
+        "spill": {
+          "base": 0.5400396148501501,
+          "prior": 0.540040211953928,
+          "mix-10": 0.5400391670223166
+        }
+      }
+    }
+  },
+  "gates": {
+    "development": true,
+    "real": true,
+    "realPaired": true,
+    "render": true,
+    "renderPaired": true,
+    "glasses": true,
+    "simulatedCover": true,
+    "shiftedLight": true,
+    "cosmetic": true,
+    "directional": true
+  },
+  "experimentalPass": true,
+  "runtimeDefault": false,
+  "realFacewearEvidence": false
+}

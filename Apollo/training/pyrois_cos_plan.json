@@ -1,0 +1,28 @@
+{
+  "id": "Apollo/Pyrois/1.1.0-cos-review.1",
+  "purpose": "Internal additional occlusion diagnosis on never-trained public COS holdouts. Preserve official gates. No tuning, deployment, identity, landmark, image or individual annotation publication.",
+  "sources": {
+    "side-dev2": [
+      "17ef222e4222b5c6bb9de873575fcc819e8cc27a27142be1b45755ff9a56240c",
+      "b58f3d49c08a51f5c42fb52ae076cd040819c6cd24abbf193afa9d66967d128e"
+    ],
+    "check-776": [
+      "ecab04194c26ca82df56788977d020f856942ba58f812daee897332c74841614",
+      "fa5b91f7db2c57005cd8524fd6e047c29bf5cd1055c710f3469880d57117a3ec"
+    ]
+  },
+  "groups": "Preserve original order in each list. 404 reviewed MiYouShe COS photos. Check manifest, image bytes and disjoint author, work, ID sets. Do not add any to training.",
+  "detection": "CPU YuNet via Apollo. Long side <=1024, area resample. Largest detection, minimum width 48 px. Fit square around it at side length 1.68 * max(width,height), like Apollo. Use only prior screened photographs marked singleFrameChecked. No Pyrois predictions until manual masks are frozen.",
+  "review": "One model-assisted visual inspection by Codex of source crops, no segmentation overlay or prediction. Mark only visibly opaque object pixels where an occluder overlaps or touches the visible face. Prefer two to four small interior disks per object. No endpoints on uncertain boundaries, no clear lenses or ambiguous makeup. Verify overlay before lock. Also mark one cheek control where visible, do not count these as occlusions. Omit ambiguous or unsafe cases. No replacement based on model result.",
+  "categories": [
+    "fringe",
+    "headpiece",
+    "glasses",
+    "heldObject",
+    "hand",
+    "other",
+    "cheekControl"
+  ],
+  "metrics": "Original parser and frozen 1.1.0-rc.1, one exact replay of facial labels with geometric gates, no body fusion. Per-image then per-author fraction of marked occluder pixels predicted as skin or facial part. Also report raw pixel rate and number of frames, authors and support by category and source, predicted hair, glasses and headwear agreement, and fraction on control cheeks labelled skin. Suppressed parser pixels are unknown, not successes. Avoid all precision or recall claims, no automatic model changes.",
+  "limitations": "Focused, visually selected interior samples. Not dense labels, not human raters or official mask benchmarks. The diagnostics cannot test missed detections or estimate false positives on unmarked pixels. No author identity matching."
+}

@@ -1,0 +1,690 @@
+{
+  "plan": {
+    "version": "1.3.0-review.3",
+    "createdUTC": "2026-12-23T06:48:47.766352+00:00",
+    "stage": "fixed independent new-author followup, no Sif tuning or release change",
+    "origin": "public MiYouShe COS photography local index only",
+    "selection": "Exclude all current Odin and Sif authors/works plus old search, downloads and prior URLs. At least 200 views, 18 likes, like/view >=8%, 2 posts/author, 3 photos/post, round robin by ranked engagement. No refills.",
+    "authorExclusion": {
+      "odinRows": 10032,
+      "priorSearch": 1904,
+      "excludedAuthors": 3416
+    },
+    "candidates": {
+      "photos": 776,
+      "works": 419,
+      "authors": 395,
+      "sha256": "f2fb83e1232b03323eac25c942dc9fb382a98e72a1c4e69064a23fb562ec431a"
+    },
+    "review": "Review every received photo. Discard unsafe, apparently underage, ambiguous, composite, illustration, self-promotion rather than a photograph, non-photographic, text-dominant, poor composition for review, extreme occlusion or heavily overlaid entries. No selection by model outcomes or lighting. Retain photos with useful global measurements independently of face suitability.",
+    "dedup": "Byte digest, mirrored dHash <=4, normalized frame correlation and SIFT geometric verification against all previous sets and self. Exclude high and review matches.",
+    "faceScreen": "Original extract.candidate rule and required geometry. Measure Sif 1.2.0 and 1.3.0 without any tuning.",
+    "strata": "report all plus each status tier per post (260/28, 230/20, 215/18, 200/18, exclusive descending cutoffs). Thresholds fixed before download.",
+    "evaluation": "Eight author-mean absolute errors and interval coverage. Preserve photo manifest for separate frozen Odin review. No model updates.",
+    "Sif": "fa4a22b4d23bbcc2927a0e16a7ea982549a17ad585115407d72e7a17d23dcbf6",
+    "baseline": "40c6c4b1139f958548f02921c78b489391c9f2d8b4e03c98aa4f94753fcc067b"
+  },
+  "evaluation": {
+    "version": "1.3.0-review.3",
+    "productionChange": false,
+    "model": "fa4a22b4d23bbcc2927a0e16a7ea982549a17ad585115407d72e7a17d23dcbf6",
+    "prior": "40c6c4b1139f958548f02921c78b489391c9f2d8b4e03c98aa4f94753fcc067b",
+    "preregistration": "a3a960f477d1f5e58a1bf489bb6f14b4abbd8508a4f7d318fa8d316ed7574d60",
+    "audit": {
+      "version": "1.3.0-review.3",
+      "manualOmissions": {
+        "uncertain": 368,
+        "composition": 112,
+        "overlay": 87,
+        "sameUncertainWork": 45
+      },
+      "reviewed": 776,
+      "decodedCandidates": 164,
+      "detectorOrLayoutOmissions": {},
+      "referenceRows": 10276,
+      "byteOrHashOmissions": 0,
+      "geometryOmissions": 4,
+      "geometry": {
+        "device": "CPU",
+        "algorithm": "OpenCV FLANN 3 trees, checks 48 with SIFT, mirrored descriptors and scene correlation, followed by geometric verification",
+        "totalPairs": 7,
+        "seconds": 4.31
+      },
+      "global": {
+        "images": 160,
+        "works": 106,
+        "authors": 105,
+        "sources": {
+          "mys": 160
+        }
+      },
+      "globalSha256": "ecab04194c26ca82df56788977d020f856942ba58f812daee897332c74841614",
+      "observationsSha256": "fa5b91f7db2c57005cd8524fd6e047c29bf5cd1055c710f3469880d57117a3ec",
+      "qualitySha256": "fb360438d9531479ae60933f8036837017a338643ae7a01291533dbdf9713ef7",
+      "faceReasons": {
+        "profile": 4,
+        "accepted": 128,
+        "multiple": 4,
+        "obstruction": 7,
+        "confidence": 2,
+        "small": 2,
+        "angle": 6,
+        "noFace": 7
+      }
+    },
+    "parity": 8.526512829121202e-14,
+    "notes": {
+      "targetExclusionChecks": 128,
+      "sifFallback": 2
+    },
+    "subsets": {
+      "all": {
+        "registered": {
+          "images": 776,
+          "works": 419,
+          "authors": 395,
+          "sources": {
+            "mys": 776
+          }
+        },
+        "eligible": {
+          "images": 160,
+          "works": 106,
+          "authors": 105,
+          "sources": {
+            "mys": 160
+          }
+        },
+        "faces": {
+          "images": 128,
+          "works": 87,
+          "authors": 87,
+          "sources": {
+            "mys": 128
+          }
+        },
+        "metrics": {
+          "images": 128,
+          "used": 126,
+          "authors": 87,
+          "meanReductionVsPreviousPct": 29.4485,
+          "previousMeanReductionVsFixedPct": 2.169,
+          "meanReductionVsFixedPct": 30.6231,
+          "meanPinballReductionPct": 30.7118,
+          "meanCoverage": 0.4583,
+          "targets": {
+            "cheekGap": {
+              "fixedMAE": 12.76812,
+              "previousMAE": 12.76812,
+              "mae": 10.17598,
+              "vsPreviousPct": 20.30162,
+              "vsFixedPct": 20.30162,
+              "previousCoverage": 0.39847,
+              "coverage": 0.38506,
+              "previousPinball": 5.57864,
+              "pinball": 4.33131,
+              "pinballGainPct": 22.35904
+            },
+            "eyeContrast": {
+              "fixedMAE": 30.68359,
+              "previousMAE": 30.68359,
+              "mae": 24.91724,
+              "vsPreviousPct": 18.79293,
+              "vsFixedPct": 18.79293,
+              "previousCoverage": 0.50766,
+              "coverage": 0.47893,
+              "previousPinball": 13.39706,
+              "pinball": 10.46495,
+              "pinballGainPct": 21.88621
+            },
+            "edgeRange": {
+              "fixedMAE": 23.5381,
+              "previousMAE": 22.11522,
+              "mae": 16.93345,
+              "vsPreviousPct": 23.43077,
+              "vsFixedPct": 28.05938,
+              "previousCoverage": 0.54789,
+              "coverage": 0.53448,
+              "previousPinball": 9.637,
+              "pinball": 7.31783,
+              "pinballGainPct": 24.06531
+            },
+            "sideDifference": {
+              "fixedMAE": 25.44743,
+              "previousMAE": 25.44743,
+              "mae": 22.12308,
+              "vsPreviousPct": 13.06356,
+              "vsFixedPct": 13.06356,
+              "previousCoverage": 0.42912,
+              "coverage": 0.42146,
+              "previousPinball": 11.16264,
+              "pinball": 9.52107,
+              "pinballGainPct": 14.70593
+            },
+            "faceWarmth": {
+              "fixedMAE": 24.92193,
+              "previousMAE": 24.72658,
+              "mae": 13.45198,
+              "vsPreviousPct": 45.59707,
+              "vsFixedPct": 46.02351,
+              "previousCoverage": 0.50766,
+              "coverage": 0.48467,
+              "previousPinball": 10.87511,
+              "pinball": 5.98189,
+              "pinballGainPct": 44.99464
+            },
+            "edgeColorDifference": {
+              "fixedMAE": 11.71169,
+              "previousMAE": 11.68516,
+              "mae": 10.62849,
+              "vsPreviousPct": 9.04277,
+              "vsFixedPct": 9.2488,
+              "previousCoverage": 0.44444,
+              "coverage": 0.46552,
+              "previousPinball": 5.124,
+              "pinball": 4.4034,
+              "pinballGainPct": 14.0634
+            },
+            "faceSeparation": {
+              "fixedMAE": 40.29223,
+              "previousMAE": 39.74838,
+              "mae": 22.6639,
+              "vsPreviousPct": 42.98157,
+              "vsFixedPct": 43.75118,
+              "previousCoverage": 0.50192,
+              "coverage": 0.3908,
+              "previousPinball": 17.26802,
+              "pinball": 9.8461,
+              "pinballGainPct": 42.98073
+            },
+            "cheekReserve": {
+              "fixedMAE": 24.71888,
+              "previousMAE": 22.5073,
+              "mae": 8.4678,
+              "vsPreviousPct": 62.37753,
+              "vsFixedPct": 65.74359,
+              "previousCoverage": 0.4272,
+              "coverage": 0.50575,
+              "previousPinball": 9.71444,
+              "pinball": 3.82366,
+              "pinballGainPct": 60.63938
+            }
+          }
+        }
+      },
+      "260/28": {
+        "registered": {
+          "images": 0,
+          "works": 0,
+          "authors": 0,
+          "sources": {}
+        },
+        "eligible": {
+          "images": 0,
+          "works": 0,
+          "authors": 0,
+          "sources": {}
+        },
+        "faces": {
+          "images": 0,
+          "works": 0,
+          "authors": 0,
+          "sources": {}
+        },
+        "metrics": null
+      },
+      "230/20": {
+        "registered": {
+          "images": 372,
+          "works": 199,
+          "authors": 192,
+          "sources": {
+            "mys": 372
+          }
+        },
+        "eligible": {
+          "images": 63,
+          "works": 41,
+          "authors": 40,
+          "sources": {
+            "mys": 63
+          }
+        },
+        "faces": {
+          "images": 55,
+          "works": 37,
+          "authors": 37,
+          "sources": {
+            "mys": 55
+          }
+        },
+        "metrics": {
+          "images": 55,
+          "used": 55,
+          "authors": 37,
+          "meanReductionVsPreviousPct": 30.1305,
+          "previousMeanReductionVsFixedPct": 3.1468,
+          "meanReductionVsFixedPct": 31.6732,
+          "meanPinballReductionPct": 31.949,
+          "meanCoverage": 0.4538,
+          "targets": {
+            "cheekGap": {
+              "fixedMAE": 10.83572,
+              "previousMAE": 10.83572,
+              "mae": 8.92793,
+              "vsPreviousPct": 17.60649,
+              "vsFixedPct": 17.60649,
+              "previousCoverage": 0.49099,
+              "coverage": 0.34234,
+              "previousPinball": 4.79326,
+              "pinball": 3.68902,
+              "pinballGainPct": 23.03728
+            },
+            "eyeContrast": {
+              "fixedMAE": 25.48392,
+              "previousMAE": 25.48392,
+              "mae": 22.75713,
+              "vsPreviousPct": 10.70006,
+              "vsFixedPct": 10.70006,
+              "previousCoverage": 0.69369,
+              "coverage": 0.58108,
+              "previousPinball": 11.53967,
+              "pinball": 9.69325,
+              "pinballGainPct": 16.00061
+            },
+            "edgeRange": {
+              "fixedMAE": 27.78397,
+              "previousMAE": 25.62665,
+              "mae": 18.22494,
+              "vsPreviousPct": 28.88285,
+              "vsFixedPct": 34.40485,
+              "previousCoverage": 0.45495,
+              "coverage": 0.53153,
+              "previousPinball": 10.92806,
+              "pinball": 7.90636,
+              "pinballGainPct": 27.65085
+            },
+            "sideDifference": {
+              "fixedMAE": 22.49269,
+              "previousMAE": 22.49269,
+              "mae": 18.90272,
+              "vsPreviousPct": 15.9606,
+              "vsFixedPct": 15.9606,
+              "previousCoverage": 0.44144,
+              "coverage": 0.44595,
+              "previousPinball": 9.92704,
+              "pinball": 8.48363,
+              "pinballGainPct": 14.54021
+            },
+            "faceWarmth": {
+              "fixedMAE": 28.65203,
+              "previousMAE": 29.73975,
+              "mae": 15.86208,
+              "vsPreviousPct": 46.66372,
+              "vsFixedPct": 44.6389,
+              "previousCoverage": 0.53153,
+              "coverage": 0.46396,
+              "previousPinball": 13.33326,
+              "pinball": 7.05609,
+              "pinballGainPct": 47.07901
+            },
+            "edgeColorDifference": {
+              "fixedMAE": 12.03153,
+              "previousMAE": 12.30304,
+              "mae": 10.91928,
+              "vsPreviousPct": 11.24731,
+              "vsFixedPct": 9.24447,
+              "previousCoverage": 0.42793,
+              "coverage": 0.40991,
+              "previousPinball": 5.38848,
+              "pinball": 4.44487,
+              "pinballGainPct": 17.51162
+            },
+            "faceSeparation": {
+              "fixedMAE": 43.10134,
+              "previousMAE": 37.61138,
+              "mae": 22.30002,
+              "vsPreviousPct": 40.70936,
+              "vsFixedPct": 48.26141,
+              "previousCoverage": 0.5,
+              "coverage": 0.36937,
+              "previousPinball": 16.23852,
+              "pinball": 9.19764,
+              "pinballGainPct": 43.35914
+            },
+            "cheekReserve": {
+              "fixedMAE": 27.11248,
+              "previousMAE": 24.20462,
+              "mae": 7.43729,
+              "vsPreviousPct": 69.27328,
+              "vsFixedPct": 72.56877,
+              "previousCoverage": 0.43243,
+              "coverage": 0.48649,
+              "previousPinball": 10.23527,
+              "pinball": 3.43765,
+              "pinballGainPct": 66.41363
+            }
+          }
+        }
+      },
+      "215/18": {
+        "registered": {
+          "images": 184,
+          "works": 98,
+          "authors": 98,
+          "sources": {
+            "mys": 184
+          }
+        },
+        "eligible": {
+          "images": 59,
+          "works": 36,
+          "authors": 36,
+          "sources": {
+            "mys": 59
+          }
+        },
+        "faces": {
+          "images": 46,
+          "works": 30,
+          "authors": 30,
+          "sources": {
+            "mys": 46
+          }
+        },
+        "metrics": {
+          "images": 46,
+          "used": 44,
+          "authors": 30,
+          "meanReductionVsPreviousPct": 30.3951,
+          "previousMeanReductionVsFixedPct": 0.7258,
+          "meanReductionVsFixedPct": 30.5442,
+          "meanPinballReductionPct": 32.1411,
+          "meanCoverage": 0.4806,
+          "targets": {
+            "cheekGap": {
+              "fixedMAE": 12.52344,
+              "previousMAE": 12.52344,
+              "mae": 9.82345,
+              "vsPreviousPct": 21.5595,
+              "vsFixedPct": 21.5595,
+              "previousCoverage": 0.34444,
+              "coverage": 0.42222,
+              "previousPinball": 5.21129,
+              "pinball": 4.19985,
+              "pinballGainPct": 19.40862
+            },
+            "eyeContrast": {
+              "fixedMAE": 34.30469,
+              "previousMAE": 34.30469,
+              "mae": 24.82032,
+              "vsPreviousPct": 27.64743,
+              "vsFixedPct": 27.64743,
+              "previousCoverage": 0.32778,
+              "coverage": 0.41667,
+              "previousPinball": 14.42274,
+              "pinball": 10.29998,
+              "pinballGainPct": 28.58515
+            },
+            "edgeRange": {
+              "fixedMAE": 20.75591,
+              "previousMAE": 20.09998,
+              "mae": 15.40964,
+              "vsPreviousPct": 23.33503,
+              "vsFixedPct": 25.75778,
+              "previousCoverage": 0.64444,
+              "coverage": 0.56667,
+              "previousPinball": 9.11946,
+              "pinball": 6.31533,
+              "pinballGainPct": 30.74885
+            },
+            "sideDifference": {
+              "fixedMAE": 25.75216,
+              "previousMAE": 25.75216,
+              "mae": 24.13544,
+              "vsPreviousPct": 6.278,
+              "vsFixedPct": 6.278,
+              "previousCoverage": 0.38889,
+              "coverage": 0.42778,
+              "previousPinball": 11.09375,
+              "pinball": 10.1141,
+              "pinballGainPct": 8.83059
+            },
+            "faceWarmth": {
+              "fixedMAE": 21.60139,
+              "previousMAE": 20.44712,
+              "mae": 9.4907,
+              "vsPreviousPct": 53.58419,
+              "vsFixedPct": 56.0644,
+              "previousCoverage": 0.52778,
+              "coverage": 0.50556,
+              "previousPinball": 9.12986,
+              "pinball": 4.3267,
+              "pinballGainPct": 52.60934
+            },
+            "edgeColorDifference": {
+              "fixedMAE": 8.74167,
+              "previousMAE": 8.84774,
+              "mae": 8.23927,
+              "vsPreviousPct": 6.87712,
+              "vsFixedPct": 5.7471,
+              "previousCoverage": 0.51667,
+              "coverage": 0.57222,
+              "previousPinball": 3.99358,
+              "pinball": 3.39911,
+              "pinballGainPct": 14.88551
+            },
+            "faceSeparation": {
+              "fixedMAE": 31.21142,
+              "previousMAE": 35.0085,
+              "mae": 19.68633,
+              "vsPreviousPct": 43.76701,
+              "vsFixedPct": 36.92589,
+              "previousCoverage": 0.59444,
+              "coverage": 0.41111,
+              "previousPinball": 15.77251,
+              "pinball": 8.84869,
+              "pinballGainPct": 43.89802
+            },
+            "cheekReserve": {
+              "fixedMAE": 18.7514,
+              "previousMAE": 16.74835,
+              "mae": 6.6805,
+              "vsPreviousPct": 60.1125,
+              "vsFixedPct": 64.37333,
+              "previousCoverage": 0.51111,
+              "coverage": 0.52222,
+              "previousPinball": 7.3285,
+              "pinball": 3.06607,
+              "pinballGainPct": 58.16235
+            }
+          }
+        }
+      },
+      "200/18": {
+        "registered": {
+          "images": 220,
+          "works": 122,
+          "authors": 120,
+          "sources": {
+            "mys": 220
+          }
+        },
+        "eligible": {
+          "images": 38,
+          "works": 29,
+          "authors": 29,
+          "sources": {
+            "mys": 38
+          }
+        },
+        "faces": {
+          "images": 27,
+          "works": 20,
+          "authors": 20,
+          "sources": {
+            "mys": 27
+          }
+        },
+        "metrics": {
+          "images": 27,
+          "used": 27,
+          "authors": 20,
+          "meanReductionVsPreviousPct": 25.5242,
+          "previousMeanReductionVsFixedPct": 1.9934,
+          "meanReductionVsFixedPct": 27.1624,
+          "meanPinballReductionPct": 25.2349,
+          "meanCoverage": 0.4333,
+          "targets": {
+            "cheekGap": {
+              "fixedMAE": 16.71008,
+              "previousMAE": 16.71008,
+              "mae": 13.01369,
+              "vsPreviousPct": 22.12071,
+              "vsFixedPct": 22.12071,
+              "previousCoverage": 0.30833,
+              "coverage": 0.40833,
+              "previousPinball": 7.58261,
+              "pinball": 5.71672,
+              "pinballGainPct": 24.60745
+            },
+            "eyeContrast": {
+              "fixedMAE": 34.87132,
+              "previousMAE": 34.87132,
+              "mae": 29.05883,
+              "vsPreviousPct": 16.66839,
+              "vsFixedPct": 16.66839,
+              "previousCoverage": 0.43333,
+              "coverage": 0.38333,
+              "previousPinball": 15.2947,
+              "pinball": 12.14004,
+              "pinballGainPct": 20.62581
+            },
+            "edgeRange": {
+              "fixedMAE": 19.85651,
+              "previousMAE": 18.64194,
+              "mae": 16.82992,
+              "vsPreviousPct": 9.72015,
+              "vsFixedPct": 15.24232,
+              "previousCoverage": 0.575,
+              "coverage": 0.49167,
+              "previousPinball": 8.02486,
+              "pinball": 7.73279,
+              "pinballGainPct": 3.63953
+            },
+            "sideDifference": {
+              "fixedMAE": 30.45659,
+              "previousMAE": 30.45659,
+              "mae": 25.06223,
+              "vsPreviousPct": 17.71165,
+              "vsFixedPct": 17.71165,
+              "previousCoverage": 0.46667,
+              "coverage": 0.36667,
+              "previousPinball": 13.55184,
+              "pinball": 10.55079,
+              "pinballGainPct": 22.14498
+            },
+            "faceWarmth": {
+              "fixedMAE": 23.00208,
+              "previousMAE": 21.8714,
+              "mae": 14.93524,
+              "vsPreviousPct": 31.71337,
+              "vsFixedPct": 35.07004,
+              "previousCoverage": 0.43333,
+              "coverage": 0.49167,
+              "previousPinball": 8.9454,
+              "pinball": 6.47741,
+              "pinballGainPct": 27.58949
+            },
+            "edgeColorDifference": {
+              "fixedMAE": 15.575,
+              "previousMAE": 14.79819,
+              "mae": 13.67437,
+              "vsPreviousPct": 7.59427,
+              "vsFixedPct": 12.20307,
+              "previousCoverage": 0.36667,
+              "coverage": 0.40833,
+              "previousPinball": 6.33036,
+              "pinball": 5.83309,
+              "pinballGainPct": 7.85538
+            },
+            "faceSeparation": {
+              "fixedMAE": 48.71658,
+              "previousMAE": 50.81168,
+              "mae": 27.80345,
+              "vsPreviousPct": 45.28138,
+              "vsFixedPct": 42.92817,
+              "previousCoverage": 0.36667,
+              "coverage": 0.4,
+              "previousPinball": 21.41585,
+              "pinball": 12.54186,
+              "pinballGainPct": 41.43655
+            },
+            "cheekReserve": {
+              "fixedMAE": 29.24196,
+              "previousMAE": 28.00568,
+              "mae": 13.05521,
+              "vsPreviousPct": 53.38373,
+              "vsFixedPct": 55.35454,
+              "previousCoverage": 0.29167,
+              "coverage": 0.51667,
+              "previousPinball": 12.3298,
+              "pinball": 5.67416,
+              "pinballGainPct": 53.9801
+            }
+          }
+        }
+      }
+    }
+  },
+  "posthoc": {
+    "type": "Post-hoc paired author resampling, 2000 draws, no weight changes",
+    "version": "1.3.0-review.3",
+    "original": "7ca9afd00837a8d00f954fe8660b401aff20056f2cf1d0621d677012f407c6a7",
+    "authors": 87,
+    "photos": 128,
+    "improvementVsPreviousPct": 29.448478527875423,
+    "interval95": [
+      25.7635,
+      32.5201
+    ],
+    "coverage95": [
+      42.2641,
+      49.6169
+    ],
+    "metrics": {
+      "cheekGap": [
+        11.3605,
+        28.3897
+      ],
+      "eyeContrast": [
+        10.3417,
+        25.843
+      ],
+      "edgeRange": [
+        12.7368,
+        33.2598
+      ],
+      "sideDifference": [
+        4.0561,
+        20.6804
+      ],
+      "faceWarmth": [
+        36.3746,
+        53.1925
+      ],
+      "edgeColorDifference": [
+        -1.7904,
+        17.659
+      ],
+      "faceSeparation": [
+        31.1345,
+        52.9015
+      ],
+      "cheekReserve": [
+        54.0999,
+        69.7992
+      ]
+    }
+  }
+}

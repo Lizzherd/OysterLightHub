@@ -1,0 +1,68 @@
+{
+  "protocol": "Loki/DiLiGenT102/1",
+  "purpose": "Independent stress test of the fixed highlight estimators on controlled materials and geometry. Black isolated samples, not furnished rooms. Not eligible to qualify a release, replace OpenIllumination, fit any coefficient or select a variant.",
+  "source": "Jieji Ren, Feishi Wang, Jiahao Zhang, Qian Zheng, Mingjun Ren and Boxin Shi. DiLiGenT10^2: A Photometric Stereo Benchmark Dataset with Controlled Shape and Material Variation. CVPR 2022. Use the authors' official 3.91 GB public benchmark for local research only.",
+  "page": "https://photometricstereo.github.io/diligent102.html",
+  "paper": "https://photometricstereo.github.io/imgs/pdfs/00793.pdf",
+  "archive": "DiLiGenT10^2_pmsData_release.zip",
+  "memberRoot": "pmsData_0324_v4_release",
+  "history": "Only the ten BALL objects have been used for technical format checks before locking this plan. The native mask.png was confirmed, removing the need to estimate silhouettes from extra views. No response predictions, labels inferred from other shapes, previous external evaluation data, user files or private source images are involved.",
+  "pilot": "BALL",
+  "expectedShapes": [
+    "BUNNY",
+    "GOLF",
+    "HEXAGON",
+    "NUT",
+    "PENTAGON",
+    "PROPELLER",
+    "SPIKE",
+    "SQUARE",
+    "TURBINE"
+  ],
+  "materials": {
+    "AL": "metal",
+    "CU": "metal",
+    "STEEL": "metal",
+    "ABS": "plastic",
+    "BAKELITE": "plastic",
+    "NYLON": "plastic",
+    "POM": "plastic",
+    "PP": "plastic",
+    "PVC": "plastic",
+    "ACRYLIC": "clearPlastic"
+  },
+  "mapping": "Case-insensitive material match. AL is aluminium alloy 6061, CU is H59 brass, STEEL is P20 die steel. The clear acrylic is PMMA. It is not glass or evidence about glass. Bakelite is a phenolic resin. Use each corresponding Loki category as known, bypassing the indoor eligibility decision.",
+  "lights": {
+    "count": 100,
+    "prefix": "Loki/DiLiGenT102/01/",
+    "block": 25,
+    "inputs": 5,
+    "supervision": 20,
+    "order": "Sort 1 to 100 by SHA-256 of ASCII prefix plus the one-based decimal index. Split into four disjoint 25-light blocks, first five for source only and last 20 for targets only. The order is fixed for all specimens. Never mix views across blocks."
+  },
+  "capture": "Use original 1001 x 1001 linear 8-bit three-channel photographs and binary mask. Use only native mask for geometry. Same light intensity, original camera exposure per material. Apply the standard piecewise sRGB encoding to linear channels, no automatic gain, exposure adjustment or white balance. Crop to the mask bounds padded 5 percent on each side, resize to square 320 x 320 with area resampling and mask by nearest neighbour. Erode mask at output by 3 x 3 once. Require 120 pixels. Do not stretch the circular specimens or recompute masks from measured lighting.",
+  "sources": "Use the same scene brightness requirement as Loki 1.2.0 before scoring. Count every rejected source, empty specimen and missing resource. Same 20-light target definitions, display-image P95 minus P50, deterministic subsample of up to 1024 mask pixels, median over the 20 target photographs. All original capture settings remain part of the diagnostic.",
+  "variants": [
+    "1.2.0",
+    "1.8.0",
+    "1.9.0",
+    "1.10.0"
+  ],
+  "decision": "1.8.0 is the primary stress comparison with 1.2.0. 1.9.0 already failed its registered training criterion. Report 1.10.0 if nested fitting can be completed, including its training status. Do not pick by these scores. No tuning of weights or thresholds. Each unmodified protected task must be identical. Estimate highlightSpan median MAE, pinball, and coverage. Report weight and effective use for the gated variants. If a version abstains on all records it cannot pass. Record known negative cases as well as gains.",
+  "aggregation": "Equal weight per eligible observation within a physical specimen, then equal specimens within each shape, then equal shapes. Repeat by material name, Loki category and source direction. For confidence intervals resample shape means with replacement 4000 times using seed 743. The ten material variants on one geometry are not ten independent shape replications.",
+  "directions": "Use the third coordinate of the published unit lighting vector. Front >= 2/3, mid >= 1/3 and < 2/3, grazing < 1/3. Report input strata only. Actual lighting vectors never enter predictions.",
+  "gates": {
+    "completeArchive": true,
+    "minShapesPerGroup": 7,
+    "minShapesPerMetal": 5,
+    "primaryGroups": [
+      "metal",
+      "plastic"
+    ],
+    "minGainPct": 0,
+    "minPinballGainPct": -4,
+    "minMetalGainPct": -4,
+    "minCorrectionShare": 0.25
+  },
+  "failure": "The external check fails with missing specimens or too few valid inputs. Show groups with zero eligible inputs and do not inflate independent sample sizes. Never replace absent metal specimens with acrylic, painted surfaces or users' photographs. Do not retain or publish raw images outside the local research area."
+}

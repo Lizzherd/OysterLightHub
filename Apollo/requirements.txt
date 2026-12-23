@@ -1,0 +1,10 @@
+numpy==2.3.5
+opencv-python-headless==5.1.0.95
+onnxruntime==1.32.0
+# CPU PyTorch is installed separately from the project-provided wheel index.
+filelock>=3.16,<4
+typing-extensions>=4.10,<5
+sympy==1.14.0
+networkx>=3.4,<4
+jinja2>=3.1.6,<4
+fsspec>=2025.3

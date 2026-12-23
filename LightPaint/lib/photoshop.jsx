@@ -98,19 +98,48 @@
     executeAction(charIDToTypeID("Mk  "),make,DialogModes.NO);
     return app.activeDocument.activeLayer;
   }
+  /*OYSTER_ADJUSTMENTS*/
+  function curveLayer(points){
+    var id=charIDToTypeID;
+    var make=new ActionDescriptor(),ref=new ActionReference(),using=new ActionDescriptor();
+    ref.putClass(id("AdjL"));
+    make.putReference(id("null"),ref);
+    var type=new ActionDescriptor(),items=new ActionList(),curve=new ActionDescriptor(),channel=new ActionReference();
+    channel.putEnumerated(id("Chnl"),id("Chnl"),id("Cmps"));
+    curve.putReference(id("Chnl"),channel);
+    var list=new ActionList();
+    for(var i=0;i<points.length;i++){
+      var p=new ActionDescriptor();
+      p.putDouble(id("Hrzn"),points[i][0]);p.putDouble(id("Vrtc"),points[i][1]);
+      list.putObject(id("Pnt "),p);
+    }
+    curve.putList(id("Crv "),list);items.putObject(id("CrvA"),curve);
+    type.putList(id("Adjs"),items);
+    using.putObject(id("Type"),id("Crvs"),type);
+    make.putObject(id("Usng"),id("AdjL"),using);
+    executeAction(id("Mk  "),make,DialogModes.NO);
+    var layer=app.activeDocument.activeLayer;
+    if(layer.kind!==LayerKind.CURVES)fail('曲线图层创建失败。');
+    return layer;
+  }
   function layerHasMask() {
     var r=new ActionReference();
     r.putEnumerated(charIDToTypeID('Lyr '),charIDToTypeID('Ordn'),charIDToTypeID('Trgt'));
     return executeActionGet(r).getBoolean(stringIDToTypeID('hasUserMask'));
   }
-  function apply(d,info){
+  function verify(info){
     var ref=job.document;
     if(info.id!==ref.id||info.history!==ref.history||info.width!==ref.width||info.height!==ref.height||
       info.depth!==ref.depth||info.selection!==ref.selection)fail('文档或选区已改变，请重新读取 Photoshop，确认画面后再写入。');
+  }
+  function apply(d,info,onCopy){
+    if(!onCopy)verify(info);
     if(job.clip&&!info.selection)fail('没有可用的 Photoshop 选区。');
     var saved=d.activeHistoryState,group,ids=[],failure='',attempted=false;
     var blend={screen:BlendMode.SCREEN,multiply:BlendMode.MULTIPLY,softlight:BlendMode.SOFTLIGHT,
-      normal:BlendMode.NORMAL,linearDodge:BlendMode.LINEARDODGE};
+      normal:BlendMode.NORMAL,linearDodge:BlendMode.LINEARDODGE,overlay:BlendMode.OVERLAY,
+      darken:BlendMode.DARKEN,lighten:BlendMode.LIGHTEN,colorDodge:BlendMode.COLORDODGE,
+      hardlight:BlendMode.HARDLIGHT,color:BlendMode.COLORBLEND,luminosity:BlendMode.LUMINOSITY};
     function paint(){
       var sel=null,t=null,transport=null;
       try{
@@ -128,6 +157,7 @@
           var spec=job.layers[i];
           t=app.open(new File(spec.file));
           if(t.width.as('px')!==info.width||t.height.as('px')!==info.height){
+            if(spec.nativeSize)fail('原尺寸蒙版尺寸不匹配，未执行缩放。');
             t.resizeImage(UnitValue(info.width,'px'),UnitValue(info.height,'px'),null,ResampleMethod.BICUBIC);
           }
           if(t.bitsPerChannel!==d.bitsPerChannel)t.bitsPerChannel=d.bitsPerChannel;
@@ -136,12 +166,21 @@
           t.close(SaveOptions.DONOTSAVECHANGES);t=null;app.activeDocument=d;
           d.activeLayer=transport;
           loadTransparency();
-          var c=spec.color,layer=colorFill(parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16));
+          var c=spec.color,layer;
+          if(spec.adjustment)layer=adjustmentLayer(spec.adjustment,c);
+          else if(spec.curve)layer=curveLayer(spec.curve);
+          else layer=colorFill(parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16));
           if(!layerHasMask())fail('未创建有效蒙版，已停止写入。');
           transport.remove();transport=null;
           layer.move(group,ElementPlacement.INSIDE);
-          layer.name=spec.name;layer.blendMode=blend[spec.blend];layer.opacity=spec.opacity;
-          ids.push({id:layer.id,name:layer.name,opacity:layer.opacity,mask:true});
+          layer.name=spec.name;
+          if(spec.curve)layer.blendMode=spec.luminosity?BlendMode.LUMINOSITY:BlendMode.NORMAL;
+          else layer.blendMode=blend[spec.blend];
+          layer.opacity=spec.opacity;
+          var method=spec.curve?'curves':'solid';
+          if(spec.adjustment)method=spec.adjustment.kind;
+          ids.push({id:layer.id,name:layer.name,opacity:layer.opacity,mask:true,
+            adjustment:method,nativeSize:!!spec.nativeSize});
           d.selection.deselect();
         }
         group.opacity=job.gain;
@@ -149,7 +188,7 @@
         if(sel){d.selection.load(sel);sel.remove();}
         if(group.layers.length!==job.layers.length)fail('图层数量校验失败。');
       }catch(err){
-        failure=String(err.message||err)+' (JSX '+err.line+')';
+        failure=String(err.message||err)+' (JSX '+err.line+', layer '+(i+1)+')';
       }finally{
         if(t)t.close(SaveOptions.DONOTSAVECHANGES);
         app.activeDocument=d;
@@ -170,6 +209,41 @@
       fail('绘光未完成，已恢复原状态。'+e.message);
     }finally{delete $.global[key];}
   }
+  // Proof on an isolated merged duplicate. Neither source pixels, the source
+  // selection nor the original history are modified, even on exceptions.
+  function proof(d,info){
+    verify(info);
+    var temp=null,render=null,alpha=null;
+    try{
+      temp=d.duplicate('OysterLight • Proof',true);
+      if(job.clip){
+        if(!info.selection)fail('原图选区已改变。');
+        alpha=temp.channels.add();
+        app.activeDocument=d;d.selection.store(alpha);app.activeDocument=temp;
+        temp.activeChannels=temp.componentChannels;
+      }
+      var r=job.rect;
+      if(r.left||r.top||r.width!==info.width||r.height!==info.height){
+        temp.crop([UnitValue(r.left,'px'),UnitValue(r.top,'px'),
+          UnitValue(r.left+r.width,'px'),UnitValue(r.top+r.height,'px')]);
+      }
+      if(alpha){
+        temp.selection.load(alpha);
+        alpha.remove();alpha=null;
+      }
+      if(job.layers.length)apply(temp,describe(temp),true);
+      render=temp.duplicate('OysterLight • Render',true);
+      if(render.bitsPerChannel!==BitsPerChannelType.EIGHT)render.bitsPerChannel=BitsPerChannelType.EIGHT;
+      try{render.convertProfile('sRGB IEC61966-2.1',Intent.RELATIVECOLORIMETRIC,true,false);}catch(ignore){}
+      if(job.resize)render.resizeImage(UnitValue(job.resize.width,'px'),UnitValue(job.resize.height,'px'),null,ResampleMethod.BICUBIC);
+      savePNG(render,job.output);
+      return {ok:true,proof:true};
+    }finally{
+      if(render)render.close(SaveOptions.DONOTSAVECHANGES);
+      if(temp)temp.close(SaveOptions.DONOTSAVECHANGES);
+      app.activeDocument=d;
+    }
+  }
   function run(){
     if(job.action==='status')return {ok:true,version:app.version,count:app.documents.length};
     if(job.action==='sample'){
@@ -180,6 +254,9 @@
       if(app.activeDocument.id!==practice.id)fail('请切换到示例文档后重新读取。');
     }
     var d=active(),info=describe(d);
+    if(job.action==='verify'){verify(info);return {ok:true};}
+    if(job.action==='source')verify(info);
+    if(job.action==='proof')return proof(d,info);
     if(job.action==='apply')return apply(d,info);
     return capture(d,info);
   }

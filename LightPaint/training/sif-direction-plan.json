@@ -1,0 +1,37 @@
+{
+  "version": "1.3.1-side.dev.2",
+  "createdUTC": "2026-12-23T04:54:57.628473+00:00",
+  "stage": "new-author confirmation, no model fit or threshold change",
+  "origin": "public COS photography index, existing local MiYouShe links only",
+  "selection": "same author and work mapping as prior search. Reject every existing author across Odin caches, previous search and downloaded posts. At least 260 views and 28 likes, at most two works per author, first three photos per work, one fixed list sorted by social rank.",
+  "authorExclusion": {
+    "odinRows": 10032,
+    "searchRows": 1110,
+    "excludedAuthors": 3099
+  },
+  "candidates": {
+    "photos": 794,
+    "works": 390,
+    "authors": 317,
+    "sha256": "7013e615a306003b2471f19b944a9f020884463e310b69ac6899497f5899ffbb"
+  },
+  "review": "Review all available photographs before any outcome. Discard unsafe, apparently underage, ambiguous, composite, illustration, non-photographic, text-dominant or heavily overlaid entries. Keep genuine single-frame photos for a separate global evaluation, with no manual selection by light or model score.",
+  "dedup": "actual byte digest, original/mirrored dHash distance<=4, normalized frame correlation and SIFT proposal with geometric verification against all five manifests and self. Exclude high and review matches.",
+  "faceScreen": "existing extract.candidate plus valid side geometry, same detector and same labels. Only assess camera-relative cheek measurements. No supplementary samples based on outcomes.",
+  "candidate": "ordinalNet",
+  "reason": "Highest useful-trigger precision across dev.1 validation models. Freeze the class ensemble as an exploratory follow-up, retain the original rejected decision.",
+  "cutoff": 0.6623795306682586,
+  "snapshotSha256": "5629c0a8f7aa5430851452451afeacbf5d160ccf10b32c8aef418d16af8b235f",
+  "sourceSha256": "2b5a40f2ca40349ca1254ec5b083102db42731981052ede9753ecabbb73b657f",
+  "detectorSha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+  "strongDifferenceAtLeast": 12,
+  "minimumFaces": 100,
+  "protocol": {
+    "coverage": 0.08,
+    "rightSign": 0.93,
+    "strongCorrect": 0.8,
+    "authors": 30
+  },
+  "decision": "Require both pooled and per-triggered-author precision for sign and strongCorrect, plus coverage, triggered-author count and 0 mirrored trigger differences. If lower 95% author bootstrap bounds cross precision targets, mark precision uncertain. No automatic release.",
+  "secondary": "On the same new faces compare frozen Sif 1.3.0 with deployed Sif 1.2.0 for eight author-mean absolute errors and interval coverage. Do not use any of these photos to train."
+}

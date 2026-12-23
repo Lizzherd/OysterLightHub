@@ -1,0 +1,3606 @@
+{
+  "name": "Yggdrasil",
+  "branch": "Thor",
+  "format": "OysterLightLab/Thor/1",
+  "baseline": {
+    "surfaceFormat": "OysterLightLab/SurfaceLight/1",
+    "surfaceVersion": "1.0.0",
+    "portraitFormat": "OysterLightLab/PortraitLight/1",
+    "portraitVersion": "1.2.0",
+    "conditionalVersion": "1.0.0",
+    "conditionalFormat": "OysterLightLab/SurfaceConditional/1"
+  },
+  "policy": {
+    "validationMinimumGainVsConditionalPct": 3.0,
+    "validationMinimumPerTargetGainPct": -1.0,
+    "validationMinimumMeanPinballGainPct": 1.5,
+    "validationMinCoverage": 0.42,
+    "validationMaxCoverage": 0.58,
+    "validationWatchGroupMinimumGainPct": 0.0,
+    "validationPositivePairedLowerBound": true,
+    "choice": "mean of the relative improvements in author MAE and quantile loss"
+  },
+  "audit": {
+    "images": 9436,
+    "accounts": 2455,
+    "works": 6712,
+    "hammingThreshold": 4,
+    "collisions": 0,
+    "overlappingGroups": 0,
+    "overlappingWorks": 0
+  },
+  "train": {
+    "regions": 12871,
+    "groups": 1495
+  },
+  "classes": 24,
+  "targets": [
+    "relativeLuma",
+    "highlightSpan",
+    "shadowSpan",
+    "relativeRB",
+    "vsPerson"
+  ],
+  "watch": [
+    "mountain",
+    "rock",
+    "railing"
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "groups": 297,
+      "regions": 2690
+    },
+    {
+      "fold": 1,
+      "groups": 306,
+      "regions": 2753
+    },
+    {
+      "fold": 2,
+      "groups": 275,
+      "regions": 2060
+    },
+    {
+      "fold": 3,
+      "groups": 293,
+      "regions": 2566
+    },
+    {
+      "fold": 4,
+      "groups": 324,
+      "regions": 2758
+    }
+  ],
+  "baselineDigest": "67224092cb127885417ef3a07d9bb33ea8b93bdadd3918091f4579c4af778b86",
+  "surfaceDigest": "432e18ace3a40329179d39fdf7671c5e409d0e4467efe05eead6a58b8b69cb48",
+  "candidates": {
+    "1.1.0": {
+      "validation": {
+        "regions": 2816,
+        "groups": 323,
+        "enabled": 2772,
+        "supported": 2803,
+        "meanMAEGainPct": 6.36797,
+        "meanQuantileLossGainPct": 5.20439,
+        "meanMAEGainVsClassPct": 19.16173,
+        "meanMAEGainVsFixedPct": 22.86918,
+        "conditionalMAE": [
+          29.02139,
+          25.36589,
+          22.90792,
+          15.75196,
+          38.40688
+        ],
+        "newMAE": [
+          27.02383,
+          23.92863,
+          21.73654,
+          14.55757,
+          35.87403
+        ],
+        "gainByTargetPct": [
+          6.88304,
+          5.66609,
+          5.11343,
+          7.5825,
+          6.5948
+        ],
+        "quantileGainByTargetPct": [
+          5.87116,
+          4.34135,
+          3.24078,
+          6.53873,
+          6.02992
+        ],
+        "coverage": [
+          0.48224,
+          0.4858,
+          0.48864,
+          0.5103,
+          0.52308
+        ],
+        "oldCoverage": [
+          0.48295,
+          0.47088,
+          0.49893,
+          0.50213,
+          0.5071
+        ],
+        "oldPinball": [
+          12.93014,
+          10.97242,
+          10.00278,
+          7.15141,
+          16.74502
+        ],
+        "pinball": [
+          12.17099,
+          10.49606,
+          9.67861,
+          6.6838,
+          15.7353
+        ],
+        "pairedIntervalPct": [
+          5.327,
+          7.449
+        ],
+        "watch": {
+          "regions": 68,
+          "groups": 42,
+          "enabled": 68,
+          "supported": 68,
+          "meanMAEGainPct": 3.89197,
+          "meanQuantileLossGainPct": 2.134,
+          "meanMAEGainVsClassPct": 3.10805,
+          "meanMAEGainVsFixedPct": 5.74033,
+          "conditionalMAE": [
+            45.77468,
+            25.22736,
+            24.16627,
+            17.80626,
+            57.02226
+          ],
+          "newMAE": [
+            44.00811,
+            24.58172,
+            22.82464,
+            17.64628,
+            53.26384
+          ],
+          "gainByTargetPct": [
+            3.85928,
+            2.55931,
+            5.55167,
+            0.89843,
+            6.59115
+          ],
+          "quantileGainByTargetPct": [
+            2.26591,
+            1.16912,
+            1.56324,
+            0.19051,
+            5.48125
+          ],
+          "coverage": [
+            0.36765,
+            0.41176,
+            0.48529,
+            0.42647,
+            0.35294
+          ],
+          "oldCoverage": [
+            0.36765,
+            0.5,
+            0.5,
+            0.44118,
+            0.35294
+          ],
+          "oldPinball": [
+            20.17691,
+            10.97578,
+            10.46591,
+            8.05366,
+            24.73159
+          ],
+          "pinball": [
+            19.71972,
+            10.84746,
+            10.3023,
+            8.03831,
+            23.37599
+          ],
+          "pairedIntervalPct": [
+            0.494,
+            7.038
+          ]
+        },
+        "classes": {
+          "building": {
+            "regions": 136,
+            "groups": 79,
+            "enabled": 134,
+            "supported": 136,
+            "meanMAEGainPct": 5.71507,
+            "meanQuantileLossGainPct": 4.68482,
+            "meanMAEGainVsClassPct": 18.24352,
+            "meanMAEGainVsFixedPct": 23.53988
+          },
+          "ceiling": {
+            "regions": 215,
+            "groups": 109,
+            "enabled": 214,
+            "supported": 215,
+            "meanMAEGainPct": 9.00041,
+            "meanQuantileLossGainPct": 7.8583,
+            "meanMAEGainVsClassPct": 23.38991,
+            "meanMAEGainVsFixedPct": 28.71069
+          },
+          "curtain": {
+            "regions": 105,
+            "groups": 65,
+            "enabled": 104,
+            "supported": 105,
+            "meanMAEGainPct": 6.47567,
+            "meanQuantileLossGainPct": 5.02889,
+            "meanMAEGainVsClassPct": 21.47272,
+            "meanMAEGainVsFixedPct": 23.98946
+          },
+          "door": {
+            "regions": 17,
+            "groups": 16,
+            "enabled": 17,
+            "supported": 17,
+            "meanMAEGainPct": 6.83458,
+            "meanQuantileLossGainPct": 4.13734,
+            "meanMAEGainVsClassPct": -1.65576,
+            "meanMAEGainVsFixedPct": -1.57726
+          },
+          "earth": {
+            "regions": 48,
+            "groups": 29,
+            "enabled": 48,
+            "supported": 48,
+            "meanMAEGainPct": 5.35625,
+            "meanQuantileLossGainPct": 0.54787,
+            "meanMAEGainVsClassPct": 16.55796,
+            "meanMAEGainVsFixedPct": 19.41318
+          },
+          "floor": {
+            "regions": 408,
+            "groups": 167,
+            "enabled": 402,
+            "supported": 408,
+            "meanMAEGainPct": 1.81695,
+            "meanQuantileLossGainPct": 1.45071,
+            "meanMAEGainVsClassPct": 12.55159,
+            "meanMAEGainVsFixedPct": 12.88709
+          },
+          "flower": {
+            "regions": 43,
+            "groups": 30,
+            "enabled": 43,
+            "supported": 43,
+            "meanMAEGainPct": 4.40314,
+            "meanQuantileLossGainPct": 3.52316,
+            "meanMAEGainVsClassPct": 2.21993,
+            "meanMAEGainVsFixedPct": 10.95815
+          },
+          "furniture": {
+            "regions": 84,
+            "groups": 50,
+            "enabled": 83,
+            "supported": 84,
+            "meanMAEGainPct": 1.26224,
+            "meanQuantileLossGainPct": 0.44519,
+            "meanMAEGainVsClassPct": 5.8147,
+            "meanMAEGainVsFixedPct": 4.62133
+          },
+          "grass": {
+            "regions": 50,
+            "groups": 37,
+            "enabled": 50,
+            "supported": 50,
+            "meanMAEGainPct": 5.32705,
+            "meanQuantileLossGainPct": 4.50384,
+            "meanMAEGainVsClassPct": 7.9109,
+            "meanMAEGainVsFixedPct": 16.68014
+          },
+          "mirror": {
+            "regions": 40,
+            "groups": 34,
+            "enabled": 40,
+            "supported": 40,
+            "meanMAEGainPct": 2.43207,
+            "meanQuantileLossGainPct": -0.6692,
+            "meanMAEGainVsClassPct": 7.60217,
+            "meanMAEGainVsFixedPct": 9.45286
+          },
+          "mountain": {
+            "regions": 19,
+            "groups": 16,
+            "enabled": 19,
+            "supported": 19,
+            "meanMAEGainPct": 5.78205,
+            "meanQuantileLossGainPct": 3.91304,
+            "meanMAEGainVsClassPct": 5.25496,
+            "meanMAEGainVsFixedPct": 5.72407
+          },
+          "path": {
+            "regions": 70,
+            "groups": 42,
+            "enabled": 69,
+            "supported": 70,
+            "meanMAEGainPct": 6.31736,
+            "meanQuantileLossGainPct": 4.1193,
+            "meanMAEGainVsClassPct": 10.33762,
+            "meanMAEGainVsFixedPct": 14.43424
+          },
+          "pillar": {
+            "regions": 15,
+            "groups": 12,
+            "enabled": 15,
+            "supported": 15,
+            "meanMAEGainPct": 4.26051,
+            "meanQuantileLossGainPct": 2.46521,
+            "meanMAEGainVsClassPct": 1.67962,
+            "meanMAEGainVsFixedPct": 7.28603
+          },
+          "plant": {
+            "regions": 73,
+            "groups": 46,
+            "enabled": 72,
+            "supported": 73,
+            "meanMAEGainPct": 5.74625,
+            "meanQuantileLossGainPct": 4.65181,
+            "meanMAEGainVsClassPct": 8.79098,
+            "meanMAEGainVsFixedPct": 22.07264
+          },
+          "railing": {
+            "regions": 37,
+            "groups": 25,
+            "enabled": 37,
+            "supported": 37,
+            "meanMAEGainPct": 3.59263,
+            "meanQuantileLossGainPct": 2.39823,
+            "meanMAEGainVsClassPct": 2.57336,
+            "meanMAEGainVsFixedPct": 6.45086
+          },
+          "rock": {
+            "regions": 12,
+            "groups": 8,
+            "enabled": 12,
+            "supported": 12,
+            "meanMAEGainPct": -0.09443,
+            "meanQuantileLossGainPct": -2.83305,
+            "meanMAEGainVsClassPct": -2.49754,
+            "meanMAEGainVsFixedPct": 4.54043
+          },
+          "sky": {
+            "regions": 153,
+            "groups": 74,
+            "enabled": 151,
+            "supported": 153,
+            "meanMAEGainPct": 11.03509,
+            "meanQuantileLossGainPct": 9.83191,
+            "meanMAEGainVsClassPct": 24.08787,
+            "meanMAEGainVsFixedPct": 42.6108
+          },
+          "stairs": {
+            "regions": 6,
+            "groups": 6,
+            "enabled": 5,
+            "supported": 6,
+            "meanMAEGainPct": -2.69379,
+            "meanQuantileLossGainPct": -3.76272,
+            "meanMAEGainVsClassPct": 7.1309,
+            "meanMAEGainVsFixedPct": 7.03158
+          },
+          "table": {
+            "regions": 42,
+            "groups": 34,
+            "enabled": 42,
+            "supported": 42,
+            "meanMAEGainPct": 3.41636,
+            "meanQuantileLossGainPct": 1.51147,
+            "meanMAEGainVsClassPct": 6.19083,
+            "meanMAEGainVsFixedPct": 6.68471
+          },
+          "tree": {
+            "regions": 120,
+            "groups": 70,
+            "enabled": 118,
+            "supported": 120,
+            "meanMAEGainPct": 11.16322,
+            "meanQuantileLossGainPct": 10.29224,
+            "meanMAEGainVsClassPct": 16.84405,
+            "meanMAEGainVsFixedPct": 25.09965
+          },
+          "vehicle": {
+            "regions": 34,
+            "groups": 29,
+            "enabled": 34,
+            "supported": 34,
+            "meanMAEGainPct": 0.34826,
+            "meanQuantileLossGainPct": -1.80939,
+            "meanMAEGainVsClassPct": 4.95164,
+            "meanMAEGainVsFixedPct": 19.45787
+          },
+          "wall": {
+            "regions": 932,
+            "groups": 270,
+            "enabled": 921,
+            "supported": 932,
+            "meanMAEGainPct": 5.64863,
+            "meanQuantileLossGainPct": 4.61863,
+            "meanMAEGainVsClassPct": 23.00245,
+            "meanMAEGainVsFixedPct": 23.06598
+          },
+          "water": {
+            "regions": 99,
+            "groups": 57,
+            "enabled": 97,
+            "supported": 99,
+            "meanMAEGainPct": 5.17839,
+            "meanQuantileLossGainPct": 2.5321,
+            "meanMAEGainVsClassPct": 13.342,
+            "meanMAEGainVsFixedPct": 14.62999
+          },
+          "window": {
+            "regions": 45,
+            "groups": 35,
+            "enabled": 45,
+            "supported": 45,
+            "meanMAEGainPct": 3.92818,
+            "meanQuantileLossGainPct": 2.36578,
+            "meanMAEGainVsClassPct": 15.42291,
+            "meanMAEGainVsFixedPct": 28.59315
+          }
+        }
+      },
+      "accepted": true,
+      "digest": "e6618f3d7880dcd2148035b311b729bf4326ce9c9320ddb8a6e2ce5ac9698301",
+      "adaptive": false,
+      "blend": false
+    },
+    "1.2.0": {
+      "validation": {
+        "regions": 2816,
+        "groups": 323,
+        "enabled": 2772,
+        "supported": 2803,
+        "meanMAEGainPct": 6.24809,
+        "meanQuantileLossGainPct": 5.06882,
+        "meanMAEGainVsClassPct": 19.06814,
+        "meanMAEGainVsFixedPct": 22.78044,
+        "conditionalMAE": [
+          29.02139,
+          25.36589,
+          22.90792,
+          15.75196,
+          38.40688
+        ],
+        "newMAE": [
+          27.05576,
+          23.95699,
+          21.75968,
+          14.55878,
+          35.97729
+        ],
+        "gainByTargetPct": [
+          6.77303,
+          5.55429,
+          5.01239,
+          7.57482,
+          6.32594
+        ],
+        "quantileGainByTargetPct": [
+          5.74874,
+          4.1302,
+          3.22291,
+          6.47232,
+          5.76993
+        ],
+        "coverage": [
+          0.48331,
+          0.48509,
+          0.48651,
+          0.50639,
+          0.5245
+        ],
+        "oldCoverage": [
+          0.48295,
+          0.47088,
+          0.49893,
+          0.50213,
+          0.5071
+        ],
+        "oldPinball": [
+          12.93014,
+          10.97242,
+          10.00278,
+          7.15141,
+          16.74502
+        ],
+        "pinball": [
+          12.18682,
+          10.51923,
+          9.6804,
+          6.68855,
+          15.77884
+        ],
+        "pairedIntervalPct": [
+          5.2,
+          7.348
+        ],
+        "watch": {
+          "regions": 68,
+          "groups": 42,
+          "enabled": 68,
+          "supported": 68,
+          "meanMAEGainPct": 4.42806,
+          "meanQuantileLossGainPct": 2.52242,
+          "meanMAEGainVsClassPct": 3.65962,
+          "meanMAEGainVsFixedPct": 6.31132,
+          "conditionalMAE": [
+            45.77468,
+            25.22736,
+            24.16627,
+            17.80626,
+            57.02226
+          ],
+          "newMAE": [
+            43.25293,
+            24.7467,
+            22.68085,
+            17.85883,
+            51.96181
+          ],
+          "gainByTargetPct": [
+            5.50905,
+            1.90531,
+            6.14668,
+            -0.29526,
+            8.87453
+          ],
+          "quantileGainByTargetPct": [
+            4.12337,
+            0.42691,
+            2.12372,
+            -1.51488,
+            7.45299
+          ],
+          "coverage": [
+            0.44118,
+            0.41176,
+            0.47059,
+            0.41176,
+            0.41176
+          ],
+          "oldCoverage": [
+            0.36765,
+            0.5,
+            0.5,
+            0.44118,
+            0.35294
+          ],
+          "oldPinball": [
+            20.17691,
+            10.97578,
+            10.46591,
+            8.05366,
+            24.73159
+          ],
+          "pinball": [
+            19.34495,
+            10.92892,
+            10.24364,
+            8.17566,
+            22.88835
+          ],
+          "pairedIntervalPct": [
+            1.363,
+            7.293
+          ]
+        },
+        "classes": {
+          "building": {
+            "regions": 136,
+            "groups": 79,
+            "enabled": 134,
+            "supported": 136,
+            "meanMAEGainPct": 5.6282,
+            "meanQuantileLossGainPct": 4.57393,
+            "meanMAEGainVsClassPct": 18.16129,
+            "meanMAEGainVsFixedPct": 23.47129
+          },
+          "ceiling": {
+            "regions": 215,
+            "groups": 109,
+            "enabled": 214,
+            "supported": 215,
+            "meanMAEGainPct": 9.00041,
+            "meanQuantileLossGainPct": 7.8583,
+            "meanMAEGainVsClassPct": 23.38991,
+            "meanMAEGainVsFixedPct": 28.71069
+          },
+          "curtain": {
+            "regions": 105,
+            "groups": 65,
+            "enabled": 104,
+            "supported": 105,
+            "meanMAEGainPct": 6.47567,
+            "meanQuantileLossGainPct": 5.02889,
+            "meanMAEGainVsClassPct": 21.47272,
+            "meanMAEGainVsFixedPct": 23.98946
+          },
+          "door": {
+            "regions": 17,
+            "groups": 16,
+            "enabled": 17,
+            "supported": 17,
+            "meanMAEGainPct": 6.84296,
+            "meanQuantileLossGainPct": 4.12224,
+            "meanMAEGainVsClassPct": -1.50068,
+            "meanMAEGainVsFixedPct": -1.62593
+          },
+          "earth": {
+            "regions": 48,
+            "groups": 29,
+            "enabled": 48,
+            "supported": 48,
+            "meanMAEGainPct": 4.77658,
+            "meanQuantileLossGainPct": 0.10245,
+            "meanMAEGainVsClassPct": 16.05266,
+            "meanMAEGainVsFixedPct": 18.90948
+          },
+          "floor": {
+            "regions": 408,
+            "groups": 167,
+            "enabled": 402,
+            "supported": 408,
+            "meanMAEGainPct": 1.81695,
+            "meanQuantileLossGainPct": 1.45071,
+            "meanMAEGainVsClassPct": 12.55159,
+            "meanMAEGainVsFixedPct": 12.88709
+          },
+          "flower": {
+            "regions": 43,
+            "groups": 30,
+            "enabled": 43,
+            "supported": 43,
+            "meanMAEGainPct": 4.51393,
+            "meanQuantileLossGainPct": 3.54987,
+            "meanMAEGainVsClassPct": 2.37908,
+            "meanMAEGainVsFixedPct": 11.15565
+          },
+          "furniture": {
+            "regions": 84,
+            "groups": 50,
+            "enabled": 83,
+            "supported": 84,
+            "meanMAEGainPct": 1.54431,
+            "meanQuantileLossGainPct": 0.66906,
+            "meanMAEGainVsClassPct": 6.09615,
+            "meanMAEGainVsFixedPct": 4.91387
+          },
+          "grass": {
+            "regions": 50,
+            "groups": 37,
+            "enabled": 50,
+            "supported": 50,
+            "meanMAEGainPct": 6.26582,
+            "meanQuantileLossGainPct": 5.29666,
+            "meanMAEGainVsClassPct": 9.03712,
+            "meanMAEGainVsFixedPct": 17.7972
+          },
+          "mirror": {
+            "regions": 40,
+            "groups": 34,
+            "enabled": 40,
+            "supported": 40,
+            "meanMAEGainPct": -0.16751,
+            "meanQuantileLossGainPct": -2.3401,
+            "meanMAEGainVsClassPct": 5.57666,
+            "meanMAEGainVsFixedPct": 7.44762
+          },
+          "mountain": {
+            "regions": 19,
+            "groups": 16,
+            "enabled": 19,
+            "supported": 19,
+            "meanMAEGainPct": 5.31621,
+            "meanQuantileLossGainPct": 3.79975,
+            "meanMAEGainVsClassPct": 4.78039,
+            "meanMAEGainVsFixedPct": 5.24905
+          },
+          "path": {
+            "regions": 70,
+            "groups": 42,
+            "enabled": 69,
+            "supported": 70,
+            "meanMAEGainPct": 5.90263,
+            "meanQuantileLossGainPct": 3.88504,
+            "meanMAEGainVsClassPct": 9.93368,
+            "meanMAEGainVsFixedPct": 14.03125
+          },
+          "pillar": {
+            "regions": 15,
+            "groups": 12,
+            "enabled": 15,
+            "supported": 15,
+            "meanMAEGainPct": 4.69141,
+            "meanQuantileLossGainPct": 0.91451,
+            "meanMAEGainVsClassPct": 2.64329,
+            "meanMAEGainVsFixedPct": 7.76282
+          },
+          "plant": {
+            "regions": 73,
+            "groups": 46,
+            "enabled": 72,
+            "supported": 73,
+            "meanMAEGainPct": 6.05192,
+            "meanQuantileLossGainPct": 4.80427,
+            "meanMAEGainVsClassPct": 9.10723,
+            "meanMAEGainVsFixedPct": 22.31592
+          },
+          "railing": {
+            "regions": 37,
+            "groups": 25,
+            "enabled": 37,
+            "supported": 37,
+            "meanMAEGainPct": 3.3518,
+            "meanQuantileLossGainPct": 2.13074,
+            "meanMAEGainVsClassPct": 2.33851,
+            "meanMAEGainVsFixedPct": 6.22206
+          },
+          "rock": {
+            "regions": 12,
+            "groups": 8,
+            "enabled": 12,
+            "supported": 12,
+            "meanMAEGainPct": 8.59922,
+            "meanQuantileLossGainPct": 4.75679,
+            "meanMAEGainVsClassPct": 7.26196,
+            "meanMAEGainVsFixedPct": 13.70584
+          },
+          "sky": {
+            "regions": 153,
+            "groups": 74,
+            "enabled": 151,
+            "supported": 153,
+            "meanMAEGainPct": 11.16184,
+            "meanQuantileLossGainPct": 9.89265,
+            "meanMAEGainVsClassPct": 24.20698,
+            "meanMAEGainVsFixedPct": 42.69654
+          },
+          "stairs": {
+            "regions": 6,
+            "groups": 6,
+            "enabled": 5,
+            "supported": 6,
+            "meanMAEGainPct": 0.86923,
+            "meanQuantileLossGainPct": -1.02067,
+            "meanMAEGainVsClassPct": 10.65593,
+            "meanMAEGainVsFixedPct": 10.47988
+          },
+          "table": {
+            "regions": 42,
+            "groups": 34,
+            "enabled": 42,
+            "supported": 42,
+            "meanMAEGainPct": 3.84177,
+            "meanQuantileLossGainPct": 1.6768,
+            "meanMAEGainVsClassPct": 6.54698,
+            "meanMAEGainVsFixedPct": 7.03809
+          },
+          "tree": {
+            "regions": 120,
+            "groups": 70,
+            "enabled": 118,
+            "supported": 120,
+            "meanMAEGainPct": 11.16322,
+            "meanQuantileLossGainPct": 10.29224,
+            "meanMAEGainVsClassPct": 16.84405,
+            "meanMAEGainVsFixedPct": 25.09965
+          },
+          "vehicle": {
+            "regions": 34,
+            "groups": 29,
+            "enabled": 34,
+            "supported": 34,
+            "meanMAEGainPct": 0.61944,
+            "meanQuantileLossGainPct": -1.47383,
+            "meanMAEGainVsClassPct": 5.23543,
+            "meanMAEGainVsFixedPct": 19.73688
+          },
+          "wall": {
+            "regions": 932,
+            "groups": 270,
+            "enabled": 921,
+            "supported": 932,
+            "meanMAEGainPct": 5.64863,
+            "meanQuantileLossGainPct": 4.61863,
+            "meanMAEGainVsClassPct": 23.00245,
+            "meanMAEGainVsFixedPct": 23.06598
+          },
+          "water": {
+            "regions": 99,
+            "groups": 57,
+            "enabled": 97,
+            "supported": 99,
+            "meanMAEGainPct": 4.13735,
+            "meanQuantileLossGainPct": 1.83099,
+            "meanMAEGainVsClassPct": 12.45497,
+            "meanMAEGainVsFixedPct": 13.76078
+          },
+          "window": {
+            "regions": 45,
+            "groups": 35,
+            "enabled": 45,
+            "supported": 45,
+            "meanMAEGainPct": 3.73953,
+            "meanQuantileLossGainPct": 2.12394,
+            "meanMAEGainVsClassPct": 15.25017,
+            "meanMAEGainVsFixedPct": 28.42923
+          }
+        }
+      },
+      "accepted": true,
+      "digest": "645eecb173a6579b733f64822ea16924dd1c3f99ca6bca3498945b9a6d2af4e4",
+      "adaptive": false,
+      "blend": true
+    },
+    "1.3.0": {
+      "validation": {
+        "regions": 2816,
+        "groups": 323,
+        "enabled": 2772,
+        "supported": 2803,
+        "meanMAEGainPct": 6.24809,
+        "meanQuantileLossGainPct": 6.37732,
+        "meanMAEGainVsClassPct": 19.06814,
+        "meanMAEGainVsFixedPct": 22.78044,
+        "conditionalMAE": [
+          29.02139,
+          25.36589,
+          22.90792,
+          15.75196,
+          38.40688
+        ],
+        "newMAE": [
+          27.05576,
+          23.95699,
+          21.75968,
+          14.55878,
+          35.97729
+        ],
+        "gainByTargetPct": [
+          6.77303,
+          5.55429,
+          5.01239,
+          7.57482,
+          6.32594
+        ],
+        "quantileGainByTargetPct": [
+          7.14567,
+          5.49807,
+          4.56389,
+          8.18552,
+          6.49345
+        ],
+        "coverage": [
+          0.48189,
+          0.48793,
+          0.5,
+          0.49148,
+          0.51634
+        ],
+        "oldCoverage": [
+          0.48295,
+          0.47088,
+          0.49893,
+          0.50213,
+          0.5071
+        ],
+        "oldPinball": [
+          12.93014,
+          10.97242,
+          10.00278,
+          7.15141,
+          16.74502
+        ],
+        "pinball": [
+          12.0062,
+          10.36914,
+          9.54627,
+          6.56603,
+          15.65769
+        ],
+        "pairedIntervalPct": [
+          5.2,
+          7.348
+        ],
+        "watch": {
+          "regions": 68,
+          "groups": 42,
+          "enabled": 68,
+          "supported": 68,
+          "meanMAEGainPct": 4.42806,
+          "meanQuantileLossGainPct": 3.32277,
+          "meanMAEGainVsClassPct": 3.65962,
+          "meanMAEGainVsFixedPct": 6.31132,
+          "conditionalMAE": [
+            45.77468,
+            25.22736,
+            24.16627,
+            17.80626,
+            57.02226
+          ],
+          "newMAE": [
+            43.25293,
+            24.7467,
+            22.68085,
+            17.85883,
+            51.96181
+          ],
+          "gainByTargetPct": [
+            5.50905,
+            1.90531,
+            6.14668,
+            -0.29526,
+            8.87453
+          ],
+          "quantileGainByTargetPct": [
+            4.73396,
+            -0.83282,
+            4.61264,
+            -0.03443,
+            8.13451
+          ],
+          "coverage": [
+            0.35294,
+            0.42647,
+            0.48529,
+            0.39706,
+            0.38235
+          ],
+          "oldCoverage": [
+            0.36765,
+            0.5,
+            0.5,
+            0.44118,
+            0.35294
+          ],
+          "oldPinball": [
+            20.17691,
+            10.97578,
+            10.46591,
+            8.05366,
+            24.73159
+          ],
+          "pinball": [
+            19.22175,
+            11.06719,
+            9.98315,
+            8.05643,
+            22.7198
+          ],
+          "pairedIntervalPct": [
+            1.363,
+            7.293
+          ]
+        },
+        "classes": {
+          "building": {
+            "regions": 136,
+            "groups": 79,
+            "enabled": 134,
+            "supported": 136,
+            "meanMAEGainPct": 5.6282,
+            "meanQuantileLossGainPct": 5.93614,
+            "meanMAEGainVsClassPct": 18.16129,
+            "meanMAEGainVsFixedPct": 23.47129
+          },
+          "ceiling": {
+            "regions": 215,
+            "groups": 109,
+            "enabled": 214,
+            "supported": 215,
+            "meanMAEGainPct": 9.00041,
+            "meanQuantileLossGainPct": 9.07126,
+            "meanMAEGainVsClassPct": 23.38991,
+            "meanMAEGainVsFixedPct": 28.71069
+          },
+          "curtain": {
+            "regions": 105,
+            "groups": 65,
+            "enabled": 104,
+            "supported": 105,
+            "meanMAEGainPct": 6.47567,
+            "meanQuantileLossGainPct": 6.37028,
+            "meanMAEGainVsClassPct": 21.47272,
+            "meanMAEGainVsFixedPct": 23.98946
+          },
+          "door": {
+            "regions": 17,
+            "groups": 16,
+            "enabled": 17,
+            "supported": 17,
+            "meanMAEGainPct": 6.84296,
+            "meanQuantileLossGainPct": 6.72341,
+            "meanMAEGainVsClassPct": -1.50068,
+            "meanMAEGainVsFixedPct": -1.62593
+          },
+          "earth": {
+            "regions": 48,
+            "groups": 29,
+            "enabled": 48,
+            "supported": 48,
+            "meanMAEGainPct": 4.77658,
+            "meanQuantileLossGainPct": 3.28565,
+            "meanMAEGainVsClassPct": 16.05266,
+            "meanMAEGainVsFixedPct": 18.90948
+          },
+          "floor": {
+            "regions": 408,
+            "groups": 167,
+            "enabled": 402,
+            "supported": 408,
+            "meanMAEGainPct": 1.81695,
+            "meanQuantileLossGainPct": 2.51434,
+            "meanMAEGainVsClassPct": 12.55159,
+            "meanMAEGainVsFixedPct": 12.88709
+          },
+          "flower": {
+            "regions": 43,
+            "groups": 30,
+            "enabled": 43,
+            "supported": 43,
+            "meanMAEGainPct": 4.51393,
+            "meanQuantileLossGainPct": 5.02198,
+            "meanMAEGainVsClassPct": 2.37908,
+            "meanMAEGainVsFixedPct": 11.15565
+          },
+          "furniture": {
+            "regions": 84,
+            "groups": 50,
+            "enabled": 83,
+            "supported": 84,
+            "meanMAEGainPct": 1.54431,
+            "meanQuantileLossGainPct": 2.48409,
+            "meanMAEGainVsClassPct": 6.09615,
+            "meanMAEGainVsFixedPct": 4.91387
+          },
+          "grass": {
+            "regions": 50,
+            "groups": 37,
+            "enabled": 50,
+            "supported": 50,
+            "meanMAEGainPct": 6.26582,
+            "meanQuantileLossGainPct": 6.25506,
+            "meanMAEGainVsClassPct": 9.03712,
+            "meanMAEGainVsFixedPct": 17.7972
+          },
+          "mirror": {
+            "regions": 40,
+            "groups": 34,
+            "enabled": 40,
+            "supported": 40,
+            "meanMAEGainPct": -0.16751,
+            "meanQuantileLossGainPct": -1.58496,
+            "meanMAEGainVsClassPct": 5.57666,
+            "meanMAEGainVsFixedPct": 7.44762
+          },
+          "mountain": {
+            "regions": 19,
+            "groups": 16,
+            "enabled": 19,
+            "supported": 19,
+            "meanMAEGainPct": 5.31621,
+            "meanQuantileLossGainPct": 4.49743,
+            "meanMAEGainVsClassPct": 4.78039,
+            "meanMAEGainVsFixedPct": 5.24905
+          },
+          "path": {
+            "regions": 70,
+            "groups": 42,
+            "enabled": 69,
+            "supported": 70,
+            "meanMAEGainPct": 5.90263,
+            "meanQuantileLossGainPct": 5.08151,
+            "meanMAEGainVsClassPct": 9.93368,
+            "meanMAEGainVsFixedPct": 14.03125
+          },
+          "pillar": {
+            "regions": 15,
+            "groups": 12,
+            "enabled": 15,
+            "supported": 15,
+            "meanMAEGainPct": 4.69141,
+            "meanQuantileLossGainPct": 3.66582,
+            "meanMAEGainVsClassPct": 2.64329,
+            "meanMAEGainVsFixedPct": 7.76282
+          },
+          "plant": {
+            "regions": 73,
+            "groups": 46,
+            "enabled": 72,
+            "supported": 73,
+            "meanMAEGainPct": 6.05192,
+            "meanQuantileLossGainPct": 5.82151,
+            "meanMAEGainVsClassPct": 9.10723,
+            "meanMAEGainVsFixedPct": 22.31592
+          },
+          "railing": {
+            "regions": 37,
+            "groups": 25,
+            "enabled": 37,
+            "supported": 37,
+            "meanMAEGainPct": 3.3518,
+            "meanQuantileLossGainPct": 2.69984,
+            "meanMAEGainVsClassPct": 2.33851,
+            "meanMAEGainVsFixedPct": 6.22206
+          },
+          "rock": {
+            "regions": 12,
+            "groups": 8,
+            "enabled": 12,
+            "supported": 12,
+            "meanMAEGainPct": 8.59922,
+            "meanQuantileLossGainPct": 5.48578,
+            "meanMAEGainVsClassPct": 7.26196,
+            "meanMAEGainVsFixedPct": 13.70584
+          },
+          "sky": {
+            "regions": 153,
+            "groups": 74,
+            "enabled": 151,
+            "supported": 153,
+            "meanMAEGainPct": 11.16184,
+            "meanQuantileLossGainPct": 10.79519,
+            "meanMAEGainVsClassPct": 24.20698,
+            "meanMAEGainVsFixedPct": 42.69654
+          },
+          "stairs": {
+            "regions": 6,
+            "groups": 6,
+            "enabled": 5,
+            "supported": 6,
+            "meanMAEGainPct": 0.86923,
+            "meanQuantileLossGainPct": 1.08455,
+            "meanMAEGainVsClassPct": 10.65593,
+            "meanMAEGainVsFixedPct": 10.47988
+          },
+          "table": {
+            "regions": 42,
+            "groups": 34,
+            "enabled": 42,
+            "supported": 42,
+            "meanMAEGainPct": 3.84177,
+            "meanQuantileLossGainPct": 2.82852,
+            "meanMAEGainVsClassPct": 6.54698,
+            "meanMAEGainVsFixedPct": 7.03809
+          },
+          "tree": {
+            "regions": 120,
+            "groups": 70,
+            "enabled": 118,
+            "supported": 120,
+            "meanMAEGainPct": 11.16322,
+            "meanQuantileLossGainPct": 11.07423,
+            "meanMAEGainVsClassPct": 16.84405,
+            "meanMAEGainVsFixedPct": 25.09965
+          },
+          "vehicle": {
+            "regions": 34,
+            "groups": 29,
+            "enabled": 34,
+            "supported": 34,
+            "meanMAEGainPct": 0.61944,
+            "meanQuantileLossGainPct": 0.14173,
+            "meanMAEGainVsClassPct": 5.23543,
+            "meanMAEGainVsFixedPct": 19.73688
+          },
+          "wall": {
+            "regions": 932,
+            "groups": 270,
+            "enabled": 921,
+            "supported": 932,
+            "meanMAEGainPct": 5.64863,
+            "meanQuantileLossGainPct": 6.02791,
+            "meanMAEGainVsClassPct": 23.00245,
+            "meanMAEGainVsFixedPct": 23.06598
+          },
+          "water": {
+            "regions": 99,
+            "groups": 57,
+            "enabled": 97,
+            "supported": 99,
+            "meanMAEGainPct": 4.13735,
+            "meanQuantileLossGainPct": 3.66585,
+            "meanMAEGainVsClassPct": 12.45497,
+            "meanMAEGainVsFixedPct": 13.76078
+          },
+          "window": {
+            "regions": 45,
+            "groups": 35,
+            "enabled": 45,
+            "supported": 45,
+            "meanMAEGainPct": 3.73953,
+            "meanQuantileLossGainPct": 2.96962,
+            "meanMAEGainVsClassPct": 15.25017,
+            "meanMAEGainVsFixedPct": 28.42923
+          }
+        }
+      },
+      "accepted": true,
+      "digest": "7b60cc1e9b167e55d00e85d29d48f3359030bc4523c5c16195ad382e69a61350",
+      "adaptive": true,
+      "blend": true
+    },
+    "1.3.1": {
+      "validation": {
+        "regions": 2816,
+        "groups": 323,
+        "enabled": 2772,
+        "supported": 2803,
+        "meanMAEGainPct": 6.35948,
+        "meanQuantileLossGainPct": 6.4657,
+        "meanMAEGainVsClassPct": 19.15864,
+        "meanMAEGainVsFixedPct": 22.867,
+        "conditionalMAE": [
+          29.02139,
+          25.36589,
+          22.90792,
+          15.75196,
+          38.40688
+        ],
+        "newMAE": [
+          27.00788,
+          23.96885,
+          21.72782,
+          14.54058,
+          35.90659
+        ],
+        "gainByTargetPct": [
+          6.938,
+          5.50753,
+          5.15148,
+          7.69036,
+          6.51002
+        ],
+        "quantileGainByTargetPct": [
+          7.2643,
+          5.47828,
+          4.75511,
+          8.32629,
+          6.50452
+        ],
+        "coverage": [
+          0.48011,
+          0.49325,
+          0.50355,
+          0.49467,
+          0.51918
+        ],
+        "oldCoverage": [
+          0.48295,
+          0.47088,
+          0.49893,
+          0.50213,
+          0.5071
+        ],
+        "oldPinball": [
+          12.93014,
+          10.97242,
+          10.00278,
+          7.15141,
+          16.74502
+        ],
+        "pinball": [
+          11.99086,
+          10.37132,
+          9.52714,
+          6.55597,
+          15.65583
+        ],
+        "pairedIntervalPct": [
+          5.315,
+          7.466
+        ],
+        "watch": {
+          "regions": 68,
+          "groups": 42,
+          "enabled": 68,
+          "supported": 68,
+          "meanMAEGainPct": 4.71339,
+          "meanQuantileLossGainPct": 3.80158,
+          "meanMAEGainVsClassPct": 3.95835,
+          "meanMAEGainVsFixedPct": 6.62059,
+          "conditionalMAE": [
+            45.77468,
+            25.22736,
+            24.16627,
+            17.80626,
+            57.02226
+          ],
+          "newMAE": [
+            42.93294,
+            24.81474,
+            22.51027,
+            17.86559,
+            51.77398
+          ],
+          "gainByTargetPct": [
+            6.20811,
+            1.63562,
+            6.85254,
+            -0.33324,
+            9.20392
+          ],
+          "quantileGainByTargetPct": [
+            5.04091,
+            -0.45842,
+            5.12634,
+            0.23467,
+            9.06442
+          ],
+          "coverage": [
+            0.35294,
+            0.42647,
+            0.48529,
+            0.42647,
+            0.36765
+          ],
+          "oldCoverage": [
+            0.36765,
+            0.5,
+            0.5,
+            0.44118,
+            0.35294
+          ],
+          "oldPinball": [
+            20.17691,
+            10.97578,
+            10.46591,
+            8.05366,
+            24.73159
+          ],
+          "pinball": [
+            19.15982,
+            11.02609,
+            9.92939,
+            8.03476,
+            22.48982
+          ],
+          "pairedIntervalPct": [
+            1.698,
+            7.511
+          ]
+        },
+        "classes": {
+          "building": {
+            "regions": 136,
+            "groups": 79,
+            "enabled": 134,
+            "supported": 136,
+            "meanMAEGainPct": 5.76899,
+            "meanQuantileLossGainPct": 6.29529,
+            "meanMAEGainVsClassPct": 18.25944,
+            "meanMAEGainVsFixedPct": 23.55458
+          },
+          "ceiling": {
+            "regions": 215,
+            "groups": 109,
+            "enabled": 214,
+            "supported": 215,
+            "meanMAEGainPct": 9.12686,
+            "meanQuantileLossGainPct": 9.11254,
+            "meanMAEGainVsClassPct": 23.48154,
+            "meanMAEGainVsFixedPct": 28.78291
+          },
+          "curtain": {
+            "regions": 105,
+            "groups": 65,
+            "enabled": 104,
+            "supported": 105,
+            "meanMAEGainPct": 6.50448,
+            "meanQuantileLossGainPct": 6.41468,
+            "meanMAEGainVsClassPct": 21.41877,
+            "meanMAEGainVsFixedPct": 23.93785
+          },
+          "door": {
+            "regions": 17,
+            "groups": 16,
+            "enabled": 17,
+            "supported": 17,
+            "meanMAEGainPct": 7.58157,
+            "meanQuantileLossGainPct": 7.31085,
+            "meanMAEGainVsClassPct": -0.74452,
+            "meanMAEGainVsFixedPct": -0.73226
+          },
+          "earth": {
+            "regions": 48,
+            "groups": 29,
+            "enabled": 48,
+            "supported": 48,
+            "meanMAEGainPct": 4.63526,
+            "meanQuantileLossGainPct": 3.19336,
+            "meanMAEGainVsClassPct": 15.97316,
+            "meanMAEGainVsFixedPct": 18.86033
+          },
+          "floor": {
+            "regions": 408,
+            "groups": 167,
+            "enabled": 402,
+            "supported": 408,
+            "meanMAEGainPct": 1.72735,
+            "meanQuantileLossGainPct": 2.40451,
+            "meanMAEGainVsClassPct": 12.47276,
+            "meanMAEGainVsFixedPct": 12.80817
+          },
+          "flower": {
+            "regions": 43,
+            "groups": 30,
+            "enabled": 43,
+            "supported": 43,
+            "meanMAEGainPct": 4.86624,
+            "meanQuantileLossGainPct": 5.28705,
+            "meanMAEGainVsClassPct": 2.76434,
+            "meanMAEGainVsFixedPct": 11.55225
+          },
+          "furniture": {
+            "regions": 84,
+            "groups": 50,
+            "enabled": 83,
+            "supported": 84,
+            "meanMAEGainPct": 1.84199,
+            "meanQuantileLossGainPct": 2.82168,
+            "meanMAEGainVsClassPct": 6.37727,
+            "meanMAEGainVsFixedPct": 5.20127
+          },
+          "grass": {
+            "regions": 50,
+            "groups": 37,
+            "enabled": 50,
+            "supported": 50,
+            "meanMAEGainPct": 7.2914,
+            "meanQuantileLossGainPct": 6.88835,
+            "meanMAEGainVsClassPct": 9.98273,
+            "meanMAEGainVsFixedPct": 18.66056
+          },
+          "mirror": {
+            "regions": 40,
+            "groups": 34,
+            "enabled": 40,
+            "supported": 40,
+            "meanMAEGainPct": -0.65685,
+            "meanQuantileLossGainPct": -2.11383,
+            "meanMAEGainVsClassPct": 5.27112,
+            "meanMAEGainVsFixedPct": 7.13787
+          },
+          "mountain": {
+            "regions": 19,
+            "groups": 16,
+            "enabled": 19,
+            "supported": 19,
+            "meanMAEGainPct": 5.28998,
+            "meanQuantileLossGainPct": 4.5465,
+            "meanMAEGainVsClassPct": 4.76128,
+            "meanMAEGainVsFixedPct": 5.23046
+          },
+          "path": {
+            "regions": 70,
+            "groups": 42,
+            "enabled": 69,
+            "supported": 70,
+            "meanMAEGainPct": 6.23924,
+            "meanQuantileLossGainPct": 5.30877,
+            "meanMAEGainVsClassPct": 10.24089,
+            "meanMAEGainVsFixedPct": 14.30419
+          },
+          "pillar": {
+            "regions": 15,
+            "groups": 12,
+            "enabled": 15,
+            "supported": 15,
+            "meanMAEGainPct": 4.90152,
+            "meanQuantileLossGainPct": 3.767,
+            "meanMAEGainVsClassPct": 3.02747,
+            "meanMAEGainVsFixedPct": 8.07716
+          },
+          "plant": {
+            "regions": 73,
+            "groups": 46,
+            "enabled": 72,
+            "supported": 73,
+            "meanMAEGainPct": 5.87512,
+            "meanQuantileLossGainPct": 5.7206,
+            "meanMAEGainVsClassPct": 8.92616,
+            "meanMAEGainVsFixedPct": 22.18892
+          },
+          "railing": {
+            "regions": 37,
+            "groups": 25,
+            "enabled": 37,
+            "supported": 37,
+            "meanMAEGainPct": 3.72173,
+            "meanQuantileLossGainPct": 3.37672,
+            "meanMAEGainVsClassPct": 2.71434,
+            "meanMAEGainVsFixedPct": 6.6006
+          },
+          "rock": {
+            "regions": 12,
+            "groups": 8,
+            "enabled": 12,
+            "supported": 12,
+            "meanMAEGainPct": 9.03996,
+            "meanQuantileLossGainPct": 5.61059,
+            "meanMAEGainVsClassPct": 7.59088,
+            "meanMAEGainVsFixedPct": 14.01498
+          },
+          "sky": {
+            "regions": 153,
+            "groups": 74,
+            "enabled": 151,
+            "supported": 153,
+            "meanMAEGainPct": 11.28739,
+            "meanQuantileLossGainPct": 11.04469,
+            "meanMAEGainVsClassPct": 24.33737,
+            "meanMAEGainVsFixedPct": 42.81403
+          },
+          "stairs": {
+            "regions": 6,
+            "groups": 6,
+            "enabled": 5,
+            "supported": 6,
+            "meanMAEGainPct": 4.09156,
+            "meanQuantileLossGainPct": 2.95086,
+            "meanMAEGainVsClassPct": 13.44134,
+            "meanMAEGainVsFixedPct": 13.30348
+          },
+          "table": {
+            "regions": 42,
+            "groups": 34,
+            "enabled": 42,
+            "supported": 42,
+            "meanMAEGainPct": 4.45202,
+            "meanQuantileLossGainPct": 3.58859,
+            "meanMAEGainVsClassPct": 7.20203,
+            "meanMAEGainVsFixedPct": 7.67519
+          },
+          "tree": {
+            "regions": 120,
+            "groups": 70,
+            "enabled": 118,
+            "supported": 120,
+            "meanMAEGainPct": 11.27404,
+            "meanQuantileLossGainPct": 11.18421,
+            "meanMAEGainVsClassPct": 16.94092,
+            "meanMAEGainVsFixedPct": 25.21335
+          },
+          "vehicle": {
+            "regions": 34,
+            "groups": 29,
+            "enabled": 34,
+            "supported": 34,
+            "meanMAEGainPct": 0.62199,
+            "meanQuantileLossGainPct": 0.13351,
+            "meanMAEGainVsClassPct": 5.24597,
+            "meanMAEGainVsFixedPct": 19.76755
+          },
+          "wall": {
+            "regions": 932,
+            "groups": 270,
+            "enabled": 921,
+            "supported": 932,
+            "meanMAEGainPct": 5.69812,
+            "meanQuantileLossGainPct": 6.05399,
+            "meanMAEGainVsClassPct": 23.03453,
+            "meanMAEGainVsFixedPct": 23.098
+          },
+          "water": {
+            "regions": 99,
+            "groups": 57,
+            "enabled": 97,
+            "supported": 99,
+            "meanMAEGainPct": 4.56729,
+            "meanQuantileLossGainPct": 3.99642,
+            "meanMAEGainVsClassPct": 12.89285,
+            "meanMAEGainVsFixedPct": 14.19544
+          },
+          "window": {
+            "regions": 45,
+            "groups": 35,
+            "enabled": 45,
+            "supported": 45,
+            "meanMAEGainPct": 4.04789,
+            "meanQuantileLossGainPct": 3.02806,
+            "meanMAEGainVsClassPct": 15.685,
+            "meanMAEGainVsFixedPct": 28.95417
+          }
+        }
+      },
+      "accepted": true,
+      "digest": "abf9ec836c9b17632b7c3b0abf292d0593c6acca2bcf8eb5a4a181f3c4f6f52d",
+      "adaptive": true,
+      "blend": true
+    }
+  },
+  "stage": "evaluated",
+  "version": "1.3.1",
+  "modelDigest": "abf9ec836c9b17632b7c3b0abf292d0593c6acca2bcf8eb5a4a181f3c4f6f52d",
+  "expandedAudit": {
+    "images": 9815,
+    "accounts": 2526,
+    "works": 6945,
+    "hammingThreshold": 4,
+    "collisions": 0,
+    "overlappingGroups": 0,
+    "overlappingWorks": 0
+  },
+  "expanded": {
+    "rule": {
+      "source": "1.3.0",
+      "sameTrainingRecipe": true,
+      "validationPreserveMAE": true,
+      "validationPreserveQuantileLoss": true,
+      "validationPreserveWatchMAE": true,
+      "requireOriginalGates": true
+    },
+    "checks": {
+      "originalValidationGate": true,
+      "mae": true,
+      "quantile": true,
+      "watch": true
+    },
+    "extra": {
+      "images": 379,
+      "accounts": 175,
+      "usableImages": 358,
+      "regions": 799,
+      "groups": 170
+    },
+    "combined": {
+      "regions": 13670,
+      "groups": 1563
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "groups": 314,
+        "regions": 2913
+      },
+      {
+        "fold": 1,
+        "groups": 321,
+        "regions": 2864
+      },
+      {
+        "fold": 2,
+        "groups": 288,
+        "regions": 2212
+      },
+      {
+        "fold": 3,
+        "groups": 307,
+        "regions": 2762
+      },
+      {
+        "fold": 4,
+        "groups": 333,
+        "regions": 2871
+      }
+    ],
+    "promoted": true
+  },
+  "selectedTrain": {
+    "regions": 13670,
+    "groups": 1563
+  },
+  "test": {
+    "regions": 3456,
+    "groups": 399,
+    "enabled": 3417,
+    "supported": 3444,
+    "meanMAEGainPct": 6.27785,
+    "meanQuantileLossGainPct": 6.15737,
+    "meanMAEGainVsClassPct": 19.95775,
+    "meanMAEGainVsFixedPct": 23.2336,
+    "conditionalMAE": [
+      24.87877,
+      24.07754,
+      20.85828,
+      14.42858,
+      36.04714
+    ],
+    "newMAE": [
+      23.27825,
+      23.06919,
+      19.79615,
+      13.08893,
+      33.7433
+    ],
+    "gainByTargetPct": [
+      6.43328,
+      4.18795,
+      5.09214,
+      9.28469,
+      6.39118
+    ],
+    "quantileGainByTargetPct": [
+      6.55992,
+      4.04032,
+      4.77349,
+      9.47789,
+      5.93523
+    ],
+    "coverage": [
+      0.50203,
+      0.50492,
+      0.49682,
+      0.50087,
+      0.5055
+    ],
+    "oldCoverage": [
+      0.50434,
+      0.49219,
+      0.49595,
+      0.48785,
+      0.48872
+    ],
+    "oldPinball": [
+      11.01575,
+      10.33181,
+      8.99599,
+      6.52086,
+      15.69214
+    ],
+    "pinball": [
+      10.29312,
+      9.91437,
+      8.56657,
+      5.90282,
+      14.76077
+    ],
+    "pairedIntervalPct": [
+      5.32,
+      7.277
+    ],
+    "watch": {
+      "regions": 94,
+      "groups": 67,
+      "enabled": 94,
+      "supported": 94,
+      "meanMAEGainPct": 5.58224,
+      "meanQuantileLossGainPct": 5.9902,
+      "meanMAEGainVsClassPct": 5.38847,
+      "meanMAEGainVsFixedPct": 4.76408,
+      "conditionalMAE": [
+        37.8908,
+        23.26869,
+        23.60507,
+        16.65055,
+        48.49065
+      ],
+      "newMAE": [
+        35.25782,
+        22.01621,
+        20.19428,
+        16.83458,
+        47.4066
+      ],
+      "gainByTargetPct": [
+        6.94886,
+        5.38268,
+        14.44939,
+        -1.10529,
+        2.23558
+      ],
+      "quantileGainByTargetPct": [
+        7.58218,
+        6.61694,
+        12.1462,
+        -0.28481,
+        3.89052
+      ],
+      "coverage": [
+        0.42553,
+        0.42553,
+        0.55319,
+        0.46809,
+        0.38298
+      ],
+      "oldCoverage": [
+        0.45745,
+        0.40426,
+        0.47872,
+        0.47872,
+        0.42553
+      ],
+      "oldPinball": [
+        16.65245,
+        9.96708,
+        9.96048,
+        7.53106,
+        21.52302
+      ],
+      "pinball": [
+        15.38983,
+        9.30757,
+        8.75066,
+        7.55251,
+        20.68566
+      ],
+      "pairedIntervalPct": [
+        2.12,
+        8.891
+      ]
+    },
+    "classes": {
+      "building": {
+        "regions": 170,
+        "groups": 100,
+        "enabled": 170,
+        "supported": 170,
+        "meanMAEGainPct": 4.98229,
+        "meanQuantileLossGainPct": 4.19396,
+        "meanMAEGainVsClassPct": 15.54163,
+        "meanMAEGainVsFixedPct": 20.25809
+      },
+      "ceiling": {
+        "regions": 257,
+        "groups": 146,
+        "enabled": 256,
+        "supported": 257,
+        "meanMAEGainPct": 8.22031,
+        "meanQuantileLossGainPct": 7.55736,
+        "meanMAEGainVsClassPct": 23.80007,
+        "meanMAEGainVsFixedPct": 27.38246
+      },
+      "curtain": {
+        "regions": 160,
+        "groups": 71,
+        "enabled": 157,
+        "supported": 160,
+        "meanMAEGainPct": 8.69284,
+        "meanQuantileLossGainPct": 8.67137,
+        "meanMAEGainVsClassPct": 21.31971,
+        "meanMAEGainVsFixedPct": 20.76635
+      },
+      "door": {
+        "regions": 21,
+        "groups": 17,
+        "enabled": 21,
+        "supported": 21,
+        "meanMAEGainPct": 3.4779,
+        "meanQuantileLossGainPct": 2.84956,
+        "meanMAEGainVsClassPct": 5.42716,
+        "meanMAEGainVsFixedPct": 5.60897
+      },
+      "earth": {
+        "regions": 55,
+        "groups": 40,
+        "enabled": 54,
+        "supported": 55,
+        "meanMAEGainPct": 1.93686,
+        "meanQuantileLossGainPct": 1.04414,
+        "meanMAEGainVsClassPct": 8.43364,
+        "meanMAEGainVsFixedPct": 9.42546
+      },
+      "floor": {
+        "regions": 522,
+        "groups": 214,
+        "enabled": 519,
+        "supported": 522,
+        "meanMAEGainPct": 5.01642,
+        "meanQuantileLossGainPct": 4.80431,
+        "meanMAEGainVsClassPct": 15.23586,
+        "meanMAEGainVsFixedPct": 15.79059
+      },
+      "flower": {
+        "regions": 60,
+        "groups": 41,
+        "enabled": 60,
+        "supported": 60,
+        "meanMAEGainPct": 1.82089,
+        "meanQuantileLossGainPct": 2.60197,
+        "meanMAEGainVsClassPct": 6.09437,
+        "meanMAEGainVsFixedPct": 20.32125
+      },
+      "furniture": {
+        "regions": 119,
+        "groups": 75,
+        "enabled": 119,
+        "supported": 119,
+        "meanMAEGainPct": 2.71153,
+        "meanQuantileLossGainPct": 3.28426,
+        "meanMAEGainVsClassPct": 7.52136,
+        "meanMAEGainVsFixedPct": 7.449
+      },
+      "grass": {
+        "regions": 60,
+        "groups": 40,
+        "enabled": 58,
+        "supported": 60,
+        "meanMAEGainPct": 8.87273,
+        "meanQuantileLossGainPct": 8.46193,
+        "meanMAEGainVsClassPct": 17.00393,
+        "meanMAEGainVsFixedPct": 23.76066
+      },
+      "mirror": {
+        "regions": 29,
+        "groups": 21,
+        "enabled": 29,
+        "supported": 29,
+        "meanMAEGainPct": 0.0336,
+        "meanQuantileLossGainPct": 1.10603,
+        "meanMAEGainVsClassPct": 0.33155,
+        "meanMAEGainVsFixedPct": 8.20562
+      },
+      "mountain": {
+        "regions": 26,
+        "groups": 23,
+        "enabled": 26,
+        "supported": 26,
+        "meanMAEGainPct": 12.6909,
+        "meanQuantileLossGainPct": 11.96584,
+        "meanMAEGainVsClassPct": 8.90663,
+        "meanMAEGainVsFixedPct": 6.48844
+      },
+      "path": {
+        "regions": 71,
+        "groups": 50,
+        "enabled": 70,
+        "supported": 71,
+        "meanMAEGainPct": 5.07284,
+        "meanQuantileLossGainPct": 4.77316,
+        "meanMAEGainVsClassPct": 10.34028,
+        "meanMAEGainVsFixedPct": 17.58122
+      },
+      "pillar": {
+        "regions": 13,
+        "groups": 11,
+        "enabled": 13,
+        "supported": 13,
+        "meanMAEGainPct": 4.64014,
+        "meanQuantileLossGainPct": 3.73846,
+        "meanMAEGainVsClassPct": 11.79222,
+        "meanMAEGainVsFixedPct": 18.95229
+      },
+      "plant": {
+        "regions": 96,
+        "groups": 65,
+        "enabled": 94,
+        "supported": 96,
+        "meanMAEGainPct": 10.90871,
+        "meanQuantileLossGainPct": 10.59008,
+        "meanMAEGainVsClassPct": 17.53334,
+        "meanMAEGainVsFixedPct": 31.43136
+      },
+      "railing": {
+        "regions": 43,
+        "groups": 39,
+        "enabled": 43,
+        "supported": 43,
+        "meanMAEGainPct": -1.31059,
+        "meanQuantileLossGainPct": 0.26333,
+        "meanMAEGainVsClassPct": -2.73021,
+        "meanMAEGainVsFixedPct": -2.10022
+      },
+      "rock": {
+        "regions": 25,
+        "groups": 17,
+        "enabled": 25,
+        "supported": 25,
+        "meanMAEGainPct": 14.25273,
+        "meanQuantileLossGainPct": 14.93826,
+        "meanMAEGainVsClassPct": 11.58645,
+        "meanMAEGainVsFixedPct": 9.44674
+      },
+      "sky": {
+        "regions": 176,
+        "groups": 98,
+        "enabled": 172,
+        "supported": 176,
+        "meanMAEGainPct": 14.74709,
+        "meanQuantileLossGainPct": 14.1869,
+        "meanMAEGainVsClassPct": 29.04929,
+        "meanMAEGainVsFixedPct": 48.62545
+      },
+      "stairs": {
+        "regions": 12,
+        "groups": 6,
+        "enabled": 12,
+        "supported": 12,
+        "meanMAEGainPct": 7.63504,
+        "meanQuantileLossGainPct": 7.05261,
+        "meanMAEGainVsClassPct": 12.18524,
+        "meanMAEGainVsFixedPct": 11.64967
+      },
+      "table": {
+        "regions": 75,
+        "groups": 47,
+        "enabled": 75,
+        "supported": 75,
+        "meanMAEGainPct": 5.59293,
+        "meanQuantileLossGainPct": 5.65795,
+        "meanMAEGainVsClassPct": 13.9186,
+        "meanMAEGainVsFixedPct": 13.6553
+      },
+      "tree": {
+        "regions": 170,
+        "groups": 97,
+        "enabled": 170,
+        "supported": 170,
+        "meanMAEGainPct": 6.86774,
+        "meanQuantileLossGainPct": 6.57248,
+        "meanMAEGainVsClassPct": 15.78461,
+        "meanMAEGainVsFixedPct": 21.48449
+      },
+      "vehicle": {
+        "regions": 58,
+        "groups": 39,
+        "enabled": 57,
+        "supported": 58,
+        "meanMAEGainPct": 5.14663,
+        "meanQuantileLossGainPct": 4.36126,
+        "meanMAEGainVsClassPct": 6.89477,
+        "meanMAEGainVsFixedPct": 22.72706
+      },
+      "wall": {
+        "regions": 1074,
+        "groups": 337,
+        "enabled": 1068,
+        "supported": 1074,
+        "meanMAEGainPct": 5.32614,
+        "meanQuantileLossGainPct": 5.8488,
+        "meanMAEGainVsClassPct": 23.57573,
+        "meanMAEGainVsFixedPct": 23.62892
+      },
+      "water": {
+        "regions": 102,
+        "groups": 70,
+        "enabled": 100,
+        "supported": 102,
+        "meanMAEGainPct": 5.97902,
+        "meanQuantileLossGainPct": 5.42188,
+        "meanMAEGainVsClassPct": 10.69175,
+        "meanMAEGainVsFixedPct": 10.38912
+      },
+      "window": {
+        "regions": 50,
+        "groups": 40,
+        "enabled": 49,
+        "supported": 50,
+        "meanMAEGainPct": 7.1237,
+        "meanQuantileLossGainPct": 6.54531,
+        "meanMAEGainVsClassPct": 12.08836,
+        "meanMAEGainVsFixedPct": 19.60775
+      }
+    }
+  },
+  "external": {
+    "regions": 416,
+    "groups": 80,
+    "enabled": 412,
+    "supported": 415,
+    "meanMAEGainPct": 7.63089,
+    "meanQuantileLossGainPct": 6.92558,
+    "meanMAEGainVsClassPct": 19.40347,
+    "meanMAEGainVsFixedPct": 22.22656,
+    "conditionalMAE": [
+      24.63304,
+      24.651,
+      23.76358,
+      13.48377,
+      34.44047
+    ],
+    "newMAE": [
+      22.63851,
+      22.88718,
+      22.19571,
+      12.66751,
+      30.90999
+    ],
+    "gainByTargetPct": [
+      8.09697,
+      7.15515,
+      6.59777,
+      6.0536,
+      10.25095
+    ],
+    "quantileGainByTargetPct": [
+      7.05511,
+      7.00428,
+      5.81333,
+      6.53941,
+      8.21577
+    ],
+    "coverage": [
+      0.51683,
+      0.5024,
+      0.52163,
+      0.5024,
+      0.50962
+    ],
+    "oldCoverage": [
+      0.51442,
+      0.47596,
+      0.49519,
+      0.51923,
+      0.46635
+    ],
+    "oldPinball": [
+      10.96112,
+      10.63663,
+      10.08463,
+      6.02386,
+      14.82489
+    ],
+    "pinball": [
+      10.1878,
+      9.89161,
+      9.49837,
+      5.62994,
+      13.60691
+    ],
+    "pairedIntervalPct": [
+      5.404,
+      10.258
+    ],
+    "watch": {
+      "regions": 10,
+      "groups": 5,
+      "enabled": 10,
+      "supported": 10,
+      "meanMAEGainPct": 5.44544,
+      "meanQuantileLossGainPct": 5.00107,
+      "meanMAEGainVsClassPct": 13.62455,
+      "meanMAEGainVsFixedPct": 11.86647,
+      "conditionalMAE": [
+        27.34062,
+        30.12327,
+        24.91017,
+        14.06564,
+        34.14289
+      ],
+      "newMAE": [
+        24.34012,
+        27.75396,
+        24.65822,
+        13.85993,
+        32.12388
+      ],
+      "gainByTargetPct": [
+        10.97452,
+        7.86537,
+        1.01144,
+        1.4625,
+        5.91339
+      ],
+      "quantileGainByTargetPct": [
+        9.88954,
+        4.55026,
+        -6.57563,
+        3.94819,
+        13.19301
+      ],
+      "coverage": [
+        0.4,
+        0.4,
+        0.4,
+        0.5,
+        0.2
+      ],
+      "oldCoverage": [
+        0.4,
+        0.3,
+        0.2,
+        0.6,
+        0.5
+      ],
+      "oldPinball": [
+        11.51943,
+        12.29067,
+        10.18259,
+        6.74641,
+        14.85868
+      ],
+      "pinball": [
+        10.38021,
+        11.73141,
+        10.85216,
+        6.48005,
+        12.89837
+      ],
+      "pairedIntervalPct": [
+        -11.866,
+        15.574
+      ]
+    },
+    "classes": {
+      "building": {
+        "regions": 30,
+        "groups": 22,
+        "enabled": 30,
+        "supported": 30,
+        "meanMAEGainPct": 2.6859,
+        "meanQuantileLossGainPct": 2.42343,
+        "meanMAEGainVsClassPct": 13.10579,
+        "meanMAEGainVsFixedPct": 16.37483
+      },
+      "ceiling": {
+        "regions": 26,
+        "groups": 21,
+        "enabled": 26,
+        "supported": 26,
+        "meanMAEGainPct": 12.01094,
+        "meanQuantileLossGainPct": 10.30753,
+        "meanMAEGainVsClassPct": 14.90224,
+        "meanMAEGainVsFixedPct": 28.38778
+      },
+      "curtain": {
+        "regions": 14,
+        "groups": 8,
+        "enabled": 13,
+        "supported": 14,
+        "meanMAEGainPct": -0.07769,
+        "meanQuantileLossGainPct": -3.24588,
+        "meanMAEGainVsClassPct": 15.3427,
+        "meanMAEGainVsFixedPct": 14.37509
+      },
+      "door": {
+        "regions": 1,
+        "groups": 1,
+        "enabled": 1,
+        "supported": 1,
+        "meanMAEGainPct": -24.7402,
+        "meanQuantileLossGainPct": -4.92957,
+        "meanMAEGainVsClassPct": 23.88245,
+        "meanMAEGainVsFixedPct": 26.9245
+      },
+      "earth": {
+        "regions": 6,
+        "groups": 5,
+        "enabled": 6,
+        "supported": 6,
+        "meanMAEGainPct": 2.9414,
+        "meanQuantileLossGainPct": 0.64907,
+        "meanMAEGainVsClassPct": 16.61609,
+        "meanMAEGainVsFixedPct": 19.8193
+      },
+      "floor": {
+        "regions": 61,
+        "groups": 38,
+        "enabled": 60,
+        "supported": 61,
+        "meanMAEGainPct": 4.91314,
+        "meanQuantileLossGainPct": 4.96327,
+        "meanMAEGainVsClassPct": 12.06273,
+        "meanMAEGainVsFixedPct": 13.27634
+      },
+      "flower": {
+        "regions": 9,
+        "groups": 6,
+        "enabled": 9,
+        "supported": 9,
+        "meanMAEGainPct": 1.37734,
+        "meanQuantileLossGainPct": -0.85256,
+        "meanMAEGainVsClassPct": 11.6439,
+        "meanMAEGainVsFixedPct": 27.67277
+      },
+      "furniture": {
+        "regions": 14,
+        "groups": 10,
+        "enabled": 14,
+        "supported": 14,
+        "meanMAEGainPct": 0.95509,
+        "meanQuantileLossGainPct": 1.19015,
+        "meanMAEGainVsClassPct": -4.22971,
+        "meanMAEGainVsFixedPct": -6.78536
+      },
+      "grass": {
+        "regions": 8,
+        "groups": 4,
+        "enabled": 8,
+        "supported": 8,
+        "meanMAEGainPct": 0.3635,
+        "meanQuantileLossGainPct": 4.2021,
+        "meanMAEGainVsClassPct": 0.49181,
+        "meanMAEGainVsFixedPct": 2.8001
+      },
+      "mirror": {
+        "regions": 8,
+        "groups": 8,
+        "enabled": 8,
+        "supported": 8,
+        "meanMAEGainPct": -5.95376,
+        "meanQuantileLossGainPct": -6.11712,
+        "meanMAEGainVsClassPct": 1.44332,
+        "meanMAEGainVsFixedPct": -7.75444
+      },
+      "mountain": {
+        "regions": 4,
+        "groups": 4,
+        "enabled": 4,
+        "supported": 4,
+        "meanMAEGainPct": 7.29078,
+        "meanQuantileLossGainPct": 4.89334,
+        "meanMAEGainVsClassPct": 6.81295,
+        "meanMAEGainVsFixedPct": 8.11759
+      },
+      "path": {
+        "regions": 15,
+        "groups": 12,
+        "enabled": 15,
+        "supported": 15,
+        "meanMAEGainPct": 10.49273,
+        "meanQuantileLossGainPct": 8.09219,
+        "meanMAEGainVsClassPct": 14.90506,
+        "meanMAEGainVsFixedPct": 30.09018
+      },
+      "pillar": {
+        "regions": 3,
+        "groups": 2,
+        "enabled": 3,
+        "supported": 3,
+        "meanMAEGainPct": 7.19303,
+        "meanQuantileLossGainPct": 7.02141,
+        "meanMAEGainVsClassPct": 0.58157,
+        "meanMAEGainVsFixedPct": 16.06002
+      },
+      "plant": {
+        "regions": 8,
+        "groups": 8,
+        "enabled": 8,
+        "supported": 8,
+        "meanMAEGainPct": 10.18177,
+        "meanQuantileLossGainPct": 10.42626,
+        "meanMAEGainVsClassPct": 9.39478,
+        "meanMAEGainVsFixedPct": 14.51593
+      },
+      "railing": {
+        "regions": 5,
+        "groups": 3,
+        "enabled": 5,
+        "supported": 5,
+        "meanMAEGainPct": 6.06713,
+        "meanQuantileLossGainPct": 6.05802,
+        "meanMAEGainVsClassPct": 23.9539,
+        "meanMAEGainVsFixedPct": 22.62779
+      },
+      "rock": {
+        "regions": 1,
+        "groups": 1,
+        "enabled": 1,
+        "supported": 1,
+        "meanMAEGainPct": 5.30001,
+        "meanQuantileLossGainPct": 6.33031,
+        "meanMAEGainVsClassPct": -2.23426,
+        "meanMAEGainVsFixedPct": -30.75467
+      },
+      "sky": {
+        "regions": 16,
+        "groups": 10,
+        "enabled": 16,
+        "supported": 16,
+        "meanMAEGainPct": 0.00524,
+        "meanQuantileLossGainPct": -1.15587,
+        "meanMAEGainVsClassPct": 22.06399,
+        "meanMAEGainVsFixedPct": 42.84771
+      },
+      "table": {
+        "regions": 7,
+        "groups": 4,
+        "enabled": 7,
+        "supported": 7,
+        "meanMAEGainPct": 16.70293,
+        "meanQuantileLossGainPct": 16.91003,
+        "meanMAEGainVsClassPct": 8.14027,
+        "meanMAEGainVsFixedPct": 10.50632
+      },
+      "tree": {
+        "regions": 16,
+        "groups": 8,
+        "enabled": 16,
+        "supported": 16,
+        "meanMAEGainPct": 21.79899,
+        "meanQuantileLossGainPct": 20.15153,
+        "meanMAEGainVsClassPct": 31.71715,
+        "meanMAEGainVsFixedPct": 36.20027
+      },
+      "vehicle": {
+        "regions": 3,
+        "groups": 3,
+        "enabled": 3,
+        "supported": 3,
+        "meanMAEGainPct": 12.04656,
+        "meanQuantileLossGainPct": 5.59491,
+        "meanMAEGainVsClassPct": 16.94962,
+        "meanMAEGainVsFixedPct": 14.76655
+      },
+      "wall": {
+        "regions": 139,
+        "groups": 64,
+        "enabled": 138,
+        "supported": 139,
+        "meanMAEGainPct": 6.57383,
+        "meanQuantileLossGainPct": 7.32518,
+        "meanMAEGainVsClassPct": 22.96861,
+        "meanMAEGainVsFixedPct": 22.45096
+      },
+      "water": {
+        "regions": 14,
+        "groups": 10,
+        "enabled": 14,
+        "supported": 14,
+        "meanMAEGainPct": 4.27602,
+        "meanQuantileLossGainPct": 3.28239,
+        "meanMAEGainVsClassPct": 7.86393,
+        "meanMAEGainVsFixedPct": -3.00171
+      },
+      "window": {
+        "regions": 7,
+        "groups": 7,
+        "enabled": 7,
+        "supported": 7,
+        "meanMAEGainPct": 8.37707,
+        "meanQuantileLossGainPct": 1.5307,
+        "meanMAEGainVsClassPct": 20.04654,
+        "meanMAEGainVsFixedPct": 15.31015
+      }
+    }
+  },
+  "artHoldout": {
+    "regions": 254,
+    "groups": 81,
+    "enabled": 249,
+    "supported": 254,
+    "meanMAEGainPct": 4.95825,
+    "meanQuantileLossGainPct": 5.38328,
+    "meanMAEGainVsClassPct": 15.30493,
+    "meanMAEGainVsFixedPct": 24.30605,
+    "conditionalMAE": [
+      25.55578,
+      21.51565,
+      18.4783,
+      16.34102,
+      45.4828
+    ],
+    "newMAE": [
+      24.65601,
+      20.29469,
+      17.97408,
+      15.19482,
+      42.8208
+    ],
+    "gainByTargetPct": [
+      3.52081,
+      5.67475,
+      2.72871,
+      7.01422,
+      5.85275
+    ],
+    "quantileGainByTargetPct": [
+      3.89008,
+      6.01329,
+      2.76966,
+      7.96838,
+      6.27496
+    ],
+    "coverage": [
+      0.50787,
+      0.5315,
+      0.51969,
+      0.51181,
+      0.45669
+    ],
+    "oldCoverage": [
+      0.49606,
+      0.51969,
+      0.51969,
+      0.54331,
+      0.38189
+    ],
+    "oldPinball": [
+      11.17485,
+      9.44045,
+      8.0226,
+      7.32786,
+      19.91983
+    ],
+    "pinball": [
+      10.74014,
+      8.87277,
+      7.8004,
+      6.74394,
+      18.66987
+    ],
+    "pairedIntervalPct": [
+      1.63,
+      8.356
+    ],
+    "watch": {
+      "regions": 17,
+      "groups": 15,
+      "enabled": 16,
+      "supported": 17,
+      "meanMAEGainPct": 10.64699,
+      "meanQuantileLossGainPct": 9.95468,
+      "meanMAEGainVsClassPct": 7.25729,
+      "meanMAEGainVsFixedPct": 3.75992,
+      "conditionalMAE": [
+        50.73238,
+        26.65398,
+        29.4699,
+        22.3674,
+        74.13651
+      ],
+      "newMAE": [
+        46.98393,
+        20.11278,
+        28.44514,
+        21.76607,
+        62.91271
+      ],
+      "gainByTargetPct": [
+        7.38866,
+        24.54117,
+        3.47732,
+        2.68842,
+        15.13938
+      ],
+      "quantileGainByTargetPct": [
+        6.2418,
+        26.28151,
+        2.10607,
+        -0.13183,
+        15.27582
+      ],
+      "coverage": [
+        0.35294,
+        0.41176,
+        0.35294,
+        0.41176,
+        0.23529
+      ],
+      "oldCoverage": [
+        0.35294,
+        0.35294,
+        0.17647,
+        0.35294,
+        0.17647
+      ],
+      "oldPinball": [
+        22.78262,
+        11.54643,
+        12.28705,
+        9.73648,
+        31.69042
+      ],
+      "pinball": [
+        21.36057,
+        8.51186,
+        12.02827,
+        9.74932,
+        26.84945
+      ],
+      "pairedIntervalPct": [
+        6.212,
+        14.927
+      ]
+    },
+    "classes": {
+      "building": {
+        "regions": 10,
+        "groups": 9,
+        "enabled": 10,
+        "supported": 10,
+        "meanMAEGainPct": 7.42182,
+        "meanQuantileLossGainPct": 7.29595,
+        "meanMAEGainVsClassPct": 19.34476,
+        "meanMAEGainVsFixedPct": 21.01648
+      },
+      "ceiling": {
+        "regions": 6,
+        "groups": 4,
+        "enabled": 6,
+        "supported": 6,
+        "meanMAEGainPct": -30.42712,
+        "meanQuantileLossGainPct": -22.66212,
+        "meanMAEGainVsClassPct": -10.34792,
+        "meanMAEGainVsFixedPct": -53.08475
+      },
+      "curtain": {
+        "regions": 3,
+        "groups": 3,
+        "enabled": 3,
+        "supported": 3,
+        "meanMAEGainPct": 1.08776,
+        "meanQuantileLossGainPct": -4.74121,
+        "meanMAEGainVsClassPct": 7.86646,
+        "meanMAEGainVsFixedPct": 18.88231
+      },
+      "earth": {
+        "regions": 10,
+        "groups": 10,
+        "enabled": 9,
+        "supported": 10,
+        "meanMAEGainPct": 17.99123,
+        "meanQuantileLossGainPct": 11.37301,
+        "meanMAEGainVsClassPct": 24.69204,
+        "meanMAEGainVsFixedPct": 27.40998
+      },
+      "floor": {
+        "regions": 7,
+        "groups": 6,
+        "enabled": 7,
+        "supported": 7,
+        "meanMAEGainPct": 0.98539,
+        "meanQuantileLossGainPct": -1.14576,
+        "meanMAEGainVsClassPct": 4.31894,
+        "meanMAEGainVsFixedPct": 3.58184
+      },
+      "flower": {
+        "regions": 17,
+        "groups": 8,
+        "enabled": 17,
+        "supported": 17,
+        "meanMAEGainPct": 1.55489,
+        "meanQuantileLossGainPct": 0.92743,
+        "meanMAEGainVsClassPct": 2.9083,
+        "meanMAEGainVsFixedPct": 14.49556
+      },
+      "furniture": {
+        "regions": 5,
+        "groups": 3,
+        "enabled": 5,
+        "supported": 5,
+        "meanMAEGainPct": -7.49948,
+        "meanQuantileLossGainPct": -10.21185,
+        "meanMAEGainVsClassPct": -13.77301,
+        "meanMAEGainVsFixedPct": -14.50673
+      },
+      "grass": {
+        "regions": 24,
+        "groups": 20,
+        "enabled": 24,
+        "supported": 24,
+        "meanMAEGainPct": 3.64648,
+        "meanQuantileLossGainPct": 4.94879,
+        "meanMAEGainVsClassPct": 0.21915,
+        "meanMAEGainVsFixedPct": 4.97605
+      },
+      "mountain": {
+        "regions": 5,
+        "groups": 4,
+        "enabled": 4,
+        "supported": 5,
+        "meanMAEGainPct": 12.94934,
+        "meanQuantileLossGainPct": 10.92559,
+        "meanMAEGainVsClassPct": -0.87887,
+        "meanMAEGainVsFixedPct": -1.93481
+      },
+      "path": {
+        "regions": 3,
+        "groups": 3,
+        "enabled": 3,
+        "supported": 3,
+        "meanMAEGainPct": -17.14956,
+        "meanQuantileLossGainPct": -10.3579,
+        "meanMAEGainVsClassPct": -5.70689,
+        "meanMAEGainVsFixedPct": -6.2422
+      },
+      "pillar": {
+        "regions": 2,
+        "groups": 1,
+        "enabled": 2,
+        "supported": 2,
+        "meanMAEGainPct": 13.58722,
+        "meanQuantileLossGainPct": -2.45445,
+        "meanMAEGainVsClassPct": 14.45954,
+        "meanMAEGainVsFixedPct": -3.84098
+      },
+      "plant": {
+        "regions": 19,
+        "groups": 17,
+        "enabled": 19,
+        "supported": 19,
+        "meanMAEGainPct": 10.22006,
+        "meanQuantileLossGainPct": 11.40245,
+        "meanMAEGainVsClassPct": 15.87362,
+        "meanMAEGainVsFixedPct": 29.02974
+      },
+      "railing": {
+        "regions": 6,
+        "groups": 6,
+        "enabled": 6,
+        "supported": 6,
+        "meanMAEGainPct": 12.58892,
+        "meanQuantileLossGainPct": 13.43289,
+        "meanMAEGainVsClassPct": 8.57447,
+        "meanMAEGainVsFixedPct": 10.48427
+      },
+      "rock": {
+        "regions": 6,
+        "groups": 6,
+        "enabled": 6,
+        "supported": 6,
+        "meanMAEGainPct": 7.18677,
+        "meanQuantileLossGainPct": 5.80578,
+        "meanMAEGainVsClassPct": 10.20627,
+        "meanMAEGainVsFixedPct": -6.37576
+      },
+      "sky": {
+        "regions": 23,
+        "groups": 23,
+        "enabled": 22,
+        "supported": 23,
+        "meanMAEGainPct": 13.70636,
+        "meanQuantileLossGainPct": 13.40792,
+        "meanMAEGainVsClassPct": 31.52669,
+        "meanMAEGainVsFixedPct": 47.65563
+      },
+      "stairs": {
+        "regions": 1,
+        "groups": 1,
+        "enabled": 1,
+        "supported": 1,
+        "meanMAEGainPct": -19.01677,
+        "meanQuantileLossGainPct": -11.35454,
+        "meanMAEGainVsClassPct": -65.43295,
+        "meanMAEGainVsFixedPct": -37.76411
+      },
+      "table": {
+        "regions": 1,
+        "groups": 1,
+        "enabled": 1,
+        "supported": 1,
+        "meanMAEGainPct": -307.59963,
+        "meanQuantileLossGainPct": -1.19953,
+        "meanMAEGainVsClassPct": -137.62955,
+        "meanMAEGainVsFixedPct": -75.7841
+      },
+      "tree": {
+        "regions": 30,
+        "groups": 27,
+        "enabled": 30,
+        "supported": 30,
+        "meanMAEGainPct": 9.32346,
+        "meanQuantileLossGainPct": 12.3207,
+        "meanMAEGainVsClassPct": 10.3988,
+        "meanMAEGainVsFixedPct": 25.79683
+      },
+      "wall": {
+        "regions": 60,
+        "groups": 41,
+        "enabled": 58,
+        "supported": 60,
+        "meanMAEGainPct": -2.92173,
+        "meanQuantileLossGainPct": -2.30796,
+        "meanMAEGainVsClassPct": 13.14318,
+        "meanMAEGainVsFixedPct": 13.2654
+      },
+      "water": {
+        "regions": 8,
+        "groups": 8,
+        "enabled": 8,
+        "supported": 8,
+        "meanMAEGainPct": 5.18305,
+        "meanQuantileLossGainPct": 5.90199,
+        "meanMAEGainVsClassPct": -10.68519,
+        "meanMAEGainVsFixedPct": -17.93538
+      },
+      "window": {
+        "regions": 8,
+        "groups": 6,
+        "enabled": 8,
+        "supported": 8,
+        "meanMAEGainPct": 3.89099,
+        "meanQuantileLossGainPct": 1.49561,
+        "meanMAEGainVsClassPct": 5.42549,
+        "meanMAEGainVsFixedPct": 20.81568
+      }
+    }
+  },
+  "blindAudit": {
+    "images": 10032,
+    "accounts": 2632,
+    "works": 7063,
+    "hammingThreshold": 4,
+    "collisions": 0,
+    "overlappingGroups": 0,
+    "overlappingWorks": 0
+  },
+  "blind": {
+    "source": "independent COS accounts",
+    "counts": {
+      "images": 217,
+      "accounts": 106,
+      "usableImages": 199,
+      "regions": 476,
+      "groups": 100
+    },
+    "metrics": {
+      "regions": 476,
+      "groups": 100,
+      "enabled": 470,
+      "supported": 476,
+      "meanMAEGainPct": 6.15308,
+      "meanQuantileLossGainPct": 6.23548,
+      "meanMAEGainVsClassPct": 18.63751,
+      "meanMAEGainVsFixedPct": 22.21806,
+      "conditionalMAE": [
+        26.76837,
+        22.11765,
+        20.09273,
+        16.51187,
+        37.08541
+      ],
+      "newMAE": [
+        25.13335,
+        21.40901,
+        19.29409,
+        15.06897,
+        33.8441
+      ],
+      "gainByTargetPct": [
+        6.10804,
+        3.20394,
+        3.97478,
+        8.73855,
+        8.74011
+      ],
+      "quantileGainByTargetPct": [
+        6.44362,
+        3.44745,
+        3.28871,
+        8.20244,
+        9.79516
+      ],
+      "coverage": [
+        0.5,
+        0.5063,
+        0.51891,
+        0.52731,
+        0.4958
+      ],
+      "oldCoverage": [
+        0.5,
+        0.5105,
+        0.54202,
+        0.5,
+        0.5
+      ],
+      "oldPinball": [
+        11.86282,
+        9.60209,
+        8.6197,
+        7.52637,
+        16.33497
+      ],
+      "pinball": [
+        11.09843,
+        9.27106,
+        8.33622,
+        6.90903,
+        14.73493
+      ],
+      "pairedIntervalPct": [
+        4.226,
+        8.047
+      ],
+      "watch": {
+        "regions": 15,
+        "groups": 15,
+        "enabled": 15,
+        "supported": 15,
+        "meanMAEGainPct": 2.62781,
+        "meanQuantileLossGainPct": 3.88899,
+        "meanMAEGainVsClassPct": 3.2859,
+        "meanMAEGainVsFixedPct": 7.33431,
+        "conditionalMAE": [
+          45.11552,
+          18.19346,
+          25.15512,
+          18.55303,
+          51.7323
+        ],
+        "newMAE": [
+          43.00793,
+          18.05751,
+          22.56347,
+          17.84226,
+          55.05013
+        ],
+        "gainByTargetPct": [
+          4.67155,
+          0.74728,
+          10.30265,
+          3.83104,
+          -6.41345
+        ],
+        "quantileGainByTargetPct": [
+          5.72008,
+          5.77131,
+          13.07943,
+          2.38573,
+          -7.51162
+        ],
+        "coverage": [
+          0.33333,
+          0.53333,
+          0.33333,
+          0.46667,
+          0.33333
+        ],
+        "oldCoverage": [
+          0.4,
+          0.66667,
+          0.4,
+          0.4,
+          0.33333
+        ],
+        "oldPinball": [
+          20.10993,
+          8.05358,
+          10.64788,
+          8.11138,
+          22.57174
+        ],
+        "pinball": [
+          18.95963,
+          7.58878,
+          9.2552,
+          7.91787,
+          24.26725
+        ],
+        "pairedIntervalPct": [
+          -4.466,
+          7.6
+        ]
+      },
+      "classes": {
+        "building": {
+          "regions": 31,
+          "groups": 22,
+          "enabled": 30,
+          "supported": 31,
+          "meanMAEGainPct": 5.51539,
+          "meanQuantileLossGainPct": 5.88468,
+          "meanMAEGainVsClassPct": 17.17342,
+          "meanMAEGainVsFixedPct": 19.99365
+        },
+        "ceiling": {
+          "regions": 39,
+          "groups": 29,
+          "enabled": 39,
+          "supported": 39,
+          "meanMAEGainPct": 8.86457,
+          "meanQuantileLossGainPct": 8.59351,
+          "meanMAEGainVsClassPct": 27.70399,
+          "meanMAEGainVsFixedPct": 33.40573
+        },
+        "curtain": {
+          "regions": 25,
+          "groups": 15,
+          "enabled": 24,
+          "supported": 25,
+          "meanMAEGainPct": 7.17827,
+          "meanQuantileLossGainPct": 6.92091,
+          "meanMAEGainVsClassPct": 18.37529,
+          "meanMAEGainVsFixedPct": 17.27624
+        },
+        "door": {
+          "regions": 5,
+          "groups": 5,
+          "enabled": 5,
+          "supported": 5,
+          "meanMAEGainPct": -1.01589,
+          "meanQuantileLossGainPct": -2.26861,
+          "meanMAEGainVsClassPct": 0.08521,
+          "meanMAEGainVsFixedPct": 6.55208
+        },
+        "earth": {
+          "regions": 7,
+          "groups": 7,
+          "enabled": 7,
+          "supported": 7,
+          "meanMAEGainPct": 11.67529,
+          "meanQuantileLossGainPct": 12.46214,
+          "meanMAEGainVsClassPct": 25.32052,
+          "meanMAEGainVsFixedPct": 23.66826
+        },
+        "floor": {
+          "regions": 74,
+          "groups": 51,
+          "enabled": 72,
+          "supported": 74,
+          "meanMAEGainPct": 7.36045,
+          "meanQuantileLossGainPct": 7.94056,
+          "meanMAEGainVsClassPct": 19.82566,
+          "meanMAEGainVsFixedPct": 20.8352
+        },
+        "flower": {
+          "regions": 3,
+          "groups": 2,
+          "enabled": 3,
+          "supported": 3,
+          "meanMAEGainPct": 9.12201,
+          "meanQuantileLossGainPct": 1.93111,
+          "meanMAEGainVsClassPct": 14.29279,
+          "meanMAEGainVsFixedPct": 48.22995
+        },
+        "furniture": {
+          "regions": 15,
+          "groups": 12,
+          "enabled": 15,
+          "supported": 15,
+          "meanMAEGainPct": -2.7811,
+          "meanQuantileLossGainPct": -3.4434,
+          "meanMAEGainVsClassPct": 8.56158,
+          "meanMAEGainVsFixedPct": 7.95788
+        },
+        "grass": {
+          "regions": 7,
+          "groups": 7,
+          "enabled": 7,
+          "supported": 7,
+          "meanMAEGainPct": -3.28273,
+          "meanQuantileLossGainPct": -0.45105,
+          "meanMAEGainVsClassPct": -4.24799,
+          "meanMAEGainVsFixedPct": 1.83258
+        },
+        "mirror": {
+          "regions": 3,
+          "groups": 2,
+          "enabled": 3,
+          "supported": 3,
+          "meanMAEGainPct": 13.82438,
+          "meanQuantileLossGainPct": 5.09224,
+          "meanMAEGainVsClassPct": 17.49067,
+          "meanMAEGainVsFixedPct": 21.62212
+        },
+        "mountain": {
+          "regions": 6,
+          "groups": 6,
+          "enabled": 6,
+          "supported": 6,
+          "meanMAEGainPct": 3.62555,
+          "meanQuantileLossGainPct": 2.65126,
+          "meanMAEGainVsClassPct": 4.43465,
+          "meanMAEGainVsFixedPct": 8.2799
+        },
+        "path": {
+          "regions": 19,
+          "groups": 15,
+          "enabled": 19,
+          "supported": 19,
+          "meanMAEGainPct": 4.97471,
+          "meanQuantileLossGainPct": 5.91395,
+          "meanMAEGainVsClassPct": 11.55189,
+          "meanMAEGainVsFixedPct": 15.21616
+        },
+        "pillar": {
+          "regions": 5,
+          "groups": 5,
+          "enabled": 5,
+          "supported": 5,
+          "meanMAEGainPct": -7.68383,
+          "meanQuantileLossGainPct": -9.11814,
+          "meanMAEGainVsClassPct": -7.35254,
+          "meanMAEGainVsFixedPct": 8.76715
+        },
+        "plant": {
+          "regions": 8,
+          "groups": 7,
+          "enabled": 8,
+          "supported": 8,
+          "meanMAEGainPct": -4.58961,
+          "meanQuantileLossGainPct": -2.68851,
+          "meanMAEGainVsClassPct": 7.7152,
+          "meanMAEGainVsFixedPct": -12.83519
+        },
+        "railing": {
+          "regions": 6,
+          "groups": 6,
+          "enabled": 6,
+          "supported": 6,
+          "meanMAEGainPct": 1.52951,
+          "meanQuantileLossGainPct": 5.61472,
+          "meanMAEGainVsClassPct": 0.91223,
+          "meanMAEGainVsFixedPct": -1.38977
+        },
+        "rock": {
+          "regions": 3,
+          "groups": 3,
+          "enabled": 3,
+          "supported": 3,
+          "meanMAEGainPct": -3.03994,
+          "meanQuantileLossGainPct": 1.3591,
+          "meanMAEGainVsClassPct": 0.76683,
+          "meanMAEGainVsFixedPct": 21.70165
+        },
+        "sky": {
+          "regions": 27,
+          "groups": 21,
+          "enabled": 26,
+          "supported": 27,
+          "meanMAEGainPct": 20.39408,
+          "meanQuantileLossGainPct": 17.95818,
+          "meanMAEGainVsClassPct": 27.35192,
+          "meanMAEGainVsFixedPct": 49.26358
+        },
+        "stairs": {
+          "regions": 3,
+          "groups": 2,
+          "enabled": 3,
+          "supported": 3,
+          "meanMAEGainPct": -7.21177,
+          "meanQuantileLossGainPct": 8.84912,
+          "meanMAEGainVsClassPct": -2.07931,
+          "meanMAEGainVsFixedPct": -18.85443
+        },
+        "table": {
+          "regions": 8,
+          "groups": 8,
+          "enabled": 8,
+          "supported": 8,
+          "meanMAEGainPct": -3.42788,
+          "meanQuantileLossGainPct": -2.11823,
+          "meanMAEGainVsClassPct": -7.31194,
+          "meanMAEGainVsFixedPct": -18.27736
+        },
+        "tree": {
+          "regions": 25,
+          "groups": 20,
+          "enabled": 25,
+          "supported": 25,
+          "meanMAEGainPct": 11.04873,
+          "meanQuantileLossGainPct": 9.76747,
+          "meanMAEGainVsClassPct": 15.57659,
+          "meanMAEGainVsFixedPct": 21.31584
+        },
+        "vehicle": {
+          "regions": 8,
+          "groups": 7,
+          "enabled": 8,
+          "supported": 8,
+          "meanMAEGainPct": -2.79921,
+          "meanQuantileLossGainPct": 0.09241,
+          "meanMAEGainVsClassPct": 8.81579,
+          "meanMAEGainVsFixedPct": 21.91462
+        },
+        "wall": {
+          "regions": 132,
+          "groups": 74,
+          "enabled": 131,
+          "supported": 132,
+          "meanMAEGainPct": 5.18816,
+          "meanQuantileLossGainPct": 5.17587,
+          "meanMAEGainVsClassPct": 17.23596,
+          "meanMAEGainVsFixedPct": 17.18583
+        },
+        "water": {
+          "regions": 11,
+          "groups": 9,
+          "enabled": 11,
+          "supported": 11,
+          "meanMAEGainPct": 3.77817,
+          "meanQuantileLossGainPct": 2.4185,
+          "meanMAEGainVsClassPct": 14.23187,
+          "meanMAEGainVsFixedPct": 17.79058
+        },
+        "window": {
+          "regions": 6,
+          "groups": 5,
+          "enabled": 6,
+          "supported": 6,
+          "meanMAEGainPct": 9.59094,
+          "meanQuantileLossGainPct": 11.30355,
+          "meanMAEGainVsClassPct": 15.75066,
+          "meanMAEGainVsFixedPct": 27.21377
+        }
+      }
+    }
+  },
+  "parity": {
+    "images": 10032,
+    "checked": 21014,
+    "unsupported": 74,
+    "active": 20848,
+    "maxAbsoluteError": 8.526512829121202e-14,
+    "gridFeaturesExact": true
+  },
+  "openImages": {
+    "source": "Open Images V7",
+    "version": "1.3.1",
+    "requested": 1450,
+    "downloaded": 1448,
+    "valid": 1431,
+    "auditOnly": true,
+    "targets": [
+      "relativeLuma",
+      "highlightSpan",
+      "shadowSpan",
+      "relativeRB"
+    ],
+    "groupsBySearch": {
+      "mountain": 370,
+      "rock": 427,
+      "railing": 427,
+      "structure": 207
+    },
+    "maskBackend": {
+      "cpu": 1234,
+      "dml": 197
+    },
+    "skipped": {
+      "person": 303,
+      "smallOrUncertain": 1
+    },
+    "actual": {
+      "regions": 3883,
+      "groups": 1127
+    },
+    "metrics": {
+      "regions": 3883,
+      "groups": 1127,
+      "enabled": 3790,
+      "supported": 3876,
+      "meanMAEGainPct": 8.81041,
+      "meanQuantileLossGainPct": 8.04001,
+      "meanMAEGainVsClassPct": 12.9081,
+      "meanMAEGainVsFixedPct": 21.00358,
+      "conditionalMAE": [
+        31.5832,
+        23.2425,
+        22.56701,
+        16.83181
+      ],
+      "newMAE": [
+        27.76134,
+        21.47978,
+        20.19645,
+        15.98145
+      ],
+      "gainByTargetPct": [
+        12.10093,
+        7.58403,
+        10.50455,
+        5.05211
+      ],
+      "quantileGainByTargetPct": [
+        11.6054,
+        5.96607,
+        9.58907,
+        4.99948
+      ],
+      "coverage": [
+        0.47901,
+        0.48262,
+        0.48957,
+        0.47412
+      ],
+      "oldCoverage": [
+        0.44399,
+        0.47489,
+        0.45583,
+        0.47206
+      ],
+      "oldPinball": [
+        13.90088,
+        9.95776,
+        9.70929,
+        7.54003
+      ],
+      "pinball": [
+        12.28763,
+        9.36367,
+        8.77826,
+        7.16307
+      ],
+      "pairedIntervalPct": [
+        8.175,
+        9.526
+      ],
+      "watch": {
+        "regions": 673,
+        "groups": 617,
+        "enabled": 658,
+        "supported": 673,
+        "meanMAEGainPct": 5.61985,
+        "meanQuantileLossGainPct": 4.60829,
+        "meanMAEGainVsClassPct": 4.94379,
+        "meanMAEGainVsFixedPct": 7.24562,
+        "conditionalMAE": [
+          32.29517,
+          24.24184,
+          21.06877,
+          17.56485
+        ],
+        "newMAE": [
+          30.36766,
+          22.91837,
+          18.94523,
+          17.39404
+        ],
+        "gainByTargetPct": [
+          5.9684,
+          5.45946,
+          10.07908,
+          0.97246
+        ],
+        "quantileGainByTargetPct": [
+          4.8789,
+          3.61795,
+          9.27632,
+          0.65999
+        ],
+        "coverage": [
+          0.52303,
+          0.46657,
+          0.51114,
+          0.45171
+        ],
+        "oldCoverage": [
+          0.51114,
+          0.44131,
+          0.45171,
+          0.43685
+        ],
+        "oldPinball": [
+          14.24076,
+          10.49223,
+          9.17801,
+          7.94039
+        ],
+        "pinball": [
+          13.54597,
+          10.11262,
+          8.32663,
+          7.88799
+        ],
+        "pairedIntervalPct": [
+          4.333,
+          6.8
+        ]
+      },
+      "classes": {
+        "building": {
+          "regions": 290,
+          "groups": 290,
+          "enabled": 283,
+          "supported": 290,
+          "meanMAEGainPct": 3.32995,
+          "meanQuantileLossGainPct": 2.65916,
+          "meanMAEGainVsClassPct": 4.00248,
+          "meanMAEGainVsFixedPct": 13.59071
+        },
+        "ceiling": {
+          "regions": 42,
+          "groups": 42,
+          "enabled": 41,
+          "supported": 42,
+          "meanMAEGainPct": 8.72189,
+          "meanQuantileLossGainPct": 6.2785,
+          "meanMAEGainVsClassPct": 19.20019,
+          "meanMAEGainVsFixedPct": 18.45791
+        },
+        "curtain": {
+          "regions": 5,
+          "groups": 5,
+          "enabled": 5,
+          "supported": 5,
+          "meanMAEGainPct": 2.27347,
+          "meanQuantileLossGainPct": -1.72741,
+          "meanMAEGainVsClassPct": -3.07894,
+          "meanMAEGainVsFixedPct": 0.39349
+        },
+        "door": {
+          "regions": 12,
+          "groups": 12,
+          "enabled": 11,
+          "supported": 12,
+          "meanMAEGainPct": 5.5704,
+          "meanQuantileLossGainPct": -0.35498,
+          "meanMAEGainVsClassPct": 0.7008,
+          "meanMAEGainVsFixedPct": -6.63577
+        },
+        "earth": {
+          "regions": 296,
+          "groups": 296,
+          "enabled": 287,
+          "supported": 296,
+          "meanMAEGainPct": 7.10358,
+          "meanQuantileLossGainPct": 6.57555,
+          "meanMAEGainVsClassPct": 10.54584,
+          "meanMAEGainVsFixedPct": 13.44159
+        },
+        "floor": {
+          "regions": 85,
+          "groups": 85,
+          "enabled": 83,
+          "supported": 85,
+          "meanMAEGainPct": 1.95805,
+          "meanQuantileLossGainPct": 2.29938,
+          "meanMAEGainVsClassPct": 12.08748,
+          "meanMAEGainVsFixedPct": 12.04856
+        },
+        "flower": {
+          "regions": 4,
+          "groups": 4,
+          "enabled": 4,
+          "supported": 4,
+          "meanMAEGainPct": -2.19141,
+          "meanQuantileLossGainPct": 1.49214,
+          "meanMAEGainVsClassPct": -9.70134,
+          "meanMAEGainVsFixedPct": 14.5859
+        },
+        "furniture": {
+          "regions": 27,
+          "groups": 27,
+          "enabled": 27,
+          "supported": 27,
+          "meanMAEGainPct": 4.92814,
+          "meanQuantileLossGainPct": 2.95425,
+          "meanMAEGainVsClassPct": 3.87338,
+          "meanMAEGainVsFixedPct": 3.33234
+        },
+        "grass": {
+          "regions": 214,
+          "groups": 214,
+          "enabled": 210,
+          "supported": 214,
+          "meanMAEGainPct": 7.84581,
+          "meanQuantileLossGainPct": 6.91982,
+          "meanMAEGainVsClassPct": 11.87062,
+          "meanMAEGainVsFixedPct": 16.25866
+        },
+        "mountain": {
+          "regions": 359,
+          "groups": 359,
+          "enabled": 349,
+          "supported": 359,
+          "meanMAEGainPct": 6.17667,
+          "meanQuantileLossGainPct": 5.06265,
+          "meanMAEGainVsClassPct": 5.21514,
+          "meanMAEGainVsFixedPct": 4.80319
+        },
+        "path": {
+          "regions": 216,
+          "groups": 216,
+          "enabled": 212,
+          "supported": 216,
+          "meanMAEGainPct": 2.86579,
+          "meanQuantileLossGainPct": 2.30077,
+          "meanMAEGainVsClassPct": 4.45503,
+          "meanMAEGainVsFixedPct": 5.69919
+        },
+        "pillar": {
+          "regions": 25,
+          "groups": 25,
+          "enabled": 24,
+          "supported": 25,
+          "meanMAEGainPct": 1.17311,
+          "meanQuantileLossGainPct": 1.69252,
+          "meanMAEGainVsClassPct": -1.46874,
+          "meanMAEGainVsFixedPct": -7.56093
+        },
+        "plant": {
+          "regions": 135,
+          "groups": 135,
+          "enabled": 135,
+          "supported": 135,
+          "meanMAEGainPct": 6.79843,
+          "meanQuantileLossGainPct": 6.86565,
+          "meanMAEGainVsClassPct": 8.25045,
+          "meanMAEGainVsFixedPct": 17.09338
+        },
+        "railing": {
+          "regions": 149,
+          "groups": 149,
+          "enabled": 148,
+          "supported": 149,
+          "meanMAEGainPct": 5.81807,
+          "meanQuantileLossGainPct": 5.59115,
+          "meanMAEGainVsClassPct": 4.57442,
+          "meanMAEGainVsFixedPct": 6.20651
+        },
+        "rock": {
+          "regions": 165,
+          "groups": 165,
+          "enabled": 161,
+          "supported": 165,
+          "meanMAEGainPct": 4.94547,
+          "meanQuantileLossGainPct": 3.44437,
+          "meanMAEGainVsClassPct": 5.15057,
+          "meanMAEGainVsFixedPct": 12.20633
+        },
+        "sky": {
+          "regions": 597,
+          "groups": 597,
+          "enabled": 579,
+          "supported": 597,
+          "meanMAEGainPct": 17.79188,
+          "meanQuantileLossGainPct": 17.72308,
+          "meanMAEGainVsClassPct": 26.54137,
+          "meanMAEGainVsFixedPct": 46.09256
+        },
+        "stairs": {
+          "regions": 35,
+          "groups": 35,
+          "enabled": 34,
+          "supported": 35,
+          "meanMAEGainPct": 5.97399,
+          "meanQuantileLossGainPct": 4.37185,
+          "meanMAEGainVsClassPct": 4.73107,
+          "meanMAEGainVsFixedPct": 4.38155
+        },
+        "table": {
+          "regions": 8,
+          "groups": 8,
+          "enabled": 7,
+          "supported": 8,
+          "meanMAEGainPct": 8.35512,
+          "meanQuantileLossGainPct": 5.65002,
+          "meanMAEGainVsClassPct": 7.63414,
+          "meanMAEGainVsFixedPct": 7.77772
+        },
+        "tree": {
+          "regions": 444,
+          "groups": 444,
+          "enabled": 437,
+          "supported": 444,
+          "meanMAEGainPct": 14.47502,
+          "meanQuantileLossGainPct": 13.55179,
+          "meanMAEGainVsClassPct": 13.18829,
+          "meanMAEGainVsFixedPct": 17.06414
+        },
+        "vehicle": {
+          "regions": 229,
+          "groups": 229,
+          "enabled": 224,
+          "supported": 229,
+          "meanMAEGainPct": 2.01542,
+          "meanQuantileLossGainPct": 0.84844,
+          "meanMAEGainVsClassPct": 1.99562,
+          "meanMAEGainVsFixedPct": 14.60505
+        },
+        "wall": {
+          "regions": 268,
+          "groups": 268,
+          "enabled": 263,
+          "supported": 268,
+          "meanMAEGainPct": 2.85238,
+          "meanQuantileLossGainPct": 2.55625,
+          "meanMAEGainVsClassPct": 4.33699,
+          "meanMAEGainVsFixedPct": 4.2267
+        },
+        "water": {
+          "regions": 257,
+          "groups": 257,
+          "enabled": 252,
+          "supported": 257,
+          "meanMAEGainPct": 2.25721,
+          "meanQuantileLossGainPct": 2.13167,
+          "meanMAEGainVsClassPct": 4.29467,
+          "meanMAEGainVsFixedPct": 6.73912
+        },
+        "window": {
+          "regions": 14,
+          "groups": 14,
+          "enabled": 14,
+          "supported": 14,
+          "meanMAEGainPct": 2.10633,
+          "meanQuantileLossGainPct": 1.9703,
+          "meanMAEGainVsClassPct": 6.50766,
+          "meanMAEGainVsFixedPct": 15.37995
+        }
+      }
+    }
+  }
+}

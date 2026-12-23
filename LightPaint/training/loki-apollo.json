@@ -1,0 +1,130 @@
+{
+  "model": "1.2.0",
+  "protocol": "Loki/Apollo/1",
+  "modelSha256": "2df095e0fd61730316e49aafee63e0f83ccbb055bbba4941786ed54336df27c7",
+  "detectorDigest": "90ea3bbaa9a4501ad868118649a8885266bc65cdb4460ce131b48100914f4c1b",
+  "runtimeDigest": "2f1d175b0de67b4af9ceb22027b60a43a06dd047d52dd3f14e4b6524f85d0582",
+  "weights": "equal scenes with eligible regions; average decisions inside each scene",
+  "eligibility": "at least 120 valid MIT mask pixels covering >=50% of the returned Apollo region",
+  "target": "same visible region under 20 different light directions, measured over valid interior pixels",
+  "targets": [
+    "directionRange",
+    "directionRangeTail",
+    "highlightSpan",
+    "temporaryBrightPercent",
+    "medianLuma"
+  ],
+  "counts": {
+    "frames": 150,
+    "framesReturningMaterials": 150,
+    "framesConditional": 94,
+    "returnedRegions": 656,
+    "conditionalRegions": 266,
+    "scoreable": 563,
+    "majorityAgrees": 361
+  },
+  "all": {
+    "regions": 563,
+    "scenes": 30,
+    "referenceMAE": [
+      22.430394,
+      26.460254,
+      25.653907,
+      23.458907,
+      35.171816
+    ],
+    "candidateMAE": [
+      21.074655,
+      25.067906,
+      21.210758,
+      20.770011,
+      30.276676
+    ],
+    "gainVsOldPct": [
+      6.044204,
+      5.262036,
+      17.31958,
+      11.462153,
+      13.917792
+    ],
+    "meanGainVsOldPct": 10.801153
+  },
+  "conditional": {
+    "regions": 228,
+    "scenes": 26,
+    "referenceMAE": [
+      26.21745,
+      27.804971,
+      30.40664,
+      25.107694,
+      39.053108
+    ],
+    "candidateMAE": [
+      21.729913,
+      25.233761,
+      18.507474,
+      18.48147,
+      23.987693
+    ],
+    "gainVsOldPct": [
+      17.116604,
+      9.247304,
+      39.133448,
+      26.391208,
+      38.576738
+    ],
+    "meanGainVsOldPct": 26.09306
+  },
+  "majority": {
+    "regions": 361,
+    "scenes": 30,
+    "referenceMAE": [
+      22.366679,
+      26.420208,
+      25.102496,
+      24.841441,
+      35.211703
+    ],
+    "candidateMAE": [
+      21.400879,
+      25.509585,
+      20.173631,
+      21.045332,
+      28.975702
+    ],
+    "gainVsOldPct": [
+      4.31803,
+      3.44669,
+      19.63496,
+      15.281358,
+      17.710023
+    ],
+    "meanGainVsOldPct": 12.078212
+  },
+  "conditionalMajority": {
+    "regions": 158,
+    "scenes": 24,
+    "referenceMAE": [
+      23.770598,
+      25.713083,
+      28.398164,
+      28.226151,
+      39.895677
+    ],
+    "candidateMAE": [
+      20.352012,
+      24.277679,
+      16.449173,
+      19.627319,
+      21.800066
+    ],
+    "gainVsOldPct": [
+      14.381576,
+      5.582389,
+      42.076633,
+      30.464063,
+      45.357322
+    ],
+    "meanGainVsOldPct": 27.572396
+  }
+}

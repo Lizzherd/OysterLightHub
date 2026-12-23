@@ -7,9 +7,14 @@
   <title>AgPicasso · 语义绘光 · OysterLightLab</title>
   <link rel="icon" href="/assets/agpicasso.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script defer src="precision.js"></script>
+  <script defer src="adjustments.js"></script>
   <script defer src="paint.js"></script>
   <script defer src="review.js"></script>
   <script defer src="review-panel.js"></script>
+  <link rel="stylesheet" href="/apollo/panel.css">
+  <script defer src="/apollo/panel.js"></script>
+  <script defer src="proof-panel.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -19,6 +24,7 @@
     <div class="space"></div>
     <button id="openStage" class="textButton" data-icon="orbit" title="打开 LuminPlanet 联动版 3D 打光">3D 打光<span data-icon="out"></span></button>
     <span class="divide"></span>
+    <button id="openLocal" data-icon="folder" title="打开本机照片，仅在面板中处理预览" aria-label="打开本机照片"><span>打开照片</span></button>
     <button id="read" class="pill" title="通过 MCP 读取 Photoshop 当前文档" disabled><span class="ps">Ps</span><span>读取 Photoshop</span></button>
     <button data-icon="help" id="help" class="icon" aria-label="使用说明" title="使用说明"></button>
     <button data-icon="tune" id="settings" class="icon" aria-label="连接设置" title="连接设置"></button>
@@ -50,7 +56,7 @@
             <span data-icon="drag"></span>
           </div>
         </div>
-        <i id="cursor" hidden></i>
+        <i id="cursor" hidden></i><i id="gradientLine" hidden aria-hidden="true"></i>
         <div id="loading"><span class="spinner"></span>正在准备练习图</div>
         <div class="progress" id="progress" hidden>
           <span class="spinner"></span><span id="progressMessage"></span><span id="seconds"></span><button id="cancel">取消</button>
@@ -62,9 +68,15 @@
           <button class="icon" data-tool="paint" data-icon="brush" aria-label="涂抹选中图层的蒙版" title="增加蒙版 · B"></button>
           <button class="icon" data-tool="erase" data-icon="erase" aria-label="擦除蒙版" title="擦除蒙版 · E"></button>
           <span class="sep"></span>
+          <button id="openProof" aria-label="精修" data-icon="tune" title="查看原尺寸局部，微调当前层">精修</button>
           <button id="mask" data-icon="mask" aria-pressed="false" title="查看当前图层蒙版 · M">蒙版</button>
         </div>
         <div class="brushTools" hidden>
+          <select id="brushKind" aria-label="蒙版工具" title="画笔 B · 渐变 G">
+            <option value="brush">画笔</option><option value="linear">线性渐变</option>
+            <option value="radial">径向渐变</option><option value="reflected">对称渐变</option><option value="diamond">菱形渐变</option>
+          </select>
+          <label for="midpoint" hidden>中点</label><input type="range" min="1" max="99" value="50" id="midpoint" hidden><output id="midpointTag" for="midpoint" hidden>50%</output>
           <label for="radius">大小</label><input type="range" min="1" max="260" id="radius" value="36">
           <label for="flow">流量</label><input type="range" min="1" max="100" id="flow" value="25"><output id="flowTag" for="flow">25%</output>
           <label for="softness" title="羽化半宽占笔刷半径的比例">柔边</label><input type="range" min="0" max="150" id="softness" value="95"><output id="softnessTag" for="softness">95%</output>
@@ -106,10 +118,22 @@
               <label id="followLine" hidden><input type="checkbox" id="followStage">跟随 3D 打光调整灯位<span>手动生成</span></label>
             </div>
             <div id="refBlock" hidden><label><input type="checkbox" id="refs"><span id="refText"></span></label></div>
+            <div id="apStrip">
+              <button id="apOpen" aria-haspopup="dialog"><img src="/apollo/assets/apollo.svg" width="34" height="27" alt=""><span>Apollo <b>区域标注</b></span><small id="apStatus">正在检查</small><span data-icon="next"></span></button>
+              <label id="apUse" title="载入新照片时在本机解析，生成时向 Astra 提供标注摘要。关闭后已有图层限制继续生效。"><input type="checkbox" id="apEnabled" aria-label="使用 Apollo 分割并提供标注摘要"></label>
+            </div>
+            <div id="apPrecisionRow" hidden>
+              <div><label for="apPrecision">分割精度</label><small id="apResolution" aria-live="polite"></small></div>
+              <select id="apPrecision" aria-describedby="apResolution">
+                <option value="auto">自动</option>
+                <option value="full">全图精细</option>
+                <option value="quick">快速预览</option>
+              </select>
+            </div>
             <button class="primary" id="generate" data-icon="spark" disabled><span id="generateLabel">生成绘光预览</span></button>
             <div id="modelGuide" hidden><img src="/assets/yggdrasil.svg" width="19" height="19" alt=""><span lang="en">Guided by <strong>Yggdrasil</strong></span></div>
             <p class="muted" id="notice">生成时发送预览、指令与已启用的参考，PSD 留在本机。</p>
-            <p id="pendingInput" role="status" hidden>新指令或布光尚未生成。写入时只使用当前预览。</p>
+            <p id="pendingInput" role="status" hidden>指令、灯位或标注有变动。写入时只使用当前预览。</p>
             <button id="openReview" data-icon="notes">复盘与经验<span id="reviewStatus">每轮检查</span><span data-icon="next"></span></button>
           </div>
         </section>
@@ -131,6 +155,48 @@
                 <button id="deleteLayer" class="icon" data-icon="trash" title="删除图层" aria-label="删除图层"></button>
               </div>
               <p id="purpose"></p>
+              <button id="apEdit" hidden></button>
+              <div class="fineRow">
+                <label for="fineMethod">绘制方式</label>
+                <select id="fineMethod"><option value="color">纯色填充</option><option value="luma">明度曲线</option><option value="rgb">RGB 曲线</option></select>
+              </div>
+              <div id="curveFields" class="fineNumbers" hidden>
+                <label>暗部 · 64<input type="number" min="-31" max="31" id="fineLow"></label>
+                <label>中间调 · 128<input type="number" min="-31" max="31" id="fineMid"></label>
+                <label>亮部 · 192<input type="number" min="-31" max="31" id="fineHigh"></label>
+              </div>
+              <div id="adjustControls" hidden></div>
+              <details class="fineSettings">
+                <summary>蒙版精调<span id="fineNote"></span></summary>
+                <div class="controlRow"><label for="fineEdge">沿边收敛</label><input type="range" id="fineEdge" min="0" max="100" step="1"><output for="fineEdge" id="fineEdgeTag"></output></div>
+                <div class="controlRow"><label for="fineLight">高光保护</label><input type="range" id="fineLight" min="0" max="100" step="1"><output for="fineLight" id="fineLightTag"></output></div>
+                <div class="fineNumbers" id="fineWindow">
+                  <label>暗端<input type="number" min="0" max="255" id="fineBlack"></label>
+                  <label>渐入<input type="number" min="0" max="255" id="fineIn"></label>
+                  <label>渐出<input type="number" min="0" max="255" id="fineOut"></label>
+                  <label>亮端<input type="number" min="0" max="255" id="fineWhite"></label>
+                </div>
+                <p>沿边收敛适用于精细笔触。四个数值按原图亮度从暗到亮排列，控制蒙版两端的过渡。</p>
+              </details>
+              <details class="fineSettings" id="rangePanel">
+                <summary>颜色范围<span id="colorSummary"></span></summary>
+                <div class="fineRow rangeActions">
+                  <select id="sampleMode" aria-label="颜色限制方式">
+                    <option value="include">仅选中相近色</option>
+                    <option value="protect">保护相近色</option>
+                  </select>
+                  <button id="samplePick" type="button" class="secondary" aria-pressed="false" title="从原片取样 · I">原图取色</button>
+                  <button id="sampleReset" type="button" class="subtle">清除</button>
+                </div>
+                <div id="sampleColors" aria-label="取样颜色"></div>
+                <div class="fineNumbers" id="sampleSettings" hidden>
+                  <label>颜色容差<input type="number" min="0" max="60" value="5" step="any" id="sampleTolerance"></label>
+                  <label>软过渡<input type="number" min=".1" max="60" value="8" step="any" id="sampleFeather"></label>
+                  <label>明度权重 %<input type="number" min="0" max="100" value="40" step="any" id="sampleLight"></label>
+                </div>
+                <p>从原片取最多 6 种颜色。调低明度权重可选中阴影里的同色布料。点「蒙版」检查范围，同色背景可用 Apollo 保护。</p>
+              </details>
+
               <div class="controlRow">
                 <label class="colorLabel" title="图层颜色"><input type="color" id="color" aria-label="图层颜色"><span></span></label>
                 <select id="blend" aria-label="混合模式"></select>
@@ -146,6 +212,7 @@
       </div>
       <footer>
         <div class="controlRow"><label for="gain">整体强度</label><input type="range" id="gain" value="100" min="0" max="100"><output id="gainValue" for="gain">100%</output></div>
+        <div id="proofBar" hidden><span id="proofQuality">快速预览</span><button id="verifyPS" class="subtle" title="在 Photoshop 临时副本上按原尺寸渲染，再回读整图">PS 全图校样</button><button id="openCritique" class="subtle" data-icon="spark">Astra 复核</button></div>
         <label class="selection" hidden><input type="checkbox" id="clip" checked>仅在 Photoshop 选区内绘制</label>
         <div class="actions">
           <button id="files" class="secondary" data-icon="folder">方案</button>
@@ -154,6 +221,63 @@
       </footer>
     </aside>
   </main>
+  <dialog id="atlas" aria-labelledby="atlasTitle">
+    <div class="apTitle">
+      <img src="/apollo/assets/apollo.svg" width="52" height="42" alt="">
+      <div><h2 id="atlasTitle">Apollo · 区域标注</h2><p id="apSummary"></p><p id="apReviewNote"></p></div>
+      <div class="space"></div>
+      <button id="apSavePng" data-icon="save" title="下载带标记的原片预览">标注图</button>
+      <button id="apSaveJson" data-icon="notes" title="导出区域、原始标签、蒙版和修正记录">JSON</button>
+      <button id="apClose" data-icon="x" class="icon" aria-label="关闭区域标注"></button>
+    </div>
+    <div class="apWork">
+      <div class="apImage">
+        <div id="apStage"><canvas id="apMap" aria-label="点按照片选择区域，也可以使用右侧区域列表"></canvas></div>
+        <div class="apTools">
+          <div id="apModes" role="group" aria-label="标注显示">
+            <button data-map="photo">原图</button><button data-map="object">物体</button>
+            <button data-map="part">部位</button><button data-map="material">材质</button>
+            <button data-map="mask" id="apMask" hidden>本层蒙版</button>
+          </div>
+          <label>叠加<input type="range" id="apMix" value="47" min="0" max="90" aria-label="叠加强度"></label>
+          <button id="apUnselect" title="取消高亮，查看全图">全图</button>
+        </div>
+        <p id="apHint" role="status">点图选区域，点击原图可切换显示。</p>
+      </div>
+      <div class="apNotes">
+        <div id="apTeams" role="group" aria-label="按任务筛选"></div>
+        <label class="apRow">区域列表 <select id="apRegions" aria-label="区域列表"></select></label>
+        <div id="apDetail" hidden>
+          <p id="apSignal"></p>
+          <label class="apRow">区域名 <input type="text" maxlength="32" id="apName"></label>
+          <label class="apRow">材质 <select id="apMaterial"></select></label>
+          <p id="apGuess"></p>
+          <div class="apBtns">
+            <button id="apReset">恢复识别</button>
+            <button class="secondary" id="apCorrect" data-icon="check">确认标注</button>
+          </div>
+          <p id="apAck" role="status"></p>
+        </div>
+        <div id="apLayer" hidden>
+          <strong id="apLayerName"></strong>
+          <p id="apLayerInfo"></p>
+          <div class="apBtns">
+            <button id="apTarget" aria-pressed="false">仅绘制</button>
+            <button id="apProtect" aria-pressed="false">保护</button>
+            <button id="apClear">清除限制</button>
+          </div>
+          <div id="apGuard" hidden>
+            <label for="apFeather">保护区羽化 <output id="apWidth" for="apFeather"></output></label>
+            <input type="range" id="apFeather" min="0" max="25" step="1" value="0" aria-describedby="apUnits">
+            <p id="apUnits">按照片短边的千分比计算。保护区内不绘制，向外逐渐恢复笔触。指尖或发梢漏分时，可先试 5‰。</p>
+          </div>
+          <p>可选多个区域，保护优先。限制会立即作用于当前层，返回后可撤销。</p>
+        </div>
+        <p id="apAbout"></p>
+      </div>
+    </div>
+  </dialog>
+  <input type="file" id="localPhoto" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
   <dialog id="dialog" aria-labelledby="dialogTitle">
     <div class="dialogTitle">
       <h2 id="dialogTitle"></h2><button class="icon" data-icon="x" id="close" aria-label="关闭"></button>
@@ -173,7 +297,91 @@
     <input type="file" accept=".json,application/json" hidden id="experienceFile">
   </dialog>
   <div id="toast" role="status" hidden><span></span><button id="dismiss" class="icon" data-icon="x" aria-label="关闭通知"></button></div>
-  <div id="dropHint" hidden><div><span data-icon="light"></span><strong>松开以导入 JSON</strong><span>3D 打光场景或 AgPicasso 绘光方案</span></div></div>
+  <div id="dropHint" hidden><div><span data-icon="light"></span><strong>松开以导入</strong><span>照片、3D 灯位或绘光方案</span></div></div>
   <input type="file" id="inputFile" accept="application/json,.json" hidden>
+  <dialog id="critiqueRequest" aria-labelledby="critiqueTitle">
+    <div class="dialogTitle"><h2 id="critiqueTitle">让 Astra 复核全图</h2></div>
+    <p>将原片预览、当前 Photoshop 试画、图层参数、布光和取样结果交给 Astra。完整 PSD 和原图分割快照保留在本机。</p>
+    <label for="critiqueDetail">希望重点检查哪里（可选）</label>
+    <textarea id="critiqueDetail" maxlength="500" rows="3" placeholder="例如，别再提亮脸部。检查右侧发光是不是太白，尝试暖一些的反射。"></textarea>
+    <p>这会使用一次模型调用。建议只调整现有工具的参数，或沿用现有蒙版新增光层。两次校样均在临时副本中完成。</p>
+    <form method="dialog" class="critiqueFoot">
+      <button value="cancel">取消</button><button class="primary" value="ok" data-icon="spark">发送并复核</button>
+    </form>
+  </dialog>
+  <dialog id="critiqueDialog" aria-labelledby="critiqueResult">
+    <div class="dialogTitle"><h2 id="critiqueResult">比较 Photoshop 校样</h2><button class="icon" data-icon="x" id="quitCritique" aria-label="关闭并保留原方案"></button></div>
+    <div class="critiqueBody">
+      <div class="critiqueView">
+        <div id="critiquePhotos"><img id="critiqueBefore" alt="当前方案在 Photoshop 中的效果"><img id="critiqueAfter" alt="建议方案在 Photoshop 中的效果"></div>
+        <div id="critiqueCompare"><span>当前</span><input type="range" min="0" max="100" value="50" id="critiqueSplit" aria-label="拖动分隔线对照当前和建议方案"><span>建议</span></div>
+      </div>
+      <div class="critiqueNotes">
+        <h3 id="critiqueHeading">复核建议</h3>
+        <p id="critiqueSummary"></p><div id="critiqueLog"></div>
+        <p id="critiqueStats"></p><p id="critiqueRisks"></p>
+      </div>
+    </div>
+    <form method="dialog" class="critiqueFoot">
+      <button value="cancel">保留原方案</button><button class="primary" value="ok" id="takeCritique">采用建议</button>
+    </form>
+  </dialog>
+  <dialog id="proofDialog" aria-labelledby="proofTitle">
+    <header class="proofHead">
+      <div><h2 id="proofTitle">局部精修</h2><span id="proofSubtitle"></span></div>
+      <div class="proofModes" role="group" aria-label="局部查看方式">
+        <button data-proof-mode="before">原片</button><button data-proof-mode="after" aria-pressed="true">试画</button>
+        <button data-proof-mode="mask">本层蒙版</button><button data-proof-mode="delta">差异 ×5</button>
+      </div>
+      <button id="proofClose" class="icon" aria-label="关闭局部精修">×</button>
+    </header>
+    <div class="proofGrid">
+      <div id="proofImage">
+        <div class="proofSurface"><img id="proofPhoto" alt="当前局部"><canvas id="proofOverlay" aria-label="精修笔触预览"></canvas></div>
+        <span id="proofWait" hidden role="status">读取中</span>
+      </div>
+      <div class="proofSide">
+        <label for="proofLayer">当前光层</label>
+        <select id="proofLayer"></select>
+        <div id="proofNavigator" title="点击全图定位精修区域"><canvas id="proofNav" tabindex="0" aria-label="全图定位。点击或使用方向键移动"></canvas></div>
+        <div class="proofLine">
+          <select id="proofSize" aria-label="取样窗口大小">
+            <option value="384">384 px</option><option value="512">512 px</option>
+            <option value="768" selected>768 px</option><option value="1024">1,024 px</option>
+          </select>
+          <button id="proofZoom" aria-pressed="false">查看 100%</button>
+        </div>
+        <p id="proofReading"></p>
+        <details id="proofManual">
+          <summary>手动精修</summary>
+          <div class="proofLine">
+            <select id="proofOperation" aria-label="精修操作"><option value="paint">画入</option><option value="erase">擦除</option></select>
+            <label><input type="checkbox" id="proofTaper" checked> 收笔</label>
+            <label>平滑度 <select id="proofSmooth"><option value="0">关闭</option><option value="45" selected>适中</option><option value="90">高</option></select></label>
+            <button id="proofRewind" title="撤回未试画的一笔">撤回</button>
+          </div>
+          <div class="fineNumbers">
+            <label>半径 px<input id="proofRadius" type="number" value="6" step=".25" min=".25" max="200"></label>
+            <label>流量 %<input id="proofFlow" type="number" value="14" min="1" max="100"></label>
+          </div>
+          <div class="fineNumbers">
+            <label>左羽化 px<input id="proofLeft" type="number" min="0" max="240" value="3" step=".25"></label>
+            <label>右羽化 px<input id="proofRight" type="number" min="0" max="240" value="7" step=".25"></label>
+          </div>
+          <button id="proofManualRun" class="secondary">试画手动笔触</button>
+        </details>
+        <label for="proofRequest">给 Astra 的局部要求</label>
+        <textarea id="proofRequest" rows="2" maxlength="500" placeholder="例如，保留刘海投影，减少眼下的灰白感"></textarea>
+        <button id="proofRun" class="primary">让 Astra 精修此处</button>
+        <small>点击后发送整图预览、局部原片与试画、本层蒙版和布光要求。仅改当前窗口内的选中光层。</small>
+      </div>
+    </div>
+    <div class="proofFoot">
+      <div id="proofMessage" role="status" aria-live="polite"></div>
+      <button id="proofCancel" hidden>取消请求</button>
+      <button id="proofUndo" class="secondary" disabled>撤销精修</button>
+      <button id="proofKeep" class="primary" disabled>采用到预览</button>
+    </div>
+  </dialog>
 </body>
 </html>

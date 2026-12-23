@@ -1,0 +1,37 @@
+{
+  "absoluteMismatchRate": {
+    "a": 1.365960483309602e-07,
+    "b": 1.365960483309602e-07,
+    "selected": 0.0
+  },
+  "images": 30,
+  "maxScoreGap": {
+    "p": 4.857778549194336e-06,
+    "q": 4.351139068603516e-06
+  },
+  "maxSelectedImageDisagreement": 0.0,
+  "meanScoreGap": {
+    "p": 1.3367162215048275e-07,
+    "q": 8.574934098772207e-08
+  },
+  "medianSeconds": {
+    "alternate": 3.468028100000083,
+    "gate": 0.009035199999743782,
+    "scene": 0.6859546999994564,
+    "total": 4.18402100000003
+  },
+  "mismatched": {
+    "a": 1,
+    "b": 1,
+    "selected": 0
+  },
+  "ort": "1.32.0",
+  "pixels": 7320856,
+  "provider": "CPU",
+  "selectedExactImages": 30,
+  "selection": "First 30 development images in locked hash order, no annotations.",
+  "source": "Apollo/Eous/1.0.0",
+  "sourceDigest": "edb3cc576f0dc7f0888de09ae75dc154f0f90a471240cfa058c3b89a214dace9",
+  "stage": "development-portability-after-lock",
+  "timingScope": "CPU wall seconds, excluding JPEG I/O and the first warm-up image. 2 ORT intra-op threads."
+}

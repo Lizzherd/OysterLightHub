@@ -182,6 +182,14 @@
       textureDescription:masks[l.texture],
       geometry:geo,active:l.intensity>0,subjectDistanceM:distant?null:round(d,4),
       lightQuality:q,coverage:c,shadowGuidance:meta.shadows,reflectionGuidance:meta.reflection,
+      // Direction in the photo frame, before considering surface orientation and occlusion.
+      paintIntent:{
+        towardLight:{right:round(-geo.toTarget.x,6)||0,down:round(geo.toTarget.y,6)||0,towardCamera:round(-geo.toTarget.z,6)||0},
+        angularSizeDeg:[q.widthAxis?.angleDeg??q.apparentAngleDeg,q.heightAxis?.angleDeg??q.apparentAngleDeg],
+        rotationDeg:q.rotationDeg??0,beamWidthAtSubjectM:c.normalPlaneWidthM??null,
+        diffusion:l.diffusion??null,grid:l.grid??null,texture:l.texture,
+        edgeCue:q.transition??q.summary,active:l.intensity>0
+      },
       warnings:warning,referenceUrls:profile.sources
     };
   }
@@ -194,7 +202,8 @@
         sourceImage:'场景只定义布光意图。须另读原始照片和用户要求，识别主体、可见表面、遮挡和原有光影。禁止把预览中的模型、底座、银河背景或辅助线带入原图。',
         environment:environment(s),outputRequirements:appearance(s),
         skylight:s.skylight.enabled?{...effects.skylight[s.skylight.preset]}:null,
-        lightOrder:'逐盏处理 active 为 true 的灯。selected 仅表示面板当前选中的光源，不代表主光或唯一有效光。',
+        lightOrder:'仅参考 active 为 true 的灯。selected 只代表面板选择。可按实际照片合并灯光、拆分反射与明暗层，或省略已满足、被遮挡的效果。',
+        paintIntent:'towardLight 是朝向灯的相机坐标单位向量，画面向右、向下、朝相机为正。两轴视角和格栅提示光质与范围。须根据局部法线、介质、材质和遮挡判断受光，不直接换算笔宽、流量或图层数量。',
         coordinateFrame:'主体中心 (0,2,0)，+X 向画面右，+Y 向上，+Z 向相机。水平角从 +Z 向 +X 增加，垂直角从 +Y 起算。位置单位为场景单位。',
         scale:'metersPerUnit 是用户可校准的比例，默认每单位 0.30 m。自然光距离不参与物理衰减。亮度为相对创作值。',
         lightQuality:'以有效光源视角 12° 为软硬分界的绘光经验规则。主分类取较窄一轴。两轴不同时优先按 widthAxis 和 heightAxis 各自的视角与半影处理。rotationDeg 表示从主体看向灯面时顺时针角度，0° 时高轴向上。半影宽度是假设遮挡物与平行承影面相距 10 cm 的几何近似，须按真实间距调整。',

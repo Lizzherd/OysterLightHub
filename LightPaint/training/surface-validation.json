@@ -1,0 +1,699 @@
+{
+  "name": "Yggdrasil",
+  "version": "1.0.0",
+  "sources": {
+    "cos": {
+      "images": 8926,
+      "usable": 8369,
+      "regions": 18746,
+      "groups": 2073
+    },
+    "art": {
+      "images": 294,
+      "usable": 280,
+      "regions": 651,
+      "groups": 226
+    },
+    "external": {
+      "images": 216,
+      "usable": 201,
+      "regions": 416,
+      "groups": 80
+    }
+  },
+  "auxiliaryTraining": {
+    "images": 179,
+    "usable": 173,
+    "regions": 397,
+    "groups": 145
+  },
+  "background": {
+    "splits": {
+      "train": {
+        "images": 6141,
+        "usable": 5746,
+        "regions": 12871,
+        "groups": 1495
+      },
+      "validation": {
+        "images": 1349,
+        "usable": 1277,
+        "regions": 2816,
+        "groups": 323
+      },
+      "test": {
+        "images": 1615,
+        "usable": 1519,
+        "regions": 3456,
+        "groups": 399
+      },
+      "external": {
+        "images": 216,
+        "usable": 201,
+        "regions": 416,
+        "groups": 80
+      },
+      "artHoldout": {
+        "images": 115,
+        "usable": 107,
+        "regions": 254,
+        "groups": 81
+      }
+    },
+    "minimumRegions": 40,
+    "minimumGroups": 15,
+    "trainingCounts": {
+      "building": {
+        "regions": 662,
+        "groups": 390
+      },
+      "ceiling": {
+        "regions": 949,
+        "groups": 504
+      },
+      "curtain": {
+        "regions": 558,
+        "groups": 274
+      },
+      "door": {
+        "regions": 70,
+        "groups": 61
+      },
+      "earth": {
+        "regions": 210,
+        "groups": 165
+      },
+      "floor": {
+        "regions": 1963,
+        "groups": 772
+      },
+      "flower": {
+        "regions": 240,
+        "groups": 168
+      },
+      "furniture": {
+        "regions": 363,
+        "groups": 245
+      },
+      "grass": {
+        "regions": 251,
+        "groups": 181
+      },
+      "lamp": {
+        "regions": 28,
+        "groups": 23
+      },
+      "mirror": {
+        "regions": 107,
+        "groups": 85
+      },
+      "mountain": {
+        "regions": 133,
+        "groups": 105
+      },
+      "path": {
+        "regions": 290,
+        "groups": 199
+      },
+      "pillar": {
+        "regions": 59,
+        "groups": 47
+      },
+      "plant": {
+        "regions": 363,
+        "groups": 240
+      },
+      "railing": {
+        "regions": 152,
+        "groups": 108
+      },
+      "rock": {
+        "regions": 84,
+        "groups": 65
+      },
+      "sculpture": {
+        "regions": 16,
+        "groups": 16
+      },
+      "sky": {
+        "regions": 674,
+        "groups": 394
+      },
+      "stairs": {
+        "regions": 44,
+        "groups": 39
+      },
+      "table": {
+        "regions": 238,
+        "groups": 173
+      },
+      "tree": {
+        "regions": 631,
+        "groups": 356
+      },
+      "vehicle": {
+        "regions": 167,
+        "groups": 126
+      },
+      "wall": {
+        "regions": 4043,
+        "groups": 1198
+      },
+      "water": {
+        "regions": 361,
+        "groups": 232
+      },
+      "window": {
+        "regions": 215,
+        "groups": 159
+      }
+    },
+    "trainingBaseline": {
+      "relativeLuma": [
+        -25.43,
+        -2.36,
+        19.212
+      ],
+      "highlightSpan": [
+        19.14,
+        38.13,
+        66.8
+      ],
+      "shadowSpan": [
+        17.578,
+        34.22,
+        57.808
+      ],
+      "relativeRB": [
+        -8.0,
+        0.0,
+        8.0
+      ],
+      "vsPerson": [
+        -70.217,
+        -16.804,
+        35.943
+      ]
+    },
+    "validationCandidate": {
+      "regions": 2816,
+      "covered": 2803,
+      "groups": 323,
+      "meanReductionPercent": 4.73,
+      "metrics": {
+        "relativeLuma": {
+          "baseMAE": 36.426,
+          "modelMAE": 34.56,
+          "reductionPercent": 5.12,
+          "groupsImproved": 216
+        },
+        "highlightSpan": {
+          "baseMAE": 28.593,
+          "modelMAE": 26.967,
+          "reductionPercent": 5.69,
+          "groupsImproved": 207
+        },
+        "shadowSpan": {
+          "baseMAE": 25.113,
+          "modelMAE": 24.547,
+          "reductionPercent": 2.25,
+          "groupsImproved": 188
+        },
+        "relativeRB": {
+          "baseMAE": 16.832,
+          "modelMAE": 16.151,
+          "reductionPercent": 4.04,
+          "groupsImproved": 158
+        },
+        "vsPerson": {
+          "baseMAE": 65.542,
+          "modelMAE": 61.239,
+          "reductionPercent": 6.56,
+          "groupsImproved": 216
+        }
+      }
+    },
+    "minimumGainPercent": 1,
+    "selected": [
+      "relativeLuma",
+      "highlightSpan",
+      "shadowSpan",
+      "relativeRB",
+      "vsPerson"
+    ],
+    "evaluation": {
+      "validation": {
+        "regions": 2816,
+        "covered": 2803,
+        "groups": 323,
+        "meanReductionPercent": 4.73,
+        "metrics": {
+          "relativeLuma": {
+            "baseMAE": 36.426,
+            "modelMAE": 34.56,
+            "reductionPercent": 5.12,
+            "groupsImproved": 216
+          },
+          "highlightSpan": {
+            "baseMAE": 28.593,
+            "modelMAE": 26.967,
+            "reductionPercent": 5.69,
+            "groupsImproved": 207
+          },
+          "shadowSpan": {
+            "baseMAE": 25.113,
+            "modelMAE": 24.547,
+            "reductionPercent": 2.25,
+            "groupsImproved": 188
+          },
+          "relativeRB": {
+            "baseMAE": 16.832,
+            "modelMAE": 16.151,
+            "reductionPercent": 4.04,
+            "groupsImproved": 158
+          },
+          "vsPerson": {
+            "baseMAE": 65.542,
+            "modelMAE": 61.239,
+            "reductionPercent": 6.56,
+            "groupsImproved": 216
+          }
+        }
+      },
+      "test": {
+        "regions": 3456,
+        "covered": 3444,
+        "groups": 399,
+        "meanReductionPercent": 4.09,
+        "metrics": {
+          "relativeLuma": {
+            "baseMAE": 30.761,
+            "modelMAE": 29.689,
+            "reductionPercent": 3.49,
+            "groupsImproved": 227
+          },
+          "highlightSpan": {
+            "baseMAE": 27.616,
+            "modelMAE": 26.031,
+            "reductionPercent": 5.74,
+            "groupsImproved": 245
+          },
+          "shadowSpan": {
+            "baseMAE": 24.767,
+            "modelMAE": 23.78,
+            "reductionPercent": 3.99,
+            "groupsImproved": 231
+          },
+          "relativeRB": {
+            "baseMAE": 15.15,
+            "modelMAE": 14.71,
+            "reductionPercent": 2.91,
+            "groupsImproved": 191
+          },
+          "vsPerson": {
+            "baseMAE": 57.88,
+            "modelMAE": 55.358,
+            "reductionPercent": 4.36,
+            "groupsImproved": 242
+          }
+        }
+      },
+      "external": {
+        "regions": 416,
+        "covered": 415,
+        "groups": 80,
+        "meanReductionPercent": 3.32,
+        "metrics": {
+          "relativeLuma": {
+            "baseMAE": 31.189,
+            "modelMAE": 30.071,
+            "reductionPercent": 3.58,
+            "groupsImproved": 44
+          },
+          "highlightSpan": {
+            "baseMAE": 26.404,
+            "modelMAE": 25.51,
+            "reductionPercent": 3.39,
+            "groupsImproved": 43
+          },
+          "shadowSpan": {
+            "baseMAE": 26.565,
+            "modelMAE": 25.049,
+            "reductionPercent": 5.71,
+            "groupsImproved": 48
+          },
+          "relativeRB": {
+            "baseMAE": 14.212,
+            "modelMAE": 13.777,
+            "reductionPercent": 3.06,
+            "groupsImproved": 35
+          },
+          "vsPerson": {
+            "baseMAE": 54.309,
+            "modelMAE": 53.827,
+            "reductionPercent": 0.89,
+            "groupsImproved": 42
+          }
+        }
+      },
+      "artHoldout": {
+        "regions": 254,
+        "covered": 254,
+        "groups": 81,
+        "meanReductionPercent": 10.51,
+        "metrics": {
+          "relativeLuma": {
+            "baseMAE": 31.82,
+            "modelMAE": 28.64,
+            "reductionPercent": 9.99,
+            "groupsImproved": 51
+          },
+          "highlightSpan": {
+            "baseMAE": 26.806,
+            "modelMAE": 22.253,
+            "reductionPercent": 16.98,
+            "groupsImproved": 61
+          },
+          "shadowSpan": {
+            "baseMAE": 21.787,
+            "modelMAE": 20.253,
+            "reductionPercent": 7.04,
+            "groupsImproved": 52
+          },
+          "relativeRB": {
+            "baseMAE": 19.075,
+            "modelMAE": 17.243,
+            "reductionPercent": 9.6,
+            "groupsImproved": 42
+          },
+          "vsPerson": {
+            "baseMAE": 67.848,
+            "modelMAE": 61.777,
+            "reductionPercent": 8.95,
+            "groupsImproved": 52
+          }
+        }
+      }
+    }
+  },
+  "materials": {
+    "splits": {
+      "train": {
+        "images": 822,
+        "usable": 822,
+        "regions": 4576,
+        "groups": 8,
+        "illuminations": 20550
+      },
+      "validation": {
+        "images": 163,
+        "usable": 163,
+        "regions": 902,
+        "groups": 3,
+        "illuminations": 4075
+      },
+      "test": {
+        "images": 30,
+        "usable": 30,
+        "regions": 182,
+        "groups": 1,
+        "illuminations": 750
+      }
+    },
+    "minimumRegions": 28,
+    "minimumGroups": 4,
+    "trainingCounts": {
+      "cardboard": {
+        "regions": 271,
+        "groups": 8
+      },
+      "carpet": {
+        "regions": 80,
+        "groups": 6
+      },
+      "ceramic": {
+        "regions": 176,
+        "groups": 8
+      },
+      "clearPlastic": {
+        "regions": 263,
+        "groups": 8
+      },
+      "concrete": {
+        "regions": 23,
+        "groups": 2
+      },
+      "cork": {
+        "regions": 4,
+        "groups": 2
+      },
+      "fabric": {
+        "regions": 424,
+        "groups": 8
+      },
+      "foam": {
+        "regions": 4,
+        "groups": 3
+      },
+      "foliage": {
+        "regions": 51,
+        "groups": 7
+      },
+      "food": {
+        "regions": 11,
+        "groups": 4
+      },
+      "fur": {
+        "regions": 17,
+        "groups": 6
+      },
+      "glass": {
+        "regions": 205,
+        "groups": 8
+      },
+      "laminate": {
+        "regions": 13,
+        "groups": 6
+      },
+      "leather": {
+        "regions": 69,
+        "groups": 7
+      },
+      "linoleum": {
+        "regions": 34,
+        "groups": 7
+      },
+      "marble": {
+        "regions": 120,
+        "groups": 8
+      },
+      "metal": {
+        "regions": 486,
+        "groups": 8
+      },
+      "mirror": {
+        "regions": 23,
+        "groups": 7
+      },
+      "painted": {
+        "regions": 697,
+        "groups": 8
+      },
+      "paper": {
+        "regions": 341,
+        "groups": 8
+      },
+      "plastic": {
+        "regions": 595,
+        "groups": 8
+      },
+      "rubber": {
+        "regions": 41,
+        "groups": 5
+      },
+      "soil": {
+        "regions": 15,
+        "groups": 7
+      },
+      "sponge": {
+        "regions": 30,
+        "groups": 8
+      },
+      "stone": {
+        "regions": 10,
+        "groups": 3
+      },
+      "tile": {
+        "regions": 77,
+        "groups": 8
+      },
+      "wallpaper": {
+        "regions": 18,
+        "groups": 4
+      },
+      "wax": {
+        "regions": 6,
+        "groups": 4
+      },
+      "wicker": {
+        "regions": 34,
+        "groups": 6
+      },
+      "wood": {
+        "regions": 438,
+        "groups": 8
+      }
+    },
+    "trainingBaseline": {
+      "directionRange": [
+        44.0,
+        58.3,
+        73.8
+      ],
+      "directionRangeTail": [
+        67.2,
+        86.14,
+        104.985
+      ],
+      "highlightSpan": [
+        26.0,
+        45.49,
+        70.25
+      ],
+      "temporaryBrightPercent": [
+        31.445,
+        50.502,
+        66.992
+      ],
+      "medianLuma": [
+        69.0,
+        104.0,
+        143.0
+      ]
+    },
+    "validationCandidate": {
+      "regions": 902,
+      "covered": 871,
+      "groups": 3,
+      "meanReductionPercent": 7.87,
+      "metrics": {
+        "directionRange": {
+          "baseMAE": 17.033,
+          "modelMAE": 15.457,
+          "reductionPercent": 9.25,
+          "groupsImproved": 3
+        },
+        "directionRangeTail": {
+          "baseMAE": 23.315,
+          "modelMAE": 20.863,
+          "reductionPercent": 10.52,
+          "groupsImproved": 3
+        },
+        "highlightSpan": {
+          "baseMAE": 25.443,
+          "modelMAE": 24.487,
+          "reductionPercent": 3.75,
+          "groupsImproved": 3
+        },
+        "temporaryBrightPercent": {
+          "baseMAE": 21.417,
+          "modelMAE": 20.73,
+          "reductionPercent": 3.21,
+          "groupsImproved": 3
+        },
+        "medianLuma": {
+          "baseMAE": 44.824,
+          "modelMAE": 39.16,
+          "reductionPercent": 12.64,
+          "groupsImproved": 3
+        }
+      }
+    },
+    "minimumGainPercent": 1,
+    "selected": [
+      "directionRange",
+      "directionRangeTail",
+      "highlightSpan",
+      "temporaryBrightPercent",
+      "medianLuma"
+    ],
+    "evaluation": {
+      "validation": {
+        "regions": 902,
+        "covered": 871,
+        "groups": 3,
+        "meanReductionPercent": 7.87,
+        "metrics": {
+          "directionRange": {
+            "baseMAE": 17.033,
+            "modelMAE": 15.457,
+            "reductionPercent": 9.25,
+            "groupsImproved": 3
+          },
+          "directionRangeTail": {
+            "baseMAE": 23.315,
+            "modelMAE": 20.863,
+            "reductionPercent": 10.52,
+            "groupsImproved": 3
+          },
+          "highlightSpan": {
+            "baseMAE": 25.443,
+            "modelMAE": 24.487,
+            "reductionPercent": 3.75,
+            "groupsImproved": 3
+          },
+          "temporaryBrightPercent": {
+            "baseMAE": 21.417,
+            "modelMAE": 20.73,
+            "reductionPercent": 3.21,
+            "groupsImproved": 3
+          },
+          "medianLuma": {
+            "baseMAE": 44.824,
+            "modelMAE": 39.16,
+            "reductionPercent": 12.64,
+            "groupsImproved": 3
+          }
+        }
+      },
+      "test": {
+        "regions": 182,
+        "covered": 170,
+        "groups": 1,
+        "meanReductionPercent": 6.61,
+        "metrics": {
+          "directionRange": {
+            "baseMAE": 22.003,
+            "modelMAE": 21.201,
+            "reductionPercent": 3.65,
+            "groupsImproved": 1
+          },
+          "directionRangeTail": {
+            "baseMAE": 25.084,
+            "modelMAE": 24.122,
+            "reductionPercent": 3.83,
+            "groupsImproved": 1
+          },
+          "highlightSpan": {
+            "baseMAE": 23.706,
+            "modelMAE": 21.255,
+            "reductionPercent": 10.34,
+            "groupsImproved": 1
+          },
+          "temporaryBrightPercent": {
+            "baseMAE": 18.896,
+            "modelMAE": 17.864,
+            "reductionPercent": 5.46,
+            "groupsImproved": 1
+          },
+          "medianLuma": {
+            "baseMAE": 36.143,
+            "modelMAE": 32.608,
+            "reductionPercent": 9.78,
+            "groupsImproved": 1
+          }
+        }
+      }
+    }
+  }
+}

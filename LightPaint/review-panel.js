@@ -3,7 +3,7 @@
 window.OysterReviewPanel=function({call,download,context}){
   const P=window.OysterPaint,R=window.OysterReview,$=id=>document.getElementById(id);
   const dialog=$('lab'),body=$('labBody');
-  let current=null,study=null,source=null,feedback='',choice='auto',tab='check',busy=false;
+  let current=null,study=null,surface=null,source=null,feedback='',choice='auto',tab='check',busy=false;
   function tag(t,s='',cls=''){const n=document.createElement(t);n.textContent=s;if(cls)n.className=cls;return n;}
   function button(text,fn,cls=''){const b=tag('button',text,cls);b.type='button';b.onclick=fn;return b;}
   function pack(cls,...children){const b=tag('div','',cls);b.append(...children);return b;}
@@ -18,22 +18,27 @@ window.OysterReviewPanel=function({call,download,context}){
     for(const [k,v] of Object.entries(R.scopes))e.add(new Option(v,k));
     e.value=value;return e;
   }
+  function versionText(v){
+    return Object.entries(v||{}).filter(([,a])=>Array.isArray(a)&&a.length)
+      .map(([name,versions])=>name+' v'+versions.join(' / v')).join('　');
+  }
   function status(){
     const guide=$('modelGuide');
-    guide.hidden=!study;
-    guide.title=study?'本轮已参考 Yggdrasil v'+study.version+'。点「复盘与经验」查看依据。':'';
+    guide.hidden=!study&&!surface;
+    guide.title=study||surface?'本轮已参考 Yggdrasil '+(versionText({...study?.versions,...surface?.versions})||
+      [study&&'人像 v'+study.version,surface&&'背景与材质 v'+surface.version].filter(Boolean).join('、'))+'。点「复盘与经验」查看依据。':'';
     const c=current?.reading?.flags?.length||0,b=$('reviewStatus');
     b.textContent=feedback.trim()?'已附反馈':current?(c?c+' 项待复核':'已检查 · '+current.reading.values.length+' 个取样点'):'每轮检查';
     b.classList.toggle('caution',c>0);
   }
-  function reset(){feedback='';current=null;study=null;choice='auto';status();}
+  function reset(){feedback='';current=null;study=null;surface=null;choice='auto';status();}
   function request(){return {scope:choice,previousTrial:current?.id||null,feedback:feedback.trim()};}
-  function receive(result){current=result.trial;study=result.portraitStudy;feedback='';status();}
+  function receive(result){current=result.trial;study=result.portraitStudy;surface=result.surfaceStudy;feedback='';status();}
   function inspect(){
-    const {plan,img,masks,gain,clip}=context();
+    const {plan,img,masks,gain,clip,proof}=context();
     if(!plan.layers.length)return null;
-    const pixels=P.composite(img,plan.layers,masks,gain,clip);
-    return {pixels,report:R.evaluate(img,pixels,plan.probes)};
+    const pixels=proof||P.composite(img,plan.layers,masks,gain,clip);
+    return {pixels,proof:!!proof,report:R.evaluate(img,pixels,plan.probes)};
   }
   function applyNotes(){
     const list=inspect()?.report.flags||[];
@@ -66,11 +71,30 @@ window.OysterReviewPanel=function({call,download,context}){
     canvas.setAttribute('aria-label','当前效果与取样位置');
     return pack('labPreview',pack('labImage',canvas,info('点表中位置核对圆圈。读数是预览亮度，范围 0–255。取样点可能偏移，需目测确认。')),t);
   }
+  function branch(key,stack=false){
+    const b=source.study.branches.find(item=>item.key===key);
+    const icon=tag('img');
+    icon.src='/assets/yggdrasil/'+b.icon;icon.alt='';
+    icon.width=icon.height=stack?36:25;
+    const name=tag('b',b.name);
+    name.lang='en';
+    const caption=tag('span');
+    caption.append(name,tag('span',(stack?'':' · ')+b.label));
+    if(stack){
+      const s=source.study;
+      const v={field:s.odinVersion,light:s.sifVersion,background:s.surfaces?.conditionalVersion,materials:s.surfaces?.materialVersion}[key];
+      if(v)caption.append(tag('small','v'+v));
+    }
+    const mark=tag('span','','labBranch');
+    mark.title=b.desc;
+    mark.append(icon,caption);
+    return mark;
+  }
   function studyDetails(){
     const card=tag('details','','labCard');card.id='portraitReading';
     const heading=tag('summary'),mark=document.createElement('img');
     mark.src='/assets/yggdrasil.svg';mark.width=24;mark.height=24;mark.alt='';
-    heading.append(mark,document.createTextNode('Yggdrasil · 人像光感参考 · v'+study.version));
+    heading.append(mark,document.createTextNode('Yggdrasil · '+(versionText(study.versions)||'人像光感参考 · v'+study.version)));
     card.append(heading,info(study.interpretation));
     for(const text of study.notes)card.append(info(text));
     if(study.practice?.length){
@@ -78,7 +102,8 @@ window.OysterReviewPanel=function({call,download,context}){
       for(const text of study.practice)card.append(info(text));
     }
     const table=tag('table'),head=tag('tr');
-    for(const name of ['原片测量','原片读数','样本范围'])head.append(tag('th',name));
+    const field=tag('th');field.append(branch('field'));
+    head.append(field,tag('th','原片读数'),tag('th','样本范围'));
     table.append(head);
     for(const b of study.bands){
       const row=tag('tr');
@@ -88,7 +113,8 @@ window.OysterReviewPanel=function({call,download,context}){
     card.append(table);
     if(study.faceReferences?.length){
       const faces=tag('table'),title=tag('tr');
-      for(const name of ['面部参考','样本来源','典型范围'])title.append(tag('th',name));
+      const face=tag('th');face.append(branch('light'));
+      title.append(face,tag('th','样本来源'),tag('th','典型范围'));
       faces.append(title);
       for(const b of study.faceReferences){
         const row=tag('tr');
@@ -97,6 +123,33 @@ window.OysterReviewPanel=function({call,download,context}){
       }
       card.append(info('下面只显示摄影样本的统计结果。当前照片的取样位置请在预览里核对。'),faces);
     }else card.append(info('双颊亮度差 '+numeric(study.cheekDifference)+'　头侧亮度范围 '+numeric(study.edgeRange)+'。以上为样本统计。'));
+    return card;
+  }
+  function surfaceDetails(){
+    const card=tag('details','','labCard');card.id='surfaceReading';
+    const heading=tag('summary'),mark=tag('img');
+    mark.src='/assets/yggdrasil.svg';mark.width=24;mark.height=24;mark.alt='';
+    heading.append(mark,document.createTextNode('Yggdrasil · '+(versionText(surface.versions)||'背景与材质 · v'+surface.version)));
+    card.append(heading,info(surface.interpretation));
+    const span=a=>a?Math.round(a[0])+' 至 '+Math.round(a[2]):'—';
+    function readings(key,title,rows,labels,record){
+      if(!rows.length)return;
+      card.append(pack('labReadingTitle',branch(key),tag('span',title,'labNote')));
+      const table=tag('table'),head=tag('tr');
+      for(const label of labels)head.append(tag('th',label));
+      table.append(head);
+      for(const row of rows){
+        const tr=tag('tr');
+        for(const value of record(row))tr.append(tag('td',value));
+        table.append(tr);
+      }
+      card.append(table);
+    }
+    readings('background','中间 50% 范围',surface.background,['区域','依据','相对明度差','亮部跨度'],
+      r=>['#'+r.id+' '+r.name,r.basis,span(r.bands.relativeLuma),span(r.bands.highlightSpan)]);
+    readings('materials','同机位多光位参考',surface.materials,['区域','材质','跨光位变化','亮部跨度'],
+      r=>['#'+r.id+' '+r.name,r.material+' · '+(r.directions||25)+' 光位',span(r.bands.directionRange),span(r.bands.highlightSpan)]);
+    for(const note of surface.notes)card.append(info(note));
     return card;
   }
   function showCheck(){
@@ -111,9 +164,11 @@ window.OysterReviewPanel=function({call,download,context}){
     if(removed)body.append(pack('labAlert',tag('strong','已跳过 '+removed+' 个空蒙版'),info(R.guides.emptyMask[1])));
     if(study)body.append(studyDetails());
     else if(source.profile.enabled&&source.profile.study&&picked==='portrait')body.append(info('下轮将尝试匹配本地人像光感模型。超出样本范围或包含透明像素时跳过。'));
+    if(surface)body.append(surfaceDetails());
     const active=img&&inspect();
     if(active){
       const {report:r,pixels}=active;
+      body.append(info(active.proof?'本次读数来自 Photoshop 全图校样的合成概览。':'本次读数来自快速预览，调整层和混合模式为近似值。'));
       const stats=pack('labStats');
       for(const [k,v] of [['提亮区域',r.brighter+'%'],['压暗区域',r.darker+'%'],['新增饱和像素',r.newClips.toLocaleString()]]){
         stats.append(pack('',tag('b',v),tag('span',k)));
@@ -125,7 +180,15 @@ window.OysterReviewPanel=function({call,download,context}){
       if(r.values.length)body.append(stage(pixels,r));
       else body.append(info('此方案没有区域取样点，仅统计整幅画面。'));
       const a=R.parameters(plan);
-      body.append(info(a.layers+' 个可见层 · '+a.strokes+' 笔绘制 · 流量 '+numeric(a.flow)+'% · 羽化半宽 '+numeric(a.feather)+' ‰（按短边）'));
+      const widths=[a.feather.length?'整图羽化 '+numeric(a.feather)+'‰':'',
+        a.localFeather.length?'局部羽化 '+numeric(a.localFeather)+'‰':''].filter(Boolean);
+      body.append(info([a.layers+' 个可见层',a.strokes+' 笔绘制',a.erasers+' 笔擦除',
+        a.flow.length?'流量 '+numeric(a.flow)+'%':'',...widths].filter(Boolean).join(' · ')));
+      const methods=Object.entries(a.methods).map(([key,n])=>
+        (P.adjustments.kinds[key]?.name||(key==='curves'?'曲线':'填充'))+' × '+n);
+      if(a.gradients)methods.push('渐变蒙版 × '+a.gradients);
+      if(a.colors)methods.push('颜色限制 × '+a.colors);
+      if(methods.length)body.append(info(methods.join(' · ')));
       if(current?.previous)body.append(info(resultText(current)));
     }else body.append(info('生成后将检查高光、暗部和有效覆盖。模型标出取样点时还能核对局部。'));
     const f=tag('textarea');f.id='nextFeedback';f.maxLength=480;f.rows=2;f.value=feedback;f.disabled=applied;
@@ -157,7 +220,10 @@ window.OysterReviewPanel=function({call,download,context}){
       for(const a of r.values||[])details.append(info(P.roles[a.role]+'　'+a.before+' → '+a.after+'　'+signed(a.delta)));
       for(const k of r.flags)if(R.guides[k])details.append(info(R.guides[k][1]));
       if(r.tests?.emptyMask)details.append(info('自动跳过 '+r.tests.emptyMask+' 个空蒙版。'));
-      if(t.guidance?.portrait)details.append(info('已使用 Yggdrasil 人像光感模型 v'+t.guidance.portrait+'。'));
+      const versions=versionText(t.guidance?.versions);
+      if(versions)details.append(info('已使用 Yggdrasil · '+versions+'。'));
+      if(!versions&&t.guidance?.surfaces)details.append(info('已使用 Yggdrasil 背景与材质 v'+t.guidance.surfaces+'。'));
+      if(!versions&&t.guidance?.portrait)details.append(info('已使用 Yggdrasil 人像光感模型 v'+t.guidance.portrait+'。'));
       if(r.newNearWhites)details.append(info('新增近白 '+r.newNearWhites.toLocaleString()+' 像素。'));
       details.append(info('本轮引用 '+(t.guidance?.lessons||0)+' 条个人经验。'+(t.feedback?'含单次反馈。':'')));
       card.append(details);body.append(card);
@@ -226,8 +292,11 @@ window.OysterReviewPanel=function({call,download,context}){
       check('使用这条项目经验',p.builtin,(d,v)=>d.builtin=v,'builtinPortrait'));
     body.append(builtin);
     if(source.study)body.append(pack('labCard',
-      check('使用 Yggdrasil 人像光感模型 · v'+source.study.version,p.study,(d,v)=>d.study=v,'studyPortrait'),
-        info('拟合使用 '+source.study.frames.toLocaleString()+' 张照片，其中 '+source.study.faces.toLocaleString()+' 张含面部测量。仅在人像场景中提供明暗、冷暖和轮廓参考。模型随项目迁移，导出经验会保留此开关。')));
+      check('使用 Yggdrasil 光感参考',p.study,(d,v)=>d.study=v,'studyPortrait'),
+      pack('labBranches',...source.study.branches.map(b=>branch(b.key,true))),
+      info('人像主集拟合 '+source.study.frames.toLocaleString()+' 张，其中 '+source.study.faces.toLocaleString()+' 张有面部测量，另用 '+(source.study.supplement||0)+' 张艺术人像补充面部。'),
+      info('有 Apollo 标注时还可匹配 '+source.study.surfaces.background+' 类背景物体与 '+source.study.surfaces.materials+' 类室内材质。'+
+        (source.study.surfaces.landscape?'本机另有 '+source.study.surfaces.landscape+' 类风景参考。':'')+'导出经验会保留此开关。')));
     body.append(tag('h3','个人经验 · '+p.lessons.length));
     if(!p.lessons.length)body.append(info('有新的观察和验证结果时，点「添加经验」。每轮优先使用相同场景的近期经验，最多六条。'));
     p.lessons.forEach((l,i)=>{

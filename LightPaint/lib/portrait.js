@@ -1,6 +1,8 @@
 'use strict';
 // Local inference only. The model contains numeric trees and aggregates, never reference pixels.
 const weights=require('../assets/portrait-model.json');
+const branches=require('../assets/yggdrasil-branches.json');
+const Odin=require('./odin'),Sif=require('./sif');
 if(weights.format!=='OysterLightLab/PortraitLight/1')throw Error('人像光感模型版本不兼容。');
 const grid=48;
 function q(a,n){
@@ -57,7 +59,7 @@ function predict(branch,scene){
   return Object.fromEntries(branch.targets.map((name,i)=>[name,
     branch.conditional.includes(name)?sums.slice(i*3,i*3+3).map(v=>v/branch.trees.length):branch.baseline[i].slice()]));
 }
-const summary={name:'Yggdrasil',version:weights.version,frames:weights.field.count,faces:weights.light.count};
+const summary={name:'Yggdrasil',odinVersion:Odin.summary.version,sifVersion:Sif.version,modules:branches.filter(b=>b.key==='field'||b.key==='light').map(b=>b.name),version:weights.version,frames:weights.field.count,faces:weights.light.count,supplement:weights.light.supplementCount||0};
 // Observational examples supply conditional checks, never inferred physical parameters.
 // Match only the requested setting and active lamps. Keep all reference text and pixels local.
 function practice(message,rig){
@@ -77,7 +79,7 @@ function practice(message,rig){
     out.push('体积光要沿光路衰减，经过实物时中断。单独处理后景雾层、发缘透光与金属反射，避免让雾的亮度覆盖面颊、瞳孔和近景黑位。');
   return out.slice(0,3);
 }
-function guidance(img,message='',rig=null){
+function guidance(img,message='',rig=null,useGeometry=true){
   const measured=observe(img);
   if(!measured)return null;
   const {scene,field}=measured;
@@ -113,8 +115,21 @@ function guidance(img,message='',rig=null){
     ['面颊与头侧的相对冷暖差（R−B）','faceWarmth'],['面颊与头侧的相对明度差','faceSeparation'],
     ['亮侧面颊到 255 的余量','cheekReserve']
   ].map(([label,key])=>({label,reference:range(light[key]),basis:weights.light.conditional.includes(key)?'相似画面':'全部训练人像'}));
-  return {...summary,notes,bands,faceReferences,practice:practice(message,rig),
+  const general={...summary,notes,bands,faceReferences,practice:practice(message,rig),
     cheekDifference:range(light.cheekGap),edgeRange:range(light.edgeRange),
     interpretation:'区间是样本分布的中间一半估计。只有 observed 是当前图的全图测量。面部数据只作弱参考，没有测量当前人脸。亮度按 0–255 显示值，差值可带符号，百分比另标。结合遮挡、肤色、真实受光和灯位判断，切勿为了匹配区间改变人物曝光。'};
+  const out=useGeometry&&img.apollo?.sifFace?Sif.inspect(img,img.apollo.sifFace,general)||general:general;
+  const odin=Odin.inspect(img);
+  if(odin){
+    out.odin=odin;
+    // Population ranges remain broad. A dense-vs-sparse discrepancy is
+    // a sampling caveat, never a diagnosis that exposure is wrong.
+    const d=odin.bands.brightPercent;
+    if(observed.brightPercent>d[2]+.25){
+      notes.push('两套网格对高光面积的估计有差异。放大核对小光源、金属与反光饰品，保留原有小面积亮点。');
+    }
+  }
+  out.versions={Odin:[odin?.version||weights.version],Sif:[out.sif?.version||weights.version]};
+  return out;
 }
 module.exports={observe,predict,guidance,summary};

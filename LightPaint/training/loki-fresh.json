@@ -1,0 +1,2426 @@
+{
+  "schema": "OysterLightLab/Loki/ConnectedSurface/1",
+  "scope": "Private experiments. Numeric results only. No promotion without external checks and separate Apollo review.",
+  "baseline": "1.2.0",
+  "selection": {
+    "protocol": "0c0122f18cb99489fe4ae8f20878fbeb27698cbec5ac41fa2c96b841572e69f1",
+    "branch": "Loki",
+    "baseline": "1.2.0",
+    "baselineDigest": "2df095e0fd61730316e49aafee63e0f83ccbb055bbba4941786ed54336df27c7",
+    "inputs": {
+      "protocol": "0c0122f18cb99489fe4ae8f20878fbeb27698cbec5ac41fa2c96b841572e69f1",
+      "audit": {
+        "train": {
+          "sha256": "71cb7c10d226e817ee169884dcc59ae6096c4fc25e799092d6facd41f21d4fa0",
+          "scenes": 822,
+          "buildings": 8,
+          "regions": 4576,
+          "sourceFrames": 4110,
+          "targetFrames": 16440,
+          "sceneSources": 22880
+        }
+      },
+      "terms": "910eb93b7908aeb8077c93248f96a8dac2126a30622f18f078d1bfdbe6e73fc9",
+      "samples": "d53508332771e78eb5a352b76c51399765cd9c573e7c6088197ec06d5772569d",
+      "scenesWithInputs": 806,
+      "regions": 11676,
+      "inputs": 58237,
+      "materials": {
+        "cardboard": 531,
+        "carpet": 151,
+        "ceramic": 322,
+        "clearPlastic": 507,
+        "fabric": 826,
+        "foliage": 85,
+        "glass": 401,
+        "leather": 149,
+        "linoleum": 91,
+        "marble": 392,
+        "metal": 1384,
+        "painted": 2346,
+        "paper": 797,
+        "plastic": 2033,
+        "rubber": 60,
+        "sponge": 37,
+        "tile": 152,
+        "wicker": 42,
+        "wood": 1370
+      }
+    },
+    "targets": [
+      "directionRange",
+      "directionRangeTail",
+      "highlightSpan",
+      "temporaryBrightPercent",
+      "medianLuma"
+    ],
+    "referenceMAE": [
+      17.570589,
+      21.846854,
+      12.144742,
+      17.52672,
+      19.657464
+    ],
+    "referenceCoverage": [
+      0.44684,
+      0.442506,
+      0.458255,
+      0.431933,
+      0.469321
+    ],
+    "selectionUnit": "eight original training buildings, equal after averaging input decisions",
+    "folds": {
+      "1.6.0": {
+        "elm": {
+          "trainRows": 45903,
+          "checkRows": 12334,
+          "steps": 3312,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 3.4413277603562165e-05,
+          "peakMiB": 104.0
+        },
+        "fulkerson": {
+          "trainRows": 55156,
+          "checkRows": 3081,
+          "steps": 3888,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 3.037918554582575e-05,
+          "peakMiB": 104.0
+        },
+        "kingston": {
+          "trainRows": 47781,
+          "checkRows": 10456,
+          "steps": 3456,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 4.27258032118516e-05,
+          "peakMiB": 104.0
+        },
+        "main": {
+          "trainRows": 46021,
+          "checkRows": 12216,
+          "steps": 3312,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 3.344996628129593e-05,
+          "peakMiB": 104.0
+        },
+        "memorial": {
+          "trainRows": 55992,
+          "checkRows": 2245,
+          "steps": 4032,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 2.3295233020803607e-05,
+          "peakMiB": 104.0
+        },
+        "state": {
+          "trainRows": 55682,
+          "checkRows": 2555,
+          "steps": 4032,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 2.8720673356019688e-05,
+          "peakMiB": 104.0
+        },
+        "summer": {
+          "trainRows": 53682,
+          "checkRows": 4555,
+          "steps": 3888,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 2.8989103896037705e-05,
+          "peakMiB": 104.0
+        },
+        "willow": {
+          "trainRows": 47442,
+          "checkRows": 10795,
+          "steps": 3456,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 3.10263459084581e-05,
+          "peakMiB": 104.0
+        }
+      },
+      "1.7.0": {
+        "elm": {
+          "trainRows": 45903,
+          "checkRows": 12334,
+          "steps": 3312,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 3.094814394444256e-05,
+          "peakMiB": 104.0
+        },
+        "fulkerson": {
+          "trainRows": 55156,
+          "checkRows": 3081,
+          "steps": 3888,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 2.3578707669003052e-05,
+          "peakMiB": 104.0
+        },
+        "kingston": {
+          "trainRows": 47781,
+          "checkRows": 10456,
+          "steps": 3456,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 3.509569395987455e-05,
+          "peakMiB": 104.0
+        },
+        "main": {
+          "trainRows": 46021,
+          "checkRows": 12216,
+          "steps": 3312,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 3.639297267454822e-05,
+          "peakMiB": 104.0
+        },
+        "memorial": {
+          "trainRows": 55992,
+          "checkRows": 2245,
+          "steps": 4032,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 3.366429271522975e-05,
+          "peakMiB": 104.0
+        },
+        "state": {
+          "trainRows": 55682,
+          "checkRows": 2555,
+          "steps": 4032,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 2.9877823010338034e-05,
+          "peakMiB": 104.0
+        },
+        "summer": {
+          "trainRows": 53682,
+          "checkRows": 4555,
+          "steps": 3888,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 4.7446757406532925e-05,
+          "peakMiB": 104.0
+        },
+        "willow": {
+          "trainRows": 47442,
+          "checkRows": 10795,
+          "steps": 3456,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.10.0+cu128",
+          "cuda": "12.8",
+          "maxExportDrift": 4.200342050353356e-05,
+          "peakMiB": 106.0
+        }
+      }
+    },
+    "results": [
+      {
+        "version": "1.6.0",
+        "blend": 0.65,
+        "mae": [
+          16.774256,
+          20.68367,
+          10.839203,
+          12.511793,
+          18.4617
+        ],
+        "gainPct": [
+          4.532192,
+          5.324267,
+          10.74983,
+          28.613035,
+          6.083004
+        ],
+        "meanGainPct": 11.060466,
+        "pinballMeanGainPct": 11.20238,
+        "coverage": [
+          0.448119,
+          0.448066,
+          0.498838,
+          0.458212,
+          0.494643
+        ],
+        "byBuildingPct": {
+          "elm": 11.63685,
+          "fulkerson": 12.134846,
+          "kingston": 11.084111,
+          "main": 8.981692,
+          "memorial": 9.74063,
+          "state": 11.679615,
+          "summer": 12.400361,
+          "willow": 10.656196
+        },
+        "commonMaterials": 19,
+        "improvedCommon": 18,
+        "worstCommonPct": -0.5089,
+        "byMaterial": {
+          "cardboard": {
+            "scenes": 270,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 8.073002
+          },
+          "carpet": {
+            "scenes": 80,
+            "buildings": 6,
+            "common": true,
+            "meanGainPct": 10.115653
+          },
+          "ceramic": {
+            "scenes": 176,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 6.405367
+          },
+          "clearPlastic": {
+            "scenes": 263,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 5.301501
+          },
+          "fabric": {
+            "scenes": 381,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 10.812509
+          },
+          "foliage": {
+            "scenes": 51,
+            "buildings": 7,
+            "common": true,
+            "meanGainPct": 10.570588
+          },
+          "glass": {
+            "scenes": 205,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 6.18585
+          },
+          "leather": {
+            "scenes": 69,
+            "buildings": 7,
+            "common": true,
+            "meanGainPct": 18.038388
+          },
+          "linoleum": {
+            "scenes": 34,
+            "buildings": 7,
+            "common": true,
+            "meanGainPct": 8.83084
+          },
+          "marble": {
+            "scenes": 120,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 13.202903
+          },
+          "metal": {
+            "scenes": 484,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 7.953778
+          },
+          "painted": {
+            "scenes": 693,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 16.346054
+          },
+          "paper": {
+            "scenes": 340,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 8.560264
+          },
+          "plastic": {
+            "scenes": 593,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 9.200268
+          },
+          "rubber": {
+            "scenes": 40,
+            "buildings": 5,
+            "common": true,
+            "meanGainPct": 6.915431
+          },
+          "sponge": {
+            "scenes": 30,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 13.016302
+          },
+          "tile": {
+            "scenes": 75,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 10.969302
+          },
+          "wicker": {
+            "scenes": 34,
+            "buildings": 6,
+            "common": true,
+            "meanGainPct": -0.5089
+          },
+          "wood": {
+            "scenes": 436,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 14.428854
+          }
+        },
+        "pairedIntervalPct": [
+          10.264266,
+          11.761137
+        ],
+        "gates": {
+          "meanGain": true,
+          "allMetrics": true,
+          "pinball": true,
+          "improvedBuildings": true,
+          "worstBuilding": true,
+          "mostMaterials": true,
+          "worstCommon": true,
+          "coverage": true,
+          "calibration": true,
+          "pairedBootstrap": true,
+          "ordered": true
+        },
+        "passed": true
+      },
+      {
+        "version": "1.6.0",
+        "blend": 1,
+        "mae": [
+          16.980866,
+          20.831626,
+          10.737106,
+          11.591246,
+          18.525747
+        ],
+        "gainPct": [
+          3.356307,
+          4.647022,
+          11.590494,
+          33.865285,
+          5.75719
+        ],
+        "meanGainPct": 11.843259,
+        "pinballMeanGainPct": 11.85749,
+        "coverage": [
+          0.434413,
+          0.433647,
+          0.493817,
+          0.476198,
+          0.487899
+        ],
+        "byBuildingPct": {
+          "elm": 13.156371,
+          "fulkerson": 13.524303,
+          "kingston": 11.767897,
+          "main": 8.362732,
+          "memorial": 9.874478,
+          "state": 12.576617,
+          "summer": 13.773104,
+          "willow": 11.207643
+        },
+        "commonMaterials": 19,
+        "improvedCommon": 18,
+        "worstCommonPct": -4.976894,
+        "byMaterial": {
+          "cardboard": {
+            "scenes": 270,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 7.558795
+          },
+          "carpet": {
+            "scenes": 80,
+            "buildings": 6,
+            "common": true,
+            "meanGainPct": 8.441205
+          },
+          "ceramic": {
+            "scenes": 176,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 5.49493
+          },
+          "clearPlastic": {
+            "scenes": 263,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 4.087319
+          },
+          "fabric": {
+            "scenes": 381,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 11.635354
+          },
+          "foliage": {
+            "scenes": 51,
+            "buildings": 7,
+            "common": true,
+            "meanGainPct": 9.095328
+          },
+          "glass": {
+            "scenes": 205,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 5.186947
+          },
+          "leather": {
+            "scenes": 69,
+            "buildings": 7,
+            "common": true,
+            "meanGainPct": 21.111313
+          },
+          "linoleum": {
+            "scenes": 34,
+            "buildings": 7,
+            "common": true,
+            "meanGainPct": 6.640201
+          },
+          "marble": {
+            "scenes": 120,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 13.607455
+          },
+          "metal": {
+            "scenes": 484,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 8.317978
+          },
+          "painted": {
+            "scenes": 693,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 18.983309
+          },
+          "paper": {
+            "scenes": 340,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 8.50251
+          },
+          "plastic": {
+            "scenes": 593,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 9.661976
+          },
+          "rubber": {
+            "scenes": 40,
+            "buildings": 5,
+            "common": true,
+            "meanGainPct": 5.866585
+          },
+          "sponge": {
+            "scenes": 30,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 14.896521
+          },
+          "tile": {
+            "scenes": 75,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 9.438402
+          },
+          "wicker": {
+            "scenes": 34,
+            "buildings": 6,
+            "common": true,
+            "meanGainPct": -4.976894
+          },
+          "wood": {
+            "scenes": 436,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 16.33765
+          }
+        },
+        "pairedIntervalPct": [
+          10.562345,
+          12.976959
+        ],
+        "gates": {
+          "meanGain": true,
+          "allMetrics": true,
+          "pinball": true,
+          "improvedBuildings": true,
+          "worstBuilding": true,
+          "mostMaterials": true,
+          "worstCommon": true,
+          "coverage": true,
+          "calibration": true,
+          "pairedBootstrap": true,
+          "ordered": true
+        },
+        "passed": true
+      },
+      {
+        "version": "1.7.0",
+        "blend": 0.65,
+        "mae": [
+          16.469587,
+          20.354237,
+          10.405298,
+          12.46523,
+          17.518829
+        ],
+        "gainPct": [
+          6.266161,
+          6.832185,
+          14.322605,
+          28.878708,
+          10.879505
+        ],
+        "meanGainPct": 13.435833,
+        "pinballMeanGainPct": 13.544903,
+        "coverage": [
+          0.438927,
+          0.432999,
+          0.492485,
+          0.44819,
+          0.498049
+        ],
+        "byBuildingPct": {
+          "elm": 13.611452,
+          "fulkerson": 13.748324,
+          "kingston": 13.788389,
+          "main": 11.476083,
+          "memorial": 12.803695,
+          "state": 14.046721,
+          "summer": 14.614021,
+          "willow": 13.17896
+        },
+        "commonMaterials": 19,
+        "improvedCommon": 19,
+        "worstCommonPct": 3.591185,
+        "byMaterial": {
+          "cardboard": {
+            "scenes": 270,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 12.327698
+          },
+          "carpet": {
+            "scenes": 80,
+            "buildings": 6,
+            "common": true,
+            "meanGainPct": 15.087609
+          },
+          "ceramic": {
+            "scenes": 176,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 9.971487
+          },
+          "clearPlastic": {
+            "scenes": 263,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 7.62722
+          },
+          "fabric": {
+            "scenes": 381,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 13.737991
+          },
+          "foliage": {
+            "scenes": 51,
+            "buildings": 7,
+            "common": true,
+            "meanGainPct": 11.999933
+          },
+          "glass": {
+            "scenes": 205,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 8.596942
+          },
+          "leather": {
+            "scenes": 69,
+            "buildings": 7,
+            "common": true,
+            "meanGainPct": 17.415778
+          },
+          "linoleum": {
+            "scenes": 34,
+            "buildings": 7,
+            "common": true,
+            "meanGainPct": 11.302603
+          },
+          "marble": {
+            "scenes": 120,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 16.136588
+          },
+          "metal": {
+            "scenes": 484,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 10.584864
+          },
+          "painted": {
+            "scenes": 693,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 18.28113
+          },
+          "paper": {
+            "scenes": 340,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 10.89098
+          },
+          "plastic": {
+            "scenes": 593,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 11.87319
+          },
+          "rubber": {
+            "scenes": 40,
+            "buildings": 5,
+            "common": true,
+            "meanGainPct": 6.322297
+          },
+          "sponge": {
+            "scenes": 30,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 14.900673
+          },
+          "tile": {
+            "scenes": 75,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 13.933729
+          },
+          "wicker": {
+            "scenes": 34,
+            "buildings": 6,
+            "common": true,
+            "meanGainPct": 3.591185
+          },
+          "wood": {
+            "scenes": 436,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 16.677742
+          }
+        },
+        "pairedIntervalPct": [
+          12.769253,
+          13.967802
+        ],
+        "gates": {
+          "meanGain": true,
+          "allMetrics": true,
+          "pinball": true,
+          "improvedBuildings": true,
+          "worstBuilding": true,
+          "mostMaterials": true,
+          "worstCommon": true,
+          "coverage": true,
+          "calibration": true,
+          "pairedBootstrap": true,
+          "ordered": true
+        },
+        "passed": true
+      },
+      {
+        "version": "1.7.0",
+        "blend": 1,
+        "mae": [
+          16.692178,
+          20.522102,
+          10.24446,
+          11.536735,
+          17.500211
+        ],
+        "gainPct": [
+          4.999323,
+          6.063815,
+          15.646948,
+          34.176302,
+          10.974219
+        ],
+        "meanGainPct": 14.372121,
+        "pinballMeanGainPct": 14.249068,
+        "coverage": [
+          0.411188,
+          0.407832,
+          0.479765,
+          0.463368,
+          0.483195
+        ],
+        "byBuildingPct": {
+          "elm": 15.240172,
+          "fulkerson": 14.863564,
+          "kingston": 14.753949,
+          "main": 10.895316,
+          "memorial": 13.289034,
+          "state": 15.254905,
+          "summer": 16.071566,
+          "willow": 13.989889
+        },
+        "commonMaterials": 19,
+        "improvedCommon": 18,
+        "worstCommonPct": -0.258314,
+        "byMaterial": {
+          "cardboard": {
+            "scenes": 270,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 12.381118
+          },
+          "carpet": {
+            "scenes": 80,
+            "buildings": 6,
+            "common": true,
+            "meanGainPct": 15.518551
+          },
+          "ceramic": {
+            "scenes": 176,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 9.77459
+          },
+          "clearPlastic": {
+            "scenes": 263,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 6.636577
+          },
+          "fabric": {
+            "scenes": 381,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 15.112277
+          },
+          "foliage": {
+            "scenes": 51,
+            "buildings": 7,
+            "common": true,
+            "meanGainPct": 9.935957
+          },
+          "glass": {
+            "scenes": 205,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 7.663998
+          },
+          "leather": {
+            "scenes": 69,
+            "buildings": 7,
+            "common": true,
+            "meanGainPct": 18.689861
+          },
+          "linoleum": {
+            "scenes": 34,
+            "buildings": 7,
+            "common": true,
+            "meanGainPct": 9.684321
+          },
+          "marble": {
+            "scenes": 120,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 17.405137
+          },
+          "metal": {
+            "scenes": 484,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 11.017882
+          },
+          "painted": {
+            "scenes": 693,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 21.226943
+          },
+          "paper": {
+            "scenes": 340,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 10.807758
+          },
+          "plastic": {
+            "scenes": 593,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 12.459091
+          },
+          "rubber": {
+            "scenes": 40,
+            "buildings": 5,
+            "common": true,
+            "meanGainPct": 4.089827
+          },
+          "sponge": {
+            "scenes": 30,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 14.431327
+          },
+          "tile": {
+            "scenes": 75,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 13.610972
+          },
+          "wicker": {
+            "scenes": 34,
+            "buildings": 6,
+            "common": true,
+            "meanGainPct": -0.258314
+          },
+          "wood": {
+            "scenes": 436,
+            "buildings": 8,
+            "common": true,
+            "meanGainPct": 18.798643
+          }
+        },
+        "pairedIntervalPct": [
+          13.206071,
+          15.251868
+        ],
+        "gates": {
+          "meanGain": true,
+          "allMetrics": true,
+          "pinball": true,
+          "improvedBuildings": true,
+          "worstBuilding": true,
+          "mostMaterials": true,
+          "worstCommon": true,
+          "coverage": true,
+          "calibration": false,
+          "pairedBootstrap": true,
+          "ordered": true
+        },
+        "passed": false
+      }
+    ],
+    "chosen": {
+      "version": "1.7.0",
+      "blend": 0.65,
+      "meanGainPct": 13.435833
+    }
+  },
+  "refit": {
+    "protocol": "0c0122f18cb99489fe4ae8f20878fbeb27698cbec5ac41fa2c96b841572e69f1",
+    "selection": "7771b50bb27ddb4c8f327a99b5cf1ce88363732d5db63a35816fe3327cd21860",
+    "candidate": "7ea809b241b8842d3c6ffcbad65f4bdbd5da243dcd11655fcc66f81254337e27",
+    "bytes": 371745,
+    "fit": {
+      "trainRows": 58237,
+      "checkRows": 512,
+      "steps": 4176,
+      "device": "NVIDIA GeForce RTX 5060 Ti",
+      "torch": "2.10.0+cu128",
+      "cuda": "12.8",
+      "maxExportDrift": 1.8161909807190568e-05,
+      "peakMiB": 112.0
+    },
+    "sizePassed": true
+  },
+  "external": {
+    "rooms": {
+      "kind": "rooms",
+      "protocol": "0c0122f18cb99489fe4ae8f20878fbeb27698cbec5ac41fa2c96b841572e69f1",
+      "candidate": {
+        "version": "1.7.0",
+        "blend": 0.65,
+        "meanGainPct": 13.435833
+      },
+      "baseline": "1.2.0",
+      "weightSHA256": "7ea809b241b8842d3c6ffcbad65f4bdbd5da243dcd11655fcc66f81254337e27",
+      "inputsSHA256": "9369288917dc6d07ee97cd46214b8dc721e871ae375bae7e0a761d0cf7fb15b3",
+      "files": 34,
+      "bytes": 4729640960,
+      "annotationSHA256": "e8e57c1c086cca812c80efa307b16309da250b40c782b041093dde810e87fd3a",
+      "processing": {
+        "half_size": true,
+        "use_camera_wb": true,
+        "no_auto_bright": true,
+        "bright": 2.0,
+        "gamma": [
+          2.222,
+          4.5
+        ],
+        "output_bps": 8
+      },
+      "totalGroups": 22,
+      "totalCaptures": 34,
+      "totalZones": 69,
+      "photos": 76,
+      "roomGroups": 21,
+      "usableCaptures": 31,
+      "zones": 64,
+      "materials": {
+        "fabric": 19,
+        "foliage": 2,
+        "glass": 1,
+        "metal": 3,
+        "painted": 23,
+        "paper": 2,
+        "tile": 2,
+        "wicker": 1,
+        "wood": 11
+      },
+      "inputs": 118,
+      "crossLightPairs": 151,
+      "improvedGroups": 11,
+      "diagnosticOnly": "Sparse 2-4 light observations. Compare single alternate frames only. No 20-light ground truth.",
+      "targets": [
+        "highlightSpan",
+        "medianLuma"
+      ],
+      "baselineMAE": [
+        13.925616,
+        34.000771
+      ],
+      "candidateMAE": [
+        11.005215,
+        38.784768
+      ],
+      "gainPct": [
+        20.971428,
+        -14.070261
+      ],
+      "meanGainPct": 3.450584,
+      "byGroupMeanGainPct": {
+        "balcony": -2.530426,
+        "basin": -1.826225,
+        "bedstand": 1.015556,
+        "cabinet": 6.274887,
+        "child-room": 4.899442,
+        "corridor": 10.208062,
+        "cushions": 15.202218,
+        "desk": -2.691589,
+        "dinner": 3.287955,
+        "dorm": 6.814323,
+        "foyer": 16.752473,
+        "gym": 3.559725,
+        "headboard": 11.931817,
+        "kitchen": -1.0083,
+        "lounge": -1.881693,
+        "office": -57.484211,
+        "radiator": -9.146281,
+        "shelf": 10.054773,
+        "studio": -15.876843,
+        "study": -2.503204,
+        "towel-rail": -8.329627
+      },
+      "gates": {
+        "rooms": true,
+        "zones": true,
+        "mean": true,
+        "worstTask": false,
+        "improvedFraction": false
+      },
+      "passed": false
+    }
+  },
+  "objectAcquisition": {
+    "source": "OpenIllumination OLAT",
+    "registeredObjects": 13,
+    "expectedAssets": 1326,
+    "photosWithFooter": 1211,
+    "masksWithFooter": 24,
+    "missingByObject": {
+      "16": 1,
+      "19": 62,
+      "20": 28
+    },
+    "allFilesPresent": false,
+    "scoreIncluded": false,
+    "note": "Download completeness at export. Only an included score certifies the separate checks on decoding, unique inputs and eligibility."
+  },
+  "externalPassed": false,
+  "highlightProtocol": "6a499c3ed63684f6818b619f18cd11fbd94324945fbe8e1a59240dfcbc36eedf",
+  "highlightOnly": {
+    "branch": "Loki",
+    "version": "1.8.0",
+    "protocol": "6a499c3ed63684f6818b619f18cd11fbd94324945fbe8e1a59240dfcbc36eedf",
+    "outlines": "679969cf21809cf33d74448bd6118eb37191b0016ad4bd8ec371aa24f4ce2336",
+    "baseline": "1.2.0",
+    "model": "7ea809b241b8842d3c6ffcbad65f4bdbd5da243dcd11655fcc66f81254337e27",
+    "manifest": "8c7af73d9250f54aad22797e5d2ab13ddccd48e69c0cba50179318abd2ee7cdc",
+    "assets": 86,
+    "bytes": 2047805723,
+    "captures": 63,
+    "conditions": {
+      "Art": 3,
+      "Books": 3,
+      "Computer": 3,
+      "Dolls": 3,
+      "Drumsticks": 3,
+      "Dwarves": 3,
+      "Laundry": 3,
+      "Moebius": 3,
+      "Reindeer": 3,
+      "Baby1": 3,
+      "Baby2": 3,
+      "Baby3": 3,
+      "Bowling1": 3,
+      "Bowling2": 3,
+      "Cloth1": 3,
+      "Cloth2": 3,
+      "Cloth3": 3,
+      "Cloth4": 3,
+      "Flowerpots": 3,
+      "Lampshade1": 3,
+      "Lampshade2": 3,
+      "Midd1": 3,
+      "Midd2": 3,
+      "Monopoly": 3,
+      "Plastic": 3,
+      "Rocks1": 3,
+      "Rocks2": 3,
+      "Wood1": 3,
+      "Wood2": 3,
+      "Adirondack": 2,
+      "Backpack": 2,
+      "Bicycle1": 2,
+      "Cable": 2,
+      "Classroom1": 2,
+      "Couch": 2,
+      "Flowers": 2,
+      "Jadeplant": 2,
+      "Mask": 2,
+      "Motorcycle": 2,
+      "Piano": 2,
+      "Pipes": 2,
+      "Playroom": 2,
+      "Playtable": 2,
+      "Recycle": 2,
+      "Shelves": 2,
+      "Shopvac": 2,
+      "Sticks": 2,
+      "Storage": 2,
+      "Sword1": 2,
+      "Sword2": 2,
+      "Umbrella": 2,
+      "Vintage": 2,
+      "artroom": 5,
+      "bandsaw": 4,
+      "chess": 4,
+      "curule": 5,
+      "ladder": 4,
+      "octogons": 4,
+      "pendulum": 4,
+      "podium": 9,
+      "skates": 4,
+      "skiboots": 7,
+      "traproom": 4
+    },
+    "photos": 187,
+    "zones": 180,
+    "development": {
+      "scope": "Training buildings only. Used to propose this candidate.",
+      "unchangedOutputs": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "changedOutput": 2,
+      "rows": 58237,
+      "maeGainPct": 14.322605,
+      "pinballGainPct": 14.522812,
+      "baselineCoverage": 0.458255,
+      "candidateCoverage": 0.492485,
+      "byBuildingGainPct": {
+        "elm": 12.926845,
+        "fulkerson": 11.560936,
+        "kingston": 12.8368,
+        "main": 16.798881,
+        "memorial": 14.888218,
+        "state": 15.755454,
+        "summer": 15.903474,
+        "willow": 14.083661
+      }
+    },
+    "heldOut": {
+      "families": 52,
+      "maeGainPct": 5.753853,
+      "pinballGainPct": 7.861223,
+      "eligibleZones": 180,
+      "inputs": 462,
+      "eligibleCaptures": 63,
+      "positiveFamilies": 33,
+      "confidence95Pct": [
+        1.251269,
+        9.782757
+      ],
+      "baselineMAE": 10.71444,
+      "candidateMAE": 10.097947,
+      "baselinePinball": 4.892523,
+      "candidatePinball": 4.507911,
+      "byEra": {
+        "2005/2006": {
+          "families": 19,
+          "maeGainPct": 6.66634,
+          "pinballGainPct": 7.50651
+        },
+        "2014": {
+          "families": 22,
+          "maeGainPct": 0.363345,
+          "pinballGainPct": 3.786002
+        },
+        "2021": {
+          "families": 11,
+          "maeGainPct": 14.850617,
+          "pinballGainPct": 16.270066
+        }
+      },
+      "byMaterial": {
+        "cardboard": {
+          "families": 16,
+          "maeGainPct": 15.652663,
+          "pinballGainPct": 12.371356
+        },
+        "carpet": {
+          "families": 3,
+          "maeGainPct": 16.001521,
+          "pinballGainPct": 17.094942
+        },
+        "ceramic": {
+          "families": 2,
+          "maeGainPct": 4.79596,
+          "pinballGainPct": 3.730497
+        },
+        "fabric": {
+          "families": 20,
+          "maeGainPct": 1.084304,
+          "pinballGainPct": 5.738855
+        },
+        "foliage": {
+          "families": 1,
+          "maeGainPct": 10.765958,
+          "pinballGainPct": 8.375379
+        },
+        "glass": {
+          "families": 2,
+          "maeGainPct": -52.020533,
+          "pinballGainPct": -36.591138
+        },
+        "metal": {
+          "families": 1,
+          "maeGainPct": -39.334544,
+          "pinballGainPct": -30.174747
+        },
+        "painted": {
+          "families": 12,
+          "maeGainPct": 16.521955,
+          "pinballGainPct": 16.430748
+        },
+        "paper": {
+          "families": 20,
+          "maeGainPct": 5.557364,
+          "pinballGainPct": 6.233312
+        },
+        "plastic": {
+          "families": 11,
+          "maeGainPct": 0.848038,
+          "pinballGainPct": 3.560817
+        },
+        "rubber": {
+          "families": 1,
+          "maeGainPct": 8.125211,
+          "pinballGainPct": 9.448094
+        },
+        "wicker": {
+          "families": 4,
+          "maeGainPct": -3.26202,
+          "pinballGainPct": 7.513978
+        },
+        "wood": {
+          "families": 28,
+          "maeGainPct": 11.24062,
+          "pinballGainPct": 13.935028
+        }
+      },
+      "byFamilyGainPct": {
+        "art": -5.711827,
+        "books": -3.88965,
+        "computer": 18.361335,
+        "dolls": 12.197757,
+        "drumsticks": 16.460329,
+        "dwarves": 10.294132,
+        "laundry": -13.890959,
+        "moebius": -12.729131,
+        "reindeer": 25.758602,
+        "baby": -5.501573,
+        "bowling": 26.059441,
+        "cloth": 21.624064,
+        "flowerpots": 22.333287,
+        "lampshade": 9.663013,
+        "midd": 4.731321,
+        "monopoly": 11.796393,
+        "plastic": -30.318051,
+        "rocks": 15.538858,
+        "wood": -22.360343,
+        "adirondack": 3.590078,
+        "backpack": -11.792595,
+        "bicycle": -25.186596,
+        "cable": -189.811638,
+        "classroom": 11.334437,
+        "couch": 10.741769,
+        "flowers": 11.764234,
+        "jadeplant": 12.040845,
+        "mask": -1.598746,
+        "motorcycle": 8.035174,
+        "piano": 15.290763,
+        "pipes": -17.677792,
+        "playroom": -2.09877,
+        "playtable": -4.038331,
+        "recycle": -24.90954,
+        "shelves": 4.991443,
+        "shopvac": 42.880031,
+        "sticks": -1.777018,
+        "storage": 19.319081,
+        "sword": 5.918211,
+        "umbrella": -7.784852,
+        "vintage": -32.312117,
+        "artroom": 15.193342,
+        "bandsaw": 11.897556,
+        "chess": 22.833239,
+        "curule": 11.323906,
+        "ladder": 22.312594,
+        "octogons": 13.206612,
+        "pendulum": 27.60633,
+        "podium": 9.636081,
+        "skates": 13.607922,
+        "skiboots": 16.579779,
+        "traproom": -2.91392
+      },
+      "gates": {
+        "enoughFamilies": true,
+        "enoughZones": true,
+        "mean": true,
+        "positiveShare": true,
+        "era": true,
+        "commonMaterials": true,
+        "pinball": true,
+        "pairedBootstrap": true
+      },
+      "passed": true
+    },
+    "objects": null,
+    "eligibleForApollo": false
+  },
+  "maskSensitivity": {
+    "scope": "Numerical sensitivity only. Weights have seen these eight training buildings. No new targets.",
+    "design": "First predefined light only. Four cardinal one-pixel translations, 3x3 erosion, 3x3 dilation. Recompute luma and all geometry and local context. Preserve material, original pixels and scene. No wrapped pixels.",
+    "columns": [
+      "1.2.0",
+      "1.8.0 (highlight output identical to 1.7.0 at blend 0.65)"
+    ],
+    "weightSHA256": "7ea809b241b8842d3c6ffcbad65f4bdbd5da243dcd11655fcc66f81254337e27",
+    "regions": 11652,
+    "belowOrAboveAreaThreshold": {
+      "eroded": 1271,
+      "left": 18,
+      "down": 66,
+      "up": 15,
+      "right": 8,
+      "dilated": 2
+    },
+    "overall": {
+      "observations": 68532,
+      "meanAbsoluteShift": [
+        1.6969,
+        1.6502
+      ],
+      "medianAbsoluteShift": [
+        0.2681,
+        0.7137
+      ],
+      "p95AbsoluteShift": [
+        7.0558,
+        6.0444
+      ],
+      "shiftOver8Pct": [
+        4.1426,
+        3.2364
+      ],
+      "shiftOver16Pct": [
+        1.2155,
+        0.9003
+      ],
+      "meanExtraShift": -0.046703
+    },
+    "byOperation": {
+      "dilated": {
+        "observations": 11650,
+        "meanAbsoluteShift": [
+          2.8424,
+          2.7199
+        ],
+        "medianAbsoluteShift": [
+          1.1688,
+          1.3508
+        ],
+        "p95AbsoluteShift": [
+          10.897,
+          9.6464
+        ],
+        "shiftOver8Pct": [
+          8.1459,
+          6.5923
+        ],
+        "shiftOver16Pct": [
+          2.5236,
+          1.9828
+        ],
+        "meanExtraShift": -0.122505
+      },
+      "down": {
+        "observations": 11586,
+        "meanAbsoluteShift": [
+          1.3981,
+          1.3384
+        ],
+        "medianAbsoluteShift": [
+          0.095,
+          0.5828
+        ],
+        "p95AbsoluteShift": [
+          6.0115,
+          4.8692
+        ],
+        "shiftOver8Pct": [
+          3.228,
+          2.5634
+        ],
+        "shiftOver16Pct": [
+          0.9408,
+          0.5869
+        ],
+        "meanExtraShift": -0.059725
+      },
+      "eroded": {
+        "observations": 10381,
+        "meanAbsoluteShift": [
+          2.0893,
+          2.1526
+        ],
+        "medianAbsoluteShift": [
+          0.7597,
+          1.1398
+        ],
+        "p95AbsoluteShift": [
+          8.1694,
+          7.3695
+        ],
+        "shiftOver8Pct": [
+          5.1825,
+          4.3926
+        ],
+        "shiftOver16Pct": [
+          1.233,
+          0.9729
+        ],
+        "meanExtraShift": 0.063326
+      },
+      "left": {
+        "observations": 11634,
+        "meanAbsoluteShift": [
+          1.1879,
+          1.1487
+        ],
+        "medianAbsoluteShift": [
+          0.0,
+          0.5076
+        ],
+        "p95AbsoluteShift": [
+          5.2126,
+          4.0951
+        ],
+        "shiftOver8Pct": [
+          2.4497,
+          1.616
+        ],
+        "shiftOver16Pct": [
+          0.7048,
+          0.4384
+        ],
+        "meanExtraShift": -0.039195
+      },
+      "right": {
+        "observations": 11644,
+        "meanAbsoluteShift": [
+          1.1657,
+          1.1315
+        ],
+        "medianAbsoluteShift": [
+          0.0,
+          0.4785
+        ],
+        "p95AbsoluteShift": [
+          4.8708,
+          3.9489
+        ],
+        "shiftOver8Pct": [
+          2.2243,
+          1.6317
+        ],
+        "shiftOver16Pct": [
+          0.7214,
+          0.5411
+        ],
+        "meanExtraShift": -0.034206
+      },
+      "up": {
+        "observations": 11637,
+        "meanAbsoluteShift": [
+          1.5382,
+          1.4622
+        ],
+        "medianAbsoluteShift": [
+          0.1405,
+          0.6043
+        ],
+        "p95AbsoluteShift": [
+          6.5093,
+          5.3889
+        ],
+        "shiftOver8Pct": [
+          3.7295,
+          2.7413
+        ],
+        "shiftOver16Pct": [
+          1.1687,
+          0.8851
+        ],
+        "meanExtraShift": -0.076018
+      }
+    },
+    "byMaterial": {
+      "cardboard": {
+        "observations": 3163,
+        "meanAbsoluteShift": [
+          1.5867,
+          1.7034
+        ],
+        "medianAbsoluteShift": [
+          0.2741,
+          0.8423
+        ],
+        "p95AbsoluteShift": [
+          6.5496,
+          5.5911
+        ],
+        "shiftOver8Pct": [
+          3.7939,
+          2.9086
+        ],
+        "shiftOver16Pct": [
+          1.1382,
+          0.9169
+        ],
+        "meanExtraShift": 0.116709
+      },
+      "carpet": {
+        "observations": 890,
+        "meanAbsoluteShift": [
+          0.8608,
+          0.8224
+        ],
+        "medianAbsoluteShift": [
+          0.0,
+          0.4255
+        ],
+        "p95AbsoluteShift": [
+          3.8451,
+          2.8173
+        ],
+        "shiftOver8Pct": [
+          0.8989,
+          0.4494
+        ],
+        "shiftOver16Pct": [
+          0.2247,
+          0.0
+        ],
+        "meanExtraShift": -0.038382
+      },
+      "ceramic": {
+        "observations": 1915,
+        "meanAbsoluteShift": [
+          1.3906,
+          1.3505
+        ],
+        "medianAbsoluteShift": [
+          0.3147,
+          0.6371
+        ],
+        "p95AbsoluteShift": [
+          5.571,
+          5.0011
+        ],
+        "shiftOver8Pct": [
+          2.141,
+          1.7755
+        ],
+        "shiftOver16Pct": [
+          0.47,
+          0.3133
+        ],
+        "meanExtraShift": -0.040177
+      },
+      "clearPlastic": {
+        "observations": 3006,
+        "meanAbsoluteShift": [
+          1.5617,
+          1.5568
+        ],
+        "medianAbsoluteShift": [
+          0.5152,
+          0.8848
+        ],
+        "p95AbsoluteShift": [
+          6.3519,
+          5.3186
+        ],
+        "shiftOver8Pct": [
+          2.8277,
+          1.6301
+        ],
+        "shiftOver16Pct": [
+          0.2994,
+          0.1996
+        ],
+        "meanExtraShift": -0.004896
+      },
+      "fabric": {
+        "observations": 4884,
+        "meanAbsoluteShift": [
+          1.2043,
+          1.3266
+        ],
+        "medianAbsoluteShift": [
+          0.0,
+          0.6034
+        ],
+        "p95AbsoluteShift": [
+          5.2935,
+          4.8543
+        ],
+        "shiftOver8Pct": [
+          2.5799,
+          2.0885
+        ],
+        "shiftOver16Pct": [
+          0.5938,
+          0.6552
+        ],
+        "meanExtraShift": 0.122278
+      },
+      "foliage": {
+        "observations": 500,
+        "meanAbsoluteShift": [
+          1.879,
+          1.7694
+        ],
+        "medianAbsoluteShift": [
+          0.5945,
+          0.9288
+        ],
+        "p95AbsoluteShift": [
+          6.6004,
+          5.3632
+        ],
+        "shiftOver8Pct": [
+          3.6,
+          3.4
+        ],
+        "shiftOver16Pct": [
+          1.6,
+          1.4
+        ],
+        "meanExtraShift": -0.109571
+      },
+      "glass": {
+        "observations": 2377,
+        "meanAbsoluteShift": [
+          1.4867,
+          1.5881
+        ],
+        "medianAbsoluteShift": [
+          0.2889,
+          0.8333
+        ],
+        "p95AbsoluteShift": [
+          6.1426,
+          5.4325
+        ],
+        "shiftOver8Pct": [
+          3.2814,
+          2.5663
+        ],
+        "shiftOver16Pct": [
+          0.4628,
+          0.4207
+        ],
+        "meanExtraShift": 0.101382
+      },
+      "leather": {
+        "observations": 885,
+        "meanAbsoluteShift": [
+          1.9439,
+          1.8194
+        ],
+        "medianAbsoluteShift": [
+          0.2313,
+          0.646
+        ],
+        "p95AbsoluteShift": [
+          7.1191,
+          6.1698
+        ],
+        "shiftOver8Pct": [
+          4.2938,
+          4.1808
+        ],
+        "shiftOver16Pct": [
+          2.2599,
+          1.2429
+        ],
+        "meanExtraShift": -0.124532
+      },
+      "linoleum": {
+        "observations": 533,
+        "meanAbsoluteShift": [
+          0.7058,
+          0.6319
+        ],
+        "medianAbsoluteShift": [
+          0.0,
+          0.368
+        ],
+        "p95AbsoluteShift": [
+          3.3832,
+          2.0114
+        ],
+        "shiftOver8Pct": [
+          0.3752,
+          0.0
+        ],
+        "shiftOver16Pct": [
+          0.0,
+          0.0
+        ],
+        "meanExtraShift": -0.073911
+      },
+      "marble": {
+        "observations": 2292,
+        "meanAbsoluteShift": [
+          1.2008,
+          0.9797
+        ],
+        "medianAbsoluteShift": [
+          0.0848,
+          0.4317
+        ],
+        "p95AbsoluteShift": [
+          4.8207,
+          3.1824
+        ],
+        "shiftOver8Pct": [
+          2.4433,
+          1.7016
+        ],
+        "shiftOver16Pct": [
+          0.7417,
+          0.3927
+        ],
+        "meanExtraShift": -0.221173
+      },
+      "metal": {
+        "observations": 8056,
+        "meanAbsoluteShift": [
+          2.6189,
+          2.529
+        ],
+        "medianAbsoluteShift": [
+          0.8809,
+          1.1971
+        ],
+        "p95AbsoluteShift": [
+          10.7973,
+          9.1463
+        ],
+        "shiftOver8Pct": [
+          8.1306,
+          6.3183
+        ],
+        "shiftOver16Pct": [
+          2.284,
+          1.8247
+        ],
+        "meanExtraShift": -0.089988
+      },
+      "painted": {
+        "observations": 13651,
+        "meanAbsoluteShift": [
+          1.1095,
+          0.9909
+        ],
+        "medianAbsoluteShift": [
+          0.0,
+          0.4004
+        ],
+        "p95AbsoluteShift": [
+          4.6788,
+          3.498
+        ],
+        "shiftOver8Pct": [
+          2.183,
+          1.3772
+        ],
+        "shiftOver16Pct": [
+          0.7545,
+          0.4469
+        ],
+        "meanExtraShift": -0.118571
+      },
+      "paper": {
+        "observations": 4679,
+        "meanAbsoluteShift": [
+          1.8334,
+          1.96
+        ],
+        "medianAbsoluteShift": [
+          0.5152,
+          0.9984
+        ],
+        "p95AbsoluteShift": [
+          7.4654,
+          6.7832
+        ],
+        "shiftOver8Pct": [
+          4.2958,
+          3.7829
+        ],
+        "shiftOver16Pct": [
+          1.1541,
+          0.7267
+        ],
+        "meanExtraShift": 0.126565
+      },
+      "plastic": {
+        "observations": 11945,
+        "meanAbsoluteShift": [
+          2.3671,
+          2.3313
+        ],
+        "medianAbsoluteShift": [
+          0.7945,
+          1.0913
+        ],
+        "p95AbsoluteShift": [
+          9.6396,
+          8.5074
+        ],
+        "shiftOver8Pct": [
+          6.5383,
+          5.5839
+        ],
+        "shiftOver16Pct": [
+          1.9422,
+          1.5739
+        ],
+        "meanExtraShift": -0.035766
+      },
+      "rubber": {
+        "observations": 351,
+        "meanAbsoluteShift": [
+          2.2456,
+          2.451
+        ],
+        "medianAbsoluteShift": [
+          0.4775,
+          1.003
+        ],
+        "p95AbsoluteShift": [
+          10.997,
+          8.9414
+        ],
+        "shiftOver8Pct": [
+          6.5527,
+          5.698
+        ],
+        "shiftOver16Pct": [
+          3.1339,
+          2.5641
+        ],
+        "meanExtraShift": 0.205377
+      },
+      "sponge": {
+        "observations": 221,
+        "meanAbsoluteShift": [
+          1.6412,
+          1.6408
+        ],
+        "medianAbsoluteShift": [
+          0.4839,
+          0.7573
+        ],
+        "p95AbsoluteShift": [
+          5.6081,
+          5.8527
+        ],
+        "shiftOver8Pct": [
+          3.6199,
+          3.6199
+        ],
+        "shiftOver16Pct": [
+          0.4525,
+          0.4525
+        ],
+        "meanExtraShift": -0.000427
+      },
+      "tile": {
+        "observations": 889,
+        "meanAbsoluteShift": [
+          0.8946,
+          0.7457
+        ],
+        "medianAbsoluteShift": [
+          0.0,
+          0.3358
+        ],
+        "p95AbsoluteShift": [
+          3.8211,
+          2.2868
+        ],
+        "shiftOver8Pct": [
+          2.0247,
+          0.6749
+        ],
+        "shiftOver16Pct": [
+          0.3375,
+          0.225
+        ],
+        "meanExtraShift": -0.148922
+      },
+      "wicker": {
+        "observations": 250,
+        "meanAbsoluteShift": [
+          1.0976,
+          0.927
+        ],
+        "medianAbsoluteShift": [
+          0.2552,
+          0.579
+        ],
+        "p95AbsoluteShift": [
+          4.4757,
+          2.6514
+        ],
+        "shiftOver8Pct": [
+          1.2,
+          0.0
+        ],
+        "shiftOver16Pct": [
+          0.0,
+          0.0
+        ],
+        "meanExtraShift": -0.17055
+      },
+      "wood": {
+        "observations": 8045,
+        "meanAbsoluteShift": [
+          1.5699,
+          1.4096
+        ],
+        "medianAbsoluteShift": [
+          0.1967,
+          0.6263
+        ],
+        "p95AbsoluteShift": [
+          6.3194,
+          5.0808
+        ],
+        "shiftOver8Pct": [
+          3.4804,
+          2.5855
+        ],
+        "shiftOver16Pct": [
+          1.2927,
+          0.808
+        ],
+        "meanExtraShift": -0.160256
+      }
+    },
+    "byBuilding": {
+      "elm": {
+        "observations": 14479,
+        "meanAbsoluteShift": [
+          1.7364,
+          1.664
+        ],
+        "medianAbsoluteShift": [
+          0.2573,
+          0.6851
+        ],
+        "p95AbsoluteShift": [
+          7.1706,
+          5.9185
+        ],
+        "shiftOver8Pct": [
+          4.1301,
+          3.3082
+        ],
+        "shiftOver16Pct": [
+          1.3744,
+          1.036
+        ],
+        "meanExtraShift": -0.072434
+      },
+      "fulkerson": {
+        "observations": 3644,
+        "meanAbsoluteShift": [
+          1.7317,
+          1.6721
+        ],
+        "medianAbsoluteShift": [
+          0.2313,
+          0.6895
+        ],
+        "p95AbsoluteShift": [
+          7.5364,
+          6.0667
+        ],
+        "shiftOver8Pct": [
+          4.3085,
+          3.3205
+        ],
+        "shiftOver16Pct": [
+          1.2623,
+          0.9879
+        ],
+        "meanExtraShift": -0.059613
+      },
+      "kingston": {
+        "observations": 12330,
+        "meanAbsoluteShift": [
+          1.7152,
+          1.7035
+        ],
+        "medianAbsoluteShift": [
+          0.2889,
+          0.7778
+        ],
+        "p95AbsoluteShift": [
+          6.9304,
+          6.0215
+        ],
+        "shiftOver8Pct": [
+          4.0146,
+          3.2441
+        ],
+        "shiftOver16Pct": [
+          1.1679,
+          0.9165
+        ],
+        "meanExtraShift": -0.011637
+      },
+      "main": {
+        "observations": 14362,
+        "meanAbsoluteShift": [
+          1.731,
+          1.6722
+        ],
+        "medianAbsoluteShift": [
+          0.2765,
+          0.6881
+        ],
+        "p95AbsoluteShift": [
+          7.348,
+          6.3374
+        ],
+        "shiftOver8Pct": [
+          4.491,
+          3.5371
+        ],
+        "shiftOver16Pct": [
+          1.3926,
+          0.9887
+        ],
+        "meanExtraShift": -0.058815
+      },
+      "memorial": {
+        "observations": 2653,
+        "meanAbsoluteShift": [
+          1.6655,
+          1.6409
+        ],
+        "medianAbsoluteShift": [
+          0.293,
+          0.7518
+        ],
+        "p95AbsoluteShift": [
+          6.9681,
+          5.9178
+        ],
+        "shiftOver8Pct": [
+          4.2593,
+          2.9401
+        ],
+        "shiftOver16Pct": [
+          0.9046,
+          0.49
+        ],
+        "meanExtraShift": -0.02463
+      },
+      "state": {
+        "observations": 2990,
+        "meanAbsoluteShift": [
+          1.8864,
+          1.8409
+        ],
+        "medianAbsoluteShift": [
+          0.3943,
+          0.802
+        ],
+        "p95AbsoluteShift": [
+          7.5615,
+          6.7252
+        ],
+        "shiftOver8Pct": [
+          4.6488,
+          3.6455
+        ],
+        "shiftOver16Pct": [
+          1.1706,
+          0.8027
+        ],
+        "meanExtraShift": -0.045425
+      },
+      "summer": {
+        "observations": 5374,
+        "meanAbsoluteShift": [
+          1.6795,
+          1.6166
+        ],
+        "medianAbsoluteShift": [
+          0.3941,
+          0.7432
+        ],
+        "p95AbsoluteShift": [
+          7.0338,
+          6.2147
+        ],
+        "shiftOver8Pct": [
+          4.038,
+          3.2006
+        ],
+        "shiftOver16Pct": [
+          0.856,
+          0.7257
+        ],
+        "meanExtraShift": -0.06288
+      },
+      "willow": {
+        "observations": 12700,
+        "meanAbsoluteShift": [
+          1.555,
+          1.523
+        ],
+        "medianAbsoluteShift": [
+          0.1914,
+          0.6735
+        ],
+        "p95AbsoluteShift": [
+          6.6577,
+          5.6325
+        ],
+        "shiftOver8Pct": [
+          3.7402,
+          2.7638
+        ],
+        "shiftOver16Pct": [
+          1.0945,
+          0.7874
+        ],
+        "meanExtraShift": -0.032079
+      }
+    }
+  },
+  "developmentAblation": {
+    "kind": "Post-selection ablation. Development data only. No additional deployment candidates.",
+    "version": "1.7.0-ablation.1",
+    "referenceAlgorithm": "1.2.0",
+    "protocol": "0c0122f18cb99489fe4ae8f20878fbeb27698cbec5ac41fa2c96b841572e69f1",
+    "decisionSHA256": "7771b50bb27ddb4c8f327a99b5cf1ce88363732d5db63a35816fe3327cd21860",
+    "targets": [
+      "directionRange",
+      "directionRangeTail",
+      "highlightSpan",
+      "temporaryBrightPercent",
+      "medianLuma"
+    ],
+    "setup": {
+      "pooled38": "Original pooled samples and tree weights per building, 38 predictors",
+      "separate38": "Connected regions with the same 38 predictors, tree learner, and building weighting",
+      "separate88": "Connected regions with all 88 predictors and the same tree learner and building weighting",
+      "neural88": "1.7.0 neural estimator only, including new region multiplicity weights and loss",
+      "selected": "1.7.0 blend of 65 percent neural and 35 percent pooled trees"
+    },
+    "maximumExportDrift": 1.2182738373667235e-08,
+    "comparisons": [
+      {
+        "reference": "pooled38",
+        "candidate": "separate38",
+        "meanGainPct": 6.224023,
+        "maeGainPct": [
+          0.666448,
+          1.711785,
+          6.644839,
+          20.648019,
+          1.449024
+        ],
+        "candidateMAE": [
+          17.45349,
+          21.472883,
+          11.337743,
+          13.9078,
+          19.372623
+        ],
+        "pinballGainPct": [
+          0.981022,
+          2.006588,
+          7.361086,
+          20.705376,
+          1.643155
+        ],
+        "byBuildingMeanGainPct": {
+          "elm": 7.793607,
+          "fulkerson": 6.695522,
+          "kingston": 4.2704,
+          "main": 5.730623,
+          "memorial": 4.800522,
+          "state": 7.758742,
+          "summer": 7.716467,
+          "willow": 4.755654
+        }
+      },
+      {
+        "reference": "separate38",
+        "candidate": "separate88",
+        "meanGainPct": 5.774612,
+        "maeGainPct": [
+          3.859111,
+          3.457578,
+          3.543897,
+          14.26171,
+          3.750765
+        ],
+        "candidateMAE": [
+          16.77994,
+          20.730441,
+          10.935945,
+          11.924309,
+          18.646001
+        ],
+        "pinballGainPct": [
+          3.866647,
+          3.335312,
+          3.35093,
+          13.523513,
+          4.045982
+        ],
+        "byBuildingMeanGainPct": {
+          "elm": 6.074218,
+          "fulkerson": 5.880341,
+          "kingston": 6.939125,
+          "main": 3.352762,
+          "memorial": 6.220867,
+          "state": 4.869698,
+          "summer": 6.67193,
+          "willow": 6.114049
+        }
+      },
+      {
+        "reference": "separate88",
+        "candidate": "neural88",
+        "meanGainPct": 3.449262,
+        "maeGainPct": [
+          0.523018,
+          1.004995,
+          6.323047,
+          3.250286,
+          6.144965
+        ],
+        "candidateMAE": [
+          16.692178,
+          20.522102,
+          10.24446,
+          11.536735,
+          17.500211
+        ],
+        "pinballGainPct": [
+          -0.010013,
+          0.39578,
+          5.898793,
+          2.984197,
+          6.305219
+        ],
+        "byBuildingMeanGainPct": {
+          "elm": 2.500379,
+          "fulkerson": 3.470014,
+          "kingston": 4.690836,
+          "main": 2.64034,
+          "memorial": 3.079976,
+          "state": 3.953704,
+          "summer": 2.912473,
+          "willow": 4.039927
+        }
+      },
+      {
+        "reference": "separate38",
+        "candidate": "selected",
+        "meanGainPct": 7.802527,
+        "maeGainPct": [
+          5.637283,
+          5.209576,
+          8.224255,
+          10.37238,
+          9.56914
+        ],
+        "candidateMAE": [
+          16.469587,
+          20.354237,
+          10.405298,
+          12.46523,
+          17.518829
+        ],
+        "pinballGainPct": [
+          5.512132,
+          4.963601,
+          7.730797,
+          9.84831,
+          9.896949
+        ],
+        "byBuildingMeanGainPct": {
+          "elm": 6.236323,
+          "fulkerson": 7.585192,
+          "kingston": 10.103721,
+          "main": 6.253636,
+          "memorial": 8.539061,
+          "state": 6.918061,
+          "summer": 7.559504,
+          "willow": 8.963641
+        }
+      },
+      {
+        "reference": "separate88",
+        "candidate": "selected",
+        "meanGainPct": 2.005089,
+        "maeGainPct": [
+          1.849548,
+          1.814744,
+          4.852319,
+          -4.536281,
+          6.045113
+        ],
+        "candidateMAE": [
+          16.469587,
+          20.354237,
+          10.405298,
+          12.46523,
+          17.518829
+        ],
+        "pinballGainPct": [
+          1.711669,
+          1.684472,
+          4.531722,
+          -4.249945,
+          6.097677
+        ],
+        "byBuildingMeanGainPct": {
+          "elm": -0.014944,
+          "fulkerson": 1.552357,
+          "kingston": 3.260672,
+          "main": 2.807675,
+          "memorial": 2.455208,
+          "state": 1.974706,
+          "summer": 0.758468,
+          "willow": 2.901928
+        }
+      },
+      {
+        "reference": "pooled38",
+        "candidate": "selected",
+        "meanGainPct": 13.435833,
+        "maeGainPct": [
+          6.266161,
+          6.832185,
+          14.322605,
+          28.878708,
+          10.879505
+        ],
+        "candidateMAE": [
+          16.469587,
+          20.354237,
+          10.405298,
+          12.46523,
+          17.518829
+        ],
+        "pinballGainPct": [
+          6.439078,
+          6.87059,
+          14.522812,
+          28.514556,
+          11.377481
+        ],
+        "byBuildingMeanGainPct": {
+          "elm": 13.611452,
+          "fulkerson": 13.748324,
+          "kingston": 13.788389,
+          "main": 11.476083,
+          "memorial": 12.803695,
+          "state": 14.046721,
+          "summer": 14.614021,
+          "willow": 13.17896
+        }
+      }
+    ]
+  }
+}

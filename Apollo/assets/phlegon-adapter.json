@@ -1,0 +1,138 @@
+{
+  "classes": [
+    {
+      "id": 4,
+      "intercept": -0.4573349861,
+      "key": "cardboard",
+      "slope": 0.4104114166
+    },
+    {
+      "id": 5,
+      "intercept": -0.7914000005,
+      "key": "carpet",
+      "slope": 0.2703458312
+    },
+    {
+      "id": 7,
+      "intercept": -0.3703632155,
+      "key": "ceramic",
+      "slope": 0.4730899939
+    },
+    {
+      "id": 10,
+      "intercept": -1.7837063508,
+      "key": "concrete",
+      "slope": 0.4556810913
+    },
+    {
+      "id": 13,
+      "intercept": -0.260666924,
+      "key": "fabric",
+      "slope": 0.4332998525
+    },
+    {
+      "id": 15,
+      "intercept": -0.1510024254,
+      "key": "foliage",
+      "slope": 0.8534140095
+    },
+    {
+      "id": 16,
+      "intercept": -2.5358070558,
+      "key": "food",
+      "slope": 0.3265936929
+    },
+    {
+      "id": 19,
+      "intercept": -1.0992892741,
+      "key": "glass",
+      "slope": 0.4034626557
+    },
+    {
+      "id": 22,
+      "intercept": -0.4285338502,
+      "key": "leather",
+      "slope": 0.4468283859
+    },
+    {
+      "id": 23,
+      "intercept": -0.3543818903,
+      "key": "metal",
+      "slope": 0.4243443302
+    },
+    {
+      "id": 24,
+      "intercept": -2.7644601729,
+      "key": "mirror",
+      "slope": 0.5078517089
+    },
+    {
+      "id": 25,
+      "intercept": -0.1334178732,
+      "key": "painted",
+      "slope": 0.4061553329
+    },
+    {
+      "id": 26,
+      "intercept": -1.8472041278,
+      "key": "paper",
+      "slope": 0.7137549736
+    },
+    {
+      "id": 28,
+      "intercept": -0.9488204421,
+      "key": "clearPlastic",
+      "slope": 0.452415561
+    },
+    {
+      "id": 29,
+      "intercept": -0.4690498666,
+      "key": "plastic",
+      "slope": 0.3938029236
+    },
+    {
+      "id": 30,
+      "intercept": -2.5055712989,
+      "key": "rubber",
+      "slope": 0.3448390386
+    },
+    {
+      "id": 37,
+      "intercept": 0.0057442605,
+      "key": "marble",
+      "slope": 0.5819321199
+    },
+    {
+      "id": 38,
+      "intercept": -2.2410304444,
+      "key": "tile",
+      "slope": 0.9290477218
+    },
+    {
+      "id": 39,
+      "intercept": -2.4169293745,
+      "key": "wallpaper",
+      "slope": 0.5335591015
+    },
+    {
+      "id": 43,
+      "intercept": -2.115339828,
+      "key": "wicker",
+      "slope": 0.6657137941
+    },
+    {
+      "id": 44,
+      "intercept": 0.1504603351,
+      "key": "wood",
+      "slope": 0.5076942473
+    }
+  ],
+  "dmsSha256": "4261c0d88922c48116c4f5c4d5a04f6be25077d5b6840b2ff7f0aa068b5d9421",
+  "epsilon": 1e-06,
+  "format": "OysterLightLab/Apollo/Phlegon/1",
+  "labelSha256": "471784426ddb8397a1fb6e9fc83ffb1b2de189242cb23cabe96ab6099e0d221f",
+  "rawFloor": 0.35,
+  "scope": "indoor-background",
+  "trainingContentSha256": "8a3c6fc0cca70abba67bbac4f39180be084e7559f517eb26ea84e66cb118250f",
+  "version": "1.0.0"
+}

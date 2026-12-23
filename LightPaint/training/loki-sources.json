@@ -1,0 +1,41 @@
+{
+  "schema": "OysterLightLab/Loki/FreshSourceAudit/1",
+  "scope": "Source digests only. No scoring, model selection or host images.",
+  "training": {
+    "source": "MITTrain",
+    "allowedCameras": 822,
+    "usedCameras": 806,
+    "buildings": 8,
+    "pairedConditionsPerCamera": 25,
+    "inputLights": 5,
+    "targetLights": 20,
+    "observations": 58237
+  },
+  "datasets": {
+    "MITTrain": {
+      "uniquePhotos": 20550,
+      "sortedDigestSHA256": "0eac715c2c35954d0192e4ebc3dd43610f78a0952181e7c17c9e8c8e17df2582"
+    },
+    "SyncLight": {
+      "uniquePhotos": 76,
+      "sortedDigestSHA256": "579add1031c871178ff4889ded9b167fdf4d6351c9a8d96d60807d5fa2434b5d"
+    },
+    "Middlebury": {
+      "uniquePhotos": 187,
+      "sortedDigestSHA256": "17848c0e8346eca1f86b275b0d9e1ae6156bf360fcdcafc8d9d62e7312c7621a"
+    },
+    "DiLiGenT102": {
+      "uniquePhotos": 9000,
+      "sortedDigestSHA256": "f57f331be2b0c245715666a1e450d4396fb1554529b2aafe69d25b65a6a116c2"
+    },
+    "OpenIllumination": {
+      "uniquePhotos": 1211,
+      "sortedDigestSHA256": "c0bd20a94dc33c0607e739c3a8311ea25008083ef81874332bb0b642b627e0a3"
+    }
+  },
+  "completePhotos": 31024,
+  "byteIdenticalRepeats": 0,
+  "scopeLimit": "Byte-level checks do not rule out visually similar or recompressed scenes. Data coverage is not a test result. The 10 excluded BALL pilot specimens and setup-only downloads are not counted.",
+  "olatMasks": 24,
+  "olatMissing": 91
+}

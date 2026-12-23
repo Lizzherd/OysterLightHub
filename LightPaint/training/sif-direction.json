@@ -1,0 +1,602 @@
+{
+  "version": "1.3.1-side.dev.1",
+  "target": "camera-right minus camera-left median-RGB cheek luminance, 0-255",
+  "threshold": 12.0,
+  "seed": 743,
+  "limits": {
+    "training": {
+      "coverage": 0.08,
+      "rightSign": 0.95,
+      "strongCorrect": 0.82,
+      "authors": 80
+    },
+    "validation": {
+      "coverage": 0.08,
+      "rightSign": 0.93,
+      "strongCorrect": 0.8,
+      "authors": 30
+    }
+  },
+  "inputs": {
+    "train": {
+      "images": 4563,
+      "works": 3453,
+      "authors": 1236,
+      "sources": {
+        "xhs": 73,
+        "dy": 214,
+        "mys": 4220,
+        "ppr": 56
+      }
+    },
+    "trainingDigest": "ab2399fe32e3500211e3698194dfee2ac3b3382ecaf09405c356b9674a57e384",
+    "detectorSha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "boxes": 13,
+    "features": 162,
+    "folds": [
+      {
+        "images": 1207,
+        "works": 935,
+        "authors": 319,
+        "sources": {
+          "xhs": 13,
+          "dy": 35,
+          "mys": 1149,
+          "ppr": 10
+        }
+      },
+      {
+        "images": 1357,
+        "works": 981,
+        "authors": 331,
+        "sources": {
+          "xhs": 34,
+          "dy": 59,
+          "mys": 1253,
+          "ppr": 11
+        }
+      },
+      {
+        "images": 935,
+        "works": 720,
+        "authors": 278,
+        "sources": {
+          "xhs": 17,
+          "dy": 71,
+          "mys": 835,
+          "ppr": 12
+        }
+      },
+      {
+        "images": 1064,
+        "works": 817,
+        "authors": 308,
+        "sources": {
+          "xhs": 9,
+          "dy": 49,
+          "mys": 983,
+          "ppr": 23
+        }
+      }
+    ],
+    "validation": {
+      "images": 1001,
+      "works": 748,
+      "authors": 282,
+      "sources": {
+        "xhs": 41,
+        "dy": 52,
+        "mys": 908
+      }
+    },
+    "validationDigest": "f94413bb204631179ace7373a1b68f0326a0bf8cda2dd798c5e11cd8d212bd43"
+  },
+  "candidate": {
+    "name": "contrastNet",
+    "selection": "max strongRecall after train-only 4-fold author screen",
+    "trainOOF": {
+      "pairedMedian": {
+        "threshold": 24.087200164794922,
+        "accepted": true,
+        "metrics": {
+          "images": 4563,
+          "authors": 582,
+          "availableAuthors": 1236,
+          "strongImages": 1839,
+          "triggered": 1141,
+          "coverage": 0.25005478851632695,
+          "rightSign": 0.9631901840490797,
+          "strongCorrect": 0.8282208588957055,
+          "weakTriggers": 179,
+          "strongWrong": 17,
+          "strongRecall": 0.5138662316476346,
+          "rightSignAuthorMean": 0.9573528609611082,
+          "strongCorrectAuthorMean": 0.8219083322176106,
+          "coverageAuthorMean": 0.26295390176377714,
+          "left": {
+            "count": 492,
+            "strongCorrect": 0.8638211382113821,
+            "rightSign": 0.9654471544715447
+          },
+          "right": {
+            "count": 649,
+            "strongCorrect": 0.8012326656394453,
+            "rightSign": 0.9614791987673343
+          }
+        }
+      },
+      "neighbors64": {
+        "threshold": 0.6583712375164033,
+        "accepted": true,
+        "metrics": {
+          "images": 4563,
+          "authors": 477,
+          "availableAuthors": 1236,
+          "strongImages": 1839,
+          "triggered": 867,
+          "coverage": 0.19000657462195925,
+          "rightSign": 0.9815455594002307,
+          "strongCorrect": 0.8235294117647058,
+          "weakTriggers": 147,
+          "strongWrong": 6,
+          "strongRecall": 0.38825448613376834,
+          "rightSignAuthorMean": 0.9771139063591894,
+          "strongCorrectAuthorMean": 0.8264076070679844,
+          "coverageAuthorMean": 0.19521864600440572,
+          "left": {
+            "count": 404,
+            "strongCorrect": 0.8217821782178217,
+            "rightSign": 0.9826732673267327
+          },
+          "right": {
+            "count": 463,
+            "strongCorrect": 0.8250539956803455,
+            "rightSign": 0.980561555075594
+          }
+        }
+      },
+      "ordinalNet": {
+        "threshold": 0.6623795306682586,
+        "accepted": true,
+        "metrics": {
+          "images": 4563,
+          "authors": 639,
+          "availableAuthors": 1236,
+          "strongImages": 1839,
+          "triggered": 1323,
+          "coverage": 0.28994082840236685,
+          "rightSign": 0.9743008314436886,
+          "strongCorrect": 0.8382464096749811,
+          "weakTriggers": 198,
+          "strongWrong": 16,
+          "strongRecall": 0.6030451332245785,
+          "rightSignAuthorMean": 0.9670618830830099,
+          "strongCorrectAuthorMean": 0.8256317647749573,
+          "coverageAuthorMean": 0.302839848751348,
+          "left": {
+            "count": 632,
+            "strongCorrect": 0.8338607594936709,
+            "rightSign": 0.9683544303797469
+          },
+          "right": {
+            "count": 691,
+            "strongCorrect": 0.8422575976845152,
+            "rightSign": 0.9797395079594791
+          }
+        }
+      },
+      "contrastNet": {
+        "threshold": 0.5114583206176758,
+        "accepted": true,
+        "metrics": {
+          "images": 4563,
+          "authors": 683,
+          "availableAuthors": 1236,
+          "strongImages": 1839,
+          "triggered": 1460,
+          "coverage": 0.3199649353495507,
+          "rightSign": 0.9691780821917808,
+          "strongCorrect": 0.8328767123287671,
+          "weakTriggers": 225,
+          "strongWrong": 19,
+          "strongRecall": 0.6612289287656336,
+          "rightSignAuthorMean": 0.963882877737197,
+          "strongCorrectAuthorMean": 0.8250064946441227,
+          "coverageAuthorMean": 0.3364451012635841,
+          "left": {
+            "count": 679,
+            "strongCorrect": 0.8350515463917526,
+            "rightSign": 0.96759941089838
+          },
+          "right": {
+            "count": 781,
+            "strongCorrect": 0.8309859154929577,
+            "rightSign": 0.970550576184379
+          }
+        }
+      },
+      "blend": {
+        "threshold": 0.5610829198360443,
+        "accepted": true,
+        "metrics": {
+          "images": 4563,
+          "authors": 666,
+          "availableAuthors": 1236,
+          "strongImages": 1839,
+          "triggered": 1415,
+          "coverage": 0.3101030024106947,
+          "rightSign": 0.9738515901060071,
+          "strongCorrect": 0.8303886925795053,
+          "weakTriggers": 225,
+          "strongWrong": 15,
+          "strongRecall": 0.6389342033713975,
+          "rightSignAuthorMean": 0.9702044306210973,
+          "strongCorrectAuthorMean": 0.8237343716510384,
+          "coverageAuthorMean": 0.32345977361818135,
+          "left": {
+            "count": 662,
+            "strongCorrect": 0.8308157099697885,
+            "rightSign": 0.972809667673716
+          },
+          "right": {
+            "count": 753,
+            "strongCorrect": 0.8300132802124834,
+            "rightSign": 0.9747675962815405
+          }
+        }
+      }
+    },
+    "hiddenWidths": [
+      64,
+      32
+    ],
+    "epochs": 24,
+    "seedsPerNet": 3,
+    "snapshotSha256": "5629c0a8f7aa5430851452451afeacbf5d160ccf10b32c8aef418d16af8b235f"
+  },
+  "performance": {
+    "fit": {
+      "device": "cuda:0",
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "torch": "2.10.0+cu128",
+      "cuda": "12.8",
+      "allocatedPeakMiB": 86.052,
+      "reservedPeakMiB": 112.0,
+      "tf32": false,
+      "cpuThreads": 1
+    },
+    "sample": {
+      "metric": "squared L2 and sorted top-k on resident float32 tensors",
+      "queries": 512,
+      "bankRows": 6712,
+      "dimensions": 162,
+      "k": 64,
+      "batch": 128,
+      "warmups": 2,
+      "measurements": 7,
+      "medianMs": {
+        "cpu": 28.8841,
+        "cuda": 1.0734
+      },
+      "speedup": 26.91,
+      "top1Matches": 512,
+      "topKSetMatches": 512,
+      "maxDistanceError": 0.00012207
+    },
+    "fitWallSeconds": 32.35,
+    "validate": {
+      "device": "cuda:0",
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "torch": "2.10.0+cu128",
+      "cuda": "12.8",
+      "allocatedPeakMiB": 59.659,
+      "reservedPeakMiB": 78.0,
+      "tf32": false,
+      "cpuThreads": 1
+    }
+  },
+  "validation": {
+    "pairedMedian": {
+      "images": 1001,
+      "authors": 138,
+      "availableAuthors": 282,
+      "strongImages": 398,
+      "triggered": 235,
+      "coverage": 0.23476523476523475,
+      "rightSign": 0.948936170212766,
+      "strongCorrect": 0.825531914893617,
+      "weakTriggers": 36,
+      "strongWrong": 5,
+      "strongRecall": 0.48743718592964824,
+      "rightSignAuthorMean": 0.9279388083735909,
+      "strongCorrectAuthorMean": 0.7957729468599034,
+      "coverageAuthorMean": 0.2738970805151392,
+      "left": {
+        "count": 112,
+        "strongCorrect": 0.8392857142857143,
+        "rightSign": 0.9553571428571429
+      },
+      "right": {
+        "count": 123,
+        "strongCorrect": 0.8130081300813008,
+        "rightSign": 0.943089430894309
+      },
+      "strongCorrectAuthor95": [
+        0.7291002415458937,
+        0.8570229468599033
+      ],
+      "rightSignAuthor95": [
+        0.8860607890499195,
+        0.967793880837359
+      ],
+      "maxFeatureFlipMismatch": 0.0,
+      "flippedTriggerMismatch": 0,
+      "accepted": false
+    },
+    "neighbors64": {
+      "images": 1001,
+      "authors": 128,
+      "availableAuthors": 282,
+      "strongImages": 398,
+      "triggered": 221,
+      "coverage": 0.22077922077922077,
+      "rightSign": 0.9819004524886877,
+      "strongCorrect": 0.8144796380090498,
+      "weakTriggers": 40,
+      "strongWrong": 1,
+      "strongRecall": 0.45226130653266333,
+      "rightSignAuthorMean": 0.98671875,
+      "strongCorrectAuthorMean": 0.8029296875,
+      "coverageAuthorMean": 0.2507138321128671,
+      "left": {
+        "count": 116,
+        "strongCorrect": 0.8103448275862069,
+        "rightSign": 0.9827586206896551
+      },
+      "right": {
+        "count": 105,
+        "strongCorrect": 0.819047619047619,
+        "rightSign": 0.9809523809523809
+      },
+      "strongCorrectAuthor95": [
+        0.7344807942708333,
+        0.8640673828125
+      ],
+      "rightSignAuthor95": [
+        0.9671875000000001,
+        0.9986979166666666
+      ],
+      "maxFeatureFlipMismatch": 0.0,
+      "flippedTriggerMismatch": 0,
+      "accepted": true
+    },
+    "ordinalNet": {
+      "images": 1001,
+      "authors": 155,
+      "availableAuthors": 282,
+      "strongImages": 398,
+      "triggered": 303,
+      "coverage": 0.3026973026973027,
+      "rightSign": 0.9735973597359736,
+      "strongCorrect": 0.8514851485148515,
+      "weakTriggers": 43,
+      "strongWrong": 2,
+      "strongRecall": 0.6482412060301508,
+      "rightSignAuthorMean": 0.9691397849462365,
+      "strongCorrectAuthorMean": 0.833952892985151,
+      "coverageAuthorMean": 0.32769988288179885,
+      "left": {
+        "count": 152,
+        "strongCorrect": 0.8355263157894737,
+        "rightSign": 0.9671052631578947
+      },
+      "right": {
+        "count": 151,
+        "strongCorrect": 0.8675496688741722,
+        "rightSign": 0.9801324503311258
+      },
+      "strongCorrectAuthor95": [
+        0.7828755760368664,
+        0.8814809267793138
+      ],
+      "rightSignAuthor95": [
+        0.9433333333333334,
+        0.9901129032258065
+      ],
+      "maxFeatureFlipMismatch": 0.0,
+      "flippedTriggerMismatch": 0,
+      "accepted": true
+    },
+    "contrastNet": {
+      "images": 1001,
+      "authors": 168,
+      "availableAuthors": 282,
+      "strongImages": 398,
+      "triggered": 347,
+      "coverage": 0.34665334665334663,
+      "rightSign": 0.9567723342939481,
+      "strongCorrect": 0.7953890489913544,
+      "weakTriggers": 66,
+      "strongWrong": 5,
+      "strongRecall": 0.6934673366834171,
+      "rightSignAuthorMean": 0.9482524420024421,
+      "strongCorrectAuthorMean": 0.7785300017442874,
+      "coverageAuthorMean": 0.3837137133417572,
+      "left": {
+        "count": 178,
+        "strongCorrect": 0.7921348314606742,
+        "rightSign": 0.9550561797752809
+      },
+      "right": {
+        "count": 169,
+        "strongCorrect": 0.7988165680473372,
+        "rightSign": 0.9585798816568047
+      },
+      "strongCorrectAuthor95": [
+        0.725203018707483,
+        0.8323019416099773
+      ],
+      "rightSignAuthor95": [
+        0.9162087912087913,
+        0.9758779761904761
+      ],
+      "maxFeatureFlipMismatch": 0.0,
+      "flippedTriggerMismatch": 0,
+      "accepted": false
+    },
+    "blend": {
+      "images": 1001,
+      "authors": 165,
+      "availableAuthors": 282,
+      "strongImages": 398,
+      "triggered": 335,
+      "coverage": 0.33466533466533466,
+      "rightSign": 0.9701492537313433,
+      "strongCorrect": 0.8298507462686567,
+      "weakTriggers": 54,
+      "strongWrong": 3,
+      "strongRecall": 0.6984924623115578,
+      "rightSignAuthorMean": 0.9629292929292929,
+      "strongCorrectAuthorMean": 0.8084868162140889,
+      "coverageAuthorMean": 0.3649494203023285,
+      "left": {
+        "count": 169,
+        "strongCorrect": 0.834319526627219,
+        "rightSign": 0.9704142011834319
+      },
+      "right": {
+        "count": 166,
+        "strongCorrect": 0.8253012048192772,
+        "rightSign": 0.9698795180722891
+      },
+      "strongCorrectAuthor95": [
+        0.7535616555162009,
+        0.8568036042240588
+      ],
+      "rightSignAuthor95": [
+        0.9361616161616162,
+        0.9856616161616161
+      ],
+      "maxFeatureFlipMismatch": 0.0,
+      "flippedTriggerMismatch": 0,
+      "accepted": true
+    }
+  },
+  "diagnosticsVersusPairedMedian": {
+    "fixedThresholds": {
+      "strongCorrect": {
+        "delta": -0.03014286590226256,
+        "authorBootstrap95": [
+          -0.07698091299453312,
+          0.013999753762029856
+        ]
+      },
+      "strongRecall": {
+        "delta": 0.20603015075376885,
+        "authorBootstrap95": [
+          0.15749651015228436,
+          0.25737966433222087
+        ]
+      }
+    },
+    "pairedMedianAtMatchedCoverage": {
+      "images": 1001,
+      "authors": 168,
+      "availableAuthors": 282,
+      "strongImages": 398,
+      "triggered": 347,
+      "coverage": 0.34665334665334663,
+      "rightSign": 0.9365994236311239,
+      "strongCorrect": 0.7636887608069164,
+      "weakTriggers": 76,
+      "strongWrong": 6,
+      "strongRecall": 0.6658291457286433,
+      "rightSignAuthorMean": 0.9258007369614513,
+      "strongCorrectAuthorMean": 0.7448341836734694,
+      "coverageAuthorMean": 0.3671455570546814,
+      "left": {
+        "count": 164,
+        "strongCorrect": 0.7621951219512195,
+        "rightSign": 0.9329268292682927
+      },
+      "right": {
+        "count": 183,
+        "strongCorrect": 0.7650273224043715,
+        "rightSign": 0.9398907103825137
+      }
+    },
+    "matchedCoverage": {
+      "strongCorrect": {
+        "delta": 0.03170028818443804,
+        "authorBootstrap95": [
+          -0.010747978265886967,
+          0.07326555897000311
+        ]
+      },
+      "strongRecall": {
+        "delta": 0.027638190954773822,
+        "authorBootstrap95": [
+          -0.023197374730280534,
+          0.08031530393024142
+        ]
+      }
+    },
+    "pose": {
+      "lowYawRoll": {
+        "images": 796,
+        "authors": 143,
+        "availableAuthors": 256,
+        "strongImages": 302,
+        "triggered": 251,
+        "coverage": 0.31532663316582915,
+        "rightSign": 0.9601593625498008,
+        "strongCorrect": 0.8087649402390438,
+        "weakTriggers": 44,
+        "strongWrong": 4,
+        "strongRecall": 0.6721854304635762,
+        "rightSignAuthorMean": 0.9532634032634032,
+        "strongCorrectAuthorMean": 0.7828671328671328,
+        "coverageAuthorMean": 0.36747546009954096,
+        "left": {
+          "count": 127,
+          "strongCorrect": 0.8188976377952756,
+          "rightSign": 0.968503937007874
+        },
+        "right": {
+          "count": 124,
+          "strongCorrect": 0.7983870967741935,
+          "rightSign": 0.9516129032258065
+        }
+      },
+      "highYawOrRoll": {
+        "images": 205,
+        "authors": 66,
+        "availableAuthors": 107,
+        "strongImages": 96,
+        "triggered": 96,
+        "coverage": 0.4682926829268293,
+        "rightSign": 0.9479166666666666,
+        "strongCorrect": 0.7604166666666666,
+        "weakTriggers": 22,
+        "strongWrong": 1,
+        "strongRecall": 0.7604166666666666,
+        "rightSignAuthorMean": 0.946969696969697,
+        "strongCorrectAuthorMean": 0.746969696969697,
+        "coverageAuthorMean": 0.4918558077436583,
+        "left": {
+          "count": 51,
+          "strongCorrect": 0.7254901960784313,
+          "rightSign": 0.9215686274509803
+        },
+        "right": {
+          "count": 45,
+          "strongCorrect": 0.8,
+          "rightSign": 0.9777777777777777
+        }
+      }
+    }
+  },
+  "status": "rejected",
+  "production": false,
+  "scope": "No test, external or new-author evaluation. A brighter cheek is not a light-source direction."
+}

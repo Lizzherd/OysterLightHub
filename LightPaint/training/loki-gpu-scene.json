@@ -1,0 +1,472 @@
+{
+  "branch": "Loki",
+  "version": "1.4.0",
+  "status": "validationOnly",
+  "deployed": "1.2.0",
+  "scope": "Three validation buildings only. No test was opened by this candidate.",
+  "training": {
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "seeds": [
+      743,
+      1129,
+      2019
+    ],
+    "epochsEach": 80,
+    "batch": 1024,
+    "stepsEach": 1760,
+    "trainingRows": 22097,
+    "validationRows": 4315,
+    "layers": [
+      46,
+      64,
+      48,
+      15
+    ],
+    "peakAllocatedMiB": 72.562988,
+    "peakReservedMiB": 90.0,
+    "maxExportDifference": 2.5e-05
+  },
+  "targets": [
+    "directionRange",
+    "directionRangeTail",
+    "highlightSpan",
+    "temporaryBrightPercent",
+    "medianLuma"
+  ],
+  "audit": {
+    "train": {
+      "sha256": "71cb7c10d226e817ee169884dcc59ae6096c4fc25e799092d6facd41f21d4fa0",
+      "scenes": 822,
+      "buildings": 8,
+      "regions": 4576,
+      "sourceFrames": 4110,
+      "targetFrames": 16440,
+      "sceneSources": 22880
+    },
+    "validation": {
+      "sha256": "d1f7923392a1f5d896b42a7cbdaace785e9d77cc21a859c690ff9ac17bcbf97d",
+      "scenes": 163,
+      "buildings": 3,
+      "regions": 902,
+      "sourceFrames": 815,
+      "targetFrames": 3260,
+      "sceneSources": 4510
+    }
+  },
+  "validation": {
+    "1.0.0": {
+      "mae": [
+        16.009978,
+        21.533801,
+        24.460949,
+        21.920229,
+        38.971303
+      ],
+      "pinball": [
+        6.947994,
+        9.192235,
+        10.572904,
+        9.273805,
+        16.575056
+      ],
+      "coverage": [
+        0.461348,
+        0.459849,
+        0.451849,
+        0.478197,
+        0.494982
+      ],
+      "gainVsOldPct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "meanGainVsOldPct": 0.0,
+      "meanGainVsRecomputedPct": -2.681984,
+      "meanPinballGainVsOldPct": 0.0,
+      "meanPinballGainVsRecomputedPct": -2.1655,
+      "gainByBuildingVsOldPct": {
+        "joy": 0.0,
+        "marlborough": 0.0,
+        "west": 0.0
+      }
+    },
+    "1.0.1": {
+      "mae": [
+        15.362642,
+        21.29465,
+        24.470209,
+        20.254622,
+        39.015135
+      ],
+      "pinball": [
+        6.743344,
+        9.111414,
+        10.585111,
+        8.671074,
+        16.563479
+      ],
+      "coverage": [
+        0.479225,
+        0.50973,
+        0.450542,
+        0.472977,
+        0.497225
+      ],
+      "gainVsOldPct": [
+        4.043331,
+        1.110587,
+        -0.037858,
+        7.598494,
+        -0.112473
+      ],
+      "meanGainVsOldPct": 2.520416,
+      "meanGainVsRecomputedPct": 0.0,
+      "meanPinballGainVsOldPct": 2.055672,
+      "meanPinballGainVsRecomputedPct": 0.0,
+      "gainByBuildingVsOldPct": {
+        "joy": 1.603687,
+        "marlborough": 4.294064,
+        "west": 1.257093
+      }
+    },
+    "1.2.0": {
+      "mae": [
+        14.202862,
+        18.801263,
+        13.948693,
+        17.110685,
+        18.020995
+      ],
+      "pinball": [
+        6.146898,
+        8.13078,
+        6.083129,
+        7.359725,
+        7.895651
+      ],
+      "coverage": [
+        0.466187,
+        0.473395,
+        0.50702,
+        0.462369,
+        0.51954
+      ],
+      "gainVsOldPct": [
+        11.287435,
+        12.68953,
+        42.975667,
+        21.941122,
+        53.758294
+      ],
+      "meanGainVsOldPct": 28.53041,
+      "meanGainVsRecomputedPct": 26.317579,
+      "meanPinballGainVsOldPct": 27.7092,
+      "meanPinballGainVsRecomputedPct": 25.918629,
+      "gainByBuildingVsOldPct": {
+        "joy": 27.445639,
+        "marlborough": 30.43798,
+        "west": 27.110705
+      },
+      "checks": {
+        "threePercentVsOld": true,
+        "threePercentVsRecomputed": true,
+        "noTargetWorseVsOld": true,
+        "allBuildingsImproveVsOld": true,
+        "pinballNoWorseVsOld": true,
+        "pinballNoWorseVsRecomputed": true
+      },
+      "passed": true
+    },
+    "1.4.0": {
+      "mae": [
+        13.510421,
+        18.036855,
+        13.718669,
+        17.262626,
+        18.355665
+      ],
+      "pinball": [
+        5.890899,
+        7.837087,
+        5.992695,
+        7.426561,
+        7.992845
+      ],
+      "coverage": [
+        0.424526,
+        0.409355,
+        0.454946,
+        0.416073,
+        0.435681
+      ],
+      "gainVsOldPct": [
+        15.612498,
+        16.239337,
+        43.916041,
+        21.247966,
+        52.899533
+      ],
+      "meanGainVsOldPct": 29.983075,
+      "meanGainVsRecomputedPct": 27.803388,
+      "meanPinballGainVsOldPct": 28.994754,
+      "meanPinballGainVsRecomputedPct": 27.221915,
+      "gainByBuildingVsOldPct": {
+        "joy": 28.995917,
+        "marlborough": 31.872213,
+        "west": 28.533255
+      },
+      "checks": {
+        "threePercentVsOld": true,
+        "threePercentVsRecomputed": true,
+        "noTargetWorseVsOld": true,
+        "allBuildingsImproveVsOld": true,
+        "pinballNoWorseVsOld": true,
+        "pinballNoWorseVsRecomputed": true
+      },
+      "passed": true
+    }
+  },
+  "candidateSha256": "2ff51f786e121faea30e85d4cd5faea9cd14d50979a90e0aae9626edcaa79241",
+  "deployedSha256": "2df095e0fd61730316e49aafee63e0f83ccbb055bbba4941786ed54336df27c7",
+  "versusDeployed": {
+    "meanGainPct": 1.569013,
+    "gainByTargetPct": [
+      4.875367,
+      4.065729,
+      1.649074,
+      -0.887991,
+      -1.857112
+    ],
+    "gainByBuildingPct": {
+      "joy": 2.163402,
+      "marlborough": 0.818899,
+      "west": 1.754343
+    },
+    "meanPinballGainPct": 1.424865,
+    "checksWithDeployedAsOld": {
+      "threePercentVsOld": false,
+      "threePercentVsRecomputed": true,
+      "noTargetWorseVsOld": false,
+      "allBuildingsImproveVsOld": true,
+      "pinballNoWorseVsOld": true,
+      "pinballNoWorseVsRecomputed": true
+    }
+  },
+  "validationByMaterial": {
+    "cardboard": {
+      "regionCount": 46,
+      "gainVsOldPct": 29.224099,
+      "byTargetPct": [
+        12.96879,
+        21.671667,
+        49.923065,
+        18.035359,
+        43.521615
+      ]
+    },
+    "carpet": {
+      "regionCount": 4,
+      "gainVsOldPct": 47.347965,
+      "byTargetPct": [
+        52.502507,
+        64.521001,
+        53.709365,
+        -4.695736,
+        70.702688
+      ]
+    },
+    "ceramic": {
+      "regionCount": 42,
+      "gainVsOldPct": 43.434322,
+      "byTargetPct": [
+        38.982165,
+        46.3328,
+        50.216823,
+        14.015316,
+        67.624506
+      ]
+    },
+    "clearPlastic": {
+      "regionCount": 29,
+      "gainVsOldPct": 27.221189,
+      "byTargetPct": [
+        20.666781,
+        20.573356,
+        43.417009,
+        9.140222,
+        42.308579
+      ]
+    },
+    "fabric": {
+      "regionCount": 105,
+      "gainVsOldPct": 34.836507,
+      "byTargetPct": [
+        14.785484,
+        13.519676,
+        55.062516,
+        33.869907,
+        56.944949
+      ]
+    },
+    "foliage": {
+      "regionCount": 9,
+      "gainVsOldPct": 11.646293,
+      "byTargetPct": [
+        4.977794,
+        -20.439832,
+        0.238206,
+        32.714212,
+        40.741083
+      ]
+    },
+    "glass": {
+      "regionCount": 52,
+      "gainVsOldPct": 17.614694,
+      "byTargetPct": [
+        -11.854496,
+        -8.460844,
+        44.490798,
+        13.694345,
+        50.203666
+      ]
+    },
+    "leather": {
+      "regionCount": 26,
+      "gainVsOldPct": 20.999496,
+      "byTargetPct": [
+        12.214892,
+        4.649376,
+        30.98903,
+        7.624611,
+        49.519571
+      ]
+    },
+    "linoleum": {
+      "regionCount": 5,
+      "gainVsOldPct": 30.692096,
+      "byTargetPct": [
+        31.006344,
+        -7.454495,
+        48.210339,
+        26.688355,
+        55.009937
+      ]
+    },
+    "marble": {
+      "regionCount": 25,
+      "gainVsOldPct": 28.714817,
+      "byTargetPct": [
+        2.63336,
+        4.149089,
+        35.712201,
+        36.476633,
+        64.602802
+      ]
+    },
+    "metal": {
+      "regionCount": 100,
+      "gainVsOldPct": 31.832145,
+      "byTargetPct": [
+        22.490722,
+        24.695649,
+        42.230964,
+        9.816125,
+        59.927266
+      ]
+    },
+    "painted": {
+      "regionCount": 141,
+      "gainVsOldPct": 24.025172,
+      "byTargetPct": [
+        20.906493,
+        14.269439,
+        40.734126,
+        7.343769,
+        36.87203
+      ]
+    },
+    "paper": {
+      "regionCount": 49,
+      "gainVsOldPct": 24.793645,
+      "byTargetPct": [
+        -0.727432,
+        7.713204,
+        50.277069,
+        12.714541,
+        53.990843
+      ]
+    },
+    "plastic": {
+      "regionCount": 101,
+      "gainVsOldPct": 33.488157,
+      "byTargetPct": [
+        10.136383,
+        10.454522,
+        56.375385,
+        24.121255,
+        66.353239
+      ]
+    },
+    "rubber": {
+      "regionCount": 7,
+      "gainVsOldPct": 26.629823,
+      "byTargetPct": [
+        18.497082,
+        30.591009,
+        11.861413,
+        14.386629,
+        57.812982
+      ]
+    },
+    "sponge": {
+      "regionCount": 12,
+      "gainVsOldPct": 26.558793,
+      "byTargetPct": [
+        -25.373754,
+        9.89377,
+        58.068973,
+        32.551356,
+        57.653621
+      ]
+    },
+    "tile": {
+      "regionCount": 28,
+      "gainVsOldPct": 33.461096,
+      "byTargetPct": [
+        17.361284,
+        6.620412,
+        32.592305,
+        36.192373,
+        74.539106
+      ]
+    },
+    "wicker": {
+      "regionCount": 28,
+      "gainVsOldPct": 36.258824,
+      "byTargetPct": [
+        21.400686,
+        27.367351,
+        45.463241,
+        35.080724,
+        51.982119
+      ]
+    },
+    "wood": {
+      "regionCount": 62,
+      "gainVsOldPct": 43.17718,
+      "byTargetPct": [
+        25.671039,
+        35.537785,
+        39.112408,
+        50.382198,
+        65.182468
+      ]
+    }
+  },
+  "extraFeatureDigest": "f121766d1f6cb2034c5cdcd854df0582cac94c3fb429a40af7f885d2137e4e50"
+}

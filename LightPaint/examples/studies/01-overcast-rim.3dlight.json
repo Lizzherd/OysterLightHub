@@ -53,6 +53,24 @@
       },
       "shadowGuidance": "明暗交界宽，环境遮蔽和接触阴影仍然存在。避免同一强度的整片提亮。",
       "reflectionGuidance": "粗糙材质有连续渐变，光滑材质保留天空或窗面形状的宽高光。",
+      "paintIntent": {
+        "towardLight": {
+          "right": -0.395409,
+          "down": -0.707107,
+          "towardCamera": 0.586218
+        },
+        "angularSizeDeg": [
+          null,
+          null
+        ],
+        "rotationDeg": 0,
+        "beamWidthAtSubjectM": null,
+        "diffusion": null,
+        "grid": null,
+        "texture": "none",
+        "edgeCue": "软光",
+        "active": true
+      },
       "warnings": [],
       "referenceUrls": [
         "https://theasc.com/post/shot-craft/light-quality-101/",
@@ -158,6 +176,24 @@
       },
       "shadowGuidance": "常见工作距离偏硬，鼻影与颌影边界清楚。靠近或增大有效口径会加宽过渡。",
       "reflectionGuidance": "油脂、皮革与金属高光较集中，控制亮度以免皮肤细节过曝。",
+      "paintIntent": {
+        "towardLight": {
+          "right": 0.666369,
+          "down": -0.469472,
+          "towardCamera": -0.579266
+        },
+        "angularSizeDeg": [
+          5.01,
+          5.01
+        ],
+        "rotationDeg": 0,
+        "beamWidthAtSubjectM": 3.058,
+        "diffusion": null,
+        "grid": false,
+        "texture": "none",
+        "edgeCue": "清晰",
+        "active": true
+      },
       "warnings": [],
       "referenceUrls": [
         "https://broncolor.swiss/news/famous-five-what-is-coverage-edge-transfer-shadow-definition-shadow-contrast-highlights",
@@ -217,7 +253,8 @@
     "environment": [],
     "outputRequirements": [],
     "skylight": null,
-    "lightOrder": "逐盏处理 active 为 true 的灯。selected 仅表示面板当前选中的光源，不代表主光或唯一有效光。",
+    "lightOrder": "仅参考 active 为 true 的灯。selected 只代表面板选择。可按实际照片合并灯光、拆分反射与明暗层，或省略已满足、被遮挡的效果。",
+    "paintIntent": "towardLight 是朝向灯的相机坐标单位向量，画面向右、向下、朝相机为正。两轴视角和格栅提示光质与范围。须根据局部法线、介质、材质和遮挡判断受光，不直接换算笔宽、流量或图层数量。",
     "coordinateFrame": "主体中心 (0,2,0)，+X 向画面右，+Y 向上，+Z 向相机。水平角从 +Z 向 +X 增加，垂直角从 +Y 起算。位置单位为场景单位。",
     "scale": "metersPerUnit 是用户可校准的比例，默认每单位 0.30 m。自然光距离不参与物理衰减。亮度为相对创作值。",
     "lightQuality": "以有效光源视角 12° 为软硬分界的绘光经验规则。主分类取较窄一轴。两轴不同时优先按 widthAxis 和 heightAxis 各自的视角与半影处理。rotationDeg 表示从主体看向灯面时顺时针角度，0° 时高轴向上。半影宽度是假设遮挡物与平行承影面相距 10 cm 的几何近似，须按真实间距调整。",
