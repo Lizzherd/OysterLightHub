@@ -1,0 +1,132 @@
+{
+  "version": "1.2.0-guard.dev.1",
+  "mode": "corroborated",
+  "protocol": "bacf55def2abc061ecf061de72292fbf751b2484ea614524bd488ee5139356e6",
+  "scriptDigest": "5c8354e4e670e9eabeb7569243f4dd990cec1d4c3c36bb62ccecc2ac446c7da6",
+  "developmentDigest": "b3a0ef45e742df7133aee8f2c7aea81dc435ef39a172b22a8f1894c74c039a27",
+  "note": "Author-weighted reduction in coverage, percentage points. Positive for controls means unwanted loss. Translated marks are sensitivity probes, not ground truth. Independent of acceptance gates.",
+  "development": {
+    "allOcclusions": {
+      "authors": 45,
+      "frames": 56,
+      "meanPoints": {
+        "centre": 9.27459461475533,
+        "left": 9.097557767146437,
+        "right": 9.243378625511339,
+        "above": 8.745742239197781,
+        "below": 9.082859157853314
+      },
+      "oneAccountRemoved": {
+        "min": 7.212653583272497,
+        "max": 9.48538085599977
+      }
+    },
+    "handOrProp": {
+      "authors": 18,
+      "frames": 18,
+      "meanPoints": {
+        "centre": 25.280091625576237,
+        "left": 25.00203873505505,
+        "right": 25.639019214788405,
+        "above": 25.13877117806797,
+        "below": 24.81576012305387
+      },
+      "oneAccountRemoved": {
+        "min": 21.66263469154353,
+        "max": 26.767155838845426
+      }
+    },
+    "cheekControl": {
+      "authors": 45,
+      "frames": 56,
+      "meanPoints": {
+        "centre": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "above": 0.0,
+        "below": 0.0
+      },
+      "oneAccountRemoved": {
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "eyeControl": {
+      "authors": 41,
+      "frames": 51,
+      "meanPoints": {
+        "centre": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "above": 0.0,
+        "below": 0.0
+      },
+      "oneAccountRemoved": {
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "confirmation": {
+    "allOcclusions": {
+      "authors": 43,
+      "frames": 59,
+      "meanPoints": {
+        "centre": 1.3604729605744446,
+        "left": 1.1842345601182627,
+        "right": 1.474470838463052,
+        "above": 1.4995304048829252,
+        "below": 1.17958675814847
+      },
+      "oneAccountRemoved": {
+        "min": 0.7240583253393256,
+        "max": 1.392865173921455
+      }
+    },
+    "handOrProp": {
+      "authors": 17,
+      "frames": 18,
+      "meanPoints": {
+        "centre": 10.846568518740312,
+        "left": 10.87913061882321,
+        "right": 10.673712664179345,
+        "above": 11.426322831737679,
+        "below": 10.02399079072439
+      },
+      "oneAccountRemoved": {
+        "min": 6.089696442465931,
+        "max": 11.524479051161583
+      }
+    },
+    "cheekControl": {
+      "authors": 43,
+      "frames": 58,
+      "meanPoints": {
+        "centre": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "above": 0.0,
+        "below": 0.0
+      },
+      "oneAccountRemoved": {
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "eyeControl": {
+      "authors": 42,
+      "frames": 58,
+      "meanPoints": {
+        "centre": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "above": 0.0,
+        "below": 0.0
+      },
+      "oneAccountRemoved": {
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  }
+}

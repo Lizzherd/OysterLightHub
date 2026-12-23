@@ -1,0 +1,348 @@
+{
+  "protocol": "abf1e17ff3814b8641b4e0dcb2279d27d38cd0d8ea3b8ba1ea4932850649d841",
+  "versions": [
+    "1.2.0",
+    "1.8.0",
+    "1.11.0"
+  ],
+  "material": "plastic",
+  "scope": "Training inputs only. Frozen fitted profiles. No target values or held-out scores. Movement, not prediction error.",
+  "unit": "Highlight span on the 0-255 scale. Positive signed changes mean a higher prediction after cropping. Large movement at either sign is at least eight. Absolute effects may cancel in the signed sum.",
+  "design": "Same observed material pixels and quantiles, no change of light or exposure. Two diagnostics swap scene statistics and local context. Control parity is mandatory.",
+  "inputs": {
+    "cameras": 593,
+    "patches": 2033,
+    "observations": 10150,
+    "decodedImages": 2961
+  },
+  "results": [
+    {
+      "window": [
+        189,
+        126
+      ],
+      "tooLarge": 1184,
+      "refusedExposure": 167,
+      "allValid": {
+        "observations": 8799,
+        "patches": 1796,
+        "cameras": 546,
+        "buildings": 8,
+        "effectiveCameras": 367.010647,
+        "sparse": false,
+        "medianPatchAreaPct": [
+          0.76,
+          2.9919
+        ],
+        "absoluteShift": [
+          1.127682,
+          2.281789,
+          2.917354
+        ],
+        "signedShift": [
+          0.389374,
+          1.696955,
+          2.133938
+        ],
+        "absoluteEndpointShift": [
+          1.393874,
+          2.450655,
+          3.096332
+        ],
+        "largeShiftPct": [
+          2.065019,
+          2.663188,
+          5.062156
+        ],
+        "sceneContribution": [
+          1.127682,
+          1.430002,
+          1.829779
+        ],
+        "localContribution": [
+          0,
+          1.665098,
+          2.203657
+        ],
+        "cropWithOriginalScene": [
+          0,
+          1.731674,
+          2.301062
+        ],
+        "originalWithCropScene": [
+          1.127682,
+          1.412368,
+          1.815319
+        ]
+      },
+      "shared": {
+        "observations": 6377,
+        "patches": 1322,
+        "cameras": 482,
+        "buildings": 8,
+        "effectiveCameras": 338.194255,
+        "sparse": false,
+        "medianPatchAreaPct": [
+          0.50825,
+          2.0009
+        ],
+        "absoluteShift": [
+          1.030992,
+          1.993816,
+          2.61016
+        ],
+        "signedShift": [
+          0.29344,
+          1.491476,
+          1.938429
+        ],
+        "absoluteEndpointShift": [
+          1.301676,
+          2.148835,
+          2.757529
+        ],
+        "largeShiftPct": [
+          1.797941,
+          1.972859,
+          3.93343
+        ],
+        "sceneContribution": [
+          1.030992,
+          1.366852,
+          1.775267
+        ],
+        "localContribution": [
+          0,
+          1.392907,
+          1.869593
+        ],
+        "cropWithOriginalScene": [
+          0,
+          1.443326,
+          1.945667
+        ],
+        "originalWithCropScene": [
+          1.030992,
+          1.360708,
+          1.778983
+        ]
+      },
+      "smallToLarge": {
+        "observations": 1437,
+        "patches": 294,
+        "cameras": 227,
+        "buildings": 8,
+        "effectiveCameras": 114.856539,
+        "sparse": false,
+        "medianPatchAreaPct": [
+          4.0971,
+          16.1292
+        ],
+        "absoluteShift": [
+          1.711876,
+          3.248333,
+          3.864073
+        ],
+        "signedShift": [
+          0.895245,
+          2.486555,
+          2.860693
+        ],
+        "absoluteEndpointShift": [
+          1.82563,
+          3.441433,
+          4.142709
+        ],
+        "largeShiftPct": [
+          4.540244,
+          5.222662,
+          7.92604
+        ],
+        "sceneContribution": [
+          1.711876,
+          1.743917,
+          2.094147
+        ],
+        "localContribution": [
+          0,
+          2.573116,
+          3.260117
+        ],
+        "cropWithOriginalScene": [
+          0,
+          2.722732,
+          3.464279
+        ],
+        "originalWithCropScene": [
+          1.711876,
+          1.710137,
+          2.040898
+        ]
+      }
+    },
+    {
+      "window": [
+        96,
+        64
+      ],
+      "tooLarge": 3550,
+      "refusedExposure": 209,
+      "allValid": {
+        "observations": 6391,
+        "patches": 1322,
+        "cameras": 482,
+        "buildings": 8,
+        "effectiveCameras": 338.194255,
+        "sparse": false,
+        "medianPatchAreaPct": [
+          0.50825,
+          7.75555
+        ],
+        "absoluteShift": [
+          1.491615,
+          3.155941,
+          4.078179
+        ],
+        "signedShift": [
+          0.681228,
+          2.37116,
+          2.960286
+        ],
+        "absoluteEndpointShift": [
+          1.856455,
+          3.419747,
+          4.348954
+        ],
+        "largeShiftPct": [
+          3.151756,
+          5.824972,
+          10.487276
+        ],
+        "sceneContribution": [
+          1.491615,
+          1.810377,
+          2.369283
+        ],
+        "localContribution": [
+          0,
+          2.601015,
+          3.464775
+        ],
+        "cropWithOriginalScene": [
+          0,
+          2.835248,
+          3.806213
+        ],
+        "originalWithCropScene": [
+          1.491615,
+          1.78185,
+          2.325398
+        ]
+      },
+      "shared": {
+        "observations": 6377,
+        "patches": 1322,
+        "cameras": 482,
+        "buildings": 8,
+        "effectiveCameras": 338.194255,
+        "sparse": false,
+        "medianPatchAreaPct": [
+          0.50825,
+          7.75555
+        ],
+        "absoluteShift": [
+          1.493523,
+          3.155215,
+          4.078208
+        ],
+        "signedShift": [
+          0.681516,
+          2.369138,
+          2.958581
+        ],
+        "absoluteEndpointShift": [
+          1.857146,
+          3.419671,
+          4.349358
+        ],
+        "largeShiftPct": [
+          3.15676,
+          5.850718,
+          10.498432
+        ],
+        "sceneContribution": [
+          1.493523,
+          1.81002,
+          2.368714
+        ],
+        "localContribution": [
+          0,
+          2.601544,
+          3.465732
+        ],
+        "cropWithOriginalScene": [
+          0,
+          2.834808,
+          3.805514
+        ],
+        "originalWithCropScene": [
+          1.493523,
+          1.780816,
+          2.323902
+        ]
+      },
+      "smallToLarge": {
+        "observations": 2616,
+        "patches": 539,
+        "cameras": 319,
+        "buildings": 8,
+        "effectiveCameras": 228.760473,
+        "sparse": false,
+        "medianPatchAreaPct": [
+          1.1349,
+          17.3177
+        ],
+        "absoluteShift": [
+          1.670285,
+          3.620768,
+          4.531879
+        ],
+        "signedShift": [
+          0.997638,
+          2.540819,
+          2.988207
+        ],
+        "absoluteEndpointShift": [
+          2.042346,
+          3.9387,
+          4.877357
+        ],
+        "largeShiftPct": [
+          3.813188,
+          8.044819,
+          12.687287
+        ],
+        "sceneContribution": [
+          1.670285,
+          2.006186,
+          2.537702
+        ],
+        "localContribution": [
+          0,
+          2.997063,
+          3.913776
+        ],
+        "cropWithOriginalScene": [
+          0,
+          3.239951,
+          4.262766
+        ],
+        "originalWithCropScene": [
+          1.670285,
+          1.953555,
+          2.438451
+        ]
+      }
+    }
+  ]
+}

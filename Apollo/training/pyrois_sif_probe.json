@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0-dev-probe.1",
+  "purpose": "Retrospective input audit only. Full-resolution reference labels. No fit, no lighting utility score.",
+  "protocol": "6afde9c2042120e72c6c6b6058dd6be04543c004a8a6212f401336e21edc344a",
+  "dev": {
+    "total": 420,
+    "eligible": 287,
+    "excluded": {
+      "obstruction": 28,
+      "angle": 41,
+      "multiple": 47,
+      "confidence": 1,
+      "profile": 11,
+      "exposure": 1,
+      "noFace": 2,
+      "cut": 2
+    },
+    "measurement": {
+      "weakerCheekSkinShare": {
+        "samples": 287,
+        "mean": 0.7799524192701122,
+        "p10": 0.40210094180149725,
+        "median": 0.8737864077669902,
+        "p90": 1.0
+      },
+      "eitherCheekUnder80Pct": {
+        "samples": 287,
+        "mean": 0.3902439024390244,
+        "p10": 0.0,
+        "median": 0.0,
+        "p90": 1.0
+      },
+      "averageEyeLabelShare": {
+        "samples": 287,
+        "mean": 0.4321994232526861,
+        "p10": 0.2248910577177943,
+        "median": 0.4313304721030043,
+        "p90": 0.6262969742017469
+      },
+      "eitherEyeMissingEyeLabel": {
+        "samples": 287,
+        "mean": 0.04529616724738676,
+        "p10": 0.0,
+        "median": 0.0,
+        "p90": 0.0
+      },
+      "maxAbsCheekLumaShift": {
+        "samples": 245,
+        "mean": 1.753957959183673,
+        "p10": 0.0,
+        "median": 0.8596000000000288,
+        "p90": 4.758519999999998
+      },
+      "absReserveShift": {
+        "samples": 245,
+        "mean": 0.41757959183673415,
+        "p10": 0.0,
+        "median": 0.0,
+        "p90": 1.0
+      },
+      "absGapShift": {
+        "samples": 245,
+        "mean": 1.6771918367346936,
+        "p10": 0.0,
+        "median": 0.8575999999999624,
+        "p90": 4.583719999999996
+      },
+      "maxAbsRedBlueShift": {
+        "samples": 245,
+        "mean": 1.0673469387755101,
+        "p10": 0.0,
+        "median": 0.5,
+        "p90": 3.0
+      },
+      "averageSideHairShare": {
+        "samples": 287,
+        "mean": 0.33691910166953687,
+        "p10": 0.0886183943152745,
+        "median": 0.23371276703768276,
+        "p90": 0.76830877462612
+      },
+      "eitherSideUnder20PctHair": {
+        "samples": 287,
+        "mean": 0.6515679442508711,
+        "p10": 0.0,
+        "median": 1.0,
+        "p90": 1.0
+      },
+      "eitherSideNoHair": {
+        "samples": 287,
+        "mean": 0.32752613240418116,
+        "p10": 0.0,
+        "median": 0.0,
+        "p90": 1.0
+      },
+      "maxAbsSideHairVsOriginal": {
+        "samples": 100,
+        "mean": 29.666802999999994,
+        "p10": 2.99586,
+        "median": 17.538050000000005,
+        "p90": 69.84736000000004
+      }
+    }
+  },
+  "renderdev": {
+    "total": 350,
+    "eligible": 210,
+    "excluded": {
+      "obstruction": 14,
+      "angle": 89,
+      "exposure": 5,
+      "profile": 25,
+      "noFace": 4,
+      "confidence": 2,
+      "multiple": 1
+    },
+    "measurement": {
+      "weakerCheekSkinShare": {
+        "samples": 210,
+        "mean": 0.7840232638996157,
+        "p10": 0.3821428571428572,
+        "median": 0.8825111534529231,
+        "p90": 1.0
+      },
+      "eitherCheekUnder80Pct": {
+        "samples": 210,
+        "mean": 0.3619047619047619,
+        "p10": 0.0,
+        "median": 0.0,
+        "p90": 1.0
+      },
+      "averageEyeLabelShare": {
+        "samples": 210,
+        "mean": 0.33411089950729567,
+        "p10": 0.09599407273457908,
+        "median": 0.3656959737577435,
+        "p90": 0.5074952124058801
+      },
+      "eitherEyeMissingEyeLabel": {
+        "samples": 210,
+        "mean": 0.10952380952380952,
+        "p10": 0.0,
+        "median": 0.0,
+        "p90": 1.0
+      },
+      "maxAbsCheekLumaShift": {
+        "samples": 180,
+        "mean": 1.6112872222222223,
+        "p10": 0.0,
+        "median": 0.715200000000003,
+        "p90": 4.181910000000013
+      },
+      "absReserveShift": {
+        "samples": 180,
+        "mean": 0.7380044444444445,
+        "p10": 0.0,
+        "median": 0.0,
+        "p90": 1.6780300000000024
+      },
+      "absGapShift": {
+        "samples": 180,
+        "mean": 1.3533111111111114,
+        "p10": 0.0,
+        "median": 0.3936999999999955,
+        "p90": 4.144210000000001
+      },
+      "maxAbsRedBlueShift": {
+        "samples": 180,
+        "mean": 0.875,
+        "p10": 0.0,
+        "median": 0.0,
+        "p90": 2.0
+      },
+      "averageSideHairShare": {
+        "samples": 210,
+        "mean": 0.21445766994829582,
+        "p10": 0.0005599037690457106,
+        "median": 0.15122618373161612,
+        "p90": 0.5818849160241434
+      },
+      "eitherSideUnder20PctHair": {
+        "samples": 210,
+        "mean": 0.7904761904761904,
+        "p10": 0.0,
+        "median": 1.0,
+        "p90": 1.0
+      },
+      "eitherSideNoHair": {
+        "samples": 210,
+        "mean": 0.5142857142857142,
+        "p10": 0.0,
+        "median": 1.0,
+        "p90": 1.0
+      },
+      "maxAbsSideHairVsOriginal": {
+        "samples": 44,
+        "mean": 25.08679318181818,
+        "p10": 1.7192000000000007,
+        "median": 13.241100000000001,
+        "p90": 61.82567
+      }
+    }
+  }
+}

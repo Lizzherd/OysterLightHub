@@ -1,0 +1,62 @@
+{
+  "id": "Yggdrasil/Thor/1.5.0",
+  "source": "1.4.0",
+  "sourceSha": "89b5f94033e7e8d88e14e6b3832963a11a1481f0475e56d69b27d3b09a6fd570",
+  "classes": [
+    "tree",
+    "building"
+  ],
+  "data": {
+    "portraits": "Only original COS plus artistic supplemental Thor 1.4 training and development as fitting or selection rows. Never use any old test, external or audit split.",
+    "scenery": "The last 12210 photos in archive order of the official ADEChallengeData2016 training ZIP. Exclude byte-identical and dHash or horizontal mirror distance <=4 from 10436 portraits, earlier ADE and Open Images sets. Category rule same as 1.4 to avoid crossing earlier train or holdout categories. Only these new pictures supply public measurements to student specialists.",
+    "audit": "New COS batch of 160 from 105 accounts in sif-next/check-776/global.ndjson. Only identity, work and hash checks permitted before passing development. A separate fresh ADE training-archive subset with withheld scene categories.",
+    "inputs": "Predict from RGB grid, baseline scene values and requested class only. True class support maps used only for training. No localized targets, scene category or region geometry at prediction time."
+  },
+  "training": {
+    "features": "64 grid tokens of the 1.4 release and 34 standardized global values",
+    "controls": [
+      "1.3.1",
+      "1.4.0",
+      "constant interpolation midpoint"
+    ],
+    "models": [
+      "specialist",
+      "teacher"
+    ],
+    "seeds": [
+      5815,
+      8815
+    ],
+    "scales": [
+      32,
+      40,
+      40,
+      20,
+      36
+    ],
+    "epochs": 24,
+    "batch": 256,
+    "lr": 0.0025,
+    "weightDecay": 0.015,
+    "auxiliary": 0.25,
+    "publicWeight": 0.55,
+    "blend": [
+      0.5,
+      1
+    ],
+    "targets": "Predict normalized median corrections to the 1.4 guided result. Spatial supervision from class footprints. Two deterministic seeds, average model outputs. Shift original intervals together."
+  },
+  "decision": {
+    "evaluation": "Score tree and building separately relative to each reference. Portrait account and public scene-category equal weight, fallback retained. Compare gain in mean of five portrait or four public targets and relative brightness at the native grid input. Select one trained candidate per class by smallest advantage across all fixed controls.",
+    "selection": "Every development and audit check must pass before considering that class. Leave classes without eligible candidates on 1.4.0. Open both untouched audits once after locking the selected head(s) only. No automatic application changes.",
+    "minimumPortraitGroups": 12,
+    "minimumPublicGroups": 12,
+    "minPortraitMAEGainPct": 0.5,
+    "minPublicMAEGainPct": 0.5,
+    "minPortraitLumaGainPct": 0,
+    "minPublicLumaGainPct": 0,
+    "minMeanPinballGainPct": 0,
+    "minIndividualGainPct": -4,
+    "ci": "Audit mean MAE paired bootstrap gain vs 1.4, 95% lower bound must exceed zero in portrait and public data. 2000 resamples by group."
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "schema": "OysterLightLab/Loki/OLAT-Acquisition/1",
+  "repository": "OpenIllumination/OpenIllumination",
+  "revision": "006beced878d3fb7187ded8e20ee63d9c5020fcb",
+  "registeredObjects": 13,
+  "registeredCameras": [
+    "A4",
+    "C1"
+  ],
+  "assets": {
+    "viewsComplete": 22,
+    "missingMasks": 2,
+    "presentMasks": 24,
+    "readyPackets": 46,
+    "missingSourceFrames": 17,
+    "missingTargetFrames": 72,
+    "packets": 52,
+    "objectsComplete": 10,
+    "missingFrames": 89,
+    "presentFrames": 1211
+  },
+  "availableBytes": 333331628,
+  "incompleteAssets": 91,
+  "maxRemainingBytes": 190840832,
+  "scope": "Header and duplicate checks. No prediction, test target statistics, tuning or deployment. Only a full separate run may assess this version.",
+  "digestWithoutFilenames": "ad2b78ab1d84087c76c31da1efefcf42422f2a933d901920d8e87ec9ad791c7f",
+  "missingListSHA256": "64669dd9de90082166debee28201ee646447dde48defb77d88152463a259fecc",
+  "viewDetails": {
+    "4": {
+      "A4": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      },
+      "C1": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      }
+    },
+    "5": {
+      "A4": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      },
+      "C1": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      }
+    },
+    "6": {
+      "A4": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      },
+      "C1": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      }
+    },
+    "7": {
+      "A4": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      },
+      "C1": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      }
+    },
+    "8": {
+      "A4": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      },
+      "C1": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      }
+    },
+    "10": {
+      "A4": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      },
+      "C1": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      }
+    },
+    "11": {
+      "A4": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      },
+      "C1": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      }
+    },
+    "12": {
+      "A4": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      },
+      "C1": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      }
+    },
+    "13": {
+      "A4": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      },
+      "C1": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      }
+    },
+    "16": {
+      "A4": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 1,
+            "ready": false
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      },
+      "C1": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      }
+    },
+    "18": {
+      "A4": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      },
+      "C1": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      }
+    },
+    "19": {
+      "A4": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 11,
+            "ready": false
+          }
+        ]
+      },
+      "C1": {
+        "mask": false,
+        "case": [
+          {
+            "missingSource": 5,
+            "missingTarget": 20,
+            "ready": false
+          },
+          {
+            "missingSource": 5,
+            "missingTarget": 20,
+            "ready": false
+          }
+        ]
+      }
+    },
+    "20": {
+      "A4": {
+        "mask": false,
+        "case": [
+          {
+            "missingSource": 5,
+            "missingTarget": 20,
+            "ready": false
+          },
+          {
+            "missingSource": 2,
+            "missingTarget": 0,
+            "ready": false
+          }
+        ]
+      },
+      "C1": {
+        "mask": true,
+        "case": [
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          },
+          {
+            "missingSource": 0,
+            "missingTarget": 0,
+            "ready": true
+          }
+        ]
+      }
+    }
+  }
+}

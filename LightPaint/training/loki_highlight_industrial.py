@@ -290,16 +290,28 @@ def records(base, plan):
     }
 
 
-def locked_profiles(base, include_mixer):
+def registered_versions(base):
+    from loki_highlight_calibration import config as calibration_config
+
+    plan = config(base)
+    addendum = calibration_config(base)["industrialAddendum"]
+    variants = plan["variants"] + [addendum["appendVersion"]]
+    require(
+        addendum["extends"] == LOCK and variants == addendum["requireAllVersions"],
+        "Industrial addendum and original study disagree",
+    )
+    return {**plan, "variants": variants}
+
+
+def locked_profiles(base):
+    from loki_highlight_calibration import LOCK as calibration_lock
     from loki_highlight_pairs import LOCK as mixer_lock
     from loki_highlight_support import LOCK as support_lock
 
     token = check_source(base)
     profiles = {}
     evidence = {}
-    for name, lock in (("support", support_lock), ("mix", mixer_lock)):
-        if name == "mix" and not include_mixer:
-            continue
+    for name, lock in (("support", support_lock), ("mix", mixer_lock), ("calibration", calibration_lock)):
         r = base / (name + "-report.json")
         p = base / (name + ".json")
         receipt = read(r)
@@ -320,11 +332,18 @@ def locked_profiles(base, include_mixer):
             "reportSHA256": digest(r),
             "profileSHA256": digest(p),
         }
+    require(
+        profiles["calibration"]["mixer"] == digest(base / "mix.json")
+        and profiles["calibration"]["network"] == token
+        and list(evidence) == registered_versions(base)["variants"][2:],
+        "Invalid industrial study order or correction source",
+    )
     return profiles, evidence
 
 
 def outputs(base, x, profiles):
     from loki_fresh_fit import replay
+    from loki_highlight_calibration import profile_weight
     from loki_highlight_mix import mix_weight
     from loki_highlight_pairs import config as mix_config
 
@@ -334,11 +353,12 @@ def outputs(base, x, profiles):
     support = trust(x, profiles["support"])
     variants = [old, candidate, adjust(old, candidate, support)]
     coefficient = [np.zeros(len(old)), np.full(len(old), 0.65), 0.65 * support]
-    if "mix" in profiles:
-        network = replay(x, artifact)
-        weight = mix_weight(x, old, network, profiles["mix"], mix_config(base))
-        variants.append(adjust(old, network, weight))
-        coefficient.append(weight)
+    network = replay(x, artifact)
+    weight = mix_weight(x, old, network, profiles["mix"], mix_config(base))
+    calibrated = profile_weight(weight, x, profiles["calibration"])
+    for ratio in (weight, calibrated):
+        variants.append(adjust(old, network, ratio))
+        coefficient.append(ratio)
     require(
         all(np.array_equal(old[:, [0, 1, 3, 4]], v[:, [0, 1, 3, 4]]) for v in variants),
         "Other outputs changed",
@@ -433,16 +453,19 @@ def evaluate(rows, bands, weight, plan):
     }
 
 
-def score(base, include_mixer=True):
+def score(base):
+    from loki_highlight_calibration import LOCK as calibration_lock
+
     target = base / "industrial-report.json"
     require(not target.exists(), "Already evaluated")
-    plan = config(base)
+    plan = registered_versions(base)
+    models, evidence = locked_profiles(base)
     report, d = records(base, plan)
-    models, evidence = locked_profiles(base, include_mixer)
     versions = plan["variants"][: len(models) + 2]
     report.update(
         {
             "versions": versions,
+            "addendum": calibration_lock,
             "primary": "1.8.0",
             "unchangedOutputs": [0, 1, 3, 4],
             "scope": "Separate diagnostic using isolated machined objects and known masks. Not an indoor scene result or an independent endorsement of glass behavior.",
@@ -454,6 +477,10 @@ def score(base, include_mixer=True):
     )
     if len(d["x"]):
         predictions, fractions = outputs(base, d["x"], models)
+        require(predictions.shape[1] == len(versions), "Incomplete stress comparison")
+        report["identicalMixAndCalibration"] = bool(
+            np.array_equal(predictions[:, -2], predictions[:, -1])
+        )
         report.update(evaluate(d, predictions, fractions, plan))
     else:
         report.update(
@@ -479,19 +506,11 @@ if __name__ == "__main__":
     p.add_argument("command", choices=["index", "prepare", "score"])
     p.add_argument("base", type=Path)
     p.add_argument("--archive", type=Path)
-    p.add_argument(
-        "--no-nested",
-        action="store_true",
-        help="Only if the 1.10.0 fit could not be run. Cannot be undone after scoring.",
-    )
     a = p.parse_args()
     root = a.base
     archive_path = a.archive or root / "industrial" / "DiLiGenT102.zip"
     if a.command == "score":
-        require(
-            not a.no_nested or not (root / "mix-report.json").exists(), "Nested model already available"
-        )
-        score(root, not a.no_nested)
+        score(root)
     elif a.command == "prepare":
         prepare(root, archive_path)
     else:

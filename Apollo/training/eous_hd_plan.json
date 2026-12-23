@@ -1,0 +1,126 @@
+{
+  "id": "Apollo/Eous/1.1.0-HD",
+  "baseSha256": "819c15e6af8c4de3359c1de7ab0a17d0dde495df1d16f8908a7163f8038e0fa0",
+  "reference": "edb3cc576f0dc7f0888de09ae75dc154f0f90a471240cfa058c3b89a214dace9",
+  "manifest": "11d8fdbc3e45e98c87b8816fa3c3f227e555d2891a581f844f38462060fe30fe",
+  "source": {
+    "title": "A2D2 Audi Autonomous Driving Dataset, Audi AG",
+    "url": "https://a2d2-dataset.github.io/",
+    "paper": "https://arxiv.org/abs/2004.06320",
+    "license": "CC BY-ND 4.0. Keep PNGs and derived data private. Share only aggregate statistics and software.",
+    "partition": "Each of 23 front-center sequences is assigned to exactly one split by acquisition date. Eight uniformly spaced frame indices per sequence before identity and dHash filtering. Audit labels are not downloaded until selection is locked.",
+    "train": [
+      "20180807",
+      "20180925",
+      "20181008",
+      "20181108"
+    ],
+    "development": [
+      "20180810",
+      "20181016"
+    ],
+    "audit": [
+      "20181107",
+      "20181204"
+    ]
+  },
+  "inputs": {
+    "nativeLongSide": 1920,
+    "additionalLongSide": 1800,
+    "resize": "Independent B2 scene and alternate passes for each size. INTER_AREA for RGB, INTER_NEAREST_EXACT for annotations. Train on native only. Evaluate both frame sizes separately.",
+    "excludeColors": [
+      "#48d1cc",
+      "#60458f",
+      "#352e52"
+    ],
+    "classes": [
+      {
+        "name": "building envelope",
+        "color": "#f1e6ff",
+        "ade": [
+          1,
+          8,
+          14,
+          25,
+          48
+        ]
+      },
+      {
+        "name": "sky",
+        "color": "#87ceff",
+        "ade": [
+          2
+        ]
+      },
+      {
+        "name": "vegetation",
+        "color": "#93fdc2",
+        "ade": [
+          4,
+          9,
+          17,
+          29,
+          66,
+          72
+        ]
+      }
+    ],
+    "other": "Every other known non-ignored Audi color gets a single negative class. No tree versus grass or object-specific accuracy claim. Buildings include visible doors and windows for this camera study.",
+    "policy": "Never relabel pixels involving ADE person, a class outside the listed sets and permitted backgrounds, or two classes of the same coarse group. Only choose between the unchanged original and exact alternate predictions.",
+    "permittedBackground": [
+      0,
+      3,
+      6,
+      11,
+      13,
+      16,
+      21,
+      26,
+      32,
+      34,
+      38,
+      46,
+      52,
+      68,
+      91,
+      94,
+      95
+    ]
+  },
+  "training": {
+    "variants": [
+      "linear",
+      "silu16"
+    ],
+    "learningRate": 0.0035,
+    "epochs": 15,
+    "weightDecay": 0.025,
+    "batch": 2048,
+    "seed": 4017,
+    "perImage": 3072,
+    "thresholds": [
+      0.55,
+      0.65
+    ],
+    "objective": "Binary alternative-vs-original cross entropy on training disagreements where one prediction matches the mapped reference. Use equal image weights and deterministic per-picture sampling. No class labels, poses or camera coordinates from annotations at inference.",
+    "features": "Original 35 local Eous terms plus original and alternate class group, 1.0 frozen probability and 1-pixel colour-weighted support."
+  },
+  "gates": {
+    "selection": "Require a pass at both resolutions. Maximize the smaller sum of mean IoU gain and boundary F1 gain. Compare against the current real Models.scene baseline, with the unapproved 1.0 linear gate as a separate research control on the same eligible pixels.",
+    "metrics": "Compare group-balanced frame accuracy and boundary F1 using approximately 0.3% shorter side tolerance. Mean IoU over the three mapped targets. Other is a shared negative class. Report Brier discrepancy on grouped classes only as a proxy. Report disjoint sequence bootstrap intervals and by-date variation, not an individual pixel confidence interval.",
+    "minGroupsDevelopment": 3,
+    "minGroupsAudit": 6,
+    "minMeanIoU": 0.001,
+    "minF1": 0.0025,
+    "minAccuracy": 0,
+    "minPerTargetIoU": -0.004,
+    "minEdgeAccuracy": 0,
+    "maxPersonChanges": 0,
+    "minIoUVsLinear": -0.001,
+    "minF1VsLinear": -0.001,
+    "bootstrapDraws": 4000,
+    "auditLowerF1": 0,
+    "auditLowerMeanIoU": 0
+  },
+  "release": "Research only. Never change the enabled resolution range or activate this experiment automatically. More independent scenes and finer classes are needed for production."
+}

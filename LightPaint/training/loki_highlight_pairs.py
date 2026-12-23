@@ -7,6 +7,7 @@ are cached because the fit is independent of which one is the outer fold.
 import argparse
 import io
 import os
+from functools import partial
 from itertools import combinations
 from pathlib import Path
 
@@ -111,15 +112,18 @@ def available_mib():
     return os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") // 2**20
 
 
-def resource_guard(start=False):
+def resource_guard(start=False, reserve_mib=1440):
     # After admission, the CUDA context and CPU arrays occupy some of the free memory.
+    require(reserve_mib >= 1024, "Keep at least one GiB free for other GPU clients")
     if available_mib() < (4813 if start else 3584):
         raise SystemExit("Paused at RAM limit. Resume after memory is available.")
-    check_vram(1851 if start else 1440)
+    check_vram(reserve_mib + (411 if start else 0))
 
 
-def run(base, kind, sets=None, shared_machine=False):
-    guard = resource_guard if shared_machine and kind == "nets" else None
+def run(base, kind, sets=None, shared_machine=False, reserve_mib=1440):
+    guard = (
+        partial(resource_guard, reserve_mib=reserve_mib) if shared_machine and kind == "nets" else None
+    )
     if guard:
         guard(start=True)
     plan = config(base)
@@ -201,9 +205,15 @@ if __name__ == "__main__":
     p.add_argument("base", type=Path)
     p.add_argument("--sets", type=Path)
     p.add_argument(
+        "--reserve-mib",
+        type=int,
+        default=1440,
+        help="Free VRAM to retain during each shared GPU run, in MiB.",
+    )
+    p.add_argument(
         "--shared-machine",
         action="store_true",
         help="Keep a larger memory reserve while other applications use the same GPU.",
     )
     args = p.parse_args()
-    run(args.base, args.kind, args.sets, args.shared_machine)
+    run(args.base, args.kind, args.sets, args.shared_machine, args.reserve_mib)

@@ -1,0 +1,629 @@
+{
+  "development": {
+    "protocol": "03a72c4786ad7c477f378c27732b8b3be9854cfa1e7a240cdb6799d707795072",
+    "sourceSha256": {
+      "sif_observation_io.js": "a2c7e8f9ea9341514d0b7293b2286eb232a634c26a8e71b17b016c7525e0940b",
+      "sif-observations.js": "3a2e757114eca521f7b096597d7201565cce1501da370ddac2ae5b105cb7001e",
+      "sif_observation_audit.py": "7df9f5d1b8c65f554f07d3210863a758c065b1f3d04def9a156b3df8db694d52",
+      "sif_observation_data.py": "f0160752fd576af29224600741c0092a68d257c8236540446b0cc078ce9ec619"
+    },
+    "version": "1.0.0",
+    "status": "freeze",
+    "note": "Per-side checks of actual sample positions against independent semantic labels. No fit, no exposure or aesthetic score. LaPa 0 does not imply background. Median shifts exclude sides without any correctly labelled pixel.",
+    "groups": {
+      "dev": {
+        "frames": 24,
+        "states": {
+          "measured": 19,
+          "noGeometry": 2,
+          "noLocator": 3
+        },
+        "eligibleSides": 38,
+        "devices": {
+          "ade2": "CPU",
+          "clothes": "CPU",
+          "face": "CPU",
+          "human": "CPU",
+          "objects": "CPU",
+          "material": "CPU",
+          "locator": "CPU"
+        },
+        "skin": {
+          "frames": 18,
+          "sides": 30,
+          "total": 24797,
+          "labelled": 24797,
+          "true": 24797,
+          "pixelShare": 1,
+          "sidePurity": {
+            "count": 30,
+            "mean": 1,
+            "p10": 1,
+            "median": 1,
+            "p90": 1
+          },
+          "threshold": 0.8,
+          "sidePassShare": 1,
+          "sidesWithNoCorrectPixels": 0,
+          "absoluteMedianShift": {
+            "count": 30,
+            "mean": 0,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          },
+          "absoluteP90Shift": {
+            "count": 30,
+            "mean": 0,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          }
+        },
+        "hair": {
+          "frames": 13,
+          "sides": 15,
+          "total": 4163,
+          "labelled": 4163,
+          "true": 3849,
+          "pixelShare": 0.9245736247898151,
+          "sidePurity": {
+            "count": 15,
+            "mean": 0.9394136781650994,
+            "p10": 0.9298036135113904,
+            "median": 1,
+            "p90": 1
+          },
+          "threshold": 0.7,
+          "sidePassShare": 0.9333333333333333,
+          "sidesWithNoCorrectPixels": 0,
+          "absoluteMedianShift": {
+            "count": 15,
+            "mean": 0.6,
+            "p10": 0,
+            "median": 0,
+            "p90": 1
+          },
+          "absoluteP90Shift": {
+            "count": 15,
+            "mean": 1.9333333333333333,
+            "p10": 0,
+            "median": 0,
+            "p90": 7.999999999999998
+          }
+        },
+        "background": null,
+        "otherOnly": {
+          "frames": 13,
+          "sides": 15,
+          "total": 4173,
+          "labelled": 4173,
+          "true": 4173,
+          "pixelShare": 1,
+          "sidePurity": {
+            "count": 15,
+            "mean": 1,
+            "p10": 1,
+            "median": 1,
+            "p90": 1
+          },
+          "threshold": 0.7,
+          "sidePassShare": 1,
+          "sidesWithNoCorrectPixels": 0,
+          "absoluteMedianShift": {
+            "count": 15,
+            "mean": 0,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          },
+          "absoluteP90Shift": {
+            "count": 15,
+            "mean": 0,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          }
+        },
+        "absolutePairShift": null,
+        "warning": {
+          "below80": 8,
+          "marked": 8,
+          "confirmed": 8,
+          "precision": 1,
+          "fractionOfWeakCovered": 1,
+          "measuredDespiteWeakLabel": 0
+        }
+      },
+      "renderdev": {
+        "frames": 24,
+        "states": {
+          "measured": 17,
+          "noGeometry": 7
+        },
+        "eligibleSides": 34,
+        "devices": {
+          "ade2": "CPU",
+          "clothes": "CPU",
+          "face": "CPU",
+          "human": "CPU",
+          "objects": "CPU",
+          "material": "CPU",
+          "locator": "CPU"
+        },
+        "skin": {
+          "frames": 17,
+          "sides": 28,
+          "total": 8767,
+          "labelled": 8767,
+          "true": 8738,
+          "pixelShare": 0.9966921409832326,
+          "sidePurity": {
+            "count": 28,
+            "mean": 0.9962590872645638,
+            "p10": 0.9916087138667784,
+            "median": 1,
+            "p90": 1
+          },
+          "threshold": 0.8,
+          "sidePassShare": 1,
+          "sidesWithNoCorrectPixels": 0,
+          "absoluteMedianShift": {
+            "count": 28,
+            "mean": 0,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          },
+          "absoluteP90Shift": {
+            "count": 28,
+            "mean": 0.03571428571428571,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          }
+        },
+        "hair": {
+          "frames": 13,
+          "sides": 18,
+          "total": 3876,
+          "labelled": 3876,
+          "true": 3784,
+          "pixelShare": 0.9762641898864809,
+          "sidePurity": {
+            "count": 18,
+            "mean": 0.9773386164044425,
+            "p10": 0.960194279546681,
+            "median": 0.9841342170671086,
+            "p90": 1
+          },
+          "threshold": 0.7,
+          "sidePassShare": 1,
+          "sidesWithNoCorrectPixels": 0,
+          "absoluteMedianShift": {
+            "count": 18,
+            "mean": 0.4444444444444444,
+            "p10": 0,
+            "median": 0,
+            "p90": 1.3000000000000007
+          },
+          "absoluteP90Shift": {
+            "count": 18,
+            "mean": 0.2777777777777778,
+            "p10": 0,
+            "median": 0,
+            "p90": 1
+          }
+        },
+        "background": {
+          "frames": 13,
+          "sides": 18,
+          "total": 3874,
+          "labelled": 3874,
+          "true": 3874,
+          "pixelShare": 1,
+          "sidePurity": {
+            "count": 18,
+            "mean": 1,
+            "p10": 1,
+            "median": 1,
+            "p90": 1
+          },
+          "threshold": 0.7,
+          "sidePassShare": 1,
+          "sidesWithNoCorrectPixels": 0,
+          "absoluteMedianShift": {
+            "count": 18,
+            "mean": 0,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          },
+          "absoluteP90Shift": {
+            "count": 18,
+            "mean": 0,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          }
+        },
+        "otherOnly": null,
+        "absolutePairShift": {
+          "count": 18,
+          "mean": 0.4444444444444444,
+          "p10": 0,
+          "median": 0,
+          "p90": 1.3000000000000007
+        },
+        "warning": {
+          "below80": 6,
+          "marked": 6,
+          "confirmed": 5,
+          "precision": 0.8333333333333334,
+          "fractionOfWeakCovered": 0.8333333333333334,
+          "measuredDespiteWeakLabel": 1
+        }
+      }
+    },
+    "checks": {
+      "cheek": false,
+      "edge": true,
+      "warning": true
+    }
+  },
+  "confirmation": {
+    "protocol": "03a72c4786ad7c477f378c27732b8b3be9854cfa1e7a240cdb6799d707795072",
+    "sourceSha256": {
+      "sif_observation_io.js": "a2c7e8f9ea9341514d0b7293b2286eb232a634c26a8e71b17b016c7525e0940b",
+      "sif-observations.js": "3a2e757114eca521f7b096597d7201565cce1501da370ddac2ae5b105cb7001e",
+      "sif_observation_audit.py": "7df9f5d1b8c65f554f07d3210863a758c065b1f3d04def9a156b3df8db694d52",
+      "sif_observation_data.py": "f0160752fd576af29224600741c0092a68d257c8236540446b0cc078ce9ec619"
+    },
+    "version": "1.0.0",
+    "status": "confirm",
+    "note": "Per-side checks of actual sample positions against independent semantic labels. No fit, no exposure or aesthetic score. LaPa 0 does not imply background. Median shifts exclude sides without any correctly labelled pixel.",
+    "groups": {
+      "hold": {
+        "frames": 128,
+        "states": {
+          "noLocator": 20,
+          "noGeometry": 17,
+          "measured": 91
+        },
+        "eligibleSides": 182,
+        "devices": {
+          "material": "CPU",
+          "locator": "CPU",
+          "ade2": "CPU",
+          "clothes": "CPU",
+          "face": "CPU",
+          "human": "CPU",
+          "objects": "CPU"
+        },
+        "skin": {
+          "frames": 89,
+          "sides": 149,
+          "total": 87809,
+          "labelled": 87809,
+          "true": 87090,
+          "pixelShare": 0.9918117732806432,
+          "sidePurity": {
+            "count": 149,
+            "mean": 0.9922749553462483,
+            "p10": 0.969390942217595,
+            "median": 1,
+            "p90": 1
+          },
+          "threshold": 0.8,
+          "sidePassShare": 1,
+          "sidesWithNoCorrectPixels": 0,
+          "absoluteMedianShift": {
+            "count": 149,
+            "mean": 0.10067114093959731,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          },
+          "absoluteP90Shift": {
+            "count": 149,
+            "mean": 0.03355704697986577,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          }
+        },
+        "hair": {
+          "frames": 52,
+          "sides": 77,
+          "total": 20391,
+          "labelled": 20391,
+          "true": 19791,
+          "pixelShare": 0.9705752537884361,
+          "sidePurity": {
+            "count": 77,
+            "mean": 0.965053892305431,
+            "p10": 0.9154648526077097,
+            "median": 1,
+            "p90": 1
+          },
+          "threshold": 0.7,
+          "sidePassShare": 0.974025974025974,
+          "sidesWithNoCorrectPixels": 1,
+          "absoluteMedianShift": {
+            "count": 76,
+            "mean": 0.4868421052631579,
+            "p10": 0,
+            "median": 0,
+            "p90": 1
+          },
+          "absoluteP90Shift": {
+            "count": 76,
+            "mean": 1.8026315789473684,
+            "p10": 0,
+            "median": 0,
+            "p90": 1.5
+          }
+        },
+        "background": null,
+        "otherOnly": {
+          "frames": 52,
+          "sides": 77,
+          "total": 20382,
+          "labelled": 20382,
+          "true": 20364,
+          "pixelShare": 0.9991168678245511,
+          "sidePurity": {
+            "count": 77,
+            "mean": 0.9976623376623376,
+            "p10": 1,
+            "median": 1,
+            "p90": 1
+          },
+          "threshold": 0.7,
+          "sidePassShare": 1,
+          "sidesWithNoCorrectPixels": 0,
+          "absoluteMedianShift": {
+            "count": 77,
+            "mean": 0.012987012987012988,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          },
+          "absoluteP90Shift": {
+            "count": 77,
+            "mean": 0.012987012987012988,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          }
+        },
+        "absolutePairShift": null,
+        "warning": {
+          "below80": 32,
+          "marked": 33,
+          "confirmed": 29,
+          "precision": 0.8787878787878788,
+          "fractionOfWeakCovered": 0.90625,
+          "measuredDespiteWeakLabel": 3
+        }
+      },
+      "rendertest": {
+        "frames": 128,
+        "states": {
+          "measured": 87,
+          "noGeometry": 40,
+          "noLocator": 1
+        },
+        "eligibleSides": 174,
+        "devices": {
+          "ade2": "CPU",
+          "clothes": "CPU",
+          "face": "CPU",
+          "human": "CPU",
+          "objects": "CPU",
+          "material": "CPU",
+          "locator": "CPU"
+        },
+        "skin": {
+          "frames": 85,
+          "sides": 132,
+          "total": 37278,
+          "labelled": 37278,
+          "true": 37227,
+          "pixelShare": 0.9986319008530501,
+          "sidePurity": {
+            "count": 132,
+            "mean": 0.9984504969519463,
+            "p10": 1,
+            "median": 1,
+            "p90": 1
+          },
+          "threshold": 0.8,
+          "sidePassShare": 1,
+          "sidesWithNoCorrectPixels": 0,
+          "absoluteMedianShift": {
+            "count": 132,
+            "mean": 0.030303030303030304,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          },
+          "absoluteP90Shift": {
+            "count": 132,
+            "mean": 0.007575757575757576,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          }
+        },
+        "hair": {
+          "frames": 49,
+          "sides": 70,
+          "total": 12495,
+          "labelled": 12495,
+          "true": 11336,
+          "pixelShare": 0.9072428971588635,
+          "sidePurity": {
+            "count": 70,
+            "mean": 0.9230149190573554,
+            "p10": 0.8237666115325387,
+            "median": 0.9910774410774411,
+            "p90": 1
+          },
+          "threshold": 0.7,
+          "sidePassShare": 0.9285714285714286,
+          "sidesWithNoCorrectPixels": 0,
+          "absoluteMedianShift": {
+            "count": 70,
+            "mean": 3.3285714285714287,
+            "p10": 0,
+            "median": 0,
+            "p90": 4.200000000000003
+          },
+          "absoluteP90Shift": {
+            "count": 70,
+            "mean": 4.057142857142857,
+            "p10": 0,
+            "median": 0,
+            "p90": 10.100000000000001
+          }
+        },
+        "background": {
+          "frames": 49,
+          "sides": 70,
+          "total": 12497,
+          "labelled": 12497,
+          "true": 12497,
+          "pixelShare": 1,
+          "sidePurity": {
+            "count": 70,
+            "mean": 1,
+            "p10": 1,
+            "median": 1,
+            "p90": 1
+          },
+          "threshold": 0.7,
+          "sidePassShare": 1,
+          "sidesWithNoCorrectPixels": 0,
+          "absoluteMedianShift": {
+            "count": 70,
+            "mean": 0,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          },
+          "absoluteP90Shift": {
+            "count": 70,
+            "mean": 0,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          }
+        },
+        "otherOnly": null,
+        "absolutePairShift": {
+          "count": 70,
+          "mean": 3.3285714285714287,
+          "p10": 0,
+          "median": 0,
+          "p90": 4.200000000000003
+        },
+        "warning": {
+          "below80": 36,
+          "marked": 39,
+          "confirmed": 33,
+          "precision": 0.8461538461538461,
+          "fractionOfWeakCovered": 0.9166666666666666,
+          "measuredDespiteWeakLabel": 0
+        }
+      }
+    },
+    "checks": {
+      "cheek": true,
+      "edge": true,
+      "warning": true
+    }
+  },
+  "color": {
+    "protocol": "03a72c4786ad7c477f378c27732b8b3be9854cfa1e7a240cdb6799d707795072",
+    "sourceSha256": {
+      "sif_observation_io.js": "a2c7e8f9ea9341514d0b7293b2286eb232a634c26a8e71b17b016c7525e0940b",
+      "sif-observations.js": "3a2e757114eca521f7b096597d7201565cce1501da370ddac2ae5b105cb7001e",
+      "sif_observation_audit.py": "7df9f5d1b8c65f554f07d3210863a758c065b1f3d04def9a156b3df8db694d52",
+      "sif_observation_data.py": "f0160752fd576af29224600741c0092a68d257c8236540446b0cc078ce9ec619"
+    },
+    "colorSha256": "5d6e959fa31056f4cae02c10348d9025b83a308641cd6de4f4049c923e57a04b",
+    "supplement": "1.0.0",
+    "threshold": 240,
+    "minimumSkinPixels": 9,
+    "note": "Only cheeks returned by the original observer. Whole-disk human or rendered skin labels, minimum 9 pixels. A high display P90 is a cue for inspection, never a clipping classification. No fit or release gate.",
+    "groups": {
+      "hold": {
+        "pairedSides": 149,
+        "notEnoughLabelledSkin": 0,
+        "absoluteError": {
+          "p50": {
+            "count": 149,
+            "mean": 0.4899328859060403,
+            "p10": 0,
+            "median": 0,
+            "p90": 1
+          },
+          "p90": {
+            "count": 149,
+            "mean": 0.1610738255033557,
+            "p10": 0,
+            "median": 0,
+            "p90": 1
+          },
+          "redMinusBlue": {
+            "count": 149,
+            "mean": 0.174496644295302,
+            "p10": 0,
+            "median": 0,
+            "p90": 1
+          }
+        },
+        "nearWhite": {
+          "both": 2,
+          "observationOnly": 0,
+          "referenceOnly": 0,
+          "neither": 147
+        }
+      },
+      "rendertest": {
+        "pairedSides": 132,
+        "notEnoughLabelledSkin": 0,
+        "absoluteError": {
+          "p50": {
+            "count": 132,
+            "mean": 0.3409090909090909,
+            "p10": 0,
+            "median": 0,
+            "p90": 1
+          },
+          "p90": {
+            "count": 132,
+            "mean": 0.08333333333333333,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          },
+          "redMinusBlue": {
+            "count": 132,
+            "mean": 0.16666666666666666,
+            "p10": 0,
+            "median": 0,
+            "p90": 1
+          }
+        },
+        "nearWhite": {
+          "both": 3,
+          "observationOnly": 0,
+          "referenceOnly": 0,
+          "neither": 129
+        }
+      }
+    }
+  }
+}

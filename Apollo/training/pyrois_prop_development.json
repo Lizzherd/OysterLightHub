@@ -1,0 +1,1212 @@
+{
+  "version": "1.2.0-prop.dev.2",
+  "enabled": false,
+  "stage": "freeze",
+  "fit": {
+    "provenance": {
+      "version": "1.2.0-prop.dev.2",
+      "plan": "5300d2e71c592d399d867dc394fbcd14e5f3960f0d1f3e2efcf157f97e05400b",
+      "annotations": {
+        "screen": "78d45788922a46d9c0156417f60af095913af0b13d533efb979b1bdc7df8e681",
+        "marks": "8ca68a4f47f68a9a15c96629f9937610fb1945d6fd1598b17af4803d322c3848"
+      },
+      "sourceCode": {
+        "pyrois_prop.py": "c7cd6074999dba7e7ace6d6811819078d27bd2656fb3c4c51aa3396e52ac01d3",
+        "pyrois_prop_capture.py": "57d728f39719c83562e87d51cd3a2cc6f1c71c4bb3e78db732de636f15ff815c",
+        "pyrois_prop_data.py": "041be4ac2284ec2b47ccb6fb3d246e5a76cdb7e7441ca6e665333562e03465bd",
+        "pyrois_prop_audit.py": "678f45b2bdc5e7b6847d0e171785b313dcfb777e321b680a2235b86865cda9c4",
+        "pyrois_prop_fit.py": "55a342bfc56994dde825175ceded39f91a805e80756fe6fccc2ee23dc4b3e0a6",
+        "pyrois_guard.py": "e9da7073424cd35075a818f72a5be808646ccc65d9512930e17b51a84f040e50",
+        "pyrois_guard_inspect.py": "7e8c0a70d2119756d02f66669da115ba7c2af3fa2bebc8851f5a202eddac5e4c",
+        "pyrois_guard_audit.py": "024abaff17282e2bfb43927750999e72932908677976adf1b42684f0f3e9462b",
+        "pyrois_guard_hands.py": "1e66eb7248393a0eb5e32967e27a966a55daebff4c3eefd37c5d6bd2305b8e38",
+        "pyrois_guard_scan.py": "3e81b769a60fd3a45f5807837f33ca6fff9acebe40f7baf0fc084e415f5d8412",
+        "pyrois_evaluate.py": "0f60668492dd13c5f2c326b4a470bf53f5a775fcede8e9a7e8df8c0d30e5f82f"
+      },
+      "capture": {
+        "source": "5300d2e71c592d399d867dc394fbcd14e5f3960f0d1f3e2efcf157f97e05400b",
+        "marks": {
+          "screen": "78d45788922a46d9c0156417f60af095913af0b13d533efb979b1bdc7df8e681",
+          "marks": "8ca68a4f47f68a9a15c96629f9937610fb1945d6fd1598b17af4803d322c3848"
+        },
+        "capture": "57d728f39719c83562e87d51cd3a2cc6f1c71c4bb3e78db732de636f15ff815c",
+        "screen": "041be4ac2284ec2b47ccb6fb3d246e5a76cdb7e7441ca6e665333562e03465bd",
+        "app": {
+          "inference.py": "5ffa30b1c1e1f3923e7c01326fdacc1ecf817e409325dab0e6c02592292cbf94",
+          "regions.py": "7e1fb15539312b5abe287d64838f899af8f7955e7b8247e8c7fcd820bcd79f0f",
+          "aethon.py": "65e71f070c8eb95dc19e43d66f2e372cbd520bf90769b22abddad62ebf7d083d",
+          "aethon_v12.py": "b34e530fc49fe2bac2f273b359089789796cfdb8b0b6e94c59bf448b4cd05b98",
+          "labels.py": "d5343c1ece9751bd2c8b5eef2baecba20e6fbefd49dc14b1c55bc8c2dd93abfb",
+          "models.json": "4cc87930ed4d42a5a188be482cdb21ab777e9298d5906d34c80b194459d38db1",
+          "assets/aethon-adapter.json": "b9e29308132e797ec06aa15fc478ccc6cf0043bb7049d9d62444c69de7a986e6",
+          "assets/aethon-v12.json": "5f0a724604dc3c9ecb701f16f073c16880168c32dd86ad1da6db98e30cd52e47"
+        },
+        "collector": "3e81b769a60fd3a45f5807837f33ca6fff9acebe40f7baf0fc084e415f5d8412"
+      }
+    },
+    "rows": {
+      "cosFrames": 56,
+      "regions": 198,
+      "controlRegions": 187,
+      "positiveRegions": 11,
+      "labelFrames": 24,
+      "positivePixels": 493,
+      "negativePixels": 12763
+    }
+  },
+  "experiment": {
+    "kernel": "cuda",
+    "version": "1.2.0-prop.dev.2",
+    "data": "08d758f90e5a726a4ff3b5bc4ed2972e65ee64551bf27bf03befcf2935af1a61",
+    "model": "weighted L2 logistic, 23 features and intercept",
+    "memoryAllocated": 14148608,
+    "cpuParameterDelta": 1.4876988529977098e-14,
+    "elapsedSeconds": 0.848914700000023,
+    "cpuSeconds": 0.017150399999081856,
+    "objectiveStart": 0.6931471805599452,
+    "objectiveEnd": 0.28575329991607046,
+    "iterations": 7,
+    "coef": [
+      -0.6485275978542577,
+      1.6183833202753102,
+      -0.14144217256371544,
+      -0.2838288329199156,
+      0.26145331481556855,
+      1.6800755243206602,
+      0.48524967858342066,
+      0.25378265535559896,
+      -0.3938022896963136,
+      0.7290790630415583,
+      -0.554603438987997,
+      -0.3415123228472545,
+      1.2768553422387376,
+      0.8553596906209918,
+      -0.04518150980916853,
+      -0.9099809126698267,
+      -0.06169220404535035,
+      0.17237345977928245,
+      -1.1170097117786977,
+      1.169619318996384,
+      0.5470958046970641,
+      0.3917461368667627,
+      0.8031456132476262
+    ],
+    "intercept": -1.854412116577881
+  },
+  "chosen": "linked",
+  "scores": {
+    "linked": {
+      "points": 8.47308031774051,
+      "controlLoss": 0.6593143131143564,
+      "maxDenseLoss": 0.05042577904930598,
+      "objective": 5.025231415020811
+    },
+    "agreement": {
+      "points": 8.47308031774051,
+      "controlLoss": 0.6593143131143564,
+      "maxDenseLoss": 0.05042577904930598,
+      "objective": 5.025231415020811
+    },
+    "score60": {
+      "points": 9.090909090909088,
+      "controlLoss": 2.175337648845188,
+      "maxDenseLoss": 0.14965443851184831,
+      "objective": -2.234742468852397
+    },
+    "score75": {
+      "points": 9.090909090909088,
+      "controlLoss": 2.175337648845188,
+      "maxDenseLoss": 0.14837930386922218,
+      "objective": -2.230917064924519
+    },
+    "linked60": {
+      "points": 9.090909090909088,
+      "controlLoss": 2.175337648845188,
+      "maxDenseLoss": 0.14965443851184831,
+      "objective": -2.234742468852397
+    },
+    "linked75": {
+      "points": 9.090909090909088,
+      "controlLoss": 2.175337648845188,
+      "maxDenseLoss": 0.14837930386922218,
+      "objective": -2.230917064924519
+    }
+  },
+  "sparse": {
+    "support": {
+      "frames": 59,
+      "omitted": 0,
+      "authors": 43
+    },
+    "summary": {
+      "merged": {
+        "held": {
+          "frames": 4,
+          "authors": 4,
+          "count": 2642,
+          "total": 5636,
+          "accountRate": 0.8403445134844986
+        },
+        "worn": {
+          "frames": 11,
+          "authors": 7,
+          "count": 35,
+          "total": 2027,
+          "accountRate": 0.07229965156794425
+        },
+        "hand": {
+          "frames": 14,
+          "authors": 13,
+          "count": 640,
+          "total": 1363,
+          "accountRate": 0.32808609024426677
+        },
+        "eye": {
+          "frames": 58,
+          "authors": 42,
+          "count": 3463,
+          "total": 3993,
+          "accountRate": 0.8122527409430738
+        },
+        "cheek": {
+          "frames": 58,
+          "authors": 43,
+          "count": 7500,
+          "total": 8200,
+          "accountRate": 0.9638800037225782
+        },
+        "lip": {
+          "frames": 0,
+          "authors": 0
+        },
+        "object": {
+          "frames": 15,
+          "authors": 11,
+          "count": 2677,
+          "total": 7663,
+          "accountRate": 0.35158869226487305
+        }
+      },
+      "guard1": {
+        "held": {
+          "frames": 4,
+          "authors": 4,
+          "count": 2642,
+          "total": 5636,
+          "accountRate": 0.8403445134844986
+        },
+        "worn": {
+          "frames": 11,
+          "authors": 7,
+          "count": 35,
+          "total": 2027,
+          "accountRate": 0.07229965156794425
+        },
+        "hand": {
+          "frames": 14,
+          "authors": 13,
+          "count": 503,
+          "total": 1363,
+          "accountRate": 0.18624634807612422
+        },
+        "eye": {
+          "frames": 58,
+          "authors": 42,
+          "count": 3463,
+          "total": 3993,
+          "accountRate": 0.8122527409430738
+        },
+        "cheek": {
+          "frames": 58,
+          "authors": 43,
+          "count": 7500,
+          "total": 8200,
+          "accountRate": 0.9638800037225782
+        },
+        "lip": {
+          "frames": 0,
+          "authors": 0
+        },
+        "object": {
+          "frames": 15,
+          "authors": 11,
+          "count": 2677,
+          "total": 7663,
+          "accountRate": 0.35158869226487305
+        }
+      },
+      "linked": {
+        "held": {
+          "frames": 4,
+          "authors": 4,
+          "count": 2546,
+          "total": 5636,
+          "accountRate": 0.6073348047466345
+        },
+        "worn": {
+          "frames": 11,
+          "authors": 7,
+          "count": 35,
+          "total": 2027,
+          "accountRate": 0.07229965156794425
+        },
+        "hand": {
+          "frames": 14,
+          "authors": 13,
+          "count": 302,
+          "total": 1363,
+          "accountRate": 0.1619919707048181
+        },
+        "eye": {
+          "frames": 58,
+          "authors": 42,
+          "count": 3463,
+          "total": 3993,
+          "accountRate": 0.8122527409430738
+        },
+        "cheek": {
+          "frames": 58,
+          "authors": 43,
+          "count": 7390,
+          "total": 8200,
+          "accountRate": 0.9572868605914346
+        },
+        "lip": {
+          "frames": 0,
+          "authors": 0
+        },
+        "object": {
+          "frames": 15,
+          "authors": 11,
+          "count": 2581,
+          "total": 7663,
+          "accountRate": 0.26685788908746794
+        }
+      },
+      "agreement": {
+        "held": {
+          "frames": 4,
+          "authors": 4,
+          "count": 2546,
+          "total": 5636,
+          "accountRate": 0.6073348047466345
+        },
+        "worn": {
+          "frames": 11,
+          "authors": 7,
+          "count": 35,
+          "total": 2027,
+          "accountRate": 0.07229965156794425
+        },
+        "hand": {
+          "frames": 14,
+          "authors": 13,
+          "count": 302,
+          "total": 1363,
+          "accountRate": 0.1619919707048181
+        },
+        "eye": {
+          "frames": 58,
+          "authors": 42,
+          "count": 3463,
+          "total": 3993,
+          "accountRate": 0.8122527409430738
+        },
+        "cheek": {
+          "frames": 58,
+          "authors": 43,
+          "count": 7390,
+          "total": 8200,
+          "accountRate": 0.9572868605914346
+        },
+        "lip": {
+          "frames": 0,
+          "authors": 0
+        },
+        "object": {
+          "frames": 15,
+          "authors": 11,
+          "count": 2581,
+          "total": 7663,
+          "accountRate": 0.26685788908746794
+        }
+      },
+      "score60": {
+        "held": {
+          "frames": 4,
+          "authors": 4,
+          "count": 2539,
+          "total": 5636,
+          "accountRate": 0.5903445134844985
+        },
+        "worn": {
+          "frames": 11,
+          "authors": 7,
+          "count": 35,
+          "total": 2027,
+          "accountRate": 0.07229965156794425
+        },
+        "hand": {
+          "frames": 14,
+          "authors": 13,
+          "count": 204,
+          "total": 1363,
+          "accountRate": 0.13112848429333984
+        },
+        "eye": {
+          "frames": 58,
+          "authors": 42,
+          "count": 3463,
+          "total": 3993,
+          "accountRate": 0.8122527409430738
+        },
+        "cheek": {
+          "frames": 58,
+          "authors": 43,
+          "count": 7200,
+          "total": 8200,
+          "accountRate": 0.9421266272341263
+        },
+        "lip": {
+          "frames": 0,
+          "authors": 0
+        },
+        "object": {
+          "frames": 15,
+          "authors": 11,
+          "count": 2574,
+          "total": 7663,
+          "accountRate": 0.26067960135578216
+        }
+      },
+      "score75": {
+        "held": {
+          "frames": 4,
+          "authors": 4,
+          "count": 2539,
+          "total": 5636,
+          "accountRate": 0.5903445134844985
+        },
+        "worn": {
+          "frames": 11,
+          "authors": 7,
+          "count": 35,
+          "total": 2027,
+          "accountRate": 0.07229965156794425
+        },
+        "hand": {
+          "frames": 14,
+          "authors": 13,
+          "count": 206,
+          "total": 1363,
+          "accountRate": 0.13268899015248822
+        },
+        "eye": {
+          "frames": 58,
+          "authors": 42,
+          "count": 3463,
+          "total": 3993,
+          "accountRate": 0.8122527409430738
+        },
+        "cheek": {
+          "frames": 58,
+          "authors": 43,
+          "count": 7200,
+          "total": 8200,
+          "accountRate": 0.9421266272341263
+        },
+        "lip": {
+          "frames": 0,
+          "authors": 0
+        },
+        "object": {
+          "frames": 15,
+          "authors": 11,
+          "count": 2574,
+          "total": 7663,
+          "accountRate": 0.26067960135578216
+        }
+      },
+      "linked60": {
+        "held": {
+          "frames": 4,
+          "authors": 4,
+          "count": 2539,
+          "total": 5636,
+          "accountRate": 0.5903445134844985
+        },
+        "worn": {
+          "frames": 11,
+          "authors": 7,
+          "count": 35,
+          "total": 2027,
+          "accountRate": 0.07229965156794425
+        },
+        "hand": {
+          "frames": 14,
+          "authors": 13,
+          "count": 204,
+          "total": 1363,
+          "accountRate": 0.13112848429333984
+        },
+        "eye": {
+          "frames": 58,
+          "authors": 42,
+          "count": 3463,
+          "total": 3993,
+          "accountRate": 0.8122527409430738
+        },
+        "cheek": {
+          "frames": 58,
+          "authors": 43,
+          "count": 7200,
+          "total": 8200,
+          "accountRate": 0.9421266272341263
+        },
+        "lip": {
+          "frames": 0,
+          "authors": 0
+        },
+        "object": {
+          "frames": 15,
+          "authors": 11,
+          "count": 2574,
+          "total": 7663,
+          "accountRate": 0.26067960135578216
+        }
+      },
+      "linked75": {
+        "held": {
+          "frames": 4,
+          "authors": 4,
+          "count": 2539,
+          "total": 5636,
+          "accountRate": 0.5903445134844985
+        },
+        "worn": {
+          "frames": 11,
+          "authors": 7,
+          "count": 35,
+          "total": 2027,
+          "accountRate": 0.07229965156794425
+        },
+        "hand": {
+          "frames": 14,
+          "authors": 13,
+          "count": 206,
+          "total": 1363,
+          "accountRate": 0.13268899015248822
+        },
+        "eye": {
+          "frames": 58,
+          "authors": 42,
+          "count": 3463,
+          "total": 3993,
+          "accountRate": 0.8122527409430738
+        },
+        "cheek": {
+          "frames": 58,
+          "authors": 43,
+          "count": 7200,
+          "total": 8200,
+          "accountRate": 0.9421266272341263
+        },
+        "lip": {
+          "frames": 0,
+          "authors": 0
+        },
+        "object": {
+          "frames": 15,
+          "authors": 11,
+          "count": 2574,
+          "total": 7663,
+          "accountRate": 0.26067960135578216
+        }
+      }
+    },
+    "impact": {
+      "merged": {
+        "held": 0,
+        "facial": 785394,
+        "advice": 0
+      },
+      "guard1": {
+        "held": 3122,
+        "facial": 785394,
+        "advice": 16
+      },
+      "linked": {
+        "held": 18355,
+        "facial": 785394,
+        "advice": 20
+      },
+      "agreement": {
+        "held": 18657,
+        "facial": 785394,
+        "advice": 21
+      },
+      "score60": {
+        "held": 28962,
+        "facial": 785394,
+        "advice": 23
+      },
+      "score75": {
+        "held": 28320,
+        "facial": 785394,
+        "advice": 23
+      },
+      "linked60": {
+        "held": 28660,
+        "facial": 785394,
+        "advice": 22
+      },
+      "linked75": {
+        "held": 28023,
+        "facial": 785394,
+        "advice": 22
+      }
+    },
+    "paired": {
+      "linked": {
+        "held": {
+          "authors": 4,
+          "points": 23.300970873786408,
+          "affected": 1
+        },
+        "worn": {
+          "authors": 7,
+          "points": 0.0,
+          "affected": 0
+        },
+        "hand": {
+          "authors": 13,
+          "points": 16.60941195394487,
+          "affected": 5,
+          "percentiles95": [
+            4.527624493052324,
+            31.042150494350064
+          ]
+        },
+        "eye": {
+          "authors": 42,
+          "points": 0.0,
+          "affected": 0,
+          "percentiles95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cheek": {
+          "authors": 43,
+          "points": 0.6593143131143611,
+          "affected": 1,
+          "percentiles95": [
+            0.0,
+            1.977942939343083
+          ]
+        },
+        "object": {
+          "authors": 11,
+          "points": 8.473080317740513,
+          "affected": 1,
+          "percentiles95": [
+            0.0,
+            25.419240953221536
+          ]
+        }
+      },
+      "agreement": {
+        "held": {
+          "authors": 4,
+          "points": 23.300970873786408,
+          "affected": 1
+        },
+        "worn": {
+          "authors": 7,
+          "points": 0.0,
+          "affected": 0
+        },
+        "hand": {
+          "authors": 13,
+          "points": 16.60941195394487,
+          "affected": 5,
+          "percentiles95": [
+            4.527624493052324,
+            31.042150494350064
+          ]
+        },
+        "eye": {
+          "authors": 42,
+          "points": 0.0,
+          "affected": 0,
+          "percentiles95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cheek": {
+          "authors": 43,
+          "points": 0.6593143131143611,
+          "affected": 1,
+          "percentiles95": [
+            0.0,
+            1.977942939343083
+          ]
+        },
+        "object": {
+          "authors": 11,
+          "points": 8.473080317740513,
+          "affected": 1,
+          "percentiles95": [
+            0.0,
+            25.419240953221536
+          ]
+        }
+      },
+      "score60": {
+        "held": {
+          "authors": 4,
+          "points": 25.0,
+          "affected": 1
+        },
+        "worn": {
+          "authors": 7,
+          "points": 0.0,
+          "affected": 0
+        },
+        "hand": {
+          "authors": 13,
+          "points": 19.695760595092697,
+          "affected": 5,
+          "percentiles95": [
+            4.762570542478011,
+            35.740729596396704
+          ]
+        },
+        "eye": {
+          "authors": 42,
+          "points": 0.0,
+          "affected": 0,
+          "percentiles95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cheek": {
+          "authors": 43,
+          "points": 2.175337648845201,
+          "affected": 2,
+          "percentiles95": [
+            0.0,
+            5.590985375209782
+          ]
+        },
+        "object": {
+          "authors": 11,
+          "points": 9.090909090909092,
+          "affected": 1,
+          "percentiles95": [
+            0.0,
+            27.272727272727273
+          ]
+        }
+      },
+      "score75": {
+        "held": {
+          "authors": 4,
+          "points": 25.0,
+          "affected": 1
+        },
+        "worn": {
+          "authors": 7,
+          "points": 0.0,
+          "affected": 0
+        },
+        "hand": {
+          "authors": 13,
+          "points": 19.539710009177856,
+          "affected": 5,
+          "percentiles95": [
+            4.724863151829444,
+            35.48192870315899
+          ]
+        },
+        "eye": {
+          "authors": 42,
+          "points": 0.0,
+          "affected": 0,
+          "percentiles95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cheek": {
+          "authors": 43,
+          "points": 2.175337648845201,
+          "affected": 2,
+          "percentiles95": [
+            0.0,
+            5.590985375209782
+          ]
+        },
+        "object": {
+          "authors": 11,
+          "points": 9.090909090909092,
+          "affected": 1,
+          "percentiles95": [
+            0.0,
+            27.272727272727273
+          ]
+        }
+      },
+      "linked60": {
+        "held": {
+          "authors": 4,
+          "points": 25.0,
+          "affected": 1
+        },
+        "worn": {
+          "authors": 7,
+          "points": 0.0,
+          "affected": 0
+        },
+        "hand": {
+          "authors": 13,
+          "points": 19.695760595092697,
+          "affected": 5,
+          "percentiles95": [
+            4.762570542478011,
+            35.740729596396704
+          ]
+        },
+        "eye": {
+          "authors": 42,
+          "points": 0.0,
+          "affected": 0,
+          "percentiles95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cheek": {
+          "authors": 43,
+          "points": 2.175337648845201,
+          "affected": 2,
+          "percentiles95": [
+            0.0,
+            5.590985375209782
+          ]
+        },
+        "object": {
+          "authors": 11,
+          "points": 9.090909090909092,
+          "affected": 1,
+          "percentiles95": [
+            0.0,
+            27.272727272727273
+          ]
+        }
+      },
+      "linked75": {
+        "held": {
+          "authors": 4,
+          "points": 25.0,
+          "affected": 1
+        },
+        "worn": {
+          "authors": 7,
+          "points": 0.0,
+          "affected": 0
+        },
+        "hand": {
+          "authors": 13,
+          "points": 19.539710009177856,
+          "affected": 5,
+          "percentiles95": [
+            4.724863151829444,
+            35.48192870315899
+          ]
+        },
+        "eye": {
+          "authors": 42,
+          "points": 0.0,
+          "affected": 0,
+          "percentiles95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cheek": {
+          "authors": 43,
+          "points": 2.175337648845201,
+          "affected": 2,
+          "percentiles95": [
+            0.0,
+            5.590985375209782
+          ]
+        },
+        "object": {
+          "authors": 11,
+          "points": 9.090909090909092,
+          "affected": 1,
+          "percentiles95": [
+            0.0,
+            27.272727272727273
+          ]
+        }
+      }
+    }
+  },
+  "full": {
+    "counts": {
+      "photo": {
+        "frames": 12
+      },
+      "render": {
+        "frames": 12
+      }
+    },
+    "impact": {
+      "photo": {
+        "merged": {
+          "advice": 0,
+          "facialTotal": 862654,
+          "facialHeld": 0,
+          "facialFrames": 0,
+          "skinTotal": 732285,
+          "skinHeld": 0,
+          "skinFrames": 0,
+          "eyeTotal": 9893,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 25613,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 60783,
+          "otherHeld": 0,
+          "otherFrames": 0,
+          "glassesTotal": 0,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        },
+        "guard1": {
+          "advice": 6,
+          "facialTotal": 862654,
+          "facialHeld": 5775,
+          "facialFrames": 5,
+          "skinTotal": 732285,
+          "skinHeld": 4078,
+          "skinFrames": 5,
+          "eyeTotal": 9893,
+          "eyeHeld": 732,
+          "eyeFrames": 1,
+          "lipTotal": 25613,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 60783,
+          "otherHeld": 22752,
+          "otherFrames": 3,
+          "glassesTotal": 0,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        },
+        "linked": {
+          "advice": 2,
+          "facialTotal": 862654,
+          "facialHeld": 435,
+          "facialFrames": 2,
+          "skinTotal": 732285,
+          "skinHeld": 435,
+          "skinFrames": 2,
+          "eyeTotal": 9893,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 25613,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 60783,
+          "otherHeld": 25997,
+          "otherFrames": 1,
+          "glassesTotal": 0,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        },
+        "agreement": {
+          "advice": 2,
+          "facialTotal": 862654,
+          "facialHeld": 435,
+          "facialFrames": 2,
+          "skinTotal": 732285,
+          "skinHeld": 435,
+          "skinFrames": 2,
+          "eyeTotal": 9893,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 25613,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 60783,
+          "otherHeld": 25997,
+          "otherFrames": 1,
+          "glassesTotal": 0,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        },
+        "score60": {
+          "advice": 4,
+          "facialTotal": 862654,
+          "facialHeld": 1291,
+          "facialFrames": 4,
+          "skinTotal": 732285,
+          "skinHeld": 1291,
+          "skinFrames": 4,
+          "eyeTotal": 9893,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 25613,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 60783,
+          "otherHeld": 27392,
+          "otherFrames": 4,
+          "glassesTotal": 0,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        },
+        "score75": {
+          "advice": 4,
+          "facialTotal": 862654,
+          "facialHeld": 1280,
+          "facialFrames": 4,
+          "skinTotal": 732285,
+          "skinHeld": 1280,
+          "skinFrames": 4,
+          "eyeTotal": 9893,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 25613,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 60783,
+          "otherHeld": 27389,
+          "otherFrames": 4,
+          "glassesTotal": 0,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        },
+        "linked60": {
+          "advice": 4,
+          "facialTotal": 862654,
+          "facialHeld": 1291,
+          "facialFrames": 4,
+          "skinTotal": 732285,
+          "skinHeld": 1291,
+          "skinFrames": 4,
+          "eyeTotal": 9893,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 25613,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 60783,
+          "otherHeld": 27392,
+          "otherFrames": 4,
+          "glassesTotal": 0,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        },
+        "linked75": {
+          "advice": 4,
+          "facialTotal": 862654,
+          "facialHeld": 1280,
+          "facialFrames": 4,
+          "skinTotal": 732285,
+          "skinHeld": 1280,
+          "skinFrames": 4,
+          "eyeTotal": 9893,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 25613,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 60783,
+          "otherHeld": 27389,
+          "otherFrames": 4,
+          "glassesTotal": 0,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        }
+      },
+      "render": {
+        "merged": {
+          "advice": 0,
+          "facialTotal": 282347,
+          "facialHeld": 0,
+          "facialFrames": 0,
+          "skinTotal": 239622,
+          "skinHeld": 0,
+          "skinFrames": 0,
+          "eyeTotal": 2083,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 10964,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 22479,
+          "otherHeld": 0,
+          "otherFrames": 0,
+          "glassesTotal": 1805,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        },
+        "guard1": {
+          "advice": 6,
+          "facialTotal": 282347,
+          "facialHeld": 593,
+          "facialFrames": 6,
+          "skinTotal": 239622,
+          "skinHeld": 269,
+          "skinFrames": 6,
+          "eyeTotal": 2083,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 10964,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 22479,
+          "otherHeld": 1326,
+          "otherFrames": 6,
+          "glassesTotal": 1805,
+          "glassesHeld": 1326,
+          "glassesFrames": 6
+        },
+        "linked": {
+          "advice": 0,
+          "facialTotal": 282347,
+          "facialHeld": 0,
+          "facialFrames": 0,
+          "skinTotal": 239622,
+          "skinHeld": 0,
+          "skinFrames": 0,
+          "eyeTotal": 2083,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 10964,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 22479,
+          "otherHeld": 0,
+          "otherFrames": 0,
+          "glassesTotal": 1805,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        },
+        "agreement": {
+          "advice": 0,
+          "facialTotal": 282347,
+          "facialHeld": 0,
+          "facialFrames": 0,
+          "skinTotal": 239622,
+          "skinHeld": 0,
+          "skinFrames": 0,
+          "eyeTotal": 2083,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 10964,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 22479,
+          "otherHeld": 0,
+          "otherFrames": 0,
+          "glassesTotal": 1805,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        },
+        "score60": {
+          "advice": 1,
+          "facialTotal": 282347,
+          "facialHeld": 0,
+          "facialFrames": 0,
+          "skinTotal": 239622,
+          "skinHeld": 0,
+          "skinFrames": 0,
+          "eyeTotal": 2083,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 10964,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 22479,
+          "otherHeld": 260,
+          "otherFrames": 1,
+          "glassesTotal": 1805,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        },
+        "score75": {
+          "advice": 1,
+          "facialTotal": 282347,
+          "facialHeld": 0,
+          "facialFrames": 0,
+          "skinTotal": 239622,
+          "skinHeld": 0,
+          "skinFrames": 0,
+          "eyeTotal": 2083,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 10964,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 22479,
+          "otherHeld": 260,
+          "otherFrames": 1,
+          "glassesTotal": 1805,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        },
+        "linked60": {
+          "advice": 1,
+          "facialTotal": 282347,
+          "facialHeld": 0,
+          "facialFrames": 0,
+          "skinTotal": 239622,
+          "skinHeld": 0,
+          "skinFrames": 0,
+          "eyeTotal": 2083,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 10964,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 22479,
+          "otherHeld": 260,
+          "otherFrames": 1,
+          "glassesTotal": 1805,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        },
+        "linked75": {
+          "advice": 1,
+          "facialTotal": 282347,
+          "facialHeld": 0,
+          "facialFrames": 0,
+          "skinTotal": 239622,
+          "skinHeld": 0,
+          "skinFrames": 0,
+          "eyeTotal": 2083,
+          "eyeHeld": 0,
+          "eyeFrames": 0,
+          "lipTotal": 10964,
+          "lipHeld": 0,
+          "lipFrames": 0,
+          "otherTotal": 22479,
+          "otherHeld": 260,
+          "otherFrames": 1,
+          "glassesTotal": 1805,
+          "glassesHeld": 0,
+          "glassesFrames": 0
+        }
+      }
+    }
+  }
+}

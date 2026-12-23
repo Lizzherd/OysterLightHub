@@ -1,0 +1,30 @@
+{
+  "protocol": "Loki/CameraSupport/1",
+  "version": "1.11.0",
+  "status": "Development follow-up only. Keep all previous results and locks. The extra industrial column is preregistered before any industrial score.",
+  "history": "Known at freeze: 1.10.0 failed its per-material floor. Relative to 1.8.0, all eight buildings improved but sponge was worse by 5.497073 percent across 185 valid inputs from 30 training cameras. Development results are reused and are not independent confirmation. Previous 1.7.0 room, 1.8.0 stereo and 1.9.0 similarity results are also known. DiLiGenT10² inputs and frame counts were checked, no model had been scored on them. OpenIllumination is incomplete and no model has been scored on it.",
+  "baseProtocol": "58d40372cbeac17319a680051627543b285e76401247bf1a2d862c6e51d50ac8",
+  "baseVersion": "1.10.0",
+  "fixedVersion": "1.8.0",
+  "fixedFraction": 0.65,
+  "purpose": "Shrink an estimated mixing rule towards the fixed correction on underrepresented materials. The same rule must apply to all 19 categories. No class-specific overrides or new network fitting.",
+  "count": "For a material in the current seven training buildings, count distinct training cameras n_b once per building, regardless of patches, lights and pixels. Exclude the currently held-out building and all external sources. With equal building weight and equal camera weight within each nonempty building, the effective count is B^2/sum_b(1/n_b). B counts nonempty buildings. Zero if absent.",
+  "rationale": "Use 97 independent cameras as a simple precision reference, from ceil(1.96^2/(4*0.10^2)) for a binary preference under independence. This is a design scale only, not a confidence guarantee for correlated scene errors. Scale the adjustment in proportion to the square root of effective information, bounded by 1.",
+  "fullSupport": 97,
+  "formula": "support=min(1,sqrt(effectiveCameras/97)). finalFraction = 0.65 + support*(clipped1.10Fraction-0.65). The same coefficient multiplies the neural highlight P25, P50 and P75, with complementary tree contribution. Preserve the other four tasks exactly. For unknown material or no prior camera, do not change the 1.8.0 coefficient.",
+  "controls": "Nested predictions and version 1.10 fitting repeated from the paired caches exactly. Verify that the unshrunk all-row and per-material summary is identical to the frozen 1.10.0. Retain the unchanged inner constant as the primary control. Also report the same support taper applied to the inner constant. Do not claim per-region benefit if a matched support control performs as well or better.",
+  "gates": "Apply all thresholds of Loki/PredictionMix/1 unchanged vs 1.2.0, 1.8.0 and its unchanged inner constant. Also require positive mean MAE gain vs the support-adjusted inner constant. No other threshold changes, no reruns for selection. Fit the final camera counts across the eight original training buildings only and retain the same frozen 1.10 mixing coefficients.",
+  "industrialAddendum": {
+    "extends": "b547ecbbd03a0c61de8221be69f848e84e7d3150ab917005dec93ef40c8a0f93",
+    "appendVersion": "1.11.0",
+    "requireAllVersions": [
+      "1.2.0",
+      "1.8.0",
+      "1.9.0",
+      "1.10.0",
+      "1.11.0"
+    ],
+    "action": "Execute one sealed shared stress evaluation after the new profile is frozen. Append the fifth column with the same eligibility, aggregation, per-shape bootstrap and per-material gates as the already registered versions. 1.8.0 remains primary vs 1.2.0. Numerically identical 1.10.0 and 1.11.0 predictions are expected when all test materials have ample training data. They are not separate confirmations."
+  },
+  "decision": "Never release on this test. Eliminate new alternatives upon failed training gates. On failed transfer, preserve the prior production version. On a pass, require fresh indoor and Apollo confirmation before review. No new use of SyncLight, Middlebury or prior held-out MIT images for selection."
+}

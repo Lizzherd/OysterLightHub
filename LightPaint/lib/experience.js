@@ -5,6 +5,7 @@ const os=require('node:os'),fs=require('node:fs/promises'),path=require('node:pa
 const {randomUUID,createHash}=require('node:crypto');
 const R=require('../review'),P=require('../paint'),png=require('./png');
 const Portrait=require('./portrait'),Surfaces=require('./surfaces');
+const {forPortrait}=require('./sif-edits');
 const branches=require('../assets/yggdrasil-branches.json');
 const directory=()=>process.env.OYSTER_EXPERIENCE_DIR||path.join(process.env.LOCALAPPDATA||path.join(os.homedir(),'.local','share'),'OysterLightLab','LightPaint');
 const digest=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
@@ -74,7 +75,8 @@ class Experience {
     const scope=R.scopeFor(choice,input.message,input.scene,prior?.points);
     const experience=R.select(profile,scope,prior?.reading);
     if(profile.enabled&&profile.study&&scope==='portrait'&&src){
-      const advice=Portrait.guidance(src.image||png.decode(src.pixels),input.message,input.scene,!!input.apollo);
+      const image=forPortrait(src.image||png.decode(src.pixels),input.apollo,body.apollo);
+      const advice=Portrait.guidance(image,input.message,input.scene,!!input.apollo);
       if(advice)experience.portraitStudy=advice;
     }
     if(profile.enabled&&profile.study&&input.apollo&&src){

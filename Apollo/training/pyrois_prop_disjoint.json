@@ -1,0 +1,32 @@
+{
+  "version": "1.2.0-prop.dev.2",
+  "plan": "5300d2e71c592d399d867dc394fbcd14e5f3960f0d1f3e2efcf157f97e05400b",
+  "screened": 2400,
+  "manifest": {
+    "source": 8926,
+    "eligible": 6241,
+    "excluded": {
+      "ineligible": 2684,
+      "near": 1
+    }
+  },
+  "excludedByDetector": {
+    "absent": 320,
+    "small": 332
+  },
+  "reservedCount": 1080,
+  "selectedPhotos": 64,
+  "selectedWorks": 64,
+  "selectedAuthors": 63,
+  "authorsOverlap": 0,
+  "worksOverlap": 0,
+  "method": "After author, work, ID, file and directional 64-bit distance exclusion, test SIFT candidate matches with a second geometric fit. No replacements. Distinct posting accounts need not imply distinct photographers or models.",
+  "script": "b254eec5b0bebfa04ef444ababbdc106a84eb0ae5f99e0c69d5550adc2fa6a76",
+  "matcher": "4ac70321e8ab6cd931668be80bef475a3a3a0c0ade13ff8410077ecb851c1bc3",
+  "overlap": {
+    "crossCandidates": 0,
+    "crossHits": 0,
+    "withinCandidates": 0,
+    "withinHits": 0
+  }
+}

@@ -169,6 +169,43 @@ function pretrained(){
   }
   return predict;
 }
+// Only independent checks that passed their own review may be attached to
+// guidance. Omitted sides are unknown. Their absence says nothing about light.
+const observations=require('./sif-observations');
+const observedTypes=Object.freeze({cheek:true,edge:true,warning:true});
+function imageCheck(img,face){
+  if(!img.apollo?.data)return null;
+  const reading=observations.sample(img,face,geometry(img,face));
+  if(!reading)return null;
+  const details={version:observations.version,source:'ApolloPreview'};
+  const legend=['按 Apollo 预览分区实际取样。左右指画面方向，明度按 0–255 显示值计。p50 为中位数，p90 为第 90 百分位。'];
+  const lines=[];
+  const side=k=>k==='left'?'左':'右';
+  if(observedTypes.cheek&&Object.keys(reading.cheeks).length){
+    details.cheeks=reading.cheeks;
+    const rows=Object.entries(details.cheeks);
+    legend.push('cheeks 为面颊，redMinusBlue 为每个像素红减蓝的中位数，保留原有肤色。');
+    lines.push('面颊实测中位数与 P90 为'+rows.map(([k,s])=>side(k)+' '+s.p50+' / '+s.p90).join('、')+'。');
+    const bright=rows.filter(([,s])=>s.p90>=240).map(([k])=>side(k));
+    if(bright.length)lines.push(bright.join('、')+'侧面颊亮部接近白点（P90 ≥240），叠加前复核高光与纹理。');
+  }
+  if(observedTypes.edge&&Object.keys(reading.edges).length){
+    details.edges=reading.edges;
+    const rows=Object.entries(details.edges);
+    legend.push('edges 在同一条发缘两侧取样。hairMinusBackground 为发缘内侧减相邻背景的明度中位数之差。');
+    lines.push('发缘内侧与相邻背景的中位数为'+rows.map(([k,s])=>side(k)+' '+s.hair.p50+' / '+s.background.p50).join('、')+'。');
+  }
+  if(reading.review.length){
+    details.review=reading.review;
+    const where=reading.review.map(side).join('、')+'侧脸颊';
+    lines.push(where+'的 Apollo 面部标注覆盖不足八成，暂不提供该侧读数。'+
+      (observedTypes.warning?'请先检查五官或遮挡边界。':'请先核对分区。'));
+  }
+  if(!lines.length)return null;
+  details.note=legend.join('')+'缺失侧不作推断。读数不能确定主光方向、色温或补光量。';
+  return {details,text:lines.join('')};
+}
+
 const tableKeys=['cheekGap','edgeRange','faceWarmth','faceSeparation','cheekReserve'];
 const shortBand=a=>[Math.round(a[0]),Math.round(a[2])];
 function inspect(img,face,base){
@@ -187,11 +224,12 @@ function inspect(img,face,base){
     const t=bands[tableKeys[i]];
     return t?{...row,basis:'邻域估计',reference:shortBand(t)}:{...row};
   });
+  const measured=imageCheck(img,face);
   return {...base,faceReferences:view,
     cheekDifference:view[0].reference.slice(),edgeRange:view[1].reference.slice(),
-    sif:{version,bands,quantiles:[.25,.5,.75],
+    sif:{version,bands,quantiles:[.25,.5,.75],...(measured?{imageCheck:measured.details}:{}),
       note:'以可见主脸周边估计同类照片的分布。cheekGap 为两颊亮度差绝对值，eyeContrast 为面颊相对眼区的亮度差，edgeRange 为头侧亮部跨度，sideDifference 为两侧明度差绝对值，faceWarmth 为脸颊减头侧的红蓝差，edgeColorDifference 为两侧红蓝差的绝对差，faceSeparation 为脸颊减头侧的明度差，cheekReserve 为较亮面颊到 255 的余量。'},
-    interpretation:'全图的 observed 是原片读数，Sif 用主脸朝向和邻近像素估算未取样区的光感范围。亮度按 0–255 显示值，差值可带符号，百分比另标。头侧可混入头发、饰品和背景，先核对发影、眼窝和下颌。保持原有肤色与阴影，不把统计量当成曝光目标。'};
+    interpretation:'全图的 observed 是原片读数，Sif 用主脸朝向和邻近像素估算未取样区的光感范围。亮度按 0–255 显示值，差值可带符号，百分比另标。头侧可混入头发、饰品和背景，先核对发影、眼窝和下颌。保持原有肤色与阴影，不把统计量当成曝光目标。'+(measured?' '+measured.text:'')};
 }
 
 module.exports={version,protocol,targets,names,basic,geometry,features,compile,inspect};

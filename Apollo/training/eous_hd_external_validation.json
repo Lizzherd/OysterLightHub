@@ -1,0 +1,404 @@
+{
+  "design": {
+    "candidate": "28911e2841d579b51fa8b306aa93ceb2e339d20ce7a83b13c18359b176e9302a",
+    "control": "Use real Models.scene as the frozen input. For the existing 1.0 research control use the unchanged fine-class eligibility from the woodland experiment. Apply the urban 1.1 model to exactly the inputs and substitutions it saw on the source domain, then measure both predictions with the fine woodland class mapping.",
+    "decision": "Use all original woodland gates on both resolutions, including the per-sequence veto. Also require nonnegative IoU deltas for tree, grass and sky independently at both resolutions. Diagnostic only. No product activation or retrospective tuning.",
+    "development": "a49c834b262f66811406e412f880e852025074573574a7f4567d429b38731645",
+    "eligibility": "Retire the rejected local 1.2 study. Only if the frozen urban candidate passed the urban audit and every frozen RELLIS 1.2 development gate in the separate transfer check, reserve both untouched RELLIS test sequences solely for the urban 1.1 transfer challenge. Do not open them for any other candidate.",
+    "enabled": false,
+    "id": "Apollo/Eous/1.1.0-HD/RELLIS-transfer-1",
+    "model": "Frozen A2D2 development selection, silu16 at 0.55, with the original eligibility map and preprocessor. No RELLIS label in its training, calibration, feature extraction or threshold selection.",
+    "partitions": "Exactly the original held RELLIS-3D test partition, 29 frames from two sequences. No training, no tuning. Keep frames and masks private. Do not quote confidence from individual pixels or frame independence.",
+    "targetStudy": "90c06585c55b663f8897a3c03c37e65752840eec32de720b9d847324485e1bb0",
+    "targets": [
+      "tree",
+      "grass",
+      "sky"
+    ],
+    "version": "1.1.0-HD"
+  },
+  "enabled": false,
+  "gates": {
+    "decision": "Pass all gates at both sizes. Maximize minimum of mean IoU gain plus F1 gain across sizes. Compare against the actual model and the frozen 1.0 gate on equivalent eligible inputs. Only the sealed winner can be evaluated once on independent sequences. Require no drop in mean IoU or boundary F1 in either audit sequence. One development and two audit sequences can never justify general rollout.",
+    "minBand": 0,
+    "minF1": 0.0025,
+    "minMeanIoU": 0.002,
+    "minPerTarget": -0.004,
+    "minPixel": 0,
+    "minSamplesAudit": 20,
+    "minSamplesDevelopment": 10,
+    "minVsFixed": -0.001,
+    "person": 0
+  },
+  "lock": {
+    "eligibility": {
+      "1800": {
+        "checks": {
+          "accuracy": true,
+          "band": true,
+          "count": true,
+          "everyTarget": true,
+          "f1": true,
+          "fixedF1": true,
+          "fixedMean": true,
+          "meanIoU": true,
+          "person": true,
+          "worst": true
+        },
+        "passed": true
+      },
+      "1920": {
+        "checks": {
+          "accuracy": true,
+          "band": true,
+          "count": true,
+          "everyTarget": true,
+          "f1": true,
+          "fixedF1": true,
+          "fixedMean": true,
+          "meanIoU": true,
+          "person": true,
+          "worst": true
+        },
+        "passed": true
+      }
+    },
+    "enabled": false,
+    "manifest": "6c56ae99738c1056b464ed5a13a90e1baa665db8c944c28a1a7984ad3ab1e870",
+    "policy": "48d52902e9c1fc6524c0a40196e52d8cf7291d63312f24fbc92d7533ab775b5b",
+    "selected": "28911e2841d579b51fa8b306aa93ceb2e339d20ce7a83b13c18359b176e9302a",
+    "target": "90c06585c55b663f8897a3c03c37e65752840eec32de720b9d847324485e1bb0"
+  },
+  "passed": true,
+  "provider": "cpu",
+  "results": {
+    "1800": {
+      "candidate": {
+        "baseline": {
+          "accuracy": 0.7648365111144123,
+          "discrepancy": 0.17028637792506615,
+          "edgeAccuracy": 0.513942749372441,
+          "f1": 0.25417380715653504,
+          "iou": [
+            0.6114767990587181,
+            0.6421504382312336,
+            0.9289786391244335
+          ],
+          "meanIoU": 0.7275352921381284
+        },
+        "candidate": {
+          "accuracy": 0.7654372446506783,
+          "discrepancy": 0.1697952176934033,
+          "edgeAccuracy": 0.51914061185142,
+          "f1": 0.26403656545969645,
+          "iou": [
+            0.6181640348555587,
+            0.6426594822111874,
+            0.9333124402740937
+          ],
+          "meanIoU": 0.7313786524469466
+        },
+        "counts": {
+          "broken": 403682,
+          "changed": 781979,
+          "fixed": 398894,
+          "person": 0,
+          "valid": 58721727
+        },
+        "delta": {
+          "accuracy": 0.000600733536265996,
+          "discrepancy": -0.0004911602316628461,
+          "edgeAccuracy": 0.005197862478979021,
+          "f1": 0.009862758303161412,
+          "iou": [
+            0.006687235796840607,
+            0.0005090439799537716,
+            0.004333801149660199
+          ],
+          "meanIoU": 0.0038433603088181556
+        },
+        "groups": 2,
+        "images": 29,
+        "sequences": [
+          {
+            "accuracy": 0.0034272250611731003,
+            "discrepancy": -0.0009753847645677105,
+            "edgeAccuracy": 0.007402511409693058,
+            "f1": 0.008620228872421254,
+            "iou": [
+              0.010270192107703968,
+              0.0033464609512651178,
+              0.00769612949878673
+            ],
+            "meanIoU": 0.007104260852585087
+          },
+          {
+            "accuracy": -0.0022257579886411083,
+            "discrepancy": -6.935698757981612e-06,
+            "edgeAccuracy": 0.0029932135482649835,
+            "f1": 0.011105287733901681,
+            "iou": [
+              0.0020909071171498206,
+              -0.003008467087341371,
+              0.0016458228884274062
+            ],
+            "meanIoU": 0.00024275430607856308
+          }
+        ]
+      },
+      "control": {
+        "baseline": {
+          "accuracy": 0.7648365111144123,
+          "discrepancy": 0.17028637792506615,
+          "edgeAccuracy": 0.513942749372441,
+          "f1": 0.25417380715653504,
+          "iou": [
+            0.6114767990587181,
+            0.6421504382312336,
+            0.9289786391244335
+          ],
+          "meanIoU": 0.7275352921381284
+        },
+        "candidate": {
+          "accuracy": 0.7671051185365019,
+          "discrepancy": 0.1703453837978537,
+          "edgeAccuracy": 0.5185644663887337,
+          "f1": 0.26015191073089816,
+          "iou": [
+            0.611681710143146,
+            0.6453958205153637,
+            0.9290441294448625
+          ],
+          "meanIoU": 0.7287072200344574
+        },
+        "counts": {
+          "broken": 105150,
+          "changed": 402254,
+          "fixed": 242727,
+          "person": 0,
+          "valid": 58721727
+        },
+        "delta": {
+          "accuracy": 0.0022686074220895636,
+          "discrepancy": 5.900587278753755e-05,
+          "edgeAccuracy": 0.004621717016292659,
+          "f1": 0.005978103574363125,
+          "iou": [
+            0.00020491108442788342,
+            0.0032453822841300717,
+            6.549032042901803e-05
+          ],
+          "meanIoU": 0.001171927896329028
+        },
+        "groups": 2,
+        "images": 29,
+        "sequences": [
+          {
+            "accuracy": 0.001961234192783823,
+            "discrepancy": 0.0003098686829916264,
+            "edgeAccuracy": 0.0036892628138105454,
+            "f1": 0.00020530324363474128,
+            "iou": [
+              -0.0037783715121295636,
+              0.004144932499893672,
+              0.00016445990633451313
+            ],
+            "meanIoU": 0.00017700696469946653
+          },
+          {
+            "accuracy": 0.0025759806513953043,
+            "discrepancy": -0.0001918569374165513,
+            "edgeAccuracy": 0.005554171218774662,
+            "f1": 0.011750903905091592,
+            "iou": [
+              0.005403067716372167,
+              0.0021131744996845114,
+              6.749364434344152e-06
+            ],
+            "meanIoU": 0.002507663860163545
+          }
+        ]
+      },
+      "decision": {
+        "checks": {
+          "accuracy": true,
+          "band": true,
+          "count": true,
+          "everyTarget": true,
+          "f1": true,
+          "fixedF1": true,
+          "fixedMean": true,
+          "meanIoU": true,
+          "person": true,
+          "sequenceConsistency": true,
+          "worst": true
+        },
+        "passed": true
+      }
+    },
+    "1920": {
+      "candidate": {
+        "baseline": {
+          "accuracy": 0.7655140379985718,
+          "discrepancy": 0.1712318874293673,
+          "edgeAccuracy": 0.5238298521631793,
+          "f1": 0.2889370607774808,
+          "iou": [
+            0.6105482790504108,
+            0.6438564668439926,
+            0.9307660504485479
+          ],
+          "meanIoU": 0.7283902654476503
+        },
+        "candidate": {
+          "accuracy": 0.7670045122203522,
+          "discrepancy": 0.17054634351532946,
+          "edgeAccuracy": 0.5302187557694106,
+          "f1": 0.3001396354810653,
+          "iou": [
+            0.6176200510234744,
+            0.6456066620775989,
+            0.9349549029080055
+          ],
+          "meanIoU": 0.7327272053363596
+        },
+        "counts": {
+          "broken": 468800,
+          "changed": 934164,
+          "fixed": 515654,
+          "person": 0,
+          "valid": 66812246
+        },
+        "delta": {
+          "accuracy": 0.0014904742217803912,
+          "discrepancy": -0.0006855439140378283,
+          "edgeAccuracy": 0.006388903606231233,
+          "f1": 0.01120257470358449,
+          "iou": [
+            0.007071771973063634,
+            0.001750195233606311,
+            0.004188852459457659
+          ],
+          "meanIoU": 0.0043369398887093125
+        },
+        "groups": 2,
+        "images": 29,
+        "sequences": [
+          {
+            "accuracy": 0.004759887270717966,
+            "discrepancy": -0.0012594278436016404,
+            "edgeAccuracy": 0.00937549865505205,
+            "f1": 0.009871219381332869,
+            "iou": [
+              0.010183345634239838,
+              0.005265801446166951,
+              0.0072985682788082595
+            ],
+            "meanIoU": 0.007582571786404868
+          },
+          {
+            "accuracy": -0.0017789388271571838,
+            "discrepancy": -0.00011165998447404402,
+            "edgeAccuracy": 0.003402308557410416,
+            "f1": 0.012533930025836082,
+            "iou": [
+              0.0028978395845863925,
+              -0.002608441503324621,
+              0.0017142084855101825
+            ],
+            "meanIoU": 0.0006678688555905588
+          }
+        ]
+      },
+      "control": {
+        "baseline": {
+          "accuracy": 0.7655140379985718,
+          "discrepancy": 0.1712318874293673,
+          "edgeAccuracy": 0.5238298521631793,
+          "f1": 0.2889370607774808,
+          "iou": [
+            0.6105482790504108,
+            0.6438564668439926,
+            0.9307660504485479
+          ],
+          "meanIoU": 0.7283902654476503
+        },
+        "candidate": {
+          "accuracy": 0.7679737551245502,
+          "discrepancy": 0.17122810473699718,
+          "edgeAccuracy": 0.5282306170983375,
+          "f1": 0.2940695332953813,
+          "iou": [
+            0.6107975056651674,
+            0.6473373437753299,
+            0.9307491763284532
+          ],
+          "meanIoU": 0.7296280085896502
+        },
+        "counts": {
+          "broken": 109924,
+          "changed": 439515,
+          "fixed": 272299,
+          "person": 0,
+          "valid": 66812246
+        },
+        "delta": {
+          "accuracy": 0.002459717125978478,
+          "discrepancy": -3.7826923701134163e-06,
+          "edgeAccuracy": 0.004400764935158175,
+          "f1": 0.005132472517900499,
+          "iou": [
+            0.0002492266147566813,
+            0.003480876931337362,
+            -1.6874120094656497e-05
+          ],
+          "meanIoU": 0.0012377431419998697
+        },
+        "groups": 2,
+        "images": 29,
+        "sequences": [
+          {
+            "accuracy": 0.002581701218760779,
+            "discrepancy": 0.00015620358836726522,
+            "edgeAccuracy": 0.0034961637648688315,
+            "f1": -0.000775827596918327,
+            "iou": [
+              -0.003113389119785981,
+              0.004662079709432665,
+              -1.4835596738982382e-05
+            ],
+            "meanIoU": 0.0005112849976358635
+          },
+          {
+            "accuracy": 0.0023377330331960655,
+            "discrepancy": -0.00016376897310754757,
+            "edgeAccuracy": 0.005305366105447518,
+            "f1": 0.011040772632719242,
+            "iou": [
+              0.004602690607778237,
+              0.0019979125432624256,
+              -4.899242077582855e-07
+            ],
+            "meanIoU": 0.0022000377422776163
+          }
+        ]
+      },
+      "decision": {
+        "checks": {
+          "accuracy": true,
+          "band": true,
+          "count": true,
+          "everyTarget": true,
+          "f1": true,
+          "fixedF1": true,
+          "fixedMean": true,
+          "meanIoU": true,
+          "person": true,
+          "sequenceConsistency": true,
+          "worst": true
+        },
+        "passed": true
+      }
+    }
+  }
+}

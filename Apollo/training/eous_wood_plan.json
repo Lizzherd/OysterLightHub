@@ -1,0 +1,114 @@
+{
+  "id": "Apollo/Eous/1.2.0-woodland",
+  "baseSha256": "819c15e6af8c4de3359c1de7ab0a17d0dde495df1d16f8908a7163f8038e0fa0",
+  "reference": "edb3cc576f0dc7f0888de09ae75dc154f0f90a471240cfa058c3b89a214dace9",
+  "source": {
+    "title": "RELLIS-3D RGB, Unmanned Systems Lab, Texas A&M University and CCDC Army Research Laboratory",
+    "project": "https://unmannedlab.org/research/RELLIS-3D",
+    "sample": "https://cdn.datasetninja.com/rellis-3d-rgb",
+    "license": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 per sample LICENSE.md. Keep original samples, masks, outputs and fitted parameters in local research storage.",
+    "sha256": "ba550d3ad2994b7dcf9fe3aa2b579ebd88a6f407c69fabd39d30f10e7a15a8eb",
+    "count": 571,
+    "geometry": [
+      1920,
+      1200
+    ],
+    "selection": "Use only the named source splits for each nonoverlapping temporal sequence. Estimate the recording key by subtracting frame index/10 from timestamp and rounding to nearest second. Sample equally spaced chronological positions, remove byte and mirrored dHash near repeats against prior Eous, reserved and current images. Selection independent of labels. Different paths have shared campus and dates, so never interpret frame count as independent locations."
+  },
+  "partitions": {
+    "train": {
+      "source": "train",
+      "keys": [
+        1581624075,
+        1581791678
+      ],
+      "cap": 30
+    },
+    "development": {
+      "source": "val",
+      "keys": [
+        1581623790
+      ],
+      "cap": 20
+    },
+    "audit": {
+      "source": "test",
+      "keys": [
+        1581797150,
+        1581624653
+      ],
+      "cap": 18
+    }
+  },
+  "targets": {
+    "other": "Every additional labeled object including bushes. Skip void and conflicting annotations.",
+    "tree": [
+      4,
+      72
+    ],
+    "grass": [
+      9,
+      29
+    ],
+    "sky": [
+      2
+    ],
+    "allowedOther": [
+      0,
+      1,
+      3,
+      6,
+      8,
+      11,
+      13,
+      14,
+      16,
+      17,
+      21,
+      25,
+      26,
+      32,
+      34,
+      38,
+      46,
+      48,
+      52,
+      66,
+      68,
+      91,
+      94,
+      95
+    ],
+    "protection": "Keep ADE person and all unlisted labels intact. Use strict tree, grass and sky classifications. Changes allowed only between the original and alternate predictions, and only if coarse groups differ."
+  },
+  "features": "35 frozen Eous sparse features and eight group indicators. Train only at native 1920 x 1200. Evaluate independently at original size and at 1800 x 1125, nearest exact annotation resize and area RGB resize.",
+  "training": {
+    "seed": 11259,
+    "variants": [
+      "linear",
+      "silu16"
+    ],
+    "epochs": 15,
+    "batch": 1024,
+    "learningRate": 0.0035,
+    "weightDecay": 0.025,
+    "perImage": 3072,
+    "thresholds": [
+      0.55,
+      0.65
+    ]
+  },
+  "gates": {
+    "minMeanIoU": 0.002,
+    "minF1": 0.0025,
+    "minPixel": 0,
+    "minPerTarget": -0.004,
+    "minBand": 0,
+    "minVsFixed": -0.001,
+    "minSamplesDevelopment": 10,
+    "minSamplesAudit": 20,
+    "person": 0,
+    "decision": "Pass all gates at both sizes. Maximize minimum of mean IoU gain plus F1 gain across sizes. Compare against the actual model and the frozen 1.0 gate on equivalent eligible inputs. Only the sealed winner can be evaluated once on independent sequences. Require no drop in mean IoU or boundary F1 in either audit sequence. One development and two audit sequences can never justify general rollout."
+  },
+  "deployment": false
+}

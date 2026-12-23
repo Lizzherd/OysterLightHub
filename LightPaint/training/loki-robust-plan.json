@@ -1,0 +1,69 @@
+{
+  "protocol": "Loki/ScaleSupport/1",
+  "versions": [
+    "1.2.0",
+    "1.8.0",
+    "1.11.0",
+    "1.12.0",
+    "1.13.0"
+  ],
+  "previousLock": "cf935d5d17bc372afc2b74337fc43677dc03fe45cc2ac03eae6b35a407e2f3ab",
+  "scope": "Exploratory development using only the eight original MIT training buildings. The prior industrial result warned of a transfer failure on ordinary plastic. Historical outcomes and training counts are known. No external materials, rendering, room, object, prior validation or test scores may be recomputed or used to fit these candidates. No new network or tree fits. No deployment.",
+  "premise": "The same patch has one reference highlightSpan over 20 target lights regardless of which of up to five distinct source lights we observe. Its measured area and material are invariant over these repeat observations. Repeats do not increase the number of independent cameras. For ordinary plastic the training corpus has 593 valid cameras, 157 at or above 10 percent coverage, 52 at or above 25 percent and 11 at or above 50 percent. These counts were visible before freezing the plan.",
+  "design": "For each held-out building, both the support table and robust weights exclude it. Use all 28 disjoint held-out pairs for each underlying model to estimate errors in the seven inner buildings without in-sample predictions. Only corresponding seven-building fits predict the outer building. Compare the exact nested 1.11.0 fit with the fixed 1.8.0 mixture, production 1.2.0 and both new versions. Apply the same rule to all materials and all three highlight quantiles, leave all other predictions bitwise unchanged.",
+  "focus": "plastic",
+  "target": "highlightSpan",
+  "fixedFraction": 0.65,
+  "areaPercentCuts": [
+    1,
+    10
+  ],
+  "fullSupport": 97,
+  "areaTaper": "Form three cells per material for coverage [0,1), [1,10) and [10,100] percent of the uncropped photograph. Count distinct cameras for each cell per building. Let N = B^2/sum_b(1/n_b) over the B nonempty buildings, or zero without support. Taper t = min(1, sqrt(N/97)) as in 1.11.0, capped by the same material's all-area taper. Absent cells retain 0.65.",
+  "candidate12": "1.12.0 = 0.65 + t * (clipped raw 1.10.0 per-row coefficient - 0.65). This changes only the granularity of the support correction relative to 1.11.0.",
+  "candidate13": "1.13.0 = 0.65 + t * (a - 0.65). Fit one a per material and area cell on held-out inner predictions, keeping identical weights across observed source lights. At each grid point the per-patch objective is its mean MAE + 2 times mean three-quantile pinball + 0.25 times population standard deviation of median prediction over observed lights. Average patches within camera, then cameras within building. Use the grid point with highest mean paired improvement over 0.65 minus one sample standard error over buildings. Include 0.65 first, breaking ties by list order. Below support thresholds, retain 0.65. This is a shrinkage heuristic, not a significance test.",
+  "grid": [
+    0.65,
+    0.75,
+    0.5,
+    0.875,
+    0.375,
+    1,
+    0.25,
+    0.125,
+    0
+  ],
+  "minimumCameras": 20,
+  "minimumBuildings": 4,
+  "uncertaintyPenalty": 1,
+  "pinballCost": 2,
+  "repeatCost": 0.25,
+  "evaluation": "Evaluate all folds only after collecting every prediction. Use the same equal building / camera / patch / source-light means for MAE, pinball and interval coverage. Repeat SD is averaged per patch over at least two source lights. Report the 90th percentile of patch SD descriptively with no claim of independence. Pair buildings for intervals. Repeated training data limits interpretation, including for the bootstrapped intervals. Positive gains denote improvement.",
+  "slices": "All, all 19 materials, each building, ordinary plastic under 1, 1 to under 10, at least 10 (primary large), at least 25, at least 50 percent. Mark strata with fewer than 20 cameras or four buildings insufficient regardless of outcome. Report effective sample size separately. Transparent plastic is distinct.",
+  "seed": 3487,
+  "draws": 4000,
+  "gatesAgainst18": {
+    "overallMaxMaeRegressionPct": 1,
+    "overallMaxPinballRegressionPct": 1,
+    "overallMaxRepeatSdRegressionPct": 2,
+    "coverage": [
+      0.4,
+      0.62
+    ],
+    "focusMinimumMaeGainPct": 1,
+    "focusMinPositiveBuildings": 5,
+    "focusMinimumPinballGainPct": 0,
+    "focusMaxRepeatSdRegressionPct": 0,
+    "focusLowerPairedBootstrap95Pct": 0,
+    "largeMinimumMaeGainPct": 0,
+    "largeMinimumPinballGainPct": 0,
+    "largeMaxRepeatSdRegressionPct": 0,
+    "commonMaterialMaxMaeRegressionPct": 5
+  },
+  "gatesAgainst111": {
+    "overallMaxMaeRegressionPct": 2,
+    "focusMaxMaeRegressionPct": 1,
+    "largeMaxMaeRegressionPct": 0
+  },
+  "decision": "Both ordinary and large plastic must meet minimum support. Require all relevant tests including monotonicity, unchanged other tasks, and per-material floor where sufficiently sampled. No final profile, outside test or product change. A passing screen would justify an independent future trial. A failure remains documented and cannot be tuned using any held-out scores."
+}

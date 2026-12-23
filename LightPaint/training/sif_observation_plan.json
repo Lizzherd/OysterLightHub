@@ -1,0 +1,20 @@
+{
+  "id": "Yggdrasil/SifObservation/1.0.0",
+  "purpose": "Read-only measurements on Apollo preview pixels. No new targets or predictions, no training or automatic edit. Independent of 8 learned Sif targets.",
+  "sourceProtocol": "6afde9c2042120e72c6c6b6058dd6be04543c004a8a6212f401336e21edc344a",
+  "parts": {
+    "dev": 24,
+    "renderdev": 24,
+    "hold": 128,
+    "rendertest": 128
+  },
+  "order": "First listed source frames, no replacements. Development is separate from the two confirmation sets. These were previously used to confirm Pyrois, not to design Sif observations. No claim of identity isolation.",
+  "preview": "Full color input, downsize only if longer side >768. OpenCV area resize and nearest label resize. Apollo CPU sif_face and scan with all optional adapters off. Two CPU threads. No unlabelled pixels counted as background. Node runs the production sampler with independently traced support.",
+  "checks": "Freeze JS sampler and metric implementation before opening confirmation. Score observations by pixel membership from independent human or renderer masks, per-side luma displacement from retaining only correctly labelled traced samples, and retained coverage. No recycling confirmation to tune filters. Check warning precision from independent cheek disks. Label 0 in LaPa only means other, not guaranteed background. Background verification on renderer only.",
+  "release": {
+    "cheek": "At least 30 observations in each domain. Median per-side facial skin purity >=90%, with >=80% of observed cheek sides at least 80% correct.",
+    "edge": "At least 12 observed hair sides in each domain, per-side median hair purity >=85%, and >=75% sides at least 70% correct. Same purity gates on paired rendered background. Require median absolute change <=5/255 on retaining correctly classified pixels. No inferred direction.",
+    "warning": "Relative to the 80% skin label threshold, at least five warnings and >=60% precision per domain for stating that a cheek has insufficient skin support. Otherwise describe only Apollo mask uncertainty, with no claim about real skin or occlusion.",
+    "fallback": "If unsupported, keep the relevant observations explicitly opt-in for research. Do not give exposure or lighting advice for a side without reliable direct observations."
+  }
+}

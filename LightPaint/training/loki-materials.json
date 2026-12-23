@@ -798,6 +798,2060 @@
       "passed": false,
       "profile": "7f76b13eb316e61bd6ca32d3fced9fe525847c007b54149f99d17a758e7ad305",
       "profileBytes": 261724
+    },
+    "1.10.0": {
+      "protocol": "58d40372cbeac17319a680051627543b285e76401247bf1a2d862c6e51d50ac8",
+      "version": "1.10.0",
+      "network": "7ea809b241b8842d3c6ffcbad65f4bdbd5da243dcd11655fcc66f81254337e27",
+      "scope": "Cross-fitted training buildings only. No deployment, no previous external holdouts.",
+      "fits": {
+        "elm": {
+          "rows": 45903,
+          "checkRows": 12334,
+          "iterations": 55,
+          "control": 0.868872
+        },
+        "fulkerson": {
+          "rows": 55156,
+          "checkRows": 3081,
+          "iterations": 60,
+          "control": 0.875019
+        },
+        "kingston": {
+          "rows": 47781,
+          "checkRows": 10456,
+          "iterations": 60,
+          "control": 0.871272
+        },
+        "main": {
+          "rows": 46021,
+          "checkRows": 12216,
+          "iterations": 56,
+          "control": 0.87013
+        },
+        "memorial": {
+          "rows": 55992,
+          "checkRows": 2245,
+          "iterations": 59,
+          "control": 0.887575
+        },
+        "state": {
+          "rows": 55682,
+          "checkRows": 2555,
+          "iterations": 70,
+          "control": 0.886266
+        },
+        "summer": {
+          "rows": 53682,
+          "checkRows": 4555,
+          "iterations": 72,
+          "control": 0.869623
+        },
+        "willow": {
+          "rows": 47442,
+          "checkRows": 10795,
+          "iterations": 67,
+          "control": 0.872664
+        }
+      },
+      "refits": {
+        "treeFits": 28,
+        "networkFits": 28,
+        "totalSteps": 88272,
+        "peakReservedMiB": 128.0,
+        "maxDrift": 4.7000128290619614e-05,
+        "device": [
+          "NVIDIA GeForce RTX 5060 Ti"
+        ],
+        "cuda": [
+          "12.8"
+        ],
+        "torch": [
+          "2.10.0+cu128"
+        ]
+      },
+      "versions": [
+        "1.2.0",
+        "1.8.0",
+        "inner constant",
+        "1.10.0"
+      ],
+      "all": {
+        "rows": 58237,
+        "buildings": 8,
+        "mae": [
+          12.144742,
+          10.405298,
+          10.22961,
+          10.197033
+        ],
+        "pinball": [
+          5.322693,
+          4.549689,
+          4.472377,
+          4.463273
+        ],
+        "coverage": [
+          0.458255,
+          0.492485,
+          0.489529,
+          0.490394
+        ],
+        "maeGainVs12Pct": 16.037466,
+        "maeGainVs18Pct": 2.001532,
+        "maeGainVsControlPct": 0.318461,
+        "pinballGainVs18Pct": 1.899362,
+        "meanWeight": 0.85267
+      },
+      "byBuilding": {
+        "elm": {
+          "rows": 12334,
+          "buildings": 1,
+          "mae": [
+            11.624273,
+            10.121621,
+            10.022068,
+            10.014247
+          ],
+          "pinball": [
+            5.079383,
+            4.41518,
+            4.379682,
+            4.381694
+          ],
+          "coverage": [
+            0.476569,
+            0.496919,
+            0.483379,
+            0.484028
+          ],
+          "maeGainVs12Pct": 13.850551,
+          "maeGainVs18Pct": 1.06084,
+          "maeGainVsControlPct": 0.078031,
+          "pinballGainVs18Pct": 0.758439,
+          "meanWeight": 0.854639
+        },
+        "fulkerson": {
+          "rows": 3081,
+          "buildings": 1,
+          "mae": [
+            12.144025,
+            10.740062,
+            10.623459,
+            10.536355
+          ],
+          "pinball": [
+            5.346536,
+            4.69164,
+            4.636402,
+            4.608545
+          ],
+          "coverage": [
+            0.451801,
+            0.467056,
+            0.462188,
+            0.473872
+          ],
+          "maeGainVs12Pct": 13.238356,
+          "maeGainVs18Pct": 1.896695,
+          "maeGainVsControlPct": 0.819917,
+          "pinballGainVs18Pct": 1.77113,
+          "meanWeight": 0.854073
+        },
+        "kingston": {
+          "rows": 10456,
+          "buildings": 1,
+          "mae": [
+            13.325684,
+            11.615093,
+            11.474563,
+            11.509318
+          ],
+          "pinball": [
+            5.811156,
+            5.069558,
+            5.009211,
+            5.027644
+          ],
+          "coverage": [
+            0.465666,
+            0.49474,
+            0.486706,
+            0.481829
+          ],
+          "maeGainVs12Pct": 13.630565,
+          "maeGainVs18Pct": 0.910665,
+          "maeGainVsControlPct": -0.302889,
+          "pinballGainVs18Pct": 0.826771,
+          "meanWeight": 0.849077
+        },
+        "main": {
+          "rows": 12216,
+          "buildings": 1,
+          "mae": [
+            12.212729,
+            10.161128,
+            9.90777,
+            9.835259
+          ],
+          "pinball": [
+            5.330993,
+            4.448098,
+            4.337459,
+            4.313147
+          ],
+          "coverage": [
+            0.437213,
+            0.487557,
+            0.492223,
+            0.495661
+          ],
+          "maeGainVs12Pct": 19.467148,
+          "maeGainVs18Pct": 3.207009,
+          "maeGainVsControlPct": 0.731857,
+          "pinballGainVs18Pct": 3.033907,
+          "meanWeight": 0.856202
+        },
+        "memorial": {
+          "rows": 2245,
+          "buildings": 1,
+          "mae": [
+            11.839789,
+            10.077055,
+            9.845016,
+            9.807919
+          ],
+          "pinball": [
+            5.210203,
+            4.411402,
+            4.308913,
+            4.297815
+          ],
+          "coverage": [
+            0.453007,
+            0.485078,
+            0.48196,
+            0.48196
+          ],
+          "maeGainVs12Pct": 17.161367,
+          "maeGainVs18Pct": 2.67078,
+          "maeGainVsControlPct": 0.376811,
+          "pinballGainVs18Pct": 2.574863,
+          "meanWeight": 0.865881
+        },
+        "state": {
+          "rows": 2555,
+          "buildings": 1,
+          "mae": [
+            12.161171,
+            10.245123,
+            9.962788,
+            9.901216
+          ],
+          "pinball": [
+            5.352195,
+            4.50156,
+            4.371826,
+            4.351486
+          ],
+          "coverage": [
+            0.457143,
+            0.509589,
+            0.512329,
+            0.508023
+          ],
+          "maeGainVs12Pct": 18.583364,
+          "maeGainVs18Pct": 3.356787,
+          "maeGainVsControlPct": 0.618013,
+          "pinballGainVs18Pct": 3.333826,
+          "meanWeight": 0.864878
+        },
+        "summer": {
+          "rows": 4555,
+          "buildings": 1,
+          "mae": [
+            11.482951,
+            9.656763,
+            9.471578,
+            9.433695
+          ],
+          "pinball": [
+            5.021064,
+            4.217578,
+            4.136722,
+            4.116437
+          ],
+          "coverage": [
+            0.469155,
+            0.50955,
+            0.514819,
+            0.519868
+          ],
+          "maeGainVs12Pct": 17.846076,
+          "maeGainVs18Pct": 2.309967,
+          "maeGainVsControlPct": 0.39996,
+          "pinballGainVs18Pct": 2.398072,
+          "meanWeight": 0.817106
+        },
+        "willow": {
+          "rows": 10795,
+          "buildings": 1,
+          "mae": [
+            12.367313,
+            10.625543,
+            10.529642,
+            10.538254
+          ],
+          "pinball": [
+            5.430016,
+            4.642492,
+            4.5988,
+            4.60942
+          ],
+          "coverage": [
+            0.455489,
+            0.489393,
+            0.482631,
+            0.477906
+          ],
+          "maeGainVs12Pct": 14.789465,
+          "maeGainVs18Pct": 0.821502,
+          "maeGainVsControlPct": -0.08179,
+          "pinballGainVs18Pct": 0.712375,
+          "meanWeight": 0.859502
+        }
+      },
+      "byMaterial": {
+        "cardboard": {
+          "rows": 2651,
+          "buildings": 8,
+          "mae": [
+            13.147496,
+            11.843858,
+            11.790917,
+            11.803901
+          ],
+          "pinball": [
+            5.676096,
+            5.138119,
+            5.126141,
+            5.127257
+          ],
+          "coverage": [
+            0.48703,
+            0.491004,
+            0.480903,
+            0.486962
+          ],
+          "maeGainVs12Pct": 10.219392,
+          "maeGainVs18Pct": 0.337363,
+          "maeGainVsControlPct": -0.11012,
+          "pinballGainVs18Pct": 0.211398,
+          "meanWeight": 0.773451
+        },
+        "carpet": {
+          "rows": 755,
+          "buildings": 6,
+          "mae": [
+            7.425992,
+            6.057403,
+            6.08461,
+            6.060491
+          ],
+          "pinball": [
+            3.259557,
+            2.638834,
+            2.620564,
+            2.625422
+          ],
+          "coverage": [
+            0.490311,
+            0.457264,
+            0.452385,
+            0.455789
+          ],
+          "maeGainVs12Pct": 18.388123,
+          "maeGainVs18Pct": -0.05098,
+          "maeGainVsControlPct": 0.396387,
+          "pinballGainVs18Pct": 0.508243,
+          "meanWeight": 0.737815
+        },
+        "ceramic": {
+          "rows": 1598,
+          "buildings": 8,
+          "mae": [
+            11.270641,
+            10.183693,
+            10.15252,
+            10.124918
+          ],
+          "pinball": [
+            4.963294,
+            4.46578,
+            4.444786,
+            4.439767
+          ],
+          "coverage": [
+            0.516818,
+            0.510655,
+            0.475998,
+            0.491338
+          ],
+          "maeGainVs12Pct": 10.165551,
+          "maeGainVs18Pct": 0.577144,
+          "maeGainVsControlPct": 0.271878,
+          "pinballGainVs18Pct": 0.582506,
+          "meanWeight": 0.851806
+        },
+        "clearPlastic": {
+          "rows": 2528,
+          "buildings": 8,
+          "mae": [
+            10.875577,
+            9.931642,
+            9.905454,
+            9.912599
+          ],
+          "pinball": [
+            4.724853,
+            4.289891,
+            4.288951,
+            4.287362
+          ],
+          "coverage": [
+            0.500624,
+            0.509054,
+            0.500324,
+            0.506961
+          ],
+          "maeGainVs12Pct": 8.854497,
+          "maeGainVs18Pct": 0.191737,
+          "maeGainVsControlPct": -0.072133,
+          "pinballGainVs18Pct": 0.058968,
+          "meanWeight": 0.778691
+        },
+        "fabric": {
+          "rows": 4119,
+          "buildings": 8,
+          "mae": [
+            12.487727,
+            11.192169,
+            11.153442,
+            11.058743
+          ],
+          "pinball": [
+            5.538183,
+            4.967826,
+            4.934897,
+            4.911879
+          ],
+          "coverage": [
+            0.424293,
+            0.45832,
+            0.461675,
+            0.466864
+          ],
+          "maeGainVs12Pct": 11.443104,
+          "maeGainVs18Pct": 1.192134,
+          "maeGainVsControlPct": 0.849053,
+          "pinballGainVs18Pct": 1.126183,
+          "meanWeight": 0.792425
+        },
+        "foliage": {
+          "rows": 425,
+          "buildings": 7,
+          "mae": [
+            9.418451,
+            9.417791,
+            9.612966,
+            9.368217
+          ],
+          "pinball": [
+            4.156348,
+            4.11942,
+            4.209125,
+            4.094519
+          ],
+          "coverage": [
+            0.642007,
+            0.581429,
+            0.576293,
+            0.608571
+          ],
+          "maeGainVs12Pct": 0.533358,
+          "maeGainVs18Pct": 0.526395,
+          "maeGainVsControlPct": 2.546039,
+          "pinballGainVs18Pct": 0.604478,
+          "meanWeight": 0.424583
+        },
+        "glass": {
+          "rows": 2001,
+          "buildings": 8,
+          "mae": [
+            11.329823,
+            10.658539,
+            10.722443,
+            10.602249
+          ],
+          "pinball": [
+            5.019096,
+            4.668338,
+            4.671945,
+            4.641265
+          ],
+          "coverage": [
+            0.541357,
+            0.525535,
+            0.50742,
+            0.525689
+          ],
+          "maeGainVs12Pct": 6.42176,
+          "maeGainVs18Pct": 0.528119,
+          "maeGainVsControlPct": 1.120955,
+          "pinballGainVs18Pct": 0.579922,
+          "meanWeight": 0.710741
+        },
+        "leather": {
+          "rows": 744,
+          "buildings": 7,
+          "mae": [
+            12.431386,
+            10.908676,
+            10.95553,
+            10.962823
+          ],
+          "pinball": [
+            5.582071,
+            4.899755,
+            4.914645,
+            4.901466
+          ],
+          "coverage": [
+            0.477277,
+            0.500439,
+            0.500905,
+            0.482012
+          ],
+          "maeGainVs12Pct": 11.813351,
+          "maeGainVs18Pct": -0.496366,
+          "maeGainVsControlPct": -0.066564,
+          "pinballGainVs18Pct": -0.03492,
+          "meanWeight": 0.737916
+        },
+        "linoleum": {
+          "rows": 454,
+          "buildings": 7,
+          "mae": [
+            8.576374,
+            5.622867,
+            5.357836,
+            5.386174
+          ],
+          "pinball": [
+            3.759823,
+            2.447779,
+            2.324842,
+            2.357269
+          ],
+          "coverage": [
+            0.534023,
+            0.594264,
+            0.570399,
+            0.53161
+          ],
+          "maeGainVs12Pct": 37.197541,
+          "maeGainVs18Pct": 4.209467,
+          "maeGainVsControlPct": -0.528899,
+          "pinballGainVs18Pct": 3.697638,
+          "meanWeight": 0.940872
+        },
+        "marble": {
+          "rows": 1952,
+          "buildings": 8,
+          "mae": [
+            8.226831,
+            6.708148,
+            6.720349,
+            6.636003
+          ],
+          "pinball": [
+            3.680844,
+            2.954261,
+            2.95341,
+            2.917403
+          ],
+          "coverage": [
+            0.504198,
+            0.487539,
+            0.452737,
+            0.468386
+          ],
+          "maeGainVs12Pct": 19.337071,
+          "maeGainVs18Pct": 1.075482,
+          "maeGainVsControlPct": 1.255088,
+          "pinballGainVs18Pct": 1.247634,
+          "meanWeight": 0.835335
+        },
+        "metal": {
+          "rows": 6905,
+          "buildings": 8,
+          "mae": [
+            15.247675,
+            13.852215,
+            13.7502,
+            13.747632
+          ],
+          "pinball": [
+            6.617485,
+            6.021991,
+            5.982302,
+            5.980538
+          ],
+          "coverage": [
+            0.423008,
+            0.461404,
+            0.473529,
+            0.469801
+          ],
+          "maeGainVs12Pct": 9.837847,
+          "maeGainVs18Pct": 0.754993,
+          "maeGainVsControlPct": 0.018679,
+          "pinballGainVs18Pct": 0.688359,
+          "meanWeight": 0.827231
+        },
+        "painted": {
+          "rows": 11694,
+          "buildings": 8,
+          "mae": [
+            10.503527,
+            7.549527,
+            7.032749,
+            6.935946
+          ],
+          "pinball": [
+            4.611297,
+            3.302878,
+            3.075094,
+            3.040247
+          ],
+          "coverage": [
+            0.419645,
+            0.49229,
+            0.506512,
+            0.501245
+          ],
+          "maeGainVs12Pct": 33.965552,
+          "maeGainVs18Pct": 8.127405,
+          "maeGainVsControlPct": 1.376458,
+          "pinballGainVs18Pct": 7.951576,
+          "meanWeight": 0.929324
+        },
+        "paper": {
+          "rows": 3975,
+          "buildings": 8,
+          "mae": [
+            12.793901,
+            11.339525,
+            11.282558,
+            11.258625
+          ],
+          "pinball": [
+            5.602295,
+            4.985953,
+            4.952918,
+            4.955915
+          ],
+          "coverage": [
+            0.524679,
+            0.537451,
+            0.520782,
+            0.520265
+          ],
+          "maeGainVs12Pct": 12.000063,
+          "maeGainVs18Pct": 0.713433,
+          "maeGainVsControlPct": 0.212122,
+          "pinballGainVs18Pct": 0.602442,
+          "meanWeight": 0.855737
+        },
+        "plastic": {
+          "rows": 10150,
+          "buildings": 8,
+          "mae": [
+            14.12923,
+            12.609773,
+            12.461414,
+            12.481757
+          ],
+          "pinball": [
+            6.198695,
+            5.504049,
+            5.439269,
+            5.451534
+          ],
+          "coverage": [
+            0.445887,
+            0.483549,
+            0.482082,
+            0.480551
+          ],
+          "maeGainVs12Pct": 11.660034,
+          "maeGainVs18Pct": 1.015211,
+          "maeGainVsControlPct": -0.163253,
+          "pinballGainVs18Pct": 0.954108,
+          "meanWeight": 0.878168
+        },
+        "rubber": {
+          "rows": 296,
+          "buildings": 5,
+          "mae": [
+            10.602833,
+            10.093831,
+            10.200466,
+            10.285767
+          ],
+          "pinball": [
+            4.593638,
+            4.359497,
+            4.443823,
+            4.442716
+          ],
+          "coverage": [
+            0.460855,
+            0.462894,
+            0.411111,
+            0.449963
+          ],
+          "maeGainVs12Pct": 2.990395,
+          "maeGainVs18Pct": -1.901519,
+          "maeGainVsControlPct": -0.836243,
+          "pinballGainVs18Pct": -1.908913,
+          "meanWeight": 0.624421
+        },
+        "sponge": {
+          "rows": 185,
+          "buildings": 8,
+          "mae": [
+            9.047281,
+            7.289082,
+            7.159436,
+            7.689768
+          ],
+          "pinball": [
+            4.04821,
+            3.1059,
+            3.134093,
+            3.278795
+          ],
+          "coverage": [
+            0.447646,
+            0.588862,
+            0.54063,
+            0.449784
+          ],
+          "maeGainVs12Pct": 15.004649,
+          "maeGainVs18Pct": -5.497073,
+          "maeGainVsControlPct": -7.40746,
+          "pinballGainVs18Pct": -5.566672,
+          "meanWeight": 0.643898
+        },
+        "tile": {
+          "rows": 754,
+          "buildings": 8,
+          "mae": [
+            7.623972,
+            5.828876,
+            5.623803,
+            5.62847
+          ],
+          "pinball": [
+            3.369964,
+            2.53692,
+            2.439646,
+            2.437738
+          ],
+          "coverage": [
+            0.517471,
+            0.511123,
+            0.497403,
+            0.509481
+          ],
+          "maeGainVs12Pct": 26.174048,
+          "maeGainVs18Pct": 3.438161,
+          "maeGainVsControlPct": -0.082989,
+          "pinballGainVs18Pct": 3.90954,
+          "meanWeight": 0.86909
+        },
+        "wicker": {
+          "rows": 210,
+          "buildings": 6,
+          "mae": [
+            9.377594,
+            7.892374,
+            8.008879,
+            8.089151
+          ],
+          "pinball": [
+            4.133376,
+            3.467375,
+            3.439323,
+            3.497859
+          ],
+          "coverage": [
+            0.436255,
+            0.466651,
+            0.478819,
+            0.448951
+          ],
+          "maeGainVs12Pct": 13.739589,
+          "maeGainVs18Pct": -2.493253,
+          "maeGainVsControlPct": -1.002294,
+          "pinballGainVs18Pct": -0.879173,
+          "meanWeight": 0.777918
+        },
+        "wood": {
+          "rows": 6841,
+          "buildings": 8,
+          "mae": [
+            11.417825,
+            9.269141,
+            8.948048,
+            8.913415
+          ],
+          "pinball": [
+            5.02213,
+            4.055277,
+            3.923211,
+            3.915029
+          ],
+          "coverage": [
+            0.417306,
+            0.47098,
+            0.474627,
+            0.47257
+          ],
+          "maeGainVs12Pct": 21.934217,
+          "maeGainVs18Pct": 3.837751,
+          "maeGainVsControlPct": 0.38705,
+          "pinballGainVs18Pct": 3.45841,
+          "meanWeight": 0.903747
+        }
+      },
+      "positiveBuildingsVs18": 8,
+      "commonMaterials": 19,
+      "interval95PctVs18": [
+        1.360032,
+        2.664122
+      ],
+      "largeDisagreement": {
+        "rows": 20100,
+        "buildings": 8,
+        "mae": [
+          17.62667,
+          13.606782,
+          13.194366,
+          13.112272
+        ],
+        "pinball": [
+          7.629098,
+          5.905871,
+          5.731267,
+          5.703589
+        ],
+        "coverage": [
+          0.367581,
+          0.446604,
+          0.452043,
+          0.454499
+        ],
+        "maeGainVs12Pct": 25.611179,
+        "maeGainVs18Pct": 3.634289,
+        "maeGainVsControlPct": 0.622188,
+        "pinballGainVs18Pct": 3.425113,
+        "meanWeight": 0.862449
+      },
+      "innerControlMean": 0.872138,
+      "weightP10P50P90": [
+        0.706855,
+        0.868661,
+        0.999061
+      ],
+      "gates": {
+        "original": true,
+        "fixed": true,
+        "constantControl": true,
+        "positiveBuildings": true,
+        "buildingFloor": true,
+        "materialFloor": false,
+        "pinball": true,
+        "bootstrap": true,
+        "intervalCoverage": true,
+        "disagreement": true,
+        "unchangedOthers": true,
+        "monotone": true
+      },
+      "passed": false,
+      "profile": "98a75f59d8748d82606f92096d44b3a633d5d911611a010ea7854b04275e2c9b",
+      "profileBytes": 3851
+    },
+    "1.11.0": {
+      "version": "1.11.0",
+      "protocol": "cf935d5d17bc372afc2b74337fc43677dc03fe45cc2ac03eae6b35a407e2f3ab",
+      "network": "7ea809b241b8842d3c6ffcbad65f4bdbd5da243dcd11655fcc66f81254337e27",
+      "mixer": "98a75f59d8748d82606f92096d44b3a633d5d911611a010ea7854b04275e2c9b",
+      "sourceStudy": "0083cc49166a80bfcba105e919eda66e0e5c4f30c1bc2c2408696d177377dee7",
+      "scope": "Post-selection on the original training buildings. Not independent validation. The 28 paired models were not refit.",
+      "changedRows": 11034,
+      "byOuterFold": {
+        "elm": {
+          "adjustedMaterials": 11,
+          "changedRows": 3278
+        },
+        "fulkerson": {
+          "adjustedMaterials": 10,
+          "changedRows": 541
+        },
+        "kingston": {
+          "adjustedMaterials": 11,
+          "changedRows": 1842
+        },
+        "main": {
+          "adjustedMaterials": 10,
+          "changedRows": 1699
+        },
+        "memorial": {
+          "adjustedMaterials": 9,
+          "changedRows": 180
+        },
+        "state": {
+          "adjustedMaterials": 9,
+          "changedRows": 290
+        },
+        "summer": {
+          "adjustedMaterials": 11,
+          "changedRows": 1135
+        },
+        "willow": {
+          "adjustedMaterials": 11,
+          "changedRows": 2069
+        }
+      },
+      "fullTrainingSupport": {
+        "cardboard": {
+          "cameras": 270,
+          "buildings": 8,
+          "effectiveCameras": 124.167028,
+          "support": 1.0
+        },
+        "carpet": {
+          "cameras": 80,
+          "buildings": 6,
+          "effectiveCameras": 27.152131,
+          "support": 0.529074
+        },
+        "ceramic": {
+          "cameras": 176,
+          "buildings": 8,
+          "effectiveCameras": 114.288626,
+          "support": 1.0
+        },
+        "clearPlastic": {
+          "cameras": 263,
+          "buildings": 8,
+          "effectiveCameras": 155.906583,
+          "support": 1.0
+        },
+        "fabric": {
+          "cameras": 381,
+          "buildings": 8,
+          "effectiveCameras": 109.251967,
+          "support": 1.0
+        },
+        "foliage": {
+          "cameras": 51,
+          "buildings": 7,
+          "effectiveCameras": 31.029024,
+          "support": 0.565585
+        },
+        "glass": {
+          "cameras": 205,
+          "buildings": 8,
+          "effectiveCameras": 134.594271,
+          "support": 1.0
+        },
+        "leather": {
+          "cameras": 69,
+          "buildings": 7,
+          "effectiveCameras": 37.627343,
+          "support": 0.622825
+        },
+        "linoleum": {
+          "cameras": 34,
+          "buildings": 7,
+          "effectiveCameras": 13.32636,
+          "support": 0.370655
+        },
+        "marble": {
+          "cameras": 120,
+          "buildings": 8,
+          "effectiveCameras": 29.756632,
+          "support": 0.553868
+        },
+        "metal": {
+          "cameras": 484,
+          "buildings": 8,
+          "effectiveCameras": 330.437518,
+          "support": 1.0
+        },
+        "painted": {
+          "cameras": 693,
+          "buildings": 8,
+          "effectiveCameras": 422.337063,
+          "support": 1.0
+        },
+        "paper": {
+          "cameras": 340,
+          "buildings": 8,
+          "effectiveCameras": 238.63918,
+          "support": 1.0
+        },
+        "plastic": {
+          "cameras": 593,
+          "buildings": 8,
+          "effectiveCameras": 379.325249,
+          "support": 1.0
+        },
+        "rubber": {
+          "cameras": 40,
+          "buildings": 5,
+          "effectiveCameras": 31.17506,
+          "support": 0.566915
+        },
+        "sponge": {
+          "cameras": 30,
+          "buildings": 8,
+          "effectiveCameras": 17.066667,
+          "support": 0.419458
+        },
+        "tile": {
+          "cameras": 75,
+          "buildings": 8,
+          "effectiveCameras": 42.209989,
+          "support": 0.659662
+        },
+        "wicker": {
+          "cameras": 34,
+          "buildings": 6,
+          "effectiveCameras": 10.873868,
+          "support": 0.334816
+        },
+        "wood": {
+          "cameras": 436,
+          "buildings": 8,
+          "effectiveCameras": 273.82199,
+          "support": 1.0
+        }
+      },
+      "versions": [
+        "1.2.0",
+        "1.8.0",
+        "inner constant",
+        "1.11.0"
+      ],
+      "all": {
+        "rows": 58237,
+        "buildings": 8,
+        "mae": [
+          12.144742,
+          10.405298,
+          10.22961,
+          10.192709
+        ],
+        "pinball": [
+          5.322693,
+          4.549689,
+          4.472377,
+          4.461988
+        ],
+        "coverage": [
+          0.458255,
+          0.492485,
+          0.489529,
+          0.491841
+        ],
+        "maeGainVs12Pct": 16.07307,
+        "maeGainVs18Pct": 2.043088,
+        "maeGainVsControlPct": 0.36073,
+        "pinballGainVs18Pct": 1.927621,
+        "meanWeight": 0.845672
+      },
+      "byBuilding": {
+        "elm": {
+          "rows": 12334,
+          "buildings": 1,
+          "mae": [
+            11.624273,
+            10.121621,
+            10.022068,
+            10.012641
+          ],
+          "pinball": [
+            5.079383,
+            4.41518,
+            4.379682,
+            4.382901
+          ],
+          "coverage": [
+            0.476569,
+            0.496919,
+            0.483379,
+            0.486298
+          ],
+          "maeGainVs12Pct": 13.864366,
+          "maeGainVs18Pct": 1.076705,
+          "maeGainVsControlPct": 0.094054,
+          "pinballGainVs18Pct": 0.731096,
+          "meanWeight": 0.841472
+        },
+        "fulkerson": {
+          "rows": 3081,
+          "buildings": 1,
+          "mae": [
+            12.144025,
+            10.740062,
+            10.623459,
+            10.532351
+          ],
+          "pinball": [
+            5.346536,
+            4.69164,
+            4.636402,
+            4.605557
+          ],
+          "coverage": [
+            0.451801,
+            0.467056,
+            0.462188,
+            0.473548
+          ],
+          "maeGainVs12Pct": 13.271326,
+          "maeGainVs18Pct": 1.933976,
+          "maeGainVsControlPct": 0.857607,
+          "pinballGainVs18Pct": 1.834818,
+          "meanWeight": 0.845625
+        },
+        "kingston": {
+          "rows": 10456,
+          "buildings": 1,
+          "mae": [
+            13.325684,
+            11.615093,
+            11.474563,
+            11.508781
+          ],
+          "pinball": [
+            5.811156,
+            5.069558,
+            5.009211,
+            5.02859
+          ],
+          "coverage": [
+            0.465666,
+            0.49474,
+            0.486706,
+            0.482594
+          ],
+          "maeGainVs12Pct": 13.634597,
+          "maeGainVs18Pct": 0.915292,
+          "maeGainVsControlPct": -0.298205,
+          "pinballGainVs18Pct": 0.808116,
+          "meanWeight": 0.845695
+        },
+        "main": {
+          "rows": 12216,
+          "buildings": 1,
+          "mae": [
+            12.212729,
+            10.161128,
+            9.90777,
+            9.852468
+          ],
+          "pinball": [
+            5.330993,
+            4.448098,
+            4.337459,
+            4.319866
+          ],
+          "coverage": [
+            0.437213,
+            0.487557,
+            0.492223,
+            0.494761
+          ],
+          "maeGainVs12Pct": 19.326237,
+          "maeGainVs18Pct": 3.037647,
+          "maeGainVsControlPct": 0.558165,
+          "pinballGainVs18Pct": 2.882842,
+          "meanWeight": 0.850026
+        },
+        "memorial": {
+          "rows": 2245,
+          "buildings": 1,
+          "mae": [
+            11.839789,
+            10.077055,
+            9.845016,
+            9.77187
+          ],
+          "pinball": [
+            5.210203,
+            4.411402,
+            4.308913,
+            4.283606
+          ],
+          "coverage": [
+            0.453007,
+            0.485078,
+            0.48196,
+            0.485523
+          ],
+          "maeGainVs12Pct": 17.465841,
+          "maeGainVs18Pct": 3.028514,
+          "maeGainVsControlPct": 0.742976,
+          "pinballGainVs18Pct": 2.896952,
+          "meanWeight": 0.86157
+        },
+        "state": {
+          "rows": 2555,
+          "buildings": 1,
+          "mae": [
+            12.161171,
+            10.245123,
+            9.962788,
+            9.88825
+          ],
+          "pinball": [
+            5.352195,
+            4.50156,
+            4.371826,
+            4.347183
+          ],
+          "coverage": [
+            0.457143,
+            0.509589,
+            0.512329,
+            0.511937
+          ],
+          "maeGainVs12Pct": 18.689983,
+          "maeGainVs18Pct": 3.483345,
+          "maeGainVsControlPct": 0.748158,
+          "pinballGainVs18Pct": 3.429423,
+          "meanWeight": 0.853852
+        },
+        "summer": {
+          "rows": 4555,
+          "buildings": 1,
+          "mae": [
+            11.482951,
+            9.656763,
+            9.471578,
+            9.435674
+          ],
+          "pinball": [
+            5.021064,
+            4.217578,
+            4.136722,
+            4.118229
+          ],
+          "coverage": [
+            0.469155,
+            0.50955,
+            0.514819,
+            0.520307
+          ],
+          "maeGainVs12Pct": 17.828843,
+          "maeGainVs18Pct": 2.289475,
+          "maeGainVsControlPct": 0.379067,
+          "pinballGainVs18Pct": 2.355601,
+          "meanWeight": 0.816807
+        },
+        "willow": {
+          "rows": 10795,
+          "buildings": 1,
+          "mae": [
+            12.367313,
+            10.625543,
+            10.529642,
+            10.539637
+          ],
+          "pinball": [
+            5.430016,
+            4.642492,
+            4.5988,
+            4.609971
+          ],
+          "coverage": [
+            0.455489,
+            0.489393,
+            0.482631,
+            0.479759
+          ],
+          "maeGainVs12Pct": 14.778285,
+          "maeGainVs18Pct": 0.80849,
+          "maeGainVsControlPct": -0.094921,
+          "pinballGainVs18Pct": 0.700508,
+          "meanWeight": 0.850333
+        }
+      },
+      "byMaterial": {
+        "cardboard": {
+          "rows": 2651,
+          "buildings": 8,
+          "mae": [
+            13.147496,
+            11.843858,
+            11.790917,
+            11.803901
+          ],
+          "pinball": [
+            5.676096,
+            5.138119,
+            5.126141,
+            5.127257
+          ],
+          "coverage": [
+            0.48703,
+            0.491004,
+            0.480903,
+            0.486962
+          ],
+          "maeGainVs12Pct": 10.219392,
+          "maeGainVs18Pct": 0.337363,
+          "maeGainVsControlPct": -0.11012,
+          "pinballGainVs18Pct": 0.211398,
+          "meanWeight": 0.773451
+        },
+        "carpet": {
+          "rows": 755,
+          "buildings": 6,
+          "mae": [
+            7.425992,
+            6.057403,
+            6.08461,
+            6.043969
+          ],
+          "pinball": [
+            3.259557,
+            2.638834,
+            2.620564,
+            2.623917
+          ],
+          "coverage": [
+            0.490311,
+            0.457264,
+            0.452385,
+            0.4509
+          ],
+          "maeGainVs12Pct": 18.610619,
+          "maeGainVs18Pct": 0.221786,
+          "maeGainVsControlPct": 0.667933,
+          "pinballGainVs18Pct": 0.565267,
+          "meanWeight": 0.690343
+        },
+        "ceramic": {
+          "rows": 1598,
+          "buildings": 8,
+          "mae": [
+            11.270641,
+            10.183693,
+            10.15252,
+            10.124848
+          ],
+          "pinball": [
+            4.963294,
+            4.46578,
+            4.444786,
+            4.439777
+          ],
+          "coverage": [
+            0.516818,
+            0.510655,
+            0.475998,
+            0.492138
+          ],
+          "maeGainVs12Pct": 10.166171,
+          "maeGainVs18Pct": 0.577831,
+          "maeGainVsControlPct": 0.272567,
+          "pinballGainVs18Pct": 0.582276,
+          "meanWeight": 0.849848
+        },
+        "clearPlastic": {
+          "rows": 2528,
+          "buildings": 8,
+          "mae": [
+            10.875577,
+            9.931642,
+            9.905454,
+            9.912599
+          ],
+          "pinball": [
+            4.724853,
+            4.289891,
+            4.288951,
+            4.287362
+          ],
+          "coverage": [
+            0.500624,
+            0.509054,
+            0.500324,
+            0.506961
+          ],
+          "maeGainVs12Pct": 8.854497,
+          "maeGainVs18Pct": 0.191737,
+          "maeGainVsControlPct": -0.072133,
+          "pinballGainVs18Pct": 0.058968,
+          "meanWeight": 0.778691
+        },
+        "fabric": {
+          "rows": 4119,
+          "buildings": 8,
+          "mae": [
+            12.487727,
+            11.192169,
+            11.153442,
+            11.058632
+          ],
+          "pinball": [
+            5.538183,
+            4.967826,
+            4.934897,
+            4.911825
+          ],
+          "coverage": [
+            0.424293,
+            0.45832,
+            0.461675,
+            0.468068
+          ],
+          "maeGainVs12Pct": 11.443997,
+          "maeGainVs18Pct": 1.193131,
+          "maeGainVsControlPct": 0.850053,
+          "pinballGainVs18Pct": 1.127269,
+          "meanWeight": 0.787185
+        },
+        "foliage": {
+          "rows": 425,
+          "buildings": 7,
+          "mae": [
+            9.418451,
+            9.417791,
+            9.612966,
+            9.371147
+          ],
+          "pinball": [
+            4.156348,
+            4.11942,
+            4.209125,
+            4.095565
+          ],
+          "coverage": [
+            0.642007,
+            0.581429,
+            0.576293,
+            0.598741
+          ],
+          "maeGainVs12Pct": 0.502243,
+          "maeGainVs18Pct": 0.495277,
+          "maeGainVsControlPct": 2.515553,
+          "pinballGainVs18Pct": 0.57909,
+          "meanWeight": 0.532169
+        },
+        "glass": {
+          "rows": 2001,
+          "buildings": 8,
+          "mae": [
+            11.329823,
+            10.658539,
+            10.722443,
+            10.602249
+          ],
+          "pinball": [
+            5.019096,
+            4.668338,
+            4.671945,
+            4.641265
+          ],
+          "coverage": [
+            0.541357,
+            0.525535,
+            0.50742,
+            0.525689
+          ],
+          "maeGainVs12Pct": 6.42176,
+          "maeGainVs18Pct": 0.528119,
+          "maeGainVsControlPct": 1.120955,
+          "pinballGainVs18Pct": 0.579922,
+          "meanWeight": 0.710741
+        },
+        "leather": {
+          "rows": 744,
+          "buildings": 7,
+          "mae": [
+            12.431386,
+            10.908676,
+            10.95553,
+            10.933393
+          ],
+          "pinball": [
+            5.582071,
+            4.899755,
+            4.914645,
+            4.895279
+          ],
+          "coverage": [
+            0.477277,
+            0.500439,
+            0.500905,
+            0.488201
+          ],
+          "maeGainVs12Pct": 12.050085,
+          "maeGainVs18Pct": -0.226586,
+          "maeGainVsControlPct": 0.202061,
+          "pinballGainVs18Pct": 0.091359,
+          "meanWeight": 0.7008
+        },
+        "linoleum": {
+          "rows": 454,
+          "buildings": 7,
+          "mae": [
+            8.576374,
+            5.622867,
+            5.357836,
+            5.478398
+          ],
+          "pinball": [
+            3.759823,
+            2.447779,
+            2.324842,
+            2.364932
+          ],
+          "coverage": [
+            0.534023,
+            0.594264,
+            0.570399,
+            0.567743
+          ],
+          "maeGainVs12Pct": 36.122211,
+          "maeGainVs18Pct": 2.569301,
+          "maeGainVsControlPct": -2.250197,
+          "pinballGainVs18Pct": 3.384576,
+          "meanWeight": 0.750375
+        },
+        "marble": {
+          "rows": 1952,
+          "buildings": 8,
+          "mae": [
+            8.226831,
+            6.708148,
+            6.720349,
+            6.631426
+          ],
+          "pinball": [
+            3.680844,
+            2.954261,
+            2.95341,
+            2.92544
+          ],
+          "coverage": [
+            0.504198,
+            0.487539,
+            0.452737,
+            0.483432
+          ],
+          "maeGainVs12Pct": 19.392705,
+          "maeGainVs18Pct": 1.14371,
+          "maeGainVsControlPct": 1.323192,
+          "pinballGainVs18Pct": 0.975576,
+          "meanWeight": 0.746365
+        },
+        "metal": {
+          "rows": 6905,
+          "buildings": 8,
+          "mae": [
+            15.247675,
+            13.852215,
+            13.7502,
+            13.747632
+          ],
+          "pinball": [
+            6.617485,
+            6.021991,
+            5.982302,
+            5.980538
+          ],
+          "coverage": [
+            0.423008,
+            0.461404,
+            0.473529,
+            0.469801
+          ],
+          "maeGainVs12Pct": 9.837847,
+          "maeGainVs18Pct": 0.754993,
+          "maeGainVsControlPct": 0.018679,
+          "pinballGainVs18Pct": 0.688359,
+          "meanWeight": 0.827231
+        },
+        "painted": {
+          "rows": 11694,
+          "buildings": 8,
+          "mae": [
+            10.503527,
+            7.549527,
+            7.032749,
+            6.935946
+          ],
+          "pinball": [
+            4.611297,
+            3.302878,
+            3.075094,
+            3.040247
+          ],
+          "coverage": [
+            0.419645,
+            0.49229,
+            0.506512,
+            0.501245
+          ],
+          "maeGainVs12Pct": 33.965552,
+          "maeGainVs18Pct": 8.127405,
+          "maeGainVsControlPct": 1.376458,
+          "pinballGainVs18Pct": 7.951576,
+          "meanWeight": 0.929324
+        },
+        "paper": {
+          "rows": 3975,
+          "buildings": 8,
+          "mae": [
+            12.793901,
+            11.339525,
+            11.282558,
+            11.258625
+          ],
+          "pinball": [
+            5.602295,
+            4.985953,
+            4.952918,
+            4.955915
+          ],
+          "coverage": [
+            0.524679,
+            0.537451,
+            0.520782,
+            0.520265
+          ],
+          "maeGainVs12Pct": 12.000063,
+          "maeGainVs18Pct": 0.713433,
+          "maeGainVsControlPct": 0.212122,
+          "pinballGainVs18Pct": 0.602442,
+          "meanWeight": 0.855737
+        },
+        "plastic": {
+          "rows": 10150,
+          "buildings": 8,
+          "mae": [
+            14.12923,
+            12.609773,
+            12.461414,
+            12.481757
+          ],
+          "pinball": [
+            6.198695,
+            5.504049,
+            5.439269,
+            5.451534
+          ],
+          "coverage": [
+            0.445887,
+            0.483549,
+            0.482082,
+            0.480551
+          ],
+          "maeGainVs12Pct": 11.660034,
+          "maeGainVs18Pct": 1.015211,
+          "maeGainVsControlPct": -0.163253,
+          "pinballGainVs18Pct": 0.954108,
+          "meanWeight": 0.878168
+        },
+        "rubber": {
+          "rows": 296,
+          "buildings": 5,
+          "mae": [
+            10.602833,
+            10.093831,
+            10.200466,
+            10.187151
+          ],
+          "pinball": [
+            4.593638,
+            4.359497,
+            4.443823,
+            4.398072
+          ],
+          "coverage": [
+            0.460855,
+            0.462894,
+            0.411111,
+            0.465165
+          ],
+          "maeGainVs12Pct": 3.920487,
+          "maeGainVs18Pct": -0.924525,
+          "maeGainVsControlPct": 0.130538,
+          "pinballGainVs18Pct": -0.884844,
+          "meanWeight": 0.636475
+        },
+        "sponge": {
+          "rows": 185,
+          "buildings": 8,
+          "mae": [
+            9.047281,
+            7.289082,
+            7.159436,
+            7.441506
+          ],
+          "pinball": [
+            4.04821,
+            3.1059,
+            3.134093,
+            3.165564
+          ],
+          "coverage": [
+            0.447646,
+            0.588862,
+            0.54063,
+            0.536589
+          ],
+          "maeGainVs12Pct": 17.748705,
+          "maeGainVs18Pct": -2.091123,
+          "maeGainVsControlPct": -3.939834,
+          "pinballGainVs18Pct": -1.921014,
+          "meanWeight": 0.646571
+        },
+        "tile": {
+          "rows": 754,
+          "buildings": 8,
+          "mae": [
+            7.623972,
+            5.828876,
+            5.623803,
+            5.670776
+          ],
+          "pinball": [
+            3.369964,
+            2.53692,
+            2.439646,
+            2.453302
+          ],
+          "coverage": [
+            0.517471,
+            0.511123,
+            0.497403,
+            0.51035
+          ],
+          "maeGainVs12Pct": 25.619141,
+          "maeGainVs18Pct": 2.712362,
+          "maeGainVsControlPct": -0.835255,
+          "pinballGainVs18Pct": 3.29604,
+          "meanWeight": 0.785715
+        },
+        "wicker": {
+          "rows": 210,
+          "buildings": 6,
+          "mae": [
+            9.377594,
+            7.892374,
+            8.008879,
+            7.914655
+          ],
+          "pinball": [
+            4.133376,
+            3.467375,
+            3.439323,
+            3.462783
+          ],
+          "coverage": [
+            0.436255,
+            0.466651,
+            0.478819,
+            0.466651
+          ],
+          "maeGainVs12Pct": 15.600365,
+          "maeGainVs18Pct": -0.28231,
+          "maeGainVsControlPct": 1.176487,
+          "pinballGainVs18Pct": 0.132439,
+          "meanWeight": 0.689517
+        },
+        "wood": {
+          "rows": 6841,
+          "buildings": 8,
+          "mae": [
+            11.417825,
+            9.269141,
+            8.948048,
+            8.913415
+          ],
+          "pinball": [
+            5.02213,
+            4.055277,
+            3.923211,
+            3.915029
+          ],
+          "coverage": [
+            0.417306,
+            0.47098,
+            0.474627,
+            0.47257
+          ],
+          "maeGainVs12Pct": 21.934217,
+          "maeGainVs18Pct": 3.837751,
+          "maeGainVsControlPct": 0.38705,
+          "pinballGainVs18Pct": 3.45841,
+          "meanWeight": 0.903747
+        }
+      },
+      "positiveBuildingsVs18": 8,
+      "commonMaterials": 19,
+      "interval95PctVs18": [
+        1.376709,
+        2.726367
+      ],
+      "largeDisagreement": {
+        "rows": 20100,
+        "buildings": 8,
+        "mae": [
+          17.62667,
+          13.606782,
+          13.194366,
+          13.099683
+        ],
+        "pinball": [
+          7.629098,
+          5.905871,
+          5.731267,
+          5.698957
+        ],
+        "coverage": [
+          0.367581,
+          0.446604,
+          0.452043,
+          0.457349
+        ],
+        "maeGainVs12Pct": 25.682601,
+        "maeGainVs18Pct": 3.726811,
+        "maeGainVsControlPct": 0.717603,
+        "pinballGainVs18Pct": 3.503532,
+        "meanWeight": 0.854941
+      },
+      "innerControlMean": 0.872138,
+      "weightP10P50P90": [
+        0.699011,
+        0.85767,
+        0.993052
+      ],
+      "gates": {
+        "original": true,
+        "fixed": true,
+        "constantControl": true,
+        "positiveBuildings": true,
+        "buildingFloor": true,
+        "materialFloor": true,
+        "pinball": true,
+        "bootstrap": true,
+        "intervalCoverage": true,
+        "disagreement": true,
+        "unchangedOthers": true,
+        "monotone": true,
+        "supportMatchedControl": true
+      },
+      "passed": true,
+      "matchedControl": {
+        "reference": "Inner constant with the same camera-count correction",
+        "mae": 10.224369,
+        "maeGainVsMatchedPct": 0.309654
+      },
+      "profile": "286d5eaa28518c16c7e71a6fbb8cf516312ca23b770baad3d49903a675bcdc29",
+      "profileBytes": 2823
+    }
+  },
+  "trainingArea": {
+    "cardboard": {
+      "cameras": 270,
+      "regions": 531,
+      "observations": 2651,
+      "medianAreaPct": 2.0331,
+      "p90AreaPct": 12.5728,
+      "aboveHalfObservations": 20,
+      "aboveHalfSharePct": 0.7544
+    },
+    "carpet": {
+      "cameras": 80,
+      "regions": 151,
+      "observations": 755,
+      "medianAreaPct": 1.5083,
+      "p90AreaPct": 43.0773,
+      "aboveHalfObservations": 55,
+      "aboveHalfSharePct": 7.2848
+    },
+    "ceramic": {
+      "cameras": 176,
+      "regions": 322,
+      "observations": 1598,
+      "medianAreaPct": 2.0107,
+      "p90AreaPct": 18.3051,
+      "aboveHalfObservations": 10,
+      "aboveHalfSharePct": 0.6258
+    },
+    "clearPlastic": {
+      "cameras": 263,
+      "regions": 507,
+      "observations": 2528,
+      "medianAreaPct": 1.1029,
+      "p90AreaPct": 7.5381,
+      "aboveHalfObservations": 0,
+      "aboveHalfSharePct": 0.0
+    },
+    "fabric": {
+      "cameras": 381,
+      "regions": 826,
+      "observations": 4119,
+      "medianAreaPct": 2.8331,
+      "p90AreaPct": 43.1418,
+      "aboveHalfObservations": 332,
+      "aboveHalfSharePct": 8.0602
+    },
+    "foliage": {
+      "cameras": 51,
+      "regions": 85,
+      "observations": 425,
+      "medianAreaPct": 2.6155,
+      "p90AreaPct": 28.048,
+      "aboveHalfObservations": 10,
+      "aboveHalfSharePct": 2.3529
+    },
+    "glass": {
+      "cameras": 205,
+      "regions": 401,
+      "observations": 2001,
+      "medianAreaPct": 1.4187,
+      "p90AreaPct": 9.5552,
+      "aboveHalfObservations": 5,
+      "aboveHalfSharePct": 0.2499
+    },
+    "leather": {
+      "cameras": 69,
+      "regions": 149,
+      "observations": 744,
+      "medianAreaPct": 2.0021,
+      "p90AreaPct": 21.9543,
+      "aboveHalfObservations": 20,
+      "aboveHalfSharePct": 2.6882
+    },
+    "linoleum": {
+      "cameras": 34,
+      "regions": 91,
+      "observations": 454,
+      "medianAreaPct": 1.2245,
+      "p90AreaPct": 9.0688,
+      "aboveHalfObservations": 0,
+      "aboveHalfSharePct": 0.0
+    },
+    "marble": {
+      "cameras": 120,
+      "regions": 392,
+      "observations": 1952,
+      "medianAreaPct": 1.8176,
+      "p90AreaPct": 13.4101,
+      "aboveHalfObservations": 0,
+      "aboveHalfSharePct": 0.0
+    },
+    "metal": {
+      "cameras": 484,
+      "regions": 1384,
+      "observations": 6905,
+      "medianAreaPct": 0.8373,
+      "p90AreaPct": 10.5141,
+      "aboveHalfObservations": 120,
+      "aboveHalfSharePct": 1.7379
+    },
+    "painted": {
+      "cameras": 693,
+      "regions": 2346,
+      "observations": 11694,
+      "medianAreaPct": 1.4485,
+      "p90AreaPct": 20.6325,
+      "aboveHalfObservations": 217,
+      "aboveHalfSharePct": 1.8557
+    },
+    "paper": {
+      "cameras": 340,
+      "regions": 797,
+      "observations": 3975,
+      "medianAreaPct": 1.2064,
+      "p90AreaPct": 9.3429,
+      "aboveHalfObservations": 0,
+      "aboveHalfSharePct": 0.0
+    },
+    "plastic": {
+      "cameras": 593,
+      "regions": 2033,
+      "observations": 10150,
+      "medianAreaPct": 0.9328,
+      "p90AreaPct": 8.1653,
+      "aboveHalfObservations": 55,
+      "aboveHalfSharePct": 0.5419
+    },
+    "rubber": {
+      "cameras": 40,
+      "regions": 60,
+      "observations": 296,
+      "medianAreaPct": 0.8843,
+      "p90AreaPct": 14.7957,
+      "aboveHalfObservations": 0,
+      "aboveHalfSharePct": 0.0
+    },
+    "sponge": {
+      "cameras": 30,
+      "regions": 37,
+      "observations": 185,
+      "medianAreaPct": 0.6549,
+      "p90AreaPct": 4.3883,
+      "aboveHalfObservations": 0,
+      "aboveHalfSharePct": 0.0
+    },
+    "tile": {
+      "cameras": 75,
+      "regions": 152,
+      "observations": 754,
+      "medianAreaPct": 2.4949,
+      "p90AreaPct": 48.9408,
+      "aboveHalfObservations": 73,
+      "aboveHalfSharePct": 9.6817
+    },
+    "wicker": {
+      "cameras": 34,
+      "regions": 42,
+      "observations": 210,
+      "medianAreaPct": 2.0107,
+      "p90AreaPct": 22.3509,
+      "aboveHalfObservations": 0,
+      "aboveHalfSharePct": 0.0
+    },
+    "wood": {
+      "cameras": 436,
+      "regions": 1370,
+      "observations": 6841,
+      "medianAreaPct": 1.3877,
+      "p90AreaPct": 14.1173,
+      "aboveHalfObservations": 65,
+      "aboveHalfSharePct": 0.9502
     }
   },
   "syntheticRuntime": {
@@ -969,5 +3023,1877 @@
     },
     "meaning": "Number of eligible source photographs only. This is not a model score."
   },
-  "industrial": null
+  "industrial": {
+    "protocol": "b547ecbbd03a0c61de8221be69f848e84e7d3150ab917005dec93ef40c8a0f93",
+    "archiveSHA256": "cd387b09b2156e8a916eb560a569f76ee3c34d3c5d45ba48ed18696188c8eb58",
+    "manifestSHA256": "8a2f4e991423cf13e9d8d76b5b5eb6cfa8f47aece04952d6ce6176c853c6afff",
+    "bytes": 4199581245,
+    "excludedPilotSpecimens": 10,
+    "measuredSpecimens": 90,
+    "measuredPhotos": 9000,
+    "measuredMasks": 90,
+    "targetPhotos": 7200,
+    "inputPhotos": 1800,
+    "validInputs": 1481,
+    "invalidInputs": 319,
+    "noValidSource": [],
+    "validInputsBySpecimen": {
+      "BUNNY_ABS": 20,
+      "BUNNY_ACRYLIC": 20,
+      "BUNNY_AL": 15,
+      "BUNNY_BAKELITE": 20,
+      "BUNNY_CU": 17,
+      "BUNNY_NYLON": 20,
+      "BUNNY_POM": 20,
+      "BUNNY_PP": 17,
+      "BUNNY_PVC": 17,
+      "BUNNY_STEEL": 15,
+      "GOLF_ABS": 20,
+      "GOLF_ACRYLIC": 20,
+      "GOLF_AL": 12,
+      "GOLF_BAKELITE": 19,
+      "GOLF_CU": 12,
+      "GOLF_NYLON": 20,
+      "GOLF_POM": 20,
+      "GOLF_PP": 17,
+      "GOLF_PVC": 16,
+      "GOLF_STEEL": 12,
+      "HEXAGON_ABS": 20,
+      "HEXAGON_ACRYLIC": 20,
+      "HEXAGON_AL": 11,
+      "HEXAGON_BAKELITE": 19,
+      "HEXAGON_CU": 14,
+      "HEXAGON_NYLON": 20,
+      "HEXAGON_POM": 20,
+      "HEXAGON_PP": 19,
+      "HEXAGON_PVC": 14,
+      "HEXAGON_STEEL": 13,
+      "NUT_ABS": 20,
+      "NUT_ACRYLIC": 20,
+      "NUT_AL": 9,
+      "NUT_BAKELITE": 20,
+      "NUT_CU": 6,
+      "NUT_NYLON": 20,
+      "NUT_POM": 20,
+      "NUT_PP": 19,
+      "NUT_PVC": 16,
+      "NUT_STEEL": 10,
+      "PENTAGON_ABS": 20,
+      "PENTAGON_ACRYLIC": 20,
+      "PENTAGON_AL": 7,
+      "PENTAGON_BAKELITE": 19,
+      "PENTAGON_CU": 9,
+      "PENTAGON_NYLON": 20,
+      "PENTAGON_POM": 20,
+      "PENTAGON_PP": 12,
+      "PENTAGON_PVC": 14,
+      "PENTAGON_STEEL": 5,
+      "PROPELLER_ABS": 20,
+      "PROPELLER_ACRYLIC": 20,
+      "PROPELLER_AL": 15,
+      "PROPELLER_BAKELITE": 16,
+      "PROPELLER_CU": 17,
+      "PROPELLER_NYLON": 20,
+      "PROPELLER_POM": 20,
+      "PROPELLER_PP": 15,
+      "PROPELLER_PVC": 14,
+      "PROPELLER_STEEL": 13,
+      "SPIKE_ABS": 20,
+      "SPIKE_ACRYLIC": 20,
+      "SPIKE_AL": 9,
+      "SPIKE_BAKELITE": 19,
+      "SPIKE_CU": 9,
+      "SPIKE_NYLON": 20,
+      "SPIKE_POM": 20,
+      "SPIKE_PP": 18,
+      "SPIKE_PVC": 10,
+      "SPIKE_STEEL": 4,
+      "SQUARE_ABS": 20,
+      "SQUARE_ACRYLIC": 20,
+      "SQUARE_AL": 10,
+      "SQUARE_BAKELITE": 20,
+      "SQUARE_CU": 16,
+      "SQUARE_NYLON": 20,
+      "SQUARE_POM": 20,
+      "SQUARE_PP": 20,
+      "SQUARE_PVC": 18,
+      "SQUARE_STEEL": 13,
+      "TURBINE_ABS": 20,
+      "TURBINE_ACRYLIC": 20,
+      "TURBINE_AL": 10,
+      "TURBINE_BAKELITE": 19,
+      "TURBINE_CU": 11,
+      "TURBINE_NYLON": 20,
+      "TURBINE_POM": 20,
+      "TURBINE_PP": 18,
+      "TURBINE_PVC": 13,
+      "TURBINE_STEEL": 9
+    },
+    "tooSmallMasks": [],
+    "versions": [
+      "1.2.0",
+      "1.8.0",
+      "1.9.0",
+      "1.10.0",
+      "1.11.0"
+    ],
+    "addendum": "cf935d5d17bc372afc2b74337fc43677dc03fe45cc2ac03eae6b35a407e2f3ab",
+    "primary": "1.8.0",
+    "unchangedOutputs": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "scope": "Separate diagnostic using isolated machined objects and known masks. Not an indoor scene result or an independent endorsement of glass behavior.",
+    "deployment": false,
+    "baselineSHA256": "2df095e0fd61730316e49aafee63e0f83ccbb055bbba4941786ed54336df27c7",
+    "networkSHA256": "7ea809b241b8842d3c6ffcbad65f4bdbd5da243dcd11655fcc66f81254337e27",
+    "training": {
+      "1.9.0": {
+        "trainingPassed": false,
+        "reportSHA256": "e6be727c37377707637673b9892c80696e4ad2a8329cc36b0f94f074ee66b8b7",
+        "profileSHA256": "7f76b13eb316e61bd6ca32d3fced9fe525847c007b54149f99d17a758e7ad305"
+      },
+      "1.10.0": {
+        "trainingPassed": false,
+        "reportSHA256": "0083cc49166a80bfcba105e919eda66e0e5c4f30c1bc2c2408696d177377dee7",
+        "profileSHA256": "98a75f59d8748d82606f92096d44b3a633d5d911611a010ea7854b04275e2c9b"
+      },
+      "1.11.0": {
+        "trainingPassed": true,
+        "reportSHA256": "cc77e4f1c17dbe5b474fac28de8f81b96ff5511f42ee8fedb7f7f9174a77a83a",
+        "profileSHA256": "286d5eaa28518c16c7e71a6fbb8cf516312ca23b770baad3d49903a675bcdc29"
+      }
+    },
+    "identicalMixAndCalibration": true,
+    "all": {
+      "inputs": 1481,
+      "specimens": 90,
+      "shapes": 9,
+      "mae": [
+        20.447224,
+        18.340084,
+        17.67909,
+        19.959879,
+        19.959879
+      ],
+      "pinball": [
+        8.800455,
+        7.903875,
+        7.672099,
+        8.545675,
+        8.545675
+      ],
+      "maeGainPct": [
+        0.0,
+        10.305266,
+        13.537945,
+        2.383429,
+        2.383429
+      ],
+      "pinballGainPct": [
+        0.0,
+        10.187886,
+        12.82156,
+        2.895083,
+        2.895083
+      ],
+      "coverage": [
+        0.482232,
+        0.522467,
+        0.545888,
+        0.485826,
+        0.485826
+      ],
+      "meanNetworkWeight": [
+        0.0,
+        0.65,
+        0.520183,
+        0.917127,
+        0.917127
+      ],
+      "correctedShare": [
+        0.0,
+        1.0,
+        0.967838,
+        1.0,
+        1.0
+      ],
+      "shapesImproved": [
+        0,
+        5,
+        6,
+        5,
+        5
+      ],
+      "interval95Pct": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -4.247944,
+          21.715304
+        ],
+        [
+          3.622551,
+          21.598383
+        ],
+        [
+          -21.306969,
+          21.376764
+        ],
+        [
+          -21.306969,
+          21.376764
+        ]
+      ]
+    },
+    "byClass": {
+      "clearPlastic": {
+        "inputs": 180,
+        "specimens": 9,
+        "shapes": 9,
+        "mae": [
+          12.666787,
+          9.851106,
+          10.270082,
+          9.828765,
+          9.828765
+        ],
+        "pinball": [
+          5.377215,
+          4.455864,
+          4.588078,
+          4.460414,
+          4.460414
+        ],
+        "maeGainPct": [
+          0.0,
+          22.228849,
+          18.92118,
+          22.405224,
+          22.405224
+        ],
+        "pinballGainPct": [
+          0.0,
+          17.134357,
+          14.67557,
+          17.049742,
+          17.049742
+        ],
+        "coverage": [
+          0.538889,
+          0.65,
+          0.638889,
+          0.65,
+          0.65
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.438198,
+          0.820131,
+          0.820131
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          8,
+          8,
+          8,
+          8
+        ],
+        "interval95Pct": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            5.648972,
+            37.084276
+          ],
+          [
+            8.933957,
+            30.469869
+          ],
+          [
+            1.845258,
+            38.853349
+          ],
+          [
+            1.845258,
+            38.853349
+          ]
+        ]
+      },
+      "metal": {
+        "inputs": 303,
+        "specimens": 27,
+        "shapes": 9,
+        "mae": [
+          27.882423,
+          22.908099,
+          22.660441,
+          22.358038,
+          22.358038
+        ],
+        "pinball": [
+          12.39729,
+          9.804009,
+          9.801189,
+          9.534739,
+          9.534739
+        ],
+        "maeGainPct": [
+          0.0,
+          17.840355,
+          18.728579,
+          19.813144,
+          19.813144
+        ],
+        "pinballGainPct": [
+          0.0,
+          20.918129,
+          20.94088,
+          23.090134,
+          23.090134
+        ],
+        "coverage": [
+          0.455476,
+          0.533574,
+          0.545889,
+          0.540229,
+          0.540229
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.613915,
+          0.856992,
+          0.856992
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.981175,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          5,
+          5,
+          5,
+          5
+        ],
+        "interval95Pct": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -5.203883,
+            31.758221
+          ],
+          [
+            -1.891989,
+            31.364079
+          ],
+          [
+            -10.889392,
+            38.080241
+          ],
+          [
+            -10.889392,
+            38.080241
+          ]
+        ]
+      },
+      "plastic": {
+        "inputs": 998,
+        "specimens": 54,
+        "shapes": 9,
+        "mae": [
+          18.026365,
+          17.470905,
+          16.42325,
+          20.449319,
+          20.449319
+        ],
+        "pinball": [
+          7.572577,
+          7.528476,
+          7.121558,
+          8.732019,
+          8.732019
+        ],
+        "maeGainPct": [
+          0.0,
+          3.081373,
+          8.893168,
+          -13.44117,
+          -13.44117
+        ],
+        "pinballGainPct": [
+          0.0,
+          0.582384,
+          5.955951,
+          -15.311057,
+          -15.311057
+        ],
+        "coverage": [
+          0.486167,
+          0.495657,
+          0.530388,
+          0.431262,
+          0.431262
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.48698,
+          0.963361,
+          0.963361
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.95581,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          6,
+          7,
+          3,
+          3
+        ],
+        "interval95Pct": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -8.441744,
+            13.21439
+          ],
+          [
+            3.5436,
+            14.523989
+          ],
+          [
+            -34.707951,
+            6.570722
+          ],
+          [
+            -34.707951,
+            6.570722
+          ]
+        ]
+      }
+    },
+    "byMaterial": {
+      "ABS": {
+        "inputs": 180,
+        "specimens": 9,
+        "shapes": 9,
+        "mae": [
+          17.906388,
+          16.802738,
+          15.406784,
+          20.54006,
+          20.54006
+        ],
+        "pinball": [
+          7.280175,
+          7.191418,
+          6.617826,
+          8.695443,
+          8.695443
+        ],
+        "maeGainPct": [
+          0.0,
+          6.163445,
+          13.959287,
+          -14.708,
+          -14.708
+        ],
+        "pinballGainPct": [
+          0.0,
+          1.219153,
+          9.097987,
+          -19.440035,
+          -19.440035
+        ],
+        "coverage": [
+          0.461111,
+          0.511111,
+          0.538889,
+          0.433333,
+          0.433333
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.506909,
+          0.977679,
+          0.977679
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.977778,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          7,
+          7,
+          5,
+          5
+        ]
+      },
+      "ACRYLIC": {
+        "inputs": 180,
+        "specimens": 9,
+        "shapes": 9,
+        "mae": [
+          12.666787,
+          9.851106,
+          10.270082,
+          9.828765,
+          9.828765
+        ],
+        "pinball": [
+          5.377215,
+          4.455864,
+          4.588078,
+          4.460414,
+          4.460414
+        ],
+        "maeGainPct": [
+          0.0,
+          22.228849,
+          18.92118,
+          22.405224,
+          22.405224
+        ],
+        "pinballGainPct": [
+          0.0,
+          17.134357,
+          14.67557,
+          17.049742,
+          17.049742
+        ],
+        "coverage": [
+          0.538889,
+          0.65,
+          0.638889,
+          0.65,
+          0.65
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.438198,
+          0.820131,
+          0.820131
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "AL": {
+        "inputs": 98,
+        "specimens": 9,
+        "shapes": 9,
+        "mae": [
+          31.971993,
+          25.300436,
+          25.362463,
+          24.330554,
+          24.330554
+        ],
+        "pinball": [
+          14.150598,
+          10.740408,
+          10.808549,
+          10.237117,
+          10.237117
+        ],
+        "maeGainPct": [
+          0.0,
+          20.866877,
+          20.672875,
+          23.900415,
+          23.900415
+        ],
+        "pinballGainPct": [
+          0.0,
+          24.099266,
+          23.617723,
+          27.655942,
+          27.655942
+        ],
+        "coverage": [
+          0.433766,
+          0.479493,
+          0.479493,
+          0.45885,
+          0.45885
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.642159,
+          0.838383,
+          0.838383
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          5,
+          6,
+          5,
+          5
+        ]
+      },
+      "BAKELITE": {
+        "inputs": 171,
+        "specimens": 9,
+        "shapes": 9,
+        "mae": [
+          17.93126,
+          14.905639,
+          14.923123,
+          14.754014,
+          14.754014
+        ],
+        "pinball": [
+          7.46937,
+          6.34055,
+          6.357476,
+          6.382769,
+          6.382769
+        ],
+        "maeGainPct": [
+          0.0,
+          16.873445,
+          16.775937,
+          17.71903,
+          17.71903
+        ],
+        "pinballGainPct": [
+          0.0,
+          15.112657,
+          14.886051,
+          14.547419,
+          14.547419
+        ],
+        "coverage": [
+          0.462354,
+          0.541667,
+          0.541667,
+          0.560599,
+          0.560599
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.61288,
+          0.979892,
+          0.979892
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          9,
+          9,
+          9,
+          9
+        ]
+      },
+      "CU": {
+        "inputs": 111,
+        "specimens": 9,
+        "shapes": 9,
+        "mae": [
+          29.183015,
+          25.9553,
+          26.544602,
+          25.851026,
+          25.851026
+        ],
+        "pinball": [
+          12.957553,
+          10.790702,
+          10.991901,
+          10.629338,
+          10.629338
+        ],
+        "maeGainPct": [
+          0.0,
+          11.060252,
+          9.040918,
+          11.417563,
+          11.417563
+        ],
+        "pinballGainPct": [
+          0.0,
+          16.722689,
+          15.169935,
+          17.968016,
+          17.968016
+        ],
+        "coverage": [
+          0.416375,
+          0.433193,
+          0.419713,
+          0.443319,
+          0.443319
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.622774,
+          0.88874,
+          0.88874
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.985119,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "NYLON": {
+        "inputs": 180,
+        "specimens": 9,
+        "shapes": 9,
+        "mae": [
+          12.347442,
+          11.480712,
+          10.016142,
+          15.541097,
+          15.541097
+        ],
+        "pinball": [
+          5.133457,
+          4.950074,
+          4.421251,
+          6.384633,
+          6.384633
+        ],
+        "maeGainPct": [
+          0.0,
+          7.01951,
+          18.88083,
+          -25.864909,
+          -25.864909
+        ],
+        "pinballGainPct": [
+          0.0,
+          3.572326,
+          13.873812,
+          -24.372961,
+          -24.372961
+        ],
+        "coverage": [
+          0.611111,
+          0.627778,
+          0.705556,
+          0.477778,
+          0.477778
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.442638,
+          0.960867,
+          0.960867
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.894444,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          6,
+          6,
+          4,
+          4
+        ]
+      },
+      "POM": {
+        "inputs": 180,
+        "specimens": 9,
+        "shapes": 9,
+        "mae": [
+          16.440372,
+          19.604632,
+          17.022872,
+          26.176128,
+          26.176128
+        ],
+        "pinball": [
+          6.655586,
+          8.334177,
+          7.202815,
+          11.126083,
+          11.126083
+        ],
+        "maeGainPct": [
+          0.0,
+          -19.246889,
+          -3.54311,
+          -59.218588,
+          -59.218588
+        ],
+        "pinballGainPct": [
+          0.0,
+          -25.220776,
+          -8.222102,
+          -67.169098,
+          -67.169098
+        ],
+        "coverage": [
+          0.572222,
+          0.411111,
+          0.483333,
+          0.255556,
+          0.255556
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.445046,
+          0.960729,
+          0.960729
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.938889,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          4,
+          5,
+          3,
+          3
+        ]
+      },
+      "PP": {
+        "inputs": 155,
+        "specimens": 9,
+        "shapes": 9,
+        "mae": [
+          20.422678,
+          20.234815,
+          19.468665,
+          22.660617,
+          22.660617
+        ],
+        "pinball": [
+          8.815574,
+          8.951497,
+          8.645489,
+          9.950295,
+          9.950295
+        ],
+        "maeGainPct": [
+          0.0,
+          0.919875,
+          4.671343,
+          -10.958105,
+          -10.958105
+        ],
+        "pinballGainPct": [
+          0.0,
+          -1.541856,
+          1.92937,
+          -12.871783,
+          -12.871783
+        ],
+        "coverage": [
+          0.451338,
+          0.483165,
+          0.487844,
+          0.449968,
+          0.449968
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.456063,
+          0.956307,
+          0.956307
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.96841,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          5,
+          6,
+          4,
+          4
+        ]
+      },
+      "PVC": {
+        "inputs": 132,
+        "specimens": 9,
+        "shapes": 9,
+        "mae": [
+          23.110048,
+          21.796895,
+          21.701912,
+          23.023998,
+          23.023998
+        ],
+        "pinball": [
+          10.081301,
+          9.403139,
+          9.484493,
+          9.852889,
+          9.852889
+        ],
+        "maeGainPct": [
+          0.0,
+          5.682172,
+          6.093176,
+          0.372349,
+          0.372349
+        ],
+        "pinballGainPct": [
+          0.0,
+          6.726929,
+          5.919953,
+          2.265704,
+          2.265704
+        ],
+        "coverage": [
+          0.358864,
+          0.399113,
+          0.425039,
+          0.410338,
+          0.410338
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.458349,
+          0.944689,
+          0.944689
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.955338,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          6,
+          7,
+          6,
+          6
+        ]
+      },
+      "STEEL": {
+        "inputs": 94,
+        "specimens": 9,
+        "shapes": 9,
+        "mae": [
+          22.492261,
+          17.468563,
+          16.074259,
+          16.892535,
+          16.892535
+        ],
+        "pinball": [
+          10.083719,
+          7.880918,
+          7.603116,
+          7.737763,
+          7.737763
+        ],
+        "maeGainPct": [
+          0.0,
+          22.33523,
+          28.534268,
+          24.896233,
+          24.896233
+        ],
+        "pinballGainPct": [
+          0.0,
+          21.845131,
+          24.600087,
+          23.264793,
+          23.264793
+        ],
+        "coverage": [
+          0.516287,
+          0.688034,
+          0.738462,
+          0.718519,
+          0.718519
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.576812,
+          0.843853,
+          0.843853
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.958405,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          6,
+          6,
+          5,
+          5
+        ]
+      }
+    },
+    "byShape": {
+      "BUNNY": {
+        "inputs": 181,
+        "specimens": 10,
+        "shapes": 1,
+        "mae": [
+          15.249683,
+          11.242201,
+          11.883358,
+          10.990701,
+          10.990701
+        ],
+        "pinball": [
+          6.599713,
+          5.094981,
+          5.429734,
+          4.965485,
+          4.965485
+        ],
+        "maeGainPct": [
+          0.0,
+          26.279119,
+          22.074717,
+          27.928328,
+          27.928328
+        ],
+        "pinballGainPct": [
+          0.0,
+          22.799963,
+          17.727721,
+          24.762112,
+          24.762112
+        ],
+        "coverage": [
+          0.582059,
+          0.661569,
+          0.671569,
+          0.680882,
+          0.680882
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.404544,
+          0.868399,
+          0.868399
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.863039,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "GOLF": {
+        "inputs": 168,
+        "specimens": 10,
+        "shapes": 1,
+        "mae": [
+          26.70048,
+          22.043545,
+          21.732843,
+          23.114319,
+          23.114319
+        ],
+        "pinball": [
+          11.430423,
+          9.291451,
+          9.153199,
+          9.465823,
+          9.465823
+        ],
+        "maeGainPct": [
+          0.0,
+          17.441388,
+          18.605048,
+          13.431073,
+          13.431073
+        ],
+        "pinballGainPct": [
+          0.0,
+          18.712974,
+          19.922478,
+          17.187461,
+          17.187461
+        ],
+        "coverage": [
+          0.352234,
+          0.369948,
+          0.374066,
+          0.331615,
+          0.331615
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.566616,
+          0.919059,
+          0.919059
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "HEXAGON": {
+        "inputs": 170,
+        "specimens": 10,
+        "shapes": 1,
+        "mae": [
+          19.008471,
+          20.27487,
+          19.540063,
+          24.06298,
+          24.06298
+        ],
+        "pinball": [
+          8.218756,
+          8.771716,
+          8.44295,
+          10.23771,
+          10.23771
+        ],
+        "maeGainPct": [
+          0.0,
+          -6.662288,
+          -2.796606,
+          -26.59082,
+          -26.59082
+        ],
+        "pinballGainPct": [
+          0.0,
+          -6.728031,
+          -2.727841,
+          -24.56521,
+          -24.56521
+        ],
+        "coverage": [
+          0.493776,
+          0.495498,
+          0.520498,
+          0.427438,
+          0.427438
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.545377,
+          0.958518,
+          0.958518
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.992857,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "NUT": {
+        "inputs": 160,
+        "specimens": 10,
+        "shapes": 1,
+        "mae": [
+          13.131832,
+          13.827951,
+          12.912481,
+          16.609147,
+          16.609147
+        ],
+        "pinball": [
+          5.863455,
+          5.942297,
+          5.622532,
+          6.97196,
+          6.97196
+        ],
+        "maeGainPct": [
+          0.0,
+          -5.30101,
+          1.670373,
+          -26.48005,
+          -26.48005
+        ],
+        "pinballGainPct": [
+          0.0,
+          -1.344622,
+          4.108896,
+          -18.905312,
+          -18.905312
+        ],
+        "coverage": [
+          0.677368,
+          0.652529,
+          0.67674,
+          0.547975,
+          0.547975
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.530153,
+          0.925155,
+          0.925155
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "PENTAGON": {
+        "inputs": 146,
+        "specimens": 10,
+        "shapes": 1,
+        "mae": [
+          17.210387,
+          19.072767,
+          18.083385,
+          22.792262,
+          22.792262
+        ],
+        "pinball": [
+          7.332301,
+          8.087339,
+          7.718673,
+          9.55429,
+          9.55429
+        ],
+        "maeGainPct": [
+          0.0,
+          -10.821261,
+          -5.072509,
+          -32.433177,
+          -32.433177
+        ],
+        "pinballGainPct": [
+          0.0,
+          -10.297426,
+          -5.269454,
+          -30.304116,
+          -30.304116
+        ],
+        "coverage": [
+          0.542657,
+          0.523872,
+          0.558872,
+          0.403475,
+          0.403475
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.568751,
+          0.95516,
+          0.95516
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "PROPELLER": {
+        "inputs": 170,
+        "specimens": 10,
+        "shapes": 1,
+        "mae": [
+          28.106995,
+          19.773803,
+          20.706712,
+          17.785856,
+          17.785856
+        ],
+        "pinball": [
+          11.889342,
+          8.257787,
+          8.682356,
+          7.526873,
+          7.526873
+        ],
+        "maeGainPct": [
+          0.0,
+          29.648104,
+          26.328971,
+          36.720889,
+          36.720889
+        ],
+        "pinballGainPct": [
+          0.0,
+          30.544628,
+          26.973626,
+          36.692265,
+          36.692265
+        ],
+        "coverage": [
+          0.279538,
+          0.449375,
+          0.434375,
+          0.506251,
+          0.506251
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.489864,
+          0.879978,
+          0.879978
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.943333,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "SPIKE": {
+        "inputs": 149,
+        "specimens": 10,
+        "shapes": 1,
+        "mae": [
+          16.001783,
+          13.085066,
+          12.329145,
+          13.897612,
+          13.897612
+        ],
+        "pinball": [
+          6.396029,
+          5.651936,
+          5.373534,
+          6.153934,
+          6.153934
+        ],
+        "maeGainPct": [
+          0.0,
+          18.227447,
+          22.951428,
+          13.149601,
+          13.149601
+        ],
+        "pinballGainPct": [
+          0.0,
+          11.633667,
+          15.986394,
+          3.785083,
+          3.785083
+        ],
+        "coverage": [
+          0.485994,
+          0.638772,
+          0.658772,
+          0.645965,
+          0.645965
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.573913,
+          0.944796,
+          0.944796
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "SQUARE": {
+        "inputs": 177,
+        "specimens": 10,
+        "shapes": 1,
+        "mae": [
+          19.613122,
+          24.823235,
+          20.704455,
+          30.463174,
+          30.463174
+        ],
+        "pinball": [
+          8.6117,
+          10.575541,
+          8.981439,
+          13.031191,
+          13.031191
+        ],
+        "maeGainPct": [
+          0.0,
+          -26.564424,
+          -5.564298,
+          -55.32037,
+          -55.32037
+        ],
+        "pinballGainPct": [
+          0.0,
+          -22.804335,
+          -4.293448,
+          -51.319611,
+          -51.319611
+        ],
+        "coverage": [
+          0.514754,
+          0.373259,
+          0.480726,
+          0.280844,
+          0.280844
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.425933,
+          0.929958,
+          0.929958
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.911314,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "TURBINE": {
+        "inputs": 160,
+        "specimens": 10,
+        "shapes": 1,
+        "mae": [
+          29.002267,
+          20.917312,
+          21.219371,
+          19.922862,
+          19.922862
+        ],
+        "pinball": [
+          12.862375,
+          9.461824,
+          9.644476,
+          9.003804,
+          9.003804
+        ],
+        "maeGainPct": [
+          0.0,
+          27.876978,
+          26.835476,
+          31.305846,
+          31.305846
+        ],
+        "pinballGainPct": [
+          0.0,
+          26.437975,
+          25.017926,
+          29.998901,
+          29.998901
+        ],
+        "coverage": [
+          0.411705,
+          0.537377,
+          0.537377,
+          0.547988,
+          0.547988
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.576492,
+          0.873121,
+          0.873121
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "bySourceAngle": {
+      "grazing": {
+        "inputs": 121,
+        "specimens": 54,
+        "shapes": 9,
+        "mae": [
+          25.314686,
+          14.131583,
+          14.071874,
+          14.99558,
+          14.99558
+        ],
+        "pinball": [
+          9.915678,
+          6.226164,
+          6.218835,
+          6.537101,
+          6.537101
+        ],
+        "maeGainPct": [
+          0.0,
+          44.176345,
+          44.412214,
+          40.763317,
+          40.763317
+        ],
+        "pinballGainPct": [
+          0.0,
+          37.208885,
+          37.282801,
+          34.073079,
+          34.073079
+        ],
+        "coverage": [
+          0.385317,
+          0.672325,
+          0.68251,
+          0.682011,
+          0.682011
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.575614,
+          0.962859,
+          0.962859
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          9,
+          9,
+          7,
+          7
+        ]
+      },
+      "mid": {
+        "inputs": 495,
+        "specimens": 78,
+        "shapes": 9,
+        "mae": [
+          18.747921,
+          14.803126,
+          14.151917,
+          17.138378,
+          17.138378
+        ],
+        "pinball": [
+          7.856484,
+          6.400987,
+          6.170435,
+          7.305892,
+          7.305892
+        ],
+        "maeGainPct": [
+          0.0,
+          21.041239,
+          24.514743,
+          8.585181,
+          8.585181
+        ],
+        "pinballGainPct": [
+          0.0,
+          18.526054,
+          21.460602,
+          7.008116,
+          7.008116
+        ],
+        "coverage": [
+          0.491897,
+          0.614342,
+          0.636781,
+          0.575362,
+          0.575362
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.563074,
+          0.945445,
+          0.945445
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          7,
+          8,
+          6,
+          6
+        ]
+      },
+      "front": {
+        "inputs": 865,
+        "specimens": 90,
+        "shapes": 9,
+        "mae": [
+          20.130225,
+          20.486635,
+          19.613235,
+          21.907707,
+          21.907707
+        ],
+        "pinball": [
+          8.845211,
+          8.771545,
+          8.448727,
+          9.354033,
+          9.354033
+        ],
+        "maeGainPct": [
+          0.0,
+          -1.770525,
+          2.568224,
+          -8.829916,
+          -8.829916
+        ],
+        "pinballGainPct": [
+          0.0,
+          0.832836,
+          4.482469,
+          -5.752511,
+          -5.752511
+        ],
+        "coverage": [
+          0.471107,
+          0.437512,
+          0.466984,
+          0.406149,
+          0.406149
+        ],
+        "meanNetworkWeight": [
+          0.0,
+          0.65,
+          0.470292,
+          0.903099,
+          0.903099
+        ],
+        "correctedShare": [
+          0.0,
+          1.0,
+          0.941296,
+          1.0,
+          1.0
+        ],
+        "shapesImproved": [
+          0,
+          4,
+          5,
+          4,
+          4
+        ]
+      }
+    },
+    "decisions": {
+      "1.8.0": {
+        "gates": {
+          "groups": true,
+          "metal": true,
+          "mae": true,
+          "pinball": true,
+          "metalFloor": true,
+          "corrected": true
+        },
+        "diagnosticPassed": true
+      },
+      "1.9.0": {
+        "gates": {
+          "groups": true,
+          "metal": true,
+          "mae": true,
+          "pinball": true,
+          "metalFloor": true,
+          "corrected": true
+        },
+        "diagnosticPassed": true
+      },
+      "1.10.0": {
+        "gates": {
+          "groups": true,
+          "metal": true,
+          "mae": false,
+          "pinball": false,
+          "metalFloor": true,
+          "corrected": true
+        },
+        "diagnosticPassed": false
+      },
+      "1.11.0": {
+        "gates": {
+          "groups": true,
+          "metal": true,
+          "mae": false,
+          "pinball": false,
+          "metalFloor": true,
+          "corrected": true
+        },
+        "diagnosticPassed": false
+      }
+    }
+  }
 }

@@ -1,0 +1,41 @@
+{
+  "protocol": "Loki/Framing/1",
+  "scope": "Descriptive test of crop sensitivity, on ordinary plastic in the original training buildings only. The first three frozen profiles are fit on these cameras. Do not read target light images, target values, former validation or external test results. Do not compare accuracy, choose weights or deploy from this probe.",
+  "motivation": "The scale-support comparison already showed a difference between ordinary plastic overall and large apparent areas. Different images confound lighting, materials and framing. Isolate the effect of changing the composition while preserving exposure and every pixel in the connected material.",
+  "versions": [
+    "1.2.0",
+    "1.8.0",
+    "1.11.0"
+  ],
+  "hashes": {
+    "candidate.json": "7ea809b241b8842d3c6ffcbad65f4bdbd5da243dcd11655fcc66f81254337e27",
+    "mix.json": "98a75f59d8748d82606f92096d44b3a633d5d911611a010ea7854b04275e2c9b",
+    "calibration.json": "286d5eaa28518c16c7e71a6fbb8cf516312ca23b770baad3d49903a675bcdc29",
+    "loki.json": "2df095e0fd61730316e49aafee63e0f83ccbb055bbba4941786ed54336df27c7"
+  },
+  "material": "plastic",
+  "rows": 10150,
+  "cameras": 593,
+  "patches": 2033,
+  "source": "The existing 822-key training allowlist, train.zip metadata and material masks and only those of the original five input lights used by a valid ordinary plastic row. Hash-check the 1.7 training feature file against its own receipt. Load only x, camera, building, patch, source index and material keys from it. Recompute and require identical full-frame feature vectors. Never load y.",
+  "original": [
+    375,
+    250
+  ],
+  "crops": [
+    [
+      189,
+      126
+    ],
+    [
+      96,
+      64
+    ]
+  ],
+  "framing": "Use two 3:2 windows of roughly 2x and 4x linear magnification. Center on the exact integer material bounding box by flooring the upper-left coordinates. Slide back inside image bounds without padding. Exclude windows without space for the full patch. Do not zoom, interpolate, recolor, touch the mask, re-segment or change exposure. Verify every selected RGB pixel and all three local luminance quantiles are unchanged. Apply the original exposure criterion independently to the actual crop and record attrition.",
+  "factors": "Compare full-frame scene statistics and local context against recomputed crop statistics and local context. Evaluate the two actual views and two diagnostic hybrids. When global scene terms change, recompute every derived contrast relative to that global reference, including all three neighborhood spread terms. Keep crop-local geometry, anchor, box and neighboring pixels together. Decompose signed median drift using equally weighted effects from the two possible replacement orders. Require exact additivity up to 1e-9. Absolute contributions need not sum because of cancellation.",
+  "outputs": "For each eligible window, measure absolute and signed change of predicted median highlightSpan on the 0..255 luma scale, absolute endpoint change, fraction with absolute movement of at least eight (using the pre-existing large-disagreement scale), and absolute mean of each signed factor taken before averaging. Include the mean movement of the diagnostic crop retaining the original global scene terms. For 1.2.0 that movement must be zero by construction.",
+  "largeShift": 8,
+  "aggregation": "Equal weights for buildings, then cameras, then patches, then observed input lights. Count observations and independent cameras separately. Show all valid original-to-crop pairs and the exact shared subset of patches and source lights valid under both crops. Include each window's subset whose cropped patch covers 10 to 80 percent of the frame inclusive, original area below 10 percent. Subsets overlap. Mark rows under 20 cameras or four buildings as sparse. No inference about generalization.",
+  "decision": "This study cannot approve any candidate and cannot prove that a direction of drift is an error. If there is no zero-drift parity on the 1.2.0 global-reference control, or if a protected pixel changes, invalidate the run. Keep original photo statistics and crop-local statistics distinguishable in future integrations."
+}

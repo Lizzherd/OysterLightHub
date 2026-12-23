@@ -1,0 +1,18 @@
+{
+  "id": "Apollo/Eous/1.1.0-HD/RELLIS-transfer-1",
+  "version": "1.1.0-HD",
+  "candidate": "28911e2841d579b51fa8b306aa93ceb2e339d20ce7a83b13c18359b176e9302a",
+  "development": "a49c834b262f66811406e412f880e852025074573574a7f4567d429b38731645",
+  "targetStudy": "90c06585c55b663f8897a3c03c37e65752840eec32de720b9d847324485e1bb0",
+  "model": "Frozen A2D2 development selection, silu16 at 0.55, with the original eligibility map and preprocessor. No RELLIS label in its training, calibration, feature extraction or threshold selection.",
+  "eligibility": "Retire the rejected local 1.2 study. Only if the frozen urban candidate passed the urban audit and every frozen RELLIS 1.2 development gate in the separate transfer check, reserve both untouched RELLIS test sequences solely for the urban 1.1 transfer challenge. Do not open them for any other candidate.",
+  "partitions": "Exactly the original held RELLIS-3D test partition, 29 frames from two sequences. No training, no tuning. Keep frames and masks private. Do not quote confidence from individual pixels or frame independence.",
+  "targets": [
+    "tree",
+    "grass",
+    "sky"
+  ],
+  "control": "Use real Models.scene as the frozen input. For the existing 1.0 research control use the unchanged fine-class eligibility from the woodland experiment. Apply the urban 1.1 model to exactly the inputs and substitutions it saw on the source domain, then measure both predictions with the fine woodland class mapping.",
+  "decision": "Use all original woodland gates on both resolutions, including the per-sequence veto. Also require nonnegative IoU deltas for tree, grass and sky independently at both resolutions. Diagnostic only. No product activation or retrospective tuning.",
+  "enabled": false
+}

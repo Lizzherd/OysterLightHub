@@ -68,7 +68,7 @@ function guidance(img,annotations,scope){
   const byId=new Map(safe.map(n=>[n.id,n]));
   const out=[],mats=[],seen=new Set(),used=new Set();
   const scene=Portrait.observe(img)?.scene;
-  const context=people&&scene?Thor.prepare(img,scene):null;
+  const context=people&&scene?Thor.prepare(img,scene,annotations):null;
   for(const n of safe){
     const k=labelKey(n);
     if(k&&!n.parent&&!seen.has(k)&&out.length<6){
@@ -103,6 +103,7 @@ function guidance(img,annotations,scope){
   const notes=[];
   if(out.length)notes.push('背景按类型统计。relativeLuma 和 relativeRB 是相对全图的明度差和红蓝差，highlightSpan 与 shadowSpan 是亮、暗侧跨度，vsPerson 是相对人物的明度差。保留原片空间层次和接触影。');
   if(out.some(o=>o.conditionalVersion===Thor.summary.version))notes.push('Thor 结合背景类别和画面构图估计范围。栏杆、岩石等样本较少，需先核对原片反光与遮挡。');
+  if(Thor.summary.treeVersion&&out.some(o=>o.conditionalVersion===Thor.summary.treeVersion))notes.push('Thor 树木试用版根据 Apollo 标注的树冠位置估计明暗范围。请核对树叶间透出的天空和前景遮挡，保留原有透光层次。');
   if(mats.some(m=>m.directions===20))notes.push('Loki 用可信室内区域的当前亮度估计另外 20 个光位下的响应。测试仅覆盖一栋建筑，少见材质应先核对原片。其他区域采用 25 个光位的同类材质统计。');
   if(mats.length)notes.push('材质来自固定机位的室内实拍。directionRange 是换光位后的相对亮度变化范围，directionRangeTail 观察变化大的位置。temporaryBrightPercent 表示偶尔变亮的面积比例，不能当作画笔流量或蒙版面积。');
   if(mats.some(m=>/玻璃|金属|瓷砖|抛光/.test(m.material)))notes.push('先根据光源、相机与切面核对反射位置。窄亮斑只落在对应切面，玻璃应看得见后景，金属高光在转折处中断。');

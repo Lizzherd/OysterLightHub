@@ -204,7 +204,7 @@ def pair_totals(entries):
     }
 
 
-def evaluate(base):
+def evaluate(base, return_diagnostics=False):
     plan = config(base)
     candidate = check_source(base)
     d = dataset(base)
@@ -243,6 +243,8 @@ def evaluate(base):
         "refits": pair_totals(records),
         **diagnostic,
     }
+    if return_diagnostics:
+        return profile, report, (d, old, net, constants, weight, plan)
     return profile, report
 
 

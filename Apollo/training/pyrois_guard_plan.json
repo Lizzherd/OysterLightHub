@@ -1,0 +1,19 @@
+{
+  "id": "Apollo/Pyrois/1.2.0-guard.dev.1",
+  "purpose": "Additional, optional research-only protection against overlap between facial labels and hand or prop masks. No published photos or annotation coordinates. No application changes. Never use any dev example to claim generalization.",
+  "development": "Only the 56 manually selected interior-sample photos of Pyrois 1.1.0-cos-review.1. Add separate eye probes on the same RGB-only crops for collateral damage monitoring. The original aggregate is already known. Preserve earlier locks.",
+  "independent": {
+    "odin13-blind": [
+      "ac8d7772efa49c92e4bb0a53fb36f05142755a63cf8fe5da7d0ed4dd1fe8da4b",
+      "5ac6de074b6db592030d69f198eab6446dea0e2fa2c780b4b00b8479414ce262"
+    ],
+    "clean12-external": [
+      "e77b7c6fa24acddcb64bb37d4d92d6e6ac4ce24c083b61c3afc4573bbe4c08a2",
+      "7069096bebba236871e8112c7eb54e4906218b3458a2e4e6500cc8ee0753b6e8"
+    ]
+  },
+  "sampling": "Pre-screened public COS research only. Two new groups with no overlapping author, work or photo key across both groups or development. Previously used for unrelated Yggdrasil evaluation, never for this mask rule. Crop the largest YuNet face like the prior review. Single RGB-only review by Codex. Mark opaque object interiors, a cheek and visible eye interiors where possible, no model outputs or masks. No fitting using this set. Use all marked examples selected before evaluation. No manual edits after locking masks.",
+  "products": "Run Apollo scan on the checked overview images, all normally active components incl. Aethon. No experimental environment overrides. Compare original Pyrois alone with body and clothing, final merged default labels and an optional conservative proposal. Distinguish unknown from correct. A proposed hold mask does not classify an object. Keep original labels unchanged.",
+  "metrics": "Report all count, author-group average and pixel fractions. For each label group report face leakage before and after a review mask, existing eye hits and cheek skin preserved, by-image then by-author average. Also check collateral removal across all original eye and facial pixels. Do not infer precision or segmentation accuracy from sparse annotations.",
+  "gate": "Lock the rule before any confirmation output. Require at least 20 marked independent photos with >=15 authors and 10 hand or held-object examples, >=3pp reduction in author-weighted spurious facial assignments across all selected occluder positions, >=8pp across hand or held object together, <=1pp loss on original cheek hits and <=1pp on original eye hits, and <=2% of all original eye-labelled pixels set aside in evaluated face crop. At least 15 control photos each. Otherwise keep the rule diagnostic-only. Pass leaves the experiment explicitly opt-in and not default."
+}

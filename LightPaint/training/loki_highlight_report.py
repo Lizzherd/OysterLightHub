@@ -8,9 +8,16 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
-from loki import MODELS, TREE
+from loki import MODELS, TREE, np
 from loki_fresh_data import digest, read, require, write
-from loki_highlight_industrial import config, locked_profiles, records
+from loki_highlight_calibration import LOCK as CALIBRATION
+from loki_highlight_calibration import evaluate as calibration_fit
+from loki_highlight_industrial import (
+    config,
+    locked_profiles,
+    records,
+    registered_versions,
+)
 from loki_highlight_mix import evaluate as nested_fit
 from loki_highlight_support import check_source
 from loki_highlight_support import evaluate as support_fit
@@ -29,12 +36,72 @@ def reproduce(base, key, fit):
     return summary
 
 
+def validate_external(plan, scores):
+    """Check the sealed aggregates without making any new predictions."""
+    variants = scores["versions"]
+    require(variants == plan["variants"] and scores["addendum"] == CALIBRATION, "Variant mismatch")
+    require(set(scores["decisions"]) == set(variants[1:]), "Missing stress comparison")
+    if not scores["validInputs"]:
+        require(not any(d["diagnosticPassed"] for d in scores["decisions"].values()), "No usable source")
+        return
+    cfg = plan["gates"]
+    shapes = scores["byShape"]
+    groups = scores["byClass"]
+    materials = scores["byMaterial"]
+    require(
+        set(shapes) == set(plan["expectedShapes"]) and set(materials) == set(plan["materials"]),
+        "Unexpected industrial coverage",
+    )
+    require(
+        sum(scores["validInputsBySpecimen"].values()) == scores["validInputs"], "Source total changed"
+    )
+    for table in (shapes, groups, materials, scores["bySourceAngle"]):
+        require(
+            sum(row["inputs"] for row in table.values()) == scores["validInputs"],
+            "Unexpected input count",
+        )
+    for field in ("mae", "pinball", "coverage", "meanNetworkWeight", "correctedShare"):
+        expected = np.mean([row[field] for row in shapes.values() if row["inputs"]], axis=0)
+        require(
+            np.allclose(expected, scores["all"][field], atol=1.1e-6, rtol=0),
+            "Equal-shape macro mean mismatch",
+        )
+        for category, values in groups.items():
+            subset = [materials[m] for m, c in plan["materials"].items() if c == category]
+            if all(r["shapes"] == len(shapes) for r in subset):
+                # A complete rectangular design also admits averaging first by named material.
+                mean = np.mean([r[field] for r in subset], axis=0)
+                require(np.allclose(mean, values[field], atol=1.1e-6, rtol=0), "Material mean mismatch")
+    metal = [materials[k] for k, label in plan["materials"].items() if label == "metal"]
+    main = [groups[k] for k in cfg["primaryGroups"]]
+    for i, name in enumerate(variants[1:], start=1):
+        expected = {
+            "groups": all(v["shapes"] >= cfg["minShapesPerGroup"] for v in main),
+            "metal": all(v["shapes"] >= cfg["minShapesPerMetal"] for v in metal),
+            "mae": all(v["inputs"] > 0 and v["maeGainPct"][i] >= cfg["minGainPct"] for v in main),
+            "pinball": all(
+                v["inputs"] > 0 and v["pinballGainPct"][i] >= cfg["minPinballGainPct"] for v in main
+            ),
+            "metalFloor": all(
+                v["inputs"] > 0 and v["maeGainPct"][i] >= cfg["minMetalGainPct"] for v in metal
+            ),
+            "corrected": all(
+                v["inputs"] > 0 and v["correctedShare"][i] >= cfg["minCorrectionShare"] for v in main
+            ),
+        }
+        require(
+            scores["decisions"][name] == {"gates": expected, "diagnosticPassed": all(expected.values())},
+            "Industrial gates inconsistent with their registered limits",
+        )
+
+
 def external(base, studies):
-    plan = config(base)
+    plan = registered_versions(base)
     scores = read(base / "industrial-report.json")
+    validate_external(plan, scores)
     available = scores["versions"]
     require(
-        available == plan["variants"][: len(available)] and len(available) in (3, 4),
+        available == plan["variants"] and scores["addendum"] == CALIBRATION,
         "Unexpected variant order",
     )
     header, _ = records(base, plan)
@@ -44,39 +111,45 @@ def external(base, studies):
         "Invalid study references",
     )
     require(scores["baselineSHA256"] == digest(MODELS / "loki.json"), "Changed release")
-    _, proof = locked_profiles(base, len(available) == 4)
+    _, proof = locked_profiles(base)
     require(scores["training"] == proof and set(proof) == set(studies), "Changed training evidence")
-    for key, value in scores["decisions"].items():
-        require(
-            key in available[1:] and value["diagnosticPassed"] == all(value["gates"].values()),
-            "Inconsistent diagnostic gates",
-        )
-    if scores["validInputs"]:
-        require(scores["all"]["inputs"] == scores["validInputs"], "Source count mismatch")
-        require(
-            sum(r["inputs"] for r in scores["byClass"].values()) == scores["validInputs"],
-            "Loki category count mismatch",
-        )
-        require(
-            sum(r["inputs"] for r in scores["byMaterial"].values()) == scores["validInputs"],
-            "Material count mismatch",
-        )
-        require(
-            sum(r["inputs"] for r in scores["bySourceAngle"].values()) == scores["validInputs"],
-            "Direction count mismatch",
-        )
-        require(
-            sum(r["inputs"] for r in scores["byShape"].values()) == scores["validInputs"],
-            "Shape count mismatch",
-        )
     return scores
+
+
+def scale_evidence(base):
+    """Training input coverage only. No response values or measured test images."""
+    from loki import LABELS, np
+    from loki_fresh_samples import dataset
+
+    d = dataset(base)
+    summary = {}
+    for material in LABELS:
+        use = d["label"] == material
+        grouped = Counter(zip(d["scene"][use], d["patch"][use], strict=True))
+        origins = Counter(scene for scene, patch in grouped)
+        areas = d["geo"][use, 6]
+        require(np.all((areas > 0) & (areas <= 80.001)), "Invalid occupancy")
+        summary[material] = {
+            "cameras": len(origins),
+            "regions": len(grouped),
+            "observations": int(use.sum()),
+            "medianAreaPct": round(float(np.median(areas)), 4),
+            "p90AreaPct": round(float(np.percentile(areas, 90)), 4),
+            "aboveHalfObservations": int((areas > 50).sum()),
+            "aboveHalfSharePct": round(float(np.mean(areas > 50) * 100), 4),
+        }
+    return summary
 
 
 def publish(base, target):
     require(not target.exists(), "New summary name required")
     studies = {"1.9.0": reproduce(base, "support", support_fit)}
     if (base / "mix-report.json").is_file():
-        studies["1.10.0"] = reproduce(base, "mix", nested_fit)
+        refit = nested_fit(base, return_diagnostics=True)
+        studies["1.10.0"] = reproduce(base, "mix", lambda _: (refit[0], dict(refit[1])))
+        if (base / "calibration-report.json").is_file():
+            studies["1.11.0"] = reproduce(base, "calibration", lambda b: calibration_fit(b, refit))
+        del refit
     coverage = None
     if (base / "industrial-manifest.json").is_file():
         header, d = records(base, config(base))
@@ -121,6 +194,7 @@ def publish(base, target):
             "limitations": "No conclusions about glass from clear plastic, outdoor scenes from indoor measurements, or persons from these objects. Physical illuminance and aesthetic quality are not measured.",
         },
         "development": studies,
+        "trainingArea": scale_evidence(base),
         "syntheticRuntime": timing,
         "industrialCoverage": coverage,
         "industrial": external(base, studies) if (base / "industrial-report.json").is_file() else None,

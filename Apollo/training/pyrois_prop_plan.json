@@ -1,0 +1,41 @@
+{
+  "id": "Apollo/Pyrois/1.2.0-prop.dev.2",
+  "accepted": false,
+  "study": "Exploratory reference mask on opaque props and upper facial covers. Compare frozen guard.dev.1 proposals and a stand-alone alternative, never combine their suggestions. No change to guard.dev.1 metrics, release decision, Apollo or Photoshop.",
+  "version": "1.2.0-prop.dev.2",
+  "seed": "Pyrois-Object-v2-20261223",
+  "protocol": "bacf55def2abc061ecf061de72292fbf751b2484ea614524bd488ee5139356e6",
+  "prior": [
+    "sif-next/check-776/global",
+    "sif-next/side-dev2/global",
+    "odin13-blind",
+    "clean12-external"
+  ],
+  "exclude": [
+    "fa5b91f7db2c57005cd8524fd6e047c29bf5cd1055c710f3469880d57117a3ec",
+    "b58f3d49c08a51f5c42fb52ae076cd040819c6cd24abbf193afa9d66967d128e",
+    "5ac6de074b6db592030d69f198eab6446dea0e2fa2c780b4b00b8479414ce262",
+    "7069096bebba236871e8112c7eb54e4906218b3458a2e4e6500cc8ee0753b6e8"
+  ],
+  "pool": "clean12-base",
+  "manifest": "39747e23e4fba47786a0b3394309e566687fe99234368a3e4fa76e55f14a3a8b",
+  "observations": "78d432f1726475102e0f5214d2e91cf79d6f780a830d32a7c0bc88454b6f1f3a",
+  "selection": "COS public archive previously used by unrelated lighting studies, only single-frame checked MYS images with 200+ views and 18+ likes. Exclude all four previous COS groups and three reserved external groups by author, article, image ID, bytes, and direct or mirrored dHash at distance <=5. Deterministic first two photos per work per pass in seeded order before detection. Require YuNet width >=48 in an overview of at most 1024 on the long edge. Keep 2400 faces maximum for independent RGB-only visual screening. No logits, model masks, facial ID or lighting targets for selection. Sparse interior circles marked by one Codex visual pass before inference. No second assessor.",
+  "max": 2400,
+  "groups": [
+    "held",
+    "worn",
+    "hand",
+    "cheek",
+    "eye",
+    "lip"
+  ],
+  "method": "Target an opaque item held in front of the face, plus wearable opaque facial covers such as fans, instruments, mask and veils. A card only qualifies if it overlaps a clear facial area. Exclude ambiguous barely touching edges, hair alone, glasses alone, uncertainty about whether there is real contact or whether a covering is transparent. No ground truth is inferred from parser labels. Mark visible cheek, eye, lip and hand where available. Omit circles with no in-frame support and report them. No threshold or sample adjustment based on evaluated output.",
+  "development": "Both old 56 and 59 sets are already observed; pool as development only. Keep all previous conclusions and hashes. Choose among predeclared candidates using group-weighted reduction of face-labelling overlap on marked opaque objects, with penalties for apparent harm to cheek and eye controls. No reuse of these samples to claim generalization.",
+  "conclusion": "Research only. Descriptive positive evidence requires at least 12 held or worn examples by >=10 accounts, >=8 held examples, mean account-wise improvement >=10 percentage points over merged and >=5 points over guard.dev.1, no more than 1 pp loss on each of cheek, eye or lip, with >=10 photos per control. Fewer samples => underpowered. Require a fresh full-label audit (first 24 LaPa and first 12 renders after index 160) with <=0.50% true face and <=0.50% true eye loss in each source. No deployment on metric pass. Independently report missing detections or missing ground-truth labels.",
+  "reserved": {
+    "thor15/prospective/odin-c/identity": "5712d6189d548a01ebd41fb5a58328c468aa28ba7232e5dac2cc8093efcae73e",
+    "thor15/prospective/odin-d/identity": "d858fa0c4b7084a6f94931282d5b463a303dcd7bb790866738a88ce82e81a8d4",
+    "thor15/supplement/extra-a/identity": "048f6f399c51eae6e65f214d2b279432888ee61539c24303ded2e6f24859c54d"
+  }
+}

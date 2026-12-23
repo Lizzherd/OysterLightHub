@@ -1,0 +1,94 @@
+{
+  "id": "Yggdrasil/Thor/1.6.0-Apollo",
+  "baseline": "1.4.0",
+  "baselineSha256": "89b5f94033e7e8d88e14e6b3832963a11a1481f0475e56d69b27d3b09a6fd570",
+  "sceneSha256": "819c15e6af8c4de3359c1de7ab0a17d0dde495df1d16f8908a7163f8038e0fa0",
+  "data": {
+    "portrait": "Use only historical Thor training and development publisher groups. Take up to 320 distinct photos per class in training by SHA256 rank, all development. Keep a new strictly separated group of public MiYouShe uploads for audit. No photos from the old evaluation can enter this experiment.",
+    "public": "Use the existing Eous 1.0 ADE20K validation training and development groups only. Reuse their unadapted scene predictions. Hold out the unused validation frames, excluding Eous test, all named older audit pools, mirrored dHash and geometry failures. The separate public audit uses one group per image.",
+    "newCOS": "Lock up to 1,468 candidate previews from the prospective future partition before any target measurement. Qualify single suitable portrait frames using a frozen B0 person plus tree or building presence rule only, no colour statistics. Remove identity and work overlaps, dHash near duplicates, RootSIFT geometry proposals against historical and prospective frames, deduplicate and review. Groups are publishing accounts, not verified photographers.",
+    "note": "B0 regions define observational targets on COS photos. Official ADE masks define public measurements. The independent B2 backbone is also trained for ADE classes, so model errors can correlate. Never pass the target mask, any target luminance, hidden labels or source metadata to prediction."
+  },
+  "input": {
+    "labels": [
+      "tree",
+      "building"
+    ],
+    "groups": [
+      [
+        4,
+        72
+      ],
+      [
+        1,
+        25,
+        48
+      ]
+    ],
+    "ownerLabels": [
+      [
+        "树木",
+        "棕榈树"
+      ],
+      [
+        "建筑",
+        "房屋",
+        "高楼"
+      ]
+    ],
+    "size": 48,
+    "cells": 8,
+    "minimumVotes": 23,
+    "trainingFeature": "Closed-form B2 scene-owner proxy with the same component threshold and confidence checks as the panel, without additional person or instance refinement. Summarize at 8 x 8 cells via 48 x 48 centre samples. Use the original 1.4 grid and control medians, with a coarse object-area estimate. No repeated segmentation in a live application.",
+    "realFeature": "Run the actual Apollo segment.process panel worker with all normal scene, person, instance and material branches on a frozen subset. Only consume the owner channel and top-level scene labels. Honor fallback when the owner lacks the requested class. Full-frame overview only.",
+    "fallback": "Return the unchanged 1.4 result unless the frozen reference is active and at least 23 of 2304 centre samples belong to the requested class."
+  },
+  "training": {
+    "seeds": [
+      1023,
+      8261
+    ],
+    "variants": [
+      "affine",
+      "confidence"
+    ],
+    "blend": [
+      0.65,
+      1
+    ],
+    "maxRowsPerClass": 320,
+    "lr": 0.012,
+    "epochs": 45,
+    "batch": 128,
+    "weightDecay": 0.025,
+    "publicWeight": 1,
+    "scales": [
+      32,
+      40,
+      40,
+      20,
+      36
+    ],
+    "loss": "Huber on per-target normalized corrections. Equal domain weight and inverse square-root per-publisher frequency. Frozen 1.4 quantile widths, apply the same shift to all three values. No post-audit fitting."
+  },
+  "gates": {
+    "controls": [
+      "1.3.1",
+      "1.4.0",
+      "midpoint"
+    ],
+    "fixedAblation": "25 percent correction from coarse proxy, diagnostic only. Also evaluate the selected model with scrambled spatial support on development.",
+    "development": "Evaluate classes independently. Maximum minimum mean gain over all controls on portrait and public. Open any independent checks only once for the eligible head per class.",
+    "minimumGroups": 12,
+    "minMAE": 1,
+    "minLuma": 0.5,
+    "minPinball": 0,
+    "minTarget": -6,
+    "minLower95": 0,
+    "paired": "2000 publisher or picture bootstrap replicates against 1.4 for each full independent group. Require the lower confidence bound above zero on audit in both domains.",
+    "panel": "For eligible candidates evaluate actual panel owner on 16 images per selected class and domain, chosen by SHA256 ranking before evaluating the output. Report row overlap between classes. Use the same pair of comparisons with no changes on fallback. Require at least 9 covered examples, positive mean MAE and luma gain over 1.4 in each domain, otherwise retain the experiment without activation.",
+    "panelPerClass": 16,
+    "panelMinCovered": 9
+  },
+  "release": "Do not change the shared entry or ship new default weights. Keep source images, masks, identifiers and fitted candidates in the local research directory."
+}

@@ -1,0 +1,3903 @@
+{
+  "version": "1.2.0-guard.dev.1",
+  "signature": {
+    "protocol": "bacf55def2abc061ecf061de72292fbf751b2484ea614524bd488ee5139356e6",
+    "version": "1.2.0-guard.dev.1",
+    "hashes": {
+      "pyrois_guard.py": "e9da7073424cd35075a818f72a5be808646ccc65d9512930e17b51a84f040e50",
+      "pyrois_guard_scan.py": "3e81b769a60fd3a45f5807837f33ca6fff9acebe40f7baf0fc084e415f5d8412",
+      "pyrois_guard_hands.py": "1e66eb7248393a0eb5e32967e27a966a55daebff4c3eefd37c5d6bd2305b8e38",
+      "pyrois_guard_data.py": "34f49b6be8d000a7c1f5878ca8010db0324184e4e6468d97a0d9d335fd34e675",
+      "pyrois_guard_audit.py": "024abaff17282e2bfb43927750999e72932908677976adf1b42684f0f3e9462b",
+      "pyrois_cos.py": "ccf5a483be2e0e6984121b63f5fed8fe003ec131c4f67dde388d6fb94d2742e2"
+    },
+    "observations": {
+      "development": {
+        "faces.json": "27b7d6d63188533b44211501cf5b8f53a2e216a283862f66caefeebb0636b15c",
+        "marks.json": "e84772150f1312c6fccaa1185e0bc7d5b2943d2c4c1161166fc0a02a394ba56c"
+      },
+      "developmentEyes": "b404cfe84b0d351232eb16cab82b583f454d1b631fb013e80914bcb5f364228d",
+      "independent": {
+        "faces.json": "2c815c990fe8323bbafd1588b730dbf81eaa0788bf154fc166f2c20389d1b309",
+        "marks.json": "1d8853485e04efa9f89db5a4fe0ff2004ee8d11b5dc2ce6baf8dcb5883ba43c1"
+      }
+    },
+    "app": {
+      "inference.py": "5ffa30b1c1e1f3923e7c01326fdacc1ecf817e409325dab0e6c02592292cbf94",
+      "regions.py": "7e1fb15539312b5abe287d64838f899af8f7955e7b8247e8c7fcd820bcd79f0f",
+      "aethon.py": "65e71f070c8eb95dc19e43d66f2e372cbd520bf90769b22abddad62ebf7d083d",
+      "aethon_v12.py": "b34e530fc49fe2bac2f273b359089789796cfdb8b0b6e94c59bf448b4cd05b98",
+      "labels.py": "d5343c1ece9751bd2c8b5eef2baecba20e6fbefd49dc14b1c55bc8c2dd93abfb",
+      "models.json": "4cc87930ed4d42a5a188be482cdb21ab777e9298d5906d34c80b194459d38db1",
+      "assets/aethon-adapter.json": "b9e29308132e797ec06aa15fc478ccc6cf0043bb7049d9d62444c69de7a986e6",
+      "assets/aethon-v12.json": "5f0a724604dc3c9ecb701f16f073c16880168c32dd86ad1da6db98e30cd52e47"
+    },
+    "optionalHands": {
+      "palm_detection_mediapipe_2023feb.onnx": "78ff51c38496b7fc8b8ebdb6cc8c1abb02fa6c38427c6848254cdaba57fcce7c",
+      "handpose_estimation_mediapipe_2023feb.onnx": "db0898ae717b76b075d9bf563af315b29562e11f8df5027a1ef07b02bef6d81c"
+    }
+  },
+  "selection": "corroborated",
+  "runtimeDefault": false,
+  "meaning": "A hold pixel means defer to review. A decrease is reduction of proposed facial paint on sampled occluder pixels, not corrected segmentation, not recovered object labels and not aesthetic quality.",
+  "result": {
+    "part": "dev",
+    "capture": {
+      "images": 56,
+      "missingFace": 0,
+      "emptyDisks": 0,
+      "handHintFrames": 15,
+      "overlapHandFrames": 7
+    },
+    "summary": {
+      "face": {
+        "allOcclusions": {
+          "frames": 56,
+          "authors": 45,
+          "total": 21808,
+          "count": 4286,
+          "pixelRate": 0.19653338224504768,
+          "groupRate": 0.30080172327578875,
+          "counts": {
+            "头发": 14137,
+            "鼻子": 165,
+            "面部": 3874,
+            "眉毛": 3,
+            "未知": 978,
+            "眼镜": 2298,
+            "下唇": 227,
+            "上唇": 17,
+            "帽子": 103,
+            "其他": 6
+          }
+        },
+        "handOrProp": {
+          "frames": 18,
+          "authors": 18,
+          "total": 4576,
+          "count": 2902,
+          "pixelRate": 0.6341783216783217,
+          "groupRate": 0.6589269361620493,
+          "counts": {
+            "面部": 2643,
+            "头发": 912,
+            "未知": 700,
+            "下唇": 227,
+            "上唇": 17,
+            "其他": 6,
+            "眼镜": 56,
+            "鼻子": 15
+          }
+        },
+        "fringe": {
+          "frames": 31,
+          "authors": 28,
+          "total": 11378,
+          "count": 299,
+          "pixelRate": 0.026278783617507472,
+          "groupRate": 0.05598810306584405,
+          "counts": {
+            "头发": 11078,
+            "面部": 250,
+            "眉毛": 3,
+            "未知": 1,
+            "鼻子": 46
+          }
+        },
+        "headpiece": {
+          "frames": 11,
+          "authors": 9,
+          "total": 3092,
+          "count": 840,
+          "pixelRate": 0.2716688227684347,
+          "groupRate": 0.4262123683072487,
+          "counts": {
+            "面部": 766,
+            "头发": 2140,
+            "未知": 48,
+            "鼻子": 74,
+            "眼镜": 61,
+            "帽子": 3
+          }
+        },
+        "glasses": {
+          "frames": 7,
+          "authors": 4,
+          "total": 1791,
+          "count": 38,
+          "pixelRate": 0.02121719709659408,
+          "groupRate": 0.5,
+          "counts": {
+            "鼻子": 30,
+            "头发": 7,
+            "眼镜": 1746,
+            "面部": 8
+          }
+        },
+        "heldObject": {
+          "frames": 4,
+          "authors": 4,
+          "total": 1103,
+          "count": 626,
+          "pixelRate": 0.5675430643699003,
+          "groupRate": 0.7866726296958855,
+          "counts": {
+            "面部": 611,
+            "未知": 477,
+            "鼻子": 15
+          }
+        },
+        "hand": {
+          "frames": 15,
+          "authors": 15,
+          "total": 3473,
+          "count": 2276,
+          "pixelRate": 0.6553412035704003,
+          "groupRate": 0.6442170765249923,
+          "counts": {
+            "面部": 2032,
+            "头发": 912,
+            "未知": 223,
+            "下唇": 227,
+            "上唇": 17,
+            "其他": 6,
+            "眼镜": 56
+          }
+        },
+        "other": {
+          "frames": 2,
+          "authors": 2,
+          "total": 971,
+          "count": 207,
+          "pixelRate": 0.21318228630278063,
+          "groupRate": 0.5639269406392694,
+          "counts": {
+            "面部": 207,
+            "未知": 229,
+            "眼镜": 435,
+            "帽子": 100
+          }
+        },
+        "cheekControl": {
+          "frames": 56,
+          "authors": 45,
+          "total": 8242,
+          "count": 8056,
+          "pixelRate": 0.9774326619752487,
+          "groupRate": 0.9522589250800948,
+          "counts": {
+            "面部": 8056,
+            "鼻子": 65,
+            "上唇": 2,
+            "下唇": 1,
+            "未知": 12,
+            "头发": 106
+          }
+        },
+        "eyeControl": {
+          "frames": 51,
+          "authors": 41,
+          "total": 3299,
+          "count": 2190,
+          "pixelRate": 0.6638375265231888,
+          "groupRate": 0.6681925943210184,
+          "counts": {
+            "面部": 1081,
+            "眼睛": 2190,
+            "未知": 5,
+            "头发": 23
+          }
+        }
+      },
+      "merged": {
+        "allOcclusions": {
+          "frames": 56,
+          "authors": 45,
+          "total": 21808,
+          "count": 4168,
+          "pixelRate": 0.19112252384446074,
+          "groupRate": 0.29332966687790224,
+          "counts": {
+            "头发": 14132,
+            "鼻子": 150,
+            "未知": 512,
+            "面部": 3771,
+            "眉毛": 3,
+            "手": 37,
+            "眼镜": 2300,
+            "下唇": 227,
+            "上唇": 17,
+            "帽子": 100,
+            "其他": 559
+          }
+        },
+        "handOrProp": {
+          "frames": 18,
+          "authors": 18,
+          "total": 4576,
+          "count": 2824,
+          "pixelRate": 0.6171328671328671,
+          "groupRate": 0.6563330184518525,
+          "counts": {
+            "面部": 2580,
+            "头发": 912,
+            "未知": 188,
+            "手": 37,
+            "下唇": 227,
+            "上唇": 17,
+            "眼镜": 56,
+            "其他": 559
+          }
+        },
+        "fringe": {
+          "frames": 31,
+          "authors": 28,
+          "total": 11378,
+          "count": 278,
+          "pixelRate": 0.024433116540692565,
+          "groupRate": 0.050000217663040074,
+          "counts": {
+            "头发": 11078,
+            "面部": 229,
+            "眉毛": 3,
+            "鼻子": 46,
+            "未知": 22
+          }
+        },
+        "headpiece": {
+          "frames": 11,
+          "authors": 9,
+          "total": 3092,
+          "count": 821,
+          "pixelRate": 0.2655239327296248,
+          "groupRate": 0.3256832677781482,
+          "counts": {
+            "未知": 73,
+            "头发": 2135,
+            "面部": 747,
+            "鼻子": 74,
+            "眼镜": 63
+          }
+        },
+        "glasses": {
+          "frames": 7,
+          "authors": 4,
+          "total": 1791,
+          "count": 38,
+          "pixelRate": 0.02121719709659408,
+          "groupRate": 0.5,
+          "counts": {
+            "鼻子": 30,
+            "头发": 7,
+            "眼镜": 1746,
+            "面部": 8
+          }
+        },
+        "heldObject": {
+          "frames": 4,
+          "authors": 4,
+          "total": 1103,
+          "count": 544,
+          "pixelRate": 0.4932003626473255,
+          "groupRate": 0.75,
+          "counts": {
+            "面部": 544,
+            "其他": 559
+          }
+        },
+        "hand": {
+          "frames": 15,
+          "authors": 15,
+          "total": 3473,
+          "count": 2280,
+          "pixelRate": 0.65649294558019,
+          "groupRate": 0.650883743191659,
+          "counts": {
+            "面部": 2036,
+            "头发": 912,
+            "未知": 188,
+            "手": 37,
+            "下唇": 227,
+            "上唇": 17,
+            "眼镜": 56
+          }
+        },
+        "other": {
+          "frames": 2,
+          "authors": 2,
+          "total": 971,
+          "count": 207,
+          "pixelRate": 0.21318228630278063,
+          "groupRate": 0.5639269406392694,
+          "counts": {
+            "面部": 207,
+            "未知": 229,
+            "眼镜": 435,
+            "帽子": 100
+          }
+        },
+        "cheekControl": {
+          "frames": 56,
+          "authors": 45,
+          "total": 8242,
+          "count": 8056,
+          "pixelRate": 0.9774326619752487,
+          "groupRate": 0.9522589250800948,
+          "counts": {
+            "面部": 8056,
+            "鼻子": 65,
+            "上唇": 2,
+            "下唇": 1,
+            "未知": 12,
+            "头发": 106
+          }
+        },
+        "eyeControl": {
+          "frames": 51,
+          "authors": 41,
+          "total": 3299,
+          "count": 2190,
+          "pixelRate": 0.6638375265231888,
+          "groupRate": 0.6681925943210184,
+          "counts": {
+            "面部": 1083,
+            "眼睛": 2190,
+            "未知": 3,
+            "头发": 23
+          }
+        }
+      },
+      "hands": {
+        "allOcclusions": {
+          "frames": 56,
+          "authors": 45,
+          "total": 21808,
+          "count": 2993,
+          "pixelRate": 0.13724321349963317,
+          "groupRate": 0.24335306832733897,
+          "counts": {
+            "头发": 14132,
+            "鼻子": 150,
+            "未知": 512,
+            "面部": 2766,
+            "眉毛": 3,
+            "留待复核": 1175,
+            "手": 37,
+            "眼镜": 2300,
+            "下唇": 57,
+            "上唇": 17,
+            "帽子": 100,
+            "其他": 559
+          }
+        },
+        "handOrProp": {
+          "frames": 18,
+          "authors": 18,
+          "total": 4576,
+          "count": 1649,
+          "pixelRate": 0.3603583916083916,
+          "groupRate": 0.471743737072421,
+          "counts": {
+            "头发": 912,
+            "留待复核": 1175,
+            "未知": 188,
+            "面部": 1575,
+            "手": 37,
+            "下唇": 57,
+            "上唇": 17,
+            "眼镜": 56,
+            "其他": 559
+          }
+        },
+        "fringe": {
+          "frames": 31,
+          "authors": 28,
+          "total": 11378,
+          "count": 278,
+          "pixelRate": 0.024433116540692565,
+          "groupRate": 0.050000217663040074,
+          "counts": {
+            "头发": 11078,
+            "面部": 229,
+            "眉毛": 3,
+            "鼻子": 46,
+            "未知": 22
+          }
+        },
+        "headpiece": {
+          "frames": 11,
+          "authors": 9,
+          "total": 3092,
+          "count": 821,
+          "pixelRate": 0.2655239327296248,
+          "groupRate": 0.3256832677781482,
+          "counts": {
+            "未知": 73,
+            "头发": 2135,
+            "面部": 747,
+            "鼻子": 74,
+            "眼镜": 63
+          }
+        },
+        "glasses": {
+          "frames": 7,
+          "authors": 4,
+          "total": 1791,
+          "count": 38,
+          "pixelRate": 0.02121719709659408,
+          "groupRate": 0.5,
+          "counts": {
+            "鼻子": 30,
+            "头发": 7,
+            "眼镜": 1746,
+            "面部": 8
+          }
+        },
+        "heldObject": {
+          "frames": 4,
+          "authors": 4,
+          "total": 1103,
+          "count": 544,
+          "pixelRate": 0.4932003626473255,
+          "groupRate": 0.75,
+          "counts": {
+            "面部": 544,
+            "其他": 559
+          }
+        },
+        "hand": {
+          "frames": 15,
+          "authors": 15,
+          "total": 3473,
+          "count": 1105,
+          "pixelRate": 0.3181687302044342,
+          "groupRate": 0.42937660553634127,
+          "counts": {
+            "头发": 912,
+            "留待复核": 1175,
+            "未知": 188,
+            "面部": 1031,
+            "手": 37,
+            "下唇": 57,
+            "上唇": 17,
+            "眼镜": 56
+          }
+        },
+        "other": {
+          "frames": 2,
+          "authors": 2,
+          "total": 971,
+          "count": 207,
+          "pixelRate": 0.21318228630278063,
+          "groupRate": 0.5639269406392694,
+          "counts": {
+            "面部": 207,
+            "未知": 229,
+            "眼镜": 435,
+            "帽子": 100
+          }
+        },
+        "cheekControl": {
+          "frames": 56,
+          "authors": 45,
+          "total": 8242,
+          "count": 8056,
+          "pixelRate": 0.9774326619752487,
+          "groupRate": 0.9522589250800948,
+          "counts": {
+            "面部": 8056,
+            "鼻子": 65,
+            "上唇": 2,
+            "下唇": 1,
+            "未知": 12,
+            "头发": 106
+          }
+        },
+        "eyeControl": {
+          "frames": 51,
+          "authors": 41,
+          "total": 3299,
+          "count": 2190,
+          "pixelRate": 0.6638375265231888,
+          "groupRate": 0.6681925943210184,
+          "counts": {
+            "面部": 1083,
+            "眼睛": 2190,
+            "未知": 3,
+            "头发": 23
+          }
+        }
+      },
+      "consensus": {
+        "allOcclusions": {
+          "frames": 56,
+          "authors": 45,
+          "total": 21808,
+          "count": 2993,
+          "pixelRate": 0.13724321349963317,
+          "groupRate": 0.24335306832733897,
+          "counts": {
+            "头发": 14132,
+            "鼻子": 150,
+            "未知": 512,
+            "面部": 2766,
+            "眉毛": 3,
+            "留待复核": 1175,
+            "手": 37,
+            "眼镜": 2300,
+            "下唇": 57,
+            "上唇": 17,
+            "帽子": 100,
+            "其他": 559
+          }
+        },
+        "handOrProp": {
+          "frames": 18,
+          "authors": 18,
+          "total": 4576,
+          "count": 1649,
+          "pixelRate": 0.3603583916083916,
+          "groupRate": 0.471743737072421,
+          "counts": {
+            "头发": 912,
+            "留待复核": 1175,
+            "未知": 188,
+            "面部": 1575,
+            "手": 37,
+            "下唇": 57,
+            "上唇": 17,
+            "眼镜": 56,
+            "其他": 559
+          }
+        },
+        "fringe": {
+          "frames": 31,
+          "authors": 28,
+          "total": 11378,
+          "count": 278,
+          "pixelRate": 0.024433116540692565,
+          "groupRate": 0.050000217663040074,
+          "counts": {
+            "头发": 11078,
+            "面部": 229,
+            "眉毛": 3,
+            "鼻子": 46,
+            "未知": 22
+          }
+        },
+        "headpiece": {
+          "frames": 11,
+          "authors": 9,
+          "total": 3092,
+          "count": 821,
+          "pixelRate": 0.2655239327296248,
+          "groupRate": 0.3256832677781482,
+          "counts": {
+            "未知": 73,
+            "头发": 2135,
+            "面部": 747,
+            "鼻子": 74,
+            "眼镜": 63
+          }
+        },
+        "glasses": {
+          "frames": 7,
+          "authors": 4,
+          "total": 1791,
+          "count": 38,
+          "pixelRate": 0.02121719709659408,
+          "groupRate": 0.5,
+          "counts": {
+            "鼻子": 30,
+            "头发": 7,
+            "眼镜": 1746,
+            "面部": 8
+          }
+        },
+        "heldObject": {
+          "frames": 4,
+          "authors": 4,
+          "total": 1103,
+          "count": 544,
+          "pixelRate": 0.4932003626473255,
+          "groupRate": 0.75,
+          "counts": {
+            "面部": 544,
+            "其他": 559
+          }
+        },
+        "hand": {
+          "frames": 15,
+          "authors": 15,
+          "total": 3473,
+          "count": 1105,
+          "pixelRate": 0.3181687302044342,
+          "groupRate": 0.42937660553634127,
+          "counts": {
+            "头发": 912,
+            "留待复核": 1175,
+            "未知": 188,
+            "面部": 1031,
+            "手": 37,
+            "下唇": 57,
+            "上唇": 17,
+            "眼镜": 56
+          }
+        },
+        "other": {
+          "frames": 2,
+          "authors": 2,
+          "total": 971,
+          "count": 207,
+          "pixelRate": 0.21318228630278063,
+          "groupRate": 0.5639269406392694,
+          "counts": {
+            "面部": 207,
+            "未知": 229,
+            "眼镜": 435,
+            "帽子": 100
+          }
+        },
+        "cheekControl": {
+          "frames": 56,
+          "authors": 45,
+          "total": 8242,
+          "count": 8056,
+          "pixelRate": 0.9774326619752487,
+          "groupRate": 0.9522589250800948,
+          "counts": {
+            "面部": 8056,
+            "鼻子": 65,
+            "上唇": 2,
+            "下唇": 1,
+            "未知": 12,
+            "头发": 106
+          }
+        },
+        "eyeControl": {
+          "frames": 51,
+          "authors": 41,
+          "total": 3299,
+          "count": 2190,
+          "pixelRate": 0.6638375265231888,
+          "groupRate": 0.6681925943210184,
+          "counts": {
+            "面部": 1083,
+            "眼睛": 2190,
+            "未知": 3,
+            "头发": 23
+          }
+        }
+      },
+      "accessories": {
+        "allOcclusions": {
+          "frames": 56,
+          "authors": 45,
+          "total": 21808,
+          "count": 2969,
+          "pixelRate": 0.13614269992663242,
+          "groupRate": 0.22106343794872985,
+          "counts": {
+            "头发": 14132,
+            "鼻子": 132,
+            "未知": 512,
+            "面部": 2760,
+            "眉毛": 3,
+            "留待复核": 1199,
+            "手": 37,
+            "眼镜": 2300,
+            "下唇": 57,
+            "上唇": 17,
+            "帽子": 100,
+            "其他": 559
+          }
+        },
+        "handOrProp": {
+          "frames": 18,
+          "authors": 18,
+          "total": 4576,
+          "count": 1649,
+          "pixelRate": 0.3603583916083916,
+          "groupRate": 0.471743737072421,
+          "counts": {
+            "头发": 912,
+            "留待复核": 1175,
+            "未知": 188,
+            "面部": 1575,
+            "手": 37,
+            "下唇": 57,
+            "上唇": 17,
+            "眼镜": 56,
+            "其他": 559
+          }
+        },
+        "fringe": {
+          "frames": 31,
+          "authors": 28,
+          "total": 11378,
+          "count": 278,
+          "pixelRate": 0.024433116540692565,
+          "groupRate": 0.050000217663040074,
+          "counts": {
+            "头发": 11078,
+            "面部": 229,
+            "眉毛": 3,
+            "鼻子": 46,
+            "未知": 22
+          }
+        },
+        "headpiece": {
+          "frames": 11,
+          "authors": 9,
+          "total": 3092,
+          "count": 815,
+          "pixelRate": 0.26358344113842175,
+          "groupRate": 0.32534622699621357,
+          "counts": {
+            "未知": 73,
+            "头发": 2135,
+            "面部": 741,
+            "鼻子": 74,
+            "眼镜": 63,
+            "留待复核": 6
+          }
+        },
+        "glasses": {
+          "frames": 7,
+          "authors": 4,
+          "total": 1791,
+          "count": 20,
+          "pixelRate": 0.011166945840312675,
+          "groupRate": 0.25,
+          "counts": {
+            "鼻子": 12,
+            "头发": 7,
+            "眼镜": 1746,
+            "面部": 8,
+            "留待复核": 18
+          }
+        },
+        "heldObject": {
+          "frames": 4,
+          "authors": 4,
+          "total": 1103,
+          "count": 544,
+          "pixelRate": 0.4932003626473255,
+          "groupRate": 0.75,
+          "counts": {
+            "面部": 544,
+            "其他": 559
+          }
+        },
+        "hand": {
+          "frames": 15,
+          "authors": 15,
+          "total": 3473,
+          "count": 1105,
+          "pixelRate": 0.3181687302044342,
+          "groupRate": 0.42937660553634127,
+          "counts": {
+            "头发": 912,
+            "留待复核": 1175,
+            "未知": 188,
+            "面部": 1031,
+            "手": 37,
+            "下唇": 57,
+            "上唇": 17,
+            "眼镜": 56
+          }
+        },
+        "other": {
+          "frames": 2,
+          "authors": 2,
+          "total": 971,
+          "count": 207,
+          "pixelRate": 0.21318228630278063,
+          "groupRate": 0.5639269406392694,
+          "counts": {
+            "面部": 207,
+            "未知": 229,
+            "眼镜": 435,
+            "帽子": 100
+          }
+        },
+        "cheekControl": {
+          "frames": 56,
+          "authors": 45,
+          "total": 8242,
+          "count": 8056,
+          "pixelRate": 0.9774326619752487,
+          "groupRate": 0.9522589250800948,
+          "counts": {
+            "面部": 8056,
+            "鼻子": 65,
+            "上唇": 2,
+            "下唇": 1,
+            "未知": 12,
+            "头发": 106
+          }
+        },
+        "eyeControl": {
+          "frames": 51,
+          "authors": 41,
+          "total": 3299,
+          "count": 2190,
+          "pixelRate": 0.6638375265231888,
+          "groupRate": 0.6681925943210184,
+          "counts": {
+            "面部": 1064,
+            "眼睛": 2190,
+            "未知": 3,
+            "头发": 23,
+            "留待复核": 19
+          }
+        }
+      },
+      "contact": {
+        "allOcclusions": {
+          "frames": 56,
+          "authors": 45,
+          "total": 21808,
+          "count": 2926,
+          "pixelRate": 0.13417094644167277,
+          "groupRate": 0.21910533230209958,
+          "counts": {
+            "头发": 14132,
+            "鼻子": 132,
+            "未知": 512,
+            "面部": 2717,
+            "眉毛": 3,
+            "留待复核": 1242,
+            "手": 37,
+            "眼镜": 2300,
+            "下唇": 57,
+            "上唇": 17,
+            "帽子": 100,
+            "其他": 559
+          }
+        },
+        "handOrProp": {
+          "frames": 18,
+          "authors": 18,
+          "total": 4576,
+          "count": 1606,
+          "pixelRate": 0.35096153846153844,
+          "groupRate": 0.4619532088392698,
+          "counts": {
+            "头发": 912,
+            "留待复核": 1218,
+            "未知": 188,
+            "面部": 1532,
+            "手": 37,
+            "下唇": 57,
+            "上唇": 17,
+            "眼镜": 56,
+            "其他": 559
+          }
+        },
+        "fringe": {
+          "frames": 31,
+          "authors": 28,
+          "total": 11378,
+          "count": 278,
+          "pixelRate": 0.024433116540692565,
+          "groupRate": 0.050000217663040074,
+          "counts": {
+            "头发": 11078,
+            "面部": 229,
+            "眉毛": 3,
+            "鼻子": 46,
+            "未知": 22
+          }
+        },
+        "headpiece": {
+          "frames": 11,
+          "authors": 9,
+          "total": 3092,
+          "count": 815,
+          "pixelRate": 0.26358344113842175,
+          "groupRate": 0.32534622699621357,
+          "counts": {
+            "未知": 73,
+            "头发": 2135,
+            "面部": 741,
+            "鼻子": 74,
+            "眼镜": 63,
+            "留待复核": 6
+          }
+        },
+        "glasses": {
+          "frames": 7,
+          "authors": 4,
+          "total": 1791,
+          "count": 20,
+          "pixelRate": 0.011166945840312675,
+          "groupRate": 0.25,
+          "counts": {
+            "鼻子": 12,
+            "头发": 7,
+            "眼镜": 1746,
+            "面部": 8,
+            "留待复核": 18
+          }
+        },
+        "heldObject": {
+          "frames": 4,
+          "authors": 4,
+          "total": 1103,
+          "count": 543,
+          "pixelRate": 0.49229374433363554,
+          "groupRate": 0.7465753424657534,
+          "counts": {
+            "面部": 543,
+            "留待复核": 1,
+            "其他": 559
+          }
+        },
+        "hand": {
+          "frames": 15,
+          "authors": 15,
+          "total": 3473,
+          "count": 1063,
+          "pixelRate": 0.30607543910164126,
+          "groupRate": 0.41300233653049323,
+          "counts": {
+            "头发": 912,
+            "留待复核": 1217,
+            "未知": 188,
+            "面部": 989,
+            "手": 37,
+            "下唇": 57,
+            "上唇": 17,
+            "眼镜": 56
+          }
+        },
+        "other": {
+          "frames": 2,
+          "authors": 2,
+          "total": 971,
+          "count": 207,
+          "pixelRate": 0.21318228630278063,
+          "groupRate": 0.5639269406392694,
+          "counts": {
+            "面部": 207,
+            "未知": 229,
+            "眼镜": 435,
+            "帽子": 100
+          }
+        },
+        "cheekControl": {
+          "frames": 56,
+          "authors": 45,
+          "total": 8242,
+          "count": 8056,
+          "pixelRate": 0.9774326619752487,
+          "groupRate": 0.9522589250800948,
+          "counts": {
+            "面部": 8056,
+            "鼻子": 65,
+            "上唇": 2,
+            "下唇": 1,
+            "未知": 12,
+            "头发": 106
+          }
+        },
+        "eyeControl": {
+          "frames": 51,
+          "authors": 41,
+          "total": 3299,
+          "count": 2190,
+          "pixelRate": 0.6638375265231888,
+          "groupRate": 0.6681925943210184,
+          "counts": {
+            "面部": 1064,
+            "眼睛": 2190,
+            "未知": 3,
+            "头发": 23,
+            "留待复核": 19
+          }
+        }
+      },
+      "corroborated": {
+        "allOcclusions": {
+          "frames": 56,
+          "authors": 45,
+          "total": 21808,
+          "count": 2829,
+          "pixelRate": 0.1297230374174615,
+          "groupRate": 0.20058372073034897,
+          "counts": {
+            "头发": 14132,
+            "鼻子": 132,
+            "未知": 512,
+            "面部": 2620,
+            "眉毛": 3,
+            "留待复核": 1339,
+            "手": 37,
+            "眼镜": 2300,
+            "下唇": 57,
+            "上唇": 17,
+            "帽子": 100,
+            "其他": 559
+          }
+        },
+        "handOrProp": {
+          "frames": 18,
+          "authors": 18,
+          "total": 4576,
+          "count": 1509,
+          "pixelRate": 0.329763986013986,
+          "groupRate": 0.4035321021960901,
+          "counts": {
+            "头发": 912,
+            "留待复核": 1315,
+            "未知": 188,
+            "面部": 1435,
+            "手": 37,
+            "下唇": 57,
+            "上唇": 17,
+            "眼镜": 56,
+            "其他": 559
+          }
+        },
+        "fringe": {
+          "frames": 31,
+          "authors": 28,
+          "total": 11378,
+          "count": 278,
+          "pixelRate": 0.024433116540692565,
+          "groupRate": 0.050000217663040074,
+          "counts": {
+            "头发": 11078,
+            "面部": 229,
+            "眉毛": 3,
+            "鼻子": 46,
+            "未知": 22
+          }
+        },
+        "headpiece": {
+          "frames": 11,
+          "authors": 9,
+          "total": 3092,
+          "count": 815,
+          "pixelRate": 0.26358344113842175,
+          "groupRate": 0.32534622699621357,
+          "counts": {
+            "未知": 73,
+            "头发": 2135,
+            "面部": 741,
+            "鼻子": 74,
+            "眼镜": 63,
+            "留待复核": 6
+          }
+        },
+        "glasses": {
+          "frames": 7,
+          "authors": 4,
+          "total": 1791,
+          "count": 20,
+          "pixelRate": 0.011166945840312675,
+          "groupRate": 0.25,
+          "counts": {
+            "鼻子": 12,
+            "头发": 7,
+            "眼镜": 1746,
+            "面部": 8,
+            "留待复核": 18
+          }
+        },
+        "heldObject": {
+          "frames": 4,
+          "authors": 4,
+          "total": 1103,
+          "count": 543,
+          "pixelRate": 0.49229374433363554,
+          "groupRate": 0.7465753424657534,
+          "counts": {
+            "面部": 543,
+            "留待复核": 1,
+            "其他": 559
+          }
+        },
+        "hand": {
+          "frames": 15,
+          "authors": 15,
+          "total": 3473,
+          "count": 966,
+          "pixelRate": 0.2781456953642384,
+          "groupRate": 0.3428970085586775,
+          "counts": {
+            "头发": 912,
+            "留待复核": 1314,
+            "未知": 188,
+            "面部": 892,
+            "手": 37,
+            "下唇": 57,
+            "上唇": 17,
+            "眼镜": 56
+          }
+        },
+        "other": {
+          "frames": 2,
+          "authors": 2,
+          "total": 971,
+          "count": 207,
+          "pixelRate": 0.21318228630278063,
+          "groupRate": 0.5639269406392694,
+          "counts": {
+            "面部": 207,
+            "未知": 229,
+            "眼镜": 435,
+            "帽子": 100
+          }
+        },
+        "cheekControl": {
+          "frames": 56,
+          "authors": 45,
+          "total": 8242,
+          "count": 8056,
+          "pixelRate": 0.9774326619752487,
+          "groupRate": 0.9522589250800948,
+          "counts": {
+            "面部": 8056,
+            "鼻子": 65,
+            "上唇": 2,
+            "下唇": 1,
+            "未知": 12,
+            "头发": 106
+          }
+        },
+        "eyeControl": {
+          "frames": 51,
+          "authors": 41,
+          "total": 3299,
+          "count": 2190,
+          "pixelRate": 0.6638375265231888,
+          "groupRate": 0.6681925943210184,
+          "counts": {
+            "面部": 1064,
+            "眼睛": 2190,
+            "未知": 3,
+            "头发": 23,
+            "留待复核": 19
+          }
+        }
+      }
+    },
+    "evidence": {
+      "fringe": {
+        "mergedFace": 278,
+        "stillFacial": 277,
+        "noLongerFacial": 22,
+        "newlyFacial": 1,
+        "overBodyHand": 0,
+        "overBodyArm": 0,
+        "overGlasses": 0,
+        "overBodyAccessory": 0
+      },
+      "allOcclusions": {
+        "mergedFace": 4168,
+        "stillFacial": 4163,
+        "noLongerFacial": 123,
+        "newlyFacial": 5,
+        "overBodyHand": 1462,
+        "overBodyArm": 215,
+        "overGlasses": 54,
+        "overBodyAccessory": 54
+      },
+      "glasses": {
+        "mergedFace": 38,
+        "stillFacial": 38,
+        "noLongerFacial": 0,
+        "newlyFacial": 0,
+        "overBodyHand": 0,
+        "overBodyArm": 0,
+        "overGlasses": 21,
+        "overBodyAccessory": 21
+      },
+      "headpiece": {
+        "mergedFace": 821,
+        "stillFacial": 821,
+        "noLongerFacial": 19,
+        "newlyFacial": 0,
+        "overBodyHand": 0,
+        "overBodyArm": 0,
+        "overGlasses": 33,
+        "overBodyAccessory": 33
+      },
+      "hand": {
+        "mergedFace": 2280,
+        "stillFacial": 2276,
+        "noLongerFacial": 0,
+        "newlyFacial": 4,
+        "overBodyHand": 1462,
+        "overBodyArm": 142,
+        "overGlasses": 0,
+        "overBodyAccessory": 0
+      },
+      "handOrProp": {
+        "mergedFace": 2824,
+        "stillFacial": 2820,
+        "noLongerFacial": 82,
+        "newlyFacial": 4,
+        "overBodyHand": 1462,
+        "overBodyArm": 215,
+        "overGlasses": 0,
+        "overBodyAccessory": 0
+      },
+      "heldObject": {
+        "mergedFace": 544,
+        "stillFacial": 544,
+        "noLongerFacial": 82,
+        "newlyFacial": 0,
+        "overBodyHand": 0,
+        "overBodyArm": 73,
+        "overGlasses": 0,
+        "overBodyAccessory": 0
+      },
+      "other": {
+        "mergedFace": 207,
+        "stillFacial": 207,
+        "noLongerFacial": 0,
+        "newlyFacial": 0,
+        "overBodyHand": 0,
+        "overBodyArm": 0,
+        "overGlasses": 0,
+        "overBodyAccessory": 0
+      }
+    },
+    "impact": {
+      "hands": {
+        "face": 622012,
+        "eyes": 15063,
+        "eyesHeld": 0,
+        "held": 14907,
+        "framesHeld": 11,
+        "hand": 14907,
+        "glasses": 0,
+        "headpiece": 0,
+        "accessory": 0,
+        "fingers": 0,
+        "arm": 0
+      },
+      "consensus": {
+        "face": 622012,
+        "eyes": 15063,
+        "eyesHeld": 0,
+        "held": 14872,
+        "framesHeld": 11,
+        "hand": 14872,
+        "glasses": 0,
+        "headpiece": 0,
+        "accessory": 0,
+        "fingers": 0,
+        "arm": 0
+      },
+      "accessories": {
+        "face": 622012,
+        "eyes": 15063,
+        "eyesHeld": 0,
+        "held": 17827,
+        "framesHeld": 18,
+        "hand": 14907,
+        "glasses": 2920,
+        "headpiece": 0,
+        "accessory": 0,
+        "fingers": 0,
+        "arm": 0
+      },
+      "contact": {
+        "face": 622012,
+        "eyes": 15063,
+        "eyesHeld": 0,
+        "held": 18379,
+        "framesHeld": 19,
+        "hand": 14907,
+        "glasses": 2920,
+        "headpiece": 0,
+        "accessory": 0,
+        "fingers": 0,
+        "arm": 552
+      },
+      "corroborated": {
+        "face": 622012,
+        "eyes": 15063,
+        "eyesHeld": 0,
+        "held": 21344,
+        "framesHeld": 20,
+        "hand": 14907,
+        "glasses": 2920,
+        "headpiece": 0,
+        "accessory": 0,
+        "fingers": 2965,
+        "arm": 552
+      }
+    },
+    "metrics": {
+      "hands": {
+        "deltaPoints": {
+          "all": 4.997659855056328,
+          "hand": 18.458928137943154,
+          "lostEye": 0.0,
+          "lostCheek": 0.0
+        },
+        "eyePixelsHeldPct": 0.0,
+        "gates": {
+          "support": true,
+          "all": true,
+          "hand": true,
+          "eye": true,
+          "cheek": true,
+          "allEyes": true
+        },
+        "pass": true
+      },
+      "consensus": {
+        "deltaPoints": {
+          "all": 4.997659855056328,
+          "hand": 18.458928137943154,
+          "lostEye": 0.0,
+          "lostCheek": 0.0
+        },
+        "eyePixelsHeldPct": 0.0,
+        "gates": {
+          "support": true,
+          "all": true,
+          "hand": true,
+          "eye": true,
+          "cheek": true,
+          "allEyes": true
+        },
+        "pass": true
+      },
+      "accessories": {
+        "deltaPoints": {
+          "all": 7.22662289291724,
+          "hand": 18.458928137943154,
+          "lostEye": 0.0,
+          "lostCheek": 0.0
+        },
+        "eyePixelsHeldPct": 0.0,
+        "gates": {
+          "support": true,
+          "all": true,
+          "hand": true,
+          "eye": true,
+          "cheek": true,
+          "allEyes": true
+        },
+        "pass": true
+      },
+      "contact": {
+        "deltaPoints": {
+          "all": 7.422433457580266,
+          "hand": 19.437980961258273,
+          "lostEye": 0.0,
+          "lostCheek": 0.0
+        },
+        "eyePixelsHeldPct": 0.0,
+        "gates": {
+          "support": true,
+          "all": true,
+          "hand": true,
+          "eye": true,
+          "cheek": true,
+          "allEyes": true
+        },
+        "pass": true
+      },
+      "corroborated": {
+        "deltaPoints": {
+          "all": 9.274594614755326,
+          "hand": 25.280091625576244,
+          "lostEye": 0.0,
+          "lostCheek": 0.0
+        },
+        "eyePixelsHeldPct": 0.0,
+        "gates": {
+          "support": true,
+          "all": true,
+          "hand": true,
+          "eye": true,
+          "cheek": true,
+          "allEyes": true
+        },
+        "pass": true
+      }
+    },
+    "authorResampling": {
+      "hands": {
+        "allOcclusions": {
+          "authors": 45,
+          "reduced": 8,
+          "unchanged": 37,
+          "meanPoints": 4.997659855056331,
+          "points95": [
+            0.8793765791466452,
+            10.500804821846062
+          ]
+        },
+        "handOrProp": {
+          "authors": 18,
+          "reduced": 8,
+          "unchanged": 10,
+          "meanPoints": 18.458928137943147,
+          "points95": [
+            6.724446011070516,
+            31.775255647593294
+          ]
+        },
+        "fringe": {
+          "authors": 28,
+          "reduced": 0,
+          "unchanged": 28,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        },
+        "headpiece": {
+          "authors": 9,
+          "reduced": 0,
+          "unchanged": 9,
+          "meanPoints": 0.0
+        },
+        "glasses": {
+          "authors": 4,
+          "reduced": 0,
+          "unchanged": 4,
+          "meanPoints": 0.0
+        },
+        "heldObject": {
+          "authors": 4,
+          "reduced": 0,
+          "unchanged": 4,
+          "meanPoints": 0.0
+        },
+        "hand": {
+          "authors": 15,
+          "reduced": 8,
+          "unchanged": 7,
+          "meanPoints": 22.15071376553177,
+          "points95": [
+            9.179582765092093,
+            37.17816848186523
+          ]
+        },
+        "other": {
+          "authors": 2,
+          "reduced": 0,
+          "unchanged": 2,
+          "meanPoints": 0.0
+        },
+        "cheekControl": {
+          "authors": 45,
+          "reduced": 0,
+          "unchanged": 45,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        },
+        "eyeControl": {
+          "authors": 41,
+          "reduced": 0,
+          "unchanged": 41,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "consensus": {
+        "allOcclusions": {
+          "authors": 45,
+          "reduced": 8,
+          "unchanged": 37,
+          "meanPoints": 4.997659855056331,
+          "points95": [
+            0.8793765791466452,
+            10.500804821846062
+          ]
+        },
+        "handOrProp": {
+          "authors": 18,
+          "reduced": 8,
+          "unchanged": 10,
+          "meanPoints": 18.458928137943147,
+          "points95": [
+            6.724446011070516,
+            31.775255647593294
+          ]
+        },
+        "fringe": {
+          "authors": 28,
+          "reduced": 0,
+          "unchanged": 28,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        },
+        "headpiece": {
+          "authors": 9,
+          "reduced": 0,
+          "unchanged": 9,
+          "meanPoints": 0.0
+        },
+        "glasses": {
+          "authors": 4,
+          "reduced": 0,
+          "unchanged": 4,
+          "meanPoints": 0.0
+        },
+        "heldObject": {
+          "authors": 4,
+          "reduced": 0,
+          "unchanged": 4,
+          "meanPoints": 0.0
+        },
+        "hand": {
+          "authors": 15,
+          "reduced": 8,
+          "unchanged": 7,
+          "meanPoints": 22.15071376553177,
+          "points95": [
+            9.179582765092093,
+            37.17816848186523
+          ]
+        },
+        "other": {
+          "authors": 2,
+          "reduced": 0,
+          "unchanged": 2,
+          "meanPoints": 0.0
+        },
+        "cheekControl": {
+          "authors": 45,
+          "reduced": 0,
+          "unchanged": 45,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        },
+        "eyeControl": {
+          "authors": 41,
+          "reduced": 0,
+          "unchanged": 41,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "accessories": {
+        "allOcclusions": {
+          "authors": 45,
+          "reduced": 9,
+          "unchanged": 36,
+          "meanPoints": 7.226622892917246,
+          "points95": [
+            1.7421229729441667,
+            14.458568325855193
+          ]
+        },
+        "handOrProp": {
+          "authors": 18,
+          "reduced": 8,
+          "unchanged": 10,
+          "meanPoints": 18.458928137943147,
+          "points95": [
+            6.724446011070516,
+            31.775255647593294
+          ]
+        },
+        "fringe": {
+          "authors": 28,
+          "reduced": 0,
+          "unchanged": 28,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        },
+        "headpiece": {
+          "authors": 9,
+          "reduced": 1,
+          "unchanged": 8,
+          "meanPoints": 0.03370407819346141
+        },
+        "glasses": {
+          "authors": 4,
+          "reduced": 1,
+          "unchanged": 3,
+          "meanPoints": 25.0
+        },
+        "heldObject": {
+          "authors": 4,
+          "reduced": 0,
+          "unchanged": 4,
+          "meanPoints": 0.0
+        },
+        "hand": {
+          "authors": 15,
+          "reduced": 8,
+          "unchanged": 7,
+          "meanPoints": 22.15071376553177,
+          "points95": [
+            9.179582765092093,
+            37.17816848186523
+          ]
+        },
+        "other": {
+          "authors": 2,
+          "reduced": 0,
+          "unchanged": 2,
+          "meanPoints": 0.0
+        },
+        "cheekControl": {
+          "authors": 45,
+          "reduced": 0,
+          "unchanged": 45,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        },
+        "eyeControl": {
+          "authors": 41,
+          "reduced": 0,
+          "unchanged": 41,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "contact": {
+        "allOcclusions": {
+          "authors": 45,
+          "reduced": 10,
+          "unchanged": 35,
+          "meanPoints": 7.4224334575802695,
+          "points95": [
+            1.9545427807426945,
+            14.587352497059102
+          ]
+        },
+        "handOrProp": {
+          "authors": 18,
+          "reduced": 9,
+          "unchanged": 9,
+          "meanPoints": 19.437980961258262,
+          "points95": [
+            7.624996646979194,
+            32.68857117604259
+          ]
+        },
+        "fringe": {
+          "authors": 28,
+          "reduced": 0,
+          "unchanged": 28,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        },
+        "headpiece": {
+          "authors": 9,
+          "reduced": 1,
+          "unchanged": 8,
+          "meanPoints": 0.03370407819346141
+        },
+        "glasses": {
+          "authors": 4,
+          "reduced": 1,
+          "unchanged": 3,
+          "meanPoints": 25.0
+        },
+        "heldObject": {
+          "authors": 4,
+          "reduced": 1,
+          "unchanged": 3,
+          "meanPoints": 0.3424657534246575
+        },
+        "hand": {
+          "authors": 15,
+          "reduced": 9,
+          "unchanged": 6,
+          "meanPoints": 23.78814066611657,
+          "points95": [
+            11.057516079834253,
+            38.27266677809594
+          ]
+        },
+        "other": {
+          "authors": 2,
+          "reduced": 0,
+          "unchanged": 2,
+          "meanPoints": 0.0
+        },
+        "cheekControl": {
+          "authors": 45,
+          "reduced": 0,
+          "unchanged": 45,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        },
+        "eyeControl": {
+          "authors": 41,
+          "reduced": 0,
+          "unchanged": 41,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "corroborated": {
+        "allOcclusions": {
+          "authors": 45,
+          "reduced": 10,
+          "unchanged": 35,
+          "meanPoints": 9.27459461475533,
+          "points95": [
+            2.9767039153459534,
+            16.86802856458196
+          ]
+        },
+        "handOrProp": {
+          "authors": 18,
+          "reduced": 9,
+          "unchanged": 9,
+          "meanPoints": 25.280091625576237,
+          "points95": [
+            10.91832615926412,
+            40.89619687985936
+          ]
+        },
+        "fringe": {
+          "authors": 28,
+          "reduced": 0,
+          "unchanged": 28,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        },
+        "headpiece": {
+          "authors": 9,
+          "reduced": 1,
+          "unchanged": 8,
+          "meanPoints": 0.03370407819346141
+        },
+        "glasses": {
+          "authors": 4,
+          "reduced": 1,
+          "unchanged": 3,
+          "meanPoints": 25.0
+        },
+        "heldObject": {
+          "authors": 4,
+          "reduced": 1,
+          "unchanged": 3,
+          "meanPoints": 0.3424657534246575
+        },
+        "hand": {
+          "authors": 15,
+          "reduced": 9,
+          "unchanged": 6,
+          "meanPoints": 30.798673463298137,
+          "points95": [
+            15.194340367534702,
+            48.8507906256498
+          ]
+        },
+        "other": {
+          "authors": 2,
+          "reduced": 0,
+          "unchanged": 2,
+          "meanPoints": 0.0
+        },
+        "cheekControl": {
+          "authors": 45,
+          "reduced": 0,
+          "unchanged": 45,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        },
+        "eyeControl": {
+          "authors": 41,
+          "reduced": 0,
+          "unchanged": 41,
+          "meanPoints": 0.0,
+          "points95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "sources": {
+      "check-776": {
+        "face": {
+          "allOcclusions": {
+            "frames": 19,
+            "authors": 17,
+            "total": 9021,
+            "count": 1926,
+            "pixelRate": 0.2135018290655138,
+            "groupRate": 0.29994365688892577,
+            "counts": {
+              "头发": 4801,
+              "面部": 1669,
+              "鼻子": 53,
+              "未知": 501,
+              "眼镜": 1793,
+              "上唇": 8,
+              "下唇": 196
+            }
+          },
+          "handOrProp": {
+            "frames": 8,
+            "authors": 8,
+            "total": 2505,
+            "count": 1705,
+            "pixelRate": 0.6806387225548902,
+            "groupRate": 0.6887542918829752,
+            "counts": {
+              "面部": 1486,
+              "头发": 245,
+              "未知": 499,
+              "眼镜": 56,
+              "鼻子": 15,
+              "上唇": 8,
+              "下唇": 196
+            }
+          },
+          "fringe": {
+            "frames": 12,
+            "authors": 11,
+            "total": 2795,
+            "count": 168,
+            "pixelRate": 0.06010733452593918,
+            "groupRate": 0.07773275263395915,
+            "counts": {
+              "头发": 2627,
+              "面部": 148,
+              "鼻子": 20
+            }
+          },
+          "headpiece": {
+            "frames": 3,
+            "authors": 2,
+            "total": 1968,
+            "count": 35,
+            "pixelRate": 0.017784552845528455,
+            "groupRate": 0.010445254947277192,
+            "counts": {
+              "面部": 35,
+              "头发": 1929,
+              "未知": 2,
+              "眼镜": 2
+            }
+          },
+          "glasses": {
+            "frames": 2,
+            "authors": 2,
+            "total": 1753,
+            "count": 18,
+            "pixelRate": 0.01026811180832858,
+            "groupRate": 0.5,
+            "counts": {
+              "眼镜": 1735,
+              "鼻子": 18
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 957,
+            "count": 480,
+            "pixelRate": 0.5015673981191222,
+            "groupRate": 0.5733452593917711,
+            "counts": {
+              "面部": 465,
+              "未知": 477,
+              "鼻子": 15
+            }
+          },
+          "hand": {
+            "frames": 6,
+            "authors": 6,
+            "total": 1548,
+            "count": 1225,
+            "pixelRate": 0.791343669250646,
+            "groupRate": 0.7272239693800433,
+            "counts": {
+              "面部": 1021,
+              "头发": 245,
+              "未知": 22,
+              "眼镜": 56,
+              "上唇": 8,
+              "下唇": 196
+            }
+          },
+          "other": {
+            "frames": 0,
+            "authors": 0
+          },
+          "cheekControl": {
+            "frames": 19,
+            "authors": 17,
+            "total": 3710,
+            "count": 3620,
+            "pixelRate": 0.9757412398921833,
+            "groupRate": 0.9236255364312486,
+            "counts": {
+              "面部": 3620,
+              "头发": 89,
+              "鼻子": 1
+            }
+          },
+          "eyeControl": {
+            "frames": 18,
+            "authors": 16,
+            "total": 1513,
+            "count": 845,
+            "pixelRate": 0.5584930601454065,
+            "groupRate": 0.6681624447682295,
+            "counts": {
+              "面部": 666,
+              "眼睛": 845,
+              "未知": 2
+            }
+          }
+        },
+        "merged": {
+          "allOcclusions": {
+            "frames": 19,
+            "authors": 17,
+            "total": 9021,
+            "count": 1822,
+            "pixelRate": 0.2019731737057976,
+            "groupRate": 0.281282883098193,
+            "counts": {
+              "头发": 4801,
+              "面部": 1580,
+              "未知": 44,
+              "鼻子": 38,
+              "眼镜": 1795,
+              "其他": 559,
+              "上唇": 8,
+              "下唇": 196
+            }
+          },
+          "handOrProp": {
+            "frames": 8,
+            "authors": 8,
+            "total": 2505,
+            "count": 1623,
+            "pixelRate": 0.6479041916167665,
+            "groupRate": 0.6704179770350325,
+            "counts": {
+              "面部": 1419,
+              "头发": 245,
+              "未知": 22,
+              "眼镜": 56,
+              "其他": 559,
+              "上唇": 8,
+              "下唇": 196
+            }
+          },
+          "fringe": {
+            "frames": 12,
+            "authors": 11,
+            "total": 2795,
+            "count": 146,
+            "pixelRate": 0.052236135957066186,
+            "groupRate": 0.062228876664966896,
+            "counts": {
+              "头发": 2627,
+              "未知": 22,
+              "面部": 126,
+              "鼻子": 20
+            }
+          },
+          "headpiece": {
+            "frames": 3,
+            "authors": 2,
+            "total": 1968,
+            "count": 35,
+            "pixelRate": 0.017784552845528455,
+            "groupRate": 0.010445254947277192,
+            "counts": {
+              "面部": 35,
+              "头发": 1929,
+              "眼镜": 4
+            }
+          },
+          "glasses": {
+            "frames": 2,
+            "authors": 2,
+            "total": 1753,
+            "count": 18,
+            "pixelRate": 0.01026811180832858,
+            "groupRate": 0.5,
+            "counts": {
+              "眼镜": 1735,
+              "鼻子": 18
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 957,
+            "count": 398,
+            "pixelRate": 0.4158829676071055,
+            "groupRate": 0.5,
+            "counts": {
+              "面部": 398,
+              "其他": 559
+            }
+          },
+          "hand": {
+            "frames": 6,
+            "authors": 6,
+            "total": 1548,
+            "count": 1225,
+            "pixelRate": 0.791343669250646,
+            "groupRate": 0.7272239693800433,
+            "counts": {
+              "面部": 1021,
+              "头发": 245,
+              "未知": 22,
+              "眼镜": 56,
+              "上唇": 8,
+              "下唇": 196
+            }
+          },
+          "other": {
+            "frames": 0,
+            "authors": 0
+          },
+          "cheekControl": {
+            "frames": 19,
+            "authors": 17,
+            "total": 3710,
+            "count": 3620,
+            "pixelRate": 0.9757412398921833,
+            "groupRate": 0.9236255364312486,
+            "counts": {
+              "面部": 3620,
+              "头发": 89,
+              "鼻子": 1
+            }
+          },
+          "eyeControl": {
+            "frames": 18,
+            "authors": 16,
+            "total": 1513,
+            "count": 845,
+            "pixelRate": 0.5584930601454065,
+            "groupRate": 0.6681624447682295,
+            "counts": {
+              "面部": 668,
+              "眼睛": 845
+            }
+          }
+        },
+        "hands": {
+          "allOcclusions": {
+            "frames": 19,
+            "authors": 17,
+            "total": 9021,
+            "count": 1115,
+            "pixelRate": 0.12360048775080368,
+            "groupRate": 0.2063753454997805,
+            "counts": {
+              "头发": 4801,
+              "面部": 1043,
+              "留待复核": 707,
+              "未知": 44,
+              "鼻子": 38,
+              "眼镜": 1795,
+              "其他": 559,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "handOrProp": {
+            "frames": 8,
+            "authors": 8,
+            "total": 2505,
+            "count": 916,
+            "pixelRate": 0.3656686626746507,
+            "groupRate": 0.40015230229249493,
+            "counts": {
+              "面部": 882,
+              "留待复核": 707,
+              "头发": 245,
+              "未知": 22,
+              "眼镜": 56,
+              "其他": 559,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "fringe": {
+            "frames": 12,
+            "authors": 11,
+            "total": 2795,
+            "count": 146,
+            "pixelRate": 0.052236135957066186,
+            "groupRate": 0.062228876664966896,
+            "counts": {
+              "头发": 2627,
+              "未知": 22,
+              "面部": 126,
+              "鼻子": 20
+            }
+          },
+          "headpiece": {
+            "frames": 3,
+            "authors": 2,
+            "total": 1968,
+            "count": 35,
+            "pixelRate": 0.017784552845528455,
+            "groupRate": 0.010445254947277192,
+            "counts": {
+              "面部": 35,
+              "头发": 1929,
+              "眼镜": 4
+            }
+          },
+          "glasses": {
+            "frames": 2,
+            "authors": 2,
+            "total": 1753,
+            "count": 18,
+            "pixelRate": 0.01026811180832858,
+            "groupRate": 0.5,
+            "counts": {
+              "眼镜": 1735,
+              "鼻子": 18
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 957,
+            "count": 398,
+            "pixelRate": 0.4158829676071055,
+            "groupRate": 0.5,
+            "counts": {
+              "面部": 398,
+              "其他": 559
+            }
+          },
+          "hand": {
+            "frames": 6,
+            "authors": 6,
+            "total": 1548,
+            "count": 518,
+            "pixelRate": 0.33462532299741604,
+            "groupRate": 0.36686973638999326,
+            "counts": {
+              "面部": 484,
+              "留待复核": 707,
+              "头发": 245,
+              "未知": 22,
+              "眼镜": 56,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "other": {
+            "frames": 0,
+            "authors": 0
+          },
+          "cheekControl": {
+            "frames": 19,
+            "authors": 17,
+            "total": 3710,
+            "count": 3620,
+            "pixelRate": 0.9757412398921833,
+            "groupRate": 0.9236255364312486,
+            "counts": {
+              "面部": 3620,
+              "头发": 89,
+              "鼻子": 1
+            }
+          },
+          "eyeControl": {
+            "frames": 18,
+            "authors": 16,
+            "total": 1513,
+            "count": 845,
+            "pixelRate": 0.5584930601454065,
+            "groupRate": 0.6681624447682295,
+            "counts": {
+              "面部": 668,
+              "眼睛": 845
+            }
+          }
+        },
+        "consensus": {
+          "allOcclusions": {
+            "frames": 19,
+            "authors": 17,
+            "total": 9021,
+            "count": 1115,
+            "pixelRate": 0.12360048775080368,
+            "groupRate": 0.2063753454997805,
+            "counts": {
+              "头发": 4801,
+              "面部": 1043,
+              "留待复核": 707,
+              "未知": 44,
+              "鼻子": 38,
+              "眼镜": 1795,
+              "其他": 559,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "handOrProp": {
+            "frames": 8,
+            "authors": 8,
+            "total": 2505,
+            "count": 916,
+            "pixelRate": 0.3656686626746507,
+            "groupRate": 0.40015230229249493,
+            "counts": {
+              "面部": 882,
+              "留待复核": 707,
+              "头发": 245,
+              "未知": 22,
+              "眼镜": 56,
+              "其他": 559,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "fringe": {
+            "frames": 12,
+            "authors": 11,
+            "total": 2795,
+            "count": 146,
+            "pixelRate": 0.052236135957066186,
+            "groupRate": 0.062228876664966896,
+            "counts": {
+              "头发": 2627,
+              "未知": 22,
+              "面部": 126,
+              "鼻子": 20
+            }
+          },
+          "headpiece": {
+            "frames": 3,
+            "authors": 2,
+            "total": 1968,
+            "count": 35,
+            "pixelRate": 0.017784552845528455,
+            "groupRate": 0.010445254947277192,
+            "counts": {
+              "面部": 35,
+              "头发": 1929,
+              "眼镜": 4
+            }
+          },
+          "glasses": {
+            "frames": 2,
+            "authors": 2,
+            "total": 1753,
+            "count": 18,
+            "pixelRate": 0.01026811180832858,
+            "groupRate": 0.5,
+            "counts": {
+              "眼镜": 1735,
+              "鼻子": 18
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 957,
+            "count": 398,
+            "pixelRate": 0.4158829676071055,
+            "groupRate": 0.5,
+            "counts": {
+              "面部": 398,
+              "其他": 559
+            }
+          },
+          "hand": {
+            "frames": 6,
+            "authors": 6,
+            "total": 1548,
+            "count": 518,
+            "pixelRate": 0.33462532299741604,
+            "groupRate": 0.36686973638999326,
+            "counts": {
+              "面部": 484,
+              "留待复核": 707,
+              "头发": 245,
+              "未知": 22,
+              "眼镜": 56,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "other": {
+            "frames": 0,
+            "authors": 0
+          },
+          "cheekControl": {
+            "frames": 19,
+            "authors": 17,
+            "total": 3710,
+            "count": 3620,
+            "pixelRate": 0.9757412398921833,
+            "groupRate": 0.9236255364312486,
+            "counts": {
+              "面部": 3620,
+              "头发": 89,
+              "鼻子": 1
+            }
+          },
+          "eyeControl": {
+            "frames": 18,
+            "authors": 16,
+            "total": 1513,
+            "count": 845,
+            "pixelRate": 0.5584930601454065,
+            "groupRate": 0.6681624447682295,
+            "counts": {
+              "面部": 668,
+              "眼睛": 845
+            }
+          }
+        },
+        "accessories": {
+          "allOcclusions": {
+            "frames": 19,
+            "authors": 17,
+            "total": 9021,
+            "count": 1091,
+            "pixelRate": 0.1209400288216384,
+            "groupRate": 0.14737338273287395,
+            "counts": {
+              "头发": 4801,
+              "面部": 1037,
+              "留待复核": 731,
+              "未知": 44,
+              "鼻子": 20,
+              "眼镜": 1795,
+              "其他": 559,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "handOrProp": {
+            "frames": 8,
+            "authors": 8,
+            "total": 2505,
+            "count": 916,
+            "pixelRate": 0.3656686626746507,
+            "groupRate": 0.40015230229249493,
+            "counts": {
+              "面部": 882,
+              "留待复核": 707,
+              "头发": 245,
+              "未知": 22,
+              "眼镜": 56,
+              "其他": 559,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "fringe": {
+            "frames": 12,
+            "authors": 11,
+            "total": 2795,
+            "count": 146,
+            "pixelRate": 0.052236135957066186,
+            "groupRate": 0.062228876664966896,
+            "counts": {
+              "头发": 2627,
+              "未知": 22,
+              "面部": 126,
+              "鼻子": 20
+            }
+          },
+          "headpiece": {
+            "frames": 3,
+            "authors": 2,
+            "total": 1968,
+            "count": 29,
+            "pixelRate": 0.014735772357723578,
+            "groupRate": 0.008928571428571428,
+            "counts": {
+              "面部": 29,
+              "头发": 1929,
+              "眼镜": 4,
+              "留待复核": 6
+            }
+          },
+          "glasses": {
+            "frames": 2,
+            "authors": 2,
+            "total": 1753,
+            "count": 0,
+            "pixelRate": 0.0,
+            "groupRate": 0.0,
+            "counts": {
+              "眼镜": 1735,
+              "留待复核": 18
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 957,
+            "count": 398,
+            "pixelRate": 0.4158829676071055,
+            "groupRate": 0.5,
+            "counts": {
+              "面部": 398,
+              "其他": 559
+            }
+          },
+          "hand": {
+            "frames": 6,
+            "authors": 6,
+            "total": 1548,
+            "count": 518,
+            "pixelRate": 0.33462532299741604,
+            "groupRate": 0.36686973638999326,
+            "counts": {
+              "面部": 484,
+              "留待复核": 707,
+              "头发": 245,
+              "未知": 22,
+              "眼镜": 56,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "other": {
+            "frames": 0,
+            "authors": 0
+          },
+          "cheekControl": {
+            "frames": 19,
+            "authors": 17,
+            "total": 3710,
+            "count": 3620,
+            "pixelRate": 0.9757412398921833,
+            "groupRate": 0.9236255364312486,
+            "counts": {
+              "面部": 3620,
+              "头发": 89,
+              "鼻子": 1
+            }
+          },
+          "eyeControl": {
+            "frames": 18,
+            "authors": 16,
+            "total": 1513,
+            "count": 845,
+            "pixelRate": 0.5584930601454065,
+            "groupRate": 0.6681624447682295,
+            "counts": {
+              "面部": 649,
+              "眼睛": 845,
+              "留待复核": 19
+            }
+          }
+        },
+        "contact": {
+          "allOcclusions": {
+            "frames": 19,
+            "authors": 17,
+            "total": 9021,
+            "count": 1091,
+            "pixelRate": 0.1209400288216384,
+            "groupRate": 0.14737338273287395,
+            "counts": {
+              "头发": 4801,
+              "面部": 1037,
+              "留待复核": 731,
+              "未知": 44,
+              "鼻子": 20,
+              "眼镜": 1795,
+              "其他": 559,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "handOrProp": {
+            "frames": 8,
+            "authors": 8,
+            "total": 2505,
+            "count": 916,
+            "pixelRate": 0.3656686626746507,
+            "groupRate": 0.40015230229249493,
+            "counts": {
+              "面部": 882,
+              "留待复核": 707,
+              "头发": 245,
+              "未知": 22,
+              "眼镜": 56,
+              "其他": 559,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "fringe": {
+            "frames": 12,
+            "authors": 11,
+            "total": 2795,
+            "count": 146,
+            "pixelRate": 0.052236135957066186,
+            "groupRate": 0.062228876664966896,
+            "counts": {
+              "头发": 2627,
+              "未知": 22,
+              "面部": 126,
+              "鼻子": 20
+            }
+          },
+          "headpiece": {
+            "frames": 3,
+            "authors": 2,
+            "total": 1968,
+            "count": 29,
+            "pixelRate": 0.014735772357723578,
+            "groupRate": 0.008928571428571428,
+            "counts": {
+              "面部": 29,
+              "头发": 1929,
+              "眼镜": 4,
+              "留待复核": 6
+            }
+          },
+          "glasses": {
+            "frames": 2,
+            "authors": 2,
+            "total": 1753,
+            "count": 0,
+            "pixelRate": 0.0,
+            "groupRate": 0.0,
+            "counts": {
+              "眼镜": 1735,
+              "留待复核": 18
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 957,
+            "count": 398,
+            "pixelRate": 0.4158829676071055,
+            "groupRate": 0.5,
+            "counts": {
+              "面部": 398,
+              "其他": 559
+            }
+          },
+          "hand": {
+            "frames": 6,
+            "authors": 6,
+            "total": 1548,
+            "count": 518,
+            "pixelRate": 0.33462532299741604,
+            "groupRate": 0.36686973638999326,
+            "counts": {
+              "面部": 484,
+              "留待复核": 707,
+              "头发": 245,
+              "未知": 22,
+              "眼镜": 56,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "other": {
+            "frames": 0,
+            "authors": 0
+          },
+          "cheekControl": {
+            "frames": 19,
+            "authors": 17,
+            "total": 3710,
+            "count": 3620,
+            "pixelRate": 0.9757412398921833,
+            "groupRate": 0.9236255364312486,
+            "counts": {
+              "面部": 3620,
+              "头发": 89,
+              "鼻子": 1
+            }
+          },
+          "eyeControl": {
+            "frames": 18,
+            "authors": 16,
+            "total": 1513,
+            "count": 845,
+            "pixelRate": 0.5584930601454065,
+            "groupRate": 0.6681624447682295,
+            "counts": {
+              "面部": 649,
+              "眼睛": 845,
+              "留待复核": 19
+            }
+          }
+        },
+        "corroborated": {
+          "allOcclusions": {
+            "frames": 19,
+            "authors": 17,
+            "total": 9021,
+            "count": 1054,
+            "pixelRate": 0.11683848797250859,
+            "groupRate": 0.14221586949061019,
+            "counts": {
+              "头发": 4801,
+              "面部": 1000,
+              "留待复核": 768,
+              "未知": 44,
+              "鼻子": 20,
+              "眼镜": 1795,
+              "其他": 559,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "handOrProp": {
+            "frames": 8,
+            "authors": 8,
+            "total": 2505,
+            "count": 879,
+            "pixelRate": 0.3508982035928144,
+            "groupRate": 0.36192916179662715,
+            "counts": {
+              "面部": 845,
+              "留待复核": 744,
+              "头发": 245,
+              "未知": 22,
+              "眼镜": 56,
+              "其他": 559,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "fringe": {
+            "frames": 12,
+            "authors": 11,
+            "total": 2795,
+            "count": 146,
+            "pixelRate": 0.052236135957066186,
+            "groupRate": 0.062228876664966896,
+            "counts": {
+              "头发": 2627,
+              "未知": 22,
+              "面部": 126,
+              "鼻子": 20
+            }
+          },
+          "headpiece": {
+            "frames": 3,
+            "authors": 2,
+            "total": 1968,
+            "count": 29,
+            "pixelRate": 0.014735772357723578,
+            "groupRate": 0.008928571428571428,
+            "counts": {
+              "面部": 29,
+              "头发": 1929,
+              "眼镜": 4,
+              "留待复核": 6
+            }
+          },
+          "glasses": {
+            "frames": 2,
+            "authors": 2,
+            "total": 1753,
+            "count": 0,
+            "pixelRate": 0.0,
+            "groupRate": 0.0,
+            "counts": {
+              "眼镜": 1735,
+              "留待复核": 18
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 957,
+            "count": 398,
+            "pixelRate": 0.4158829676071055,
+            "groupRate": 0.5,
+            "counts": {
+              "面部": 398,
+              "其他": 559
+            }
+          },
+          "hand": {
+            "frames": 6,
+            "authors": 6,
+            "total": 1548,
+            "count": 481,
+            "pixelRate": 0.3107235142118863,
+            "groupRate": 0.31590554906216955,
+            "counts": {
+              "面部": 447,
+              "留待复核": 744,
+              "头发": 245,
+              "未知": 22,
+              "眼镜": 56,
+              "上唇": 8,
+              "下唇": 26
+            }
+          },
+          "other": {
+            "frames": 0,
+            "authors": 0
+          },
+          "cheekControl": {
+            "frames": 19,
+            "authors": 17,
+            "total": 3710,
+            "count": 3620,
+            "pixelRate": 0.9757412398921833,
+            "groupRate": 0.9236255364312486,
+            "counts": {
+              "面部": 3620,
+              "头发": 89,
+              "鼻子": 1
+            }
+          },
+          "eyeControl": {
+            "frames": 18,
+            "authors": 16,
+            "total": 1513,
+            "count": 845,
+            "pixelRate": 0.5584930601454065,
+            "groupRate": 0.6681624447682295,
+            "counts": {
+              "面部": 649,
+              "眼睛": 845,
+              "留待复核": 19
+            }
+          }
+        }
+      },
+      "side-dev2": {
+        "face": {
+          "allOcclusions": {
+            "frames": 37,
+            "authors": 28,
+            "total": 12787,
+            "count": 2360,
+            "pixelRate": 0.18456244623445686,
+            "groupRate": 0.30132269215352697,
+            "counts": {
+              "头发": 9336,
+              "鼻子": 112,
+              "面部": 2205,
+              "眉毛": 3,
+              "未知": 477,
+              "眼镜": 505,
+              "下唇": 31,
+              "上唇": 9,
+              "帽子": 103,
+              "其他": 6
+            }
+          },
+          "handOrProp": {
+            "frames": 10,
+            "authors": 10,
+            "total": 2071,
+            "count": 1197,
+            "pixelRate": 0.5779816513761468,
+            "groupRate": 0.6350650515853083,
+            "counts": {
+              "面部": 1157,
+              "头发": 667,
+              "未知": 201,
+              "下唇": 31,
+              "上唇": 9,
+              "其他": 6
+            }
+          },
+          "fringe": {
+            "frames": 19,
+            "authors": 17,
+            "total": 8583,
+            "count": 131,
+            "pixelRate": 0.015262728649656297,
+            "groupRate": 0.04191803569824018,
+            "counts": {
+              "头发": 8451,
+              "面部": 102,
+              "眉毛": 3,
+              "未知": 1,
+              "鼻子": 26
+            }
+          },
+          "headpiece": {
+            "frames": 8,
+            "authors": 7,
+            "total": 1124,
+            "count": 805,
+            "pixelRate": 0.7161921708185054,
+            "groupRate": 0.5450029721243833,
+            "counts": {
+              "面部": 731,
+              "头发": 211,
+              "未知": 46,
+              "鼻子": 74,
+              "眼镜": 59,
+              "帽子": 3
+            }
+          },
+          "glasses": {
+            "frames": 5,
+            "authors": 2,
+            "total": 38,
+            "count": 20,
+            "pixelRate": 0.5263157894736842,
+            "groupRate": 0.5,
+            "counts": {
+              "鼻子": 12,
+              "头发": 7,
+              "眼镜": 11,
+              "面部": 8
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 146,
+            "count": 146,
+            "pixelRate": 1.0,
+            "groupRate": 1.0,
+            "counts": {
+              "面部": 146
+            }
+          },
+          "hand": {
+            "frames": 9,
+            "authors": 9,
+            "total": 1925,
+            "count": 1051,
+            "pixelRate": 0.545974025974026,
+            "groupRate": 0.5888791479549582,
+            "counts": {
+              "面部": 1011,
+              "头发": 667,
+              "未知": 201,
+              "下唇": 31,
+              "上唇": 9,
+              "其他": 6
+            }
+          },
+          "other": {
+            "frames": 2,
+            "authors": 2,
+            "total": 971,
+            "count": 207,
+            "pixelRate": 0.21318228630278063,
+            "groupRate": 0.5639269406392694,
+            "counts": {
+              "面部": 207,
+              "未知": 229,
+              "眼镜": 435,
+              "帽子": 100
+            }
+          },
+          "cheekControl": {
+            "frames": 37,
+            "authors": 28,
+            "total": 4532,
+            "count": 4436,
+            "pixelRate": 0.9788172992056487,
+            "groupRate": 0.9696434824740373,
+            "counts": {
+              "面部": 4436,
+              "鼻子": 64,
+              "上唇": 2,
+              "下唇": 1,
+              "未知": 12,
+              "头发": 17
+            }
+          },
+          "eyeControl": {
+            "frames": 33,
+            "authors": 25,
+            "total": 1786,
+            "count": 1345,
+            "pixelRate": 0.7530795072788354,
+            "groupRate": 0.6682118900348033,
+            "counts": {
+              "面部": 415,
+              "眼睛": 1345,
+              "未知": 3,
+              "头发": 23
+            }
+          }
+        },
+        "merged": {
+          "allOcclusions": {
+            "frames": 37,
+            "authors": 28,
+            "total": 12787,
+            "count": 2346,
+            "pixelRate": 0.1834675842652694,
+            "groupRate": 0.3006437856012972,
+            "counts": {
+              "头发": 9331,
+              "鼻子": 112,
+              "未知": 468,
+              "面部": 2191,
+              "眉毛": 3,
+              "手": 37,
+              "眼镜": 505,
+              "下唇": 31,
+              "上唇": 9,
+              "帽子": 100
+            }
+          },
+          "handOrProp": {
+            "frames": 10,
+            "authors": 10,
+            "total": 2071,
+            "count": 1201,
+            "pixelRate": 0.5799130854659584,
+            "groupRate": 0.6450650515853085,
+            "counts": {
+              "面部": 1161,
+              "头发": 667,
+              "未知": 166,
+              "手": 37,
+              "下唇": 31,
+              "上唇": 9
+            }
+          },
+          "fringe": {
+            "frames": 19,
+            "authors": 17,
+            "total": 8583,
+            "count": 132,
+            "pixelRate": 0.015379238028661308,
+            "groupRate": 0.042087555955910974,
+            "counts": {
+              "头发": 8451,
+              "面部": 103,
+              "眉毛": 3,
+              "鼻子": 26
+            }
+          },
+          "headpiece": {
+            "frames": 8,
+            "authors": 7,
+            "total": 1124,
+            "count": 786,
+            "pixelRate": 0.699288256227758,
+            "groupRate": 0.41575127144411134,
+            "counts": {
+              "未知": 73,
+              "头发": 206,
+              "面部": 712,
+              "鼻子": 74,
+              "眼镜": 59
+            }
+          },
+          "glasses": {
+            "frames": 5,
+            "authors": 2,
+            "total": 38,
+            "count": 20,
+            "pixelRate": 0.5263157894736842,
+            "groupRate": 0.5,
+            "counts": {
+              "鼻子": 12,
+              "头发": 7,
+              "眼镜": 11,
+              "面部": 8
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 146,
+            "count": 146,
+            "pixelRate": 1.0,
+            "groupRate": 1.0,
+            "counts": {
+              "面部": 146
+            }
+          },
+          "hand": {
+            "frames": 9,
+            "authors": 9,
+            "total": 1925,
+            "count": 1055,
+            "pixelRate": 0.548051948051948,
+            "groupRate": 0.5999902590660693,
+            "counts": {
+              "面部": 1015,
+              "头发": 667,
+              "未知": 166,
+              "手": 37,
+              "下唇": 31,
+              "上唇": 9
+            }
+          },
+          "other": {
+            "frames": 2,
+            "authors": 2,
+            "total": 971,
+            "count": 207,
+            "pixelRate": 0.21318228630278063,
+            "groupRate": 0.5639269406392694,
+            "counts": {
+              "面部": 207,
+              "未知": 229,
+              "眼镜": 435,
+              "帽子": 100
+            }
+          },
+          "cheekControl": {
+            "frames": 37,
+            "authors": 28,
+            "total": 4532,
+            "count": 4436,
+            "pixelRate": 0.9788172992056487,
+            "groupRate": 0.9696434824740373,
+            "counts": {
+              "面部": 4436,
+              "鼻子": 64,
+              "上唇": 2,
+              "下唇": 1,
+              "未知": 12,
+              "头发": 17
+            }
+          },
+          "eyeControl": {
+            "frames": 33,
+            "authors": 25,
+            "total": 1786,
+            "count": 1345,
+            "pixelRate": 0.7530795072788354,
+            "groupRate": 0.6682118900348033,
+            "counts": {
+              "面部": 415,
+              "眼睛": 1345,
+              "未知": 3,
+              "头发": 23
+            }
+          }
+        },
+        "hands": {
+          "allOcclusions": {
+            "frames": 37,
+            "authors": 28,
+            "total": 12787,
+            "count": 1878,
+            "pixelRate": 0.14686791272386018,
+            "groupRate": 0.26580382861549945,
+            "counts": {
+              "头发": 9331,
+              "鼻子": 112,
+              "未知": 468,
+              "面部": 1723,
+              "眉毛": 3,
+              "留待复核": 468,
+              "手": 37,
+              "眼镜": 505,
+              "下唇": 31,
+              "上唇": 9,
+              "帽子": 100
+            }
+          },
+          "handOrProp": {
+            "frames": 10,
+            "authors": 10,
+            "total": 2071,
+            "count": 733,
+            "pixelRate": 0.3539352969579913,
+            "groupRate": 0.529016884896362,
+            "counts": {
+              "头发": 667,
+              "留待复核": 468,
+              "未知": 166,
+              "面部": 693,
+              "手": 37,
+              "下唇": 31,
+              "上唇": 9
+            }
+          },
+          "fringe": {
+            "frames": 19,
+            "authors": 17,
+            "total": 8583,
+            "count": 132,
+            "pixelRate": 0.015379238028661308,
+            "groupRate": 0.042087555955910974,
+            "counts": {
+              "头发": 8451,
+              "面部": 103,
+              "眉毛": 3,
+              "鼻子": 26
+            }
+          },
+          "headpiece": {
+            "frames": 8,
+            "authors": 7,
+            "total": 1124,
+            "count": 786,
+            "pixelRate": 0.699288256227758,
+            "groupRate": 0.41575127144411134,
+            "counts": {
+              "未知": 73,
+              "头发": 206,
+              "面部": 712,
+              "鼻子": 74,
+              "眼镜": 59
+            }
+          },
+          "glasses": {
+            "frames": 5,
+            "authors": 2,
+            "total": 38,
+            "count": 20,
+            "pixelRate": 0.5263157894736842,
+            "groupRate": 0.5,
+            "counts": {
+              "鼻子": 12,
+              "头发": 7,
+              "眼镜": 11,
+              "面部": 8
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 146,
+            "count": 146,
+            "pixelRate": 1.0,
+            "groupRate": 1.0,
+            "counts": {
+              "面部": 146
+            }
+          },
+          "hand": {
+            "frames": 9,
+            "authors": 9,
+            "total": 1925,
+            "count": 587,
+            "pixelRate": 0.30493506493506495,
+            "groupRate": 0.47104785163390667,
+            "counts": {
+              "头发": 667,
+              "留待复核": 468,
+              "未知": 166,
+              "面部": 547,
+              "手": 37,
+              "下唇": 31,
+              "上唇": 9
+            }
+          },
+          "other": {
+            "frames": 2,
+            "authors": 2,
+            "total": 971,
+            "count": 207,
+            "pixelRate": 0.21318228630278063,
+            "groupRate": 0.5639269406392694,
+            "counts": {
+              "面部": 207,
+              "未知": 229,
+              "眼镜": 435,
+              "帽子": 100
+            }
+          },
+          "cheekControl": {
+            "frames": 37,
+            "authors": 28,
+            "total": 4532,
+            "count": 4436,
+            "pixelRate": 0.9788172992056487,
+            "groupRate": 0.9696434824740373,
+            "counts": {
+              "面部": 4436,
+              "鼻子": 64,
+              "上唇": 2,
+              "下唇": 1,
+              "未知": 12,
+              "头发": 17
+            }
+          },
+          "eyeControl": {
+            "frames": 33,
+            "authors": 25,
+            "total": 1786,
+            "count": 1345,
+            "pixelRate": 0.7530795072788354,
+            "groupRate": 0.6682118900348033,
+            "counts": {
+              "面部": 415,
+              "眼睛": 1345,
+              "未知": 3,
+              "头发": 23
+            }
+          }
+        },
+        "consensus": {
+          "allOcclusions": {
+            "frames": 37,
+            "authors": 28,
+            "total": 12787,
+            "count": 1878,
+            "pixelRate": 0.14686791272386018,
+            "groupRate": 0.26580382861549945,
+            "counts": {
+              "头发": 9331,
+              "鼻子": 112,
+              "未知": 468,
+              "面部": 1723,
+              "眉毛": 3,
+              "留待复核": 468,
+              "手": 37,
+              "眼镜": 505,
+              "下唇": 31,
+              "上唇": 9,
+              "帽子": 100
+            }
+          },
+          "handOrProp": {
+            "frames": 10,
+            "authors": 10,
+            "total": 2071,
+            "count": 733,
+            "pixelRate": 0.3539352969579913,
+            "groupRate": 0.529016884896362,
+            "counts": {
+              "头发": 667,
+              "留待复核": 468,
+              "未知": 166,
+              "面部": 693,
+              "手": 37,
+              "下唇": 31,
+              "上唇": 9
+            }
+          },
+          "fringe": {
+            "frames": 19,
+            "authors": 17,
+            "total": 8583,
+            "count": 132,
+            "pixelRate": 0.015379238028661308,
+            "groupRate": 0.042087555955910974,
+            "counts": {
+              "头发": 8451,
+              "面部": 103,
+              "眉毛": 3,
+              "鼻子": 26
+            }
+          },
+          "headpiece": {
+            "frames": 8,
+            "authors": 7,
+            "total": 1124,
+            "count": 786,
+            "pixelRate": 0.699288256227758,
+            "groupRate": 0.41575127144411134,
+            "counts": {
+              "未知": 73,
+              "头发": 206,
+              "面部": 712,
+              "鼻子": 74,
+              "眼镜": 59
+            }
+          },
+          "glasses": {
+            "frames": 5,
+            "authors": 2,
+            "total": 38,
+            "count": 20,
+            "pixelRate": 0.5263157894736842,
+            "groupRate": 0.5,
+            "counts": {
+              "鼻子": 12,
+              "头发": 7,
+              "眼镜": 11,
+              "面部": 8
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 146,
+            "count": 146,
+            "pixelRate": 1.0,
+            "groupRate": 1.0,
+            "counts": {
+              "面部": 146
+            }
+          },
+          "hand": {
+            "frames": 9,
+            "authors": 9,
+            "total": 1925,
+            "count": 587,
+            "pixelRate": 0.30493506493506495,
+            "groupRate": 0.47104785163390667,
+            "counts": {
+              "头发": 667,
+              "留待复核": 468,
+              "未知": 166,
+              "面部": 547,
+              "手": 37,
+              "下唇": 31,
+              "上唇": 9
+            }
+          },
+          "other": {
+            "frames": 2,
+            "authors": 2,
+            "total": 971,
+            "count": 207,
+            "pixelRate": 0.21318228630278063,
+            "groupRate": 0.5639269406392694,
+            "counts": {
+              "面部": 207,
+              "未知": 229,
+              "眼镜": 435,
+              "帽子": 100
+            }
+          },
+          "cheekControl": {
+            "frames": 37,
+            "authors": 28,
+            "total": 4532,
+            "count": 4436,
+            "pixelRate": 0.9788172992056487,
+            "groupRate": 0.9696434824740373,
+            "counts": {
+              "面部": 4436,
+              "鼻子": 64,
+              "上唇": 2,
+              "下唇": 1,
+              "未知": 12,
+              "头发": 17
+            }
+          },
+          "eyeControl": {
+            "frames": 33,
+            "authors": 25,
+            "total": 1786,
+            "count": 1345,
+            "pixelRate": 0.7530795072788354,
+            "groupRate": 0.6682118900348033,
+            "counts": {
+              "面部": 415,
+              "眼睛": 1345,
+              "未知": 3,
+              "头发": 23
+            }
+          }
+        },
+        "accessories": {
+          "allOcclusions": {
+            "frames": 37,
+            "authors": 28,
+            "total": 12787,
+            "count": 1878,
+            "pixelRate": 0.14686791272386018,
+            "groupRate": 0.26580382861549945,
+            "counts": {
+              "头发": 9331,
+              "鼻子": 112,
+              "未知": 468,
+              "面部": 1723,
+              "眉毛": 3,
+              "留待复核": 468,
+              "手": 37,
+              "眼镜": 505,
+              "下唇": 31,
+              "上唇": 9,
+              "帽子": 100
+            }
+          },
+          "handOrProp": {
+            "frames": 10,
+            "authors": 10,
+            "total": 2071,
+            "count": 733,
+            "pixelRate": 0.3539352969579913,
+            "groupRate": 0.529016884896362,
+            "counts": {
+              "头发": 667,
+              "留待复核": 468,
+              "未知": 166,
+              "面部": 693,
+              "手": 37,
+              "下唇": 31,
+              "上唇": 9
+            }
+          },
+          "fringe": {
+            "frames": 19,
+            "authors": 17,
+            "total": 8583,
+            "count": 132,
+            "pixelRate": 0.015379238028661308,
+            "groupRate": 0.042087555955910974,
+            "counts": {
+              "头发": 8451,
+              "面部": 103,
+              "眉毛": 3,
+              "鼻子": 26
+            }
+          },
+          "headpiece": {
+            "frames": 8,
+            "authors": 7,
+            "total": 1124,
+            "count": 786,
+            "pixelRate": 0.699288256227758,
+            "groupRate": 0.41575127144411134,
+            "counts": {
+              "未知": 73,
+              "头发": 206,
+              "面部": 712,
+              "鼻子": 74,
+              "眼镜": 59
+            }
+          },
+          "glasses": {
+            "frames": 5,
+            "authors": 2,
+            "total": 38,
+            "count": 20,
+            "pixelRate": 0.5263157894736842,
+            "groupRate": 0.5,
+            "counts": {
+              "鼻子": 12,
+              "头发": 7,
+              "眼镜": 11,
+              "面部": 8
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 146,
+            "count": 146,
+            "pixelRate": 1.0,
+            "groupRate": 1.0,
+            "counts": {
+              "面部": 146
+            }
+          },
+          "hand": {
+            "frames": 9,
+            "authors": 9,
+            "total": 1925,
+            "count": 587,
+            "pixelRate": 0.30493506493506495,
+            "groupRate": 0.47104785163390667,
+            "counts": {
+              "头发": 667,
+              "留待复核": 468,
+              "未知": 166,
+              "面部": 547,
+              "手": 37,
+              "下唇": 31,
+              "上唇": 9
+            }
+          },
+          "other": {
+            "frames": 2,
+            "authors": 2,
+            "total": 971,
+            "count": 207,
+            "pixelRate": 0.21318228630278063,
+            "groupRate": 0.5639269406392694,
+            "counts": {
+              "面部": 207,
+              "未知": 229,
+              "眼镜": 435,
+              "帽子": 100
+            }
+          },
+          "cheekControl": {
+            "frames": 37,
+            "authors": 28,
+            "total": 4532,
+            "count": 4436,
+            "pixelRate": 0.9788172992056487,
+            "groupRate": 0.9696434824740373,
+            "counts": {
+              "面部": 4436,
+              "鼻子": 64,
+              "上唇": 2,
+              "下唇": 1,
+              "未知": 12,
+              "头发": 17
+            }
+          },
+          "eyeControl": {
+            "frames": 33,
+            "authors": 25,
+            "total": 1786,
+            "count": 1345,
+            "pixelRate": 0.7530795072788354,
+            "groupRate": 0.6682118900348033,
+            "counts": {
+              "面部": 415,
+              "眼睛": 1345,
+              "未知": 3,
+              "头发": 23
+            }
+          }
+        },
+        "contact": {
+          "allOcclusions": {
+            "frames": 37,
+            "authors": 28,
+            "total": 12787,
+            "count": 1835,
+            "pixelRate": 0.14350512238992727,
+            "groupRate": 0.2626568731119866,
+            "counts": {
+              "头发": 9331,
+              "鼻子": 112,
+              "未知": 468,
+              "面部": 1680,
+              "眉毛": 3,
+              "留待复核": 511,
+              "手": 37,
+              "眼镜": 505,
+              "下唇": 31,
+              "上唇": 9,
+              "帽子": 100
+            }
+          },
+          "handOrProp": {
+            "frames": 10,
+            "authors": 10,
+            "total": 2071,
+            "count": 690,
+            "pixelRate": 0.3331723804925157,
+            "groupRate": 0.5113939340766899,
+            "counts": {
+              "头发": 667,
+              "留待复核": 511,
+              "未知": 166,
+              "面部": 650,
+              "手": 37,
+              "下唇": 31,
+              "上唇": 9
+            }
+          },
+          "fringe": {
+            "frames": 19,
+            "authors": 17,
+            "total": 8583,
+            "count": 132,
+            "pixelRate": 0.015379238028661308,
+            "groupRate": 0.042087555955910974,
+            "counts": {
+              "头发": 8451,
+              "面部": 103,
+              "眉毛": 3,
+              "鼻子": 26
+            }
+          },
+          "headpiece": {
+            "frames": 8,
+            "authors": 7,
+            "total": 1124,
+            "count": 786,
+            "pixelRate": 0.699288256227758,
+            "groupRate": 0.41575127144411134,
+            "counts": {
+              "未知": 73,
+              "头发": 206,
+              "面部": 712,
+              "鼻子": 74,
+              "眼镜": 59
+            }
+          },
+          "glasses": {
+            "frames": 5,
+            "authors": 2,
+            "total": 38,
+            "count": 20,
+            "pixelRate": 0.5263157894736842,
+            "groupRate": 0.5,
+            "counts": {
+              "鼻子": 12,
+              "头发": 7,
+              "眼镜": 11,
+              "面部": 8
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 146,
+            "count": 145,
+            "pixelRate": 0.9931506849315068,
+            "groupRate": 0.9931506849315068,
+            "counts": {
+              "面部": 145,
+              "留待复核": 1
+            }
+          },
+          "hand": {
+            "frames": 9,
+            "authors": 9,
+            "total": 1925,
+            "count": 545,
+            "pixelRate": 0.2831168831168831,
+            "groupRate": 0.44375740329082664,
+            "counts": {
+              "头发": 667,
+              "留待复核": 510,
+              "未知": 166,
+              "面部": 505,
+              "手": 37,
+              "下唇": 31,
+              "上唇": 9
+            }
+          },
+          "other": {
+            "frames": 2,
+            "authors": 2,
+            "total": 971,
+            "count": 207,
+            "pixelRate": 0.21318228630278063,
+            "groupRate": 0.5639269406392694,
+            "counts": {
+              "面部": 207,
+              "未知": 229,
+              "眼镜": 435,
+              "帽子": 100
+            }
+          },
+          "cheekControl": {
+            "frames": 37,
+            "authors": 28,
+            "total": 4532,
+            "count": 4436,
+            "pixelRate": 0.9788172992056487,
+            "groupRate": 0.9696434824740373,
+            "counts": {
+              "面部": 4436,
+              "鼻子": 64,
+              "上唇": 2,
+              "下唇": 1,
+              "未知": 12,
+              "头发": 17
+            }
+          },
+          "eyeControl": {
+            "frames": 33,
+            "authors": 25,
+            "total": 1786,
+            "count": 1345,
+            "pixelRate": 0.7530795072788354,
+            "groupRate": 0.6682118900348033,
+            "counts": {
+              "面部": 415,
+              "眼睛": 1345,
+              "未知": 3,
+              "头发": 23
+            }
+          }
+        },
+        "corroborated": {
+          "allOcclusions": {
+            "frames": 37,
+            "authors": 28,
+            "total": 12787,
+            "count": 1775,
+            "pixelRate": 0.1388128568076953,
+            "groupRate": 0.2360213446973332,
+            "counts": {
+              "头发": 9331,
+              "鼻子": 112,
+              "未知": 468,
+              "面部": 1620,
+              "眉毛": 3,
+              "留待复核": 571,
+              "手": 37,
+              "眼镜": 505,
+              "下唇": 31,
+              "上唇": 9,
+              "帽子": 100
+            }
+          },
+          "handOrProp": {
+            "frames": 10,
+            "authors": 10,
+            "total": 2071,
+            "count": 630,
+            "pixelRate": 0.3042008691453404,
+            "groupRate": 0.4368144545156604,
+            "counts": {
+              "头发": 667,
+              "留待复核": 571,
+              "未知": 166,
+              "面部": 590,
+              "手": 37,
+              "下唇": 31,
+              "上唇": 9
+            }
+          },
+          "fringe": {
+            "frames": 19,
+            "authors": 17,
+            "total": 8583,
+            "count": 132,
+            "pixelRate": 0.015379238028661308,
+            "groupRate": 0.042087555955910974,
+            "counts": {
+              "头发": 8451,
+              "面部": 103,
+              "眉毛": 3,
+              "鼻子": 26
+            }
+          },
+          "headpiece": {
+            "frames": 8,
+            "authors": 7,
+            "total": 1124,
+            "count": 786,
+            "pixelRate": 0.699288256227758,
+            "groupRate": 0.41575127144411134,
+            "counts": {
+              "未知": 73,
+              "头发": 206,
+              "面部": 712,
+              "鼻子": 74,
+              "眼镜": 59
+            }
+          },
+          "glasses": {
+            "frames": 5,
+            "authors": 2,
+            "total": 38,
+            "count": 20,
+            "pixelRate": 0.5263157894736842,
+            "groupRate": 0.5,
+            "counts": {
+              "鼻子": 12,
+              "头发": 7,
+              "眼镜": 11,
+              "面部": 8
+            }
+          },
+          "heldObject": {
+            "frames": 2,
+            "authors": 2,
+            "total": 146,
+            "count": 145,
+            "pixelRate": 0.9931506849315068,
+            "groupRate": 0.9931506849315068,
+            "counts": {
+              "面部": 145,
+              "留待复核": 1
+            }
+          },
+          "hand": {
+            "frames": 9,
+            "authors": 9,
+            "total": 1925,
+            "count": 485,
+            "pixelRate": 0.2519480519480519,
+            "groupRate": 0.36089131488968285,
+            "counts": {
+              "头发": 667,
+              "留待复核": 570,
+              "未知": 166,
+              "面部": 445,
+              "手": 37,
+              "下唇": 31,
+              "上唇": 9
+            }
+          },
+          "other": {
+            "frames": 2,
+            "authors": 2,
+            "total": 971,
+            "count": 207,
+            "pixelRate": 0.21318228630278063,
+            "groupRate": 0.5639269406392694,
+            "counts": {
+              "面部": 207,
+              "未知": 229,
+              "眼镜": 435,
+              "帽子": 100
+            }
+          },
+          "cheekControl": {
+            "frames": 37,
+            "authors": 28,
+            "total": 4532,
+            "count": 4436,
+            "pixelRate": 0.9788172992056487,
+            "groupRate": 0.9696434824740373,
+            "counts": {
+              "面部": 4436,
+              "鼻子": 64,
+              "上唇": 2,
+              "下唇": 1,
+              "未知": 12,
+              "头发": 17
+            }
+          },
+          "eyeControl": {
+            "frames": 33,
+            "authors": 25,
+            "total": 1786,
+            "count": 1345,
+            "pixelRate": 0.7530795072788354,
+            "groupRate": 0.6682118900348033,
+            "counts": {
+              "面部": 415,
+              "眼睛": 1345,
+              "未知": 3,
+              "头发": 23
+            }
+          }
+        }
+      }
+    }
+  }
+}

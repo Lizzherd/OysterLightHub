@@ -1,0 +1,6002 @@
+{
+  "version": "Yggdrasil/Thor/1.6.0-Apollo",
+  "protocol": {
+    "id": "Yggdrasil/Thor/1.6.0-Apollo",
+    "baseline": "1.4.0",
+    "baselineSha256": "89b5f94033e7e8d88e14e6b3832963a11a1481f0475e56d69b27d3b09a6fd570",
+    "sceneSha256": "819c15e6af8c4de3359c1de7ab0a17d0dde495df1d16f8908a7163f8038e0fa0",
+    "data": {
+      "portrait": "Use only historical Thor training and development publisher groups. Take up to 320 distinct photos per class in training by SHA256 rank, all development. Keep a new strictly separated group of public MiYouShe uploads for audit. No photos from the old evaluation can enter this experiment.",
+      "public": "Use the existing Eous 1.0 ADE20K validation training and development groups only. Reuse their unadapted scene predictions. Hold out the unused validation frames, excluding Eous test, all named older audit pools, mirrored dHash and geometry failures. The separate public audit uses one group per image.",
+      "newCOS": "Lock up to 1,468 candidate previews from the prospective future partition before any target measurement. Qualify single suitable portrait frames using a frozen B0 person plus tree or building presence rule only, no colour statistics. Remove identity and work overlaps, dHash near duplicates, RootSIFT geometry proposals against historical and prospective frames, deduplicate and review. Groups are publishing accounts, not verified photographers.",
+      "note": "B0 regions define observational targets on COS photos. Official ADE masks define public measurements. The independent B2 backbone is also trained for ADE classes, so model errors can correlate. Never pass the target mask, any target luminance, hidden labels or source metadata to prediction."
+    },
+    "input": {
+      "labels": [
+        "tree",
+        "building"
+      ],
+      "groups": [
+        [
+          4,
+          72
+        ],
+        [
+          1,
+          25,
+          48
+        ]
+      ],
+      "ownerLabels": [
+        [
+          "树木",
+          "棕榈树"
+        ],
+        [
+          "建筑",
+          "房屋",
+          "高楼"
+        ]
+      ],
+      "size": 48,
+      "cells": 8,
+      "minimumVotes": 23,
+      "trainingFeature": "Closed-form B2 scene-owner proxy with the same component threshold and confidence checks as the panel, without additional person or instance refinement. Summarize at 8 x 8 cells via 48 x 48 centre samples. Use the original 1.4 grid and control medians, with a coarse object-area estimate. No repeated segmentation in a live application.",
+      "realFeature": "Run the actual Apollo segment.process panel worker with all normal scene, person, instance and material branches on a frozen subset. Only consume the owner channel and top-level scene labels. Honor fallback when the owner lacks the requested class. Full-frame overview only.",
+      "fallback": "Return the unchanged 1.4 result unless the frozen reference is active and at least 23 of 2304 centre samples belong to the requested class."
+    },
+    "training": {
+      "seeds": [
+        1023,
+        8261
+      ],
+      "variants": [
+        "affine",
+        "confidence"
+      ],
+      "blend": [
+        0.65,
+        1
+      ],
+      "maxRowsPerClass": 320,
+      "lr": 0.012,
+      "epochs": 45,
+      "batch": 128,
+      "weightDecay": 0.025,
+      "publicWeight": 1,
+      "scales": [
+        32,
+        40,
+        40,
+        20,
+        36
+      ],
+      "loss": "Huber on per-target normalized corrections. Equal domain weight and inverse square-root per-publisher frequency. Frozen 1.4 quantile widths, apply the same shift to all three values. No post-audit fitting."
+    },
+    "gates": {
+      "controls": [
+        "1.3.1",
+        "1.4.0",
+        "midpoint"
+      ],
+      "fixedAblation": "25 percent correction from coarse proxy, diagnostic only. Also evaluate the selected model with scrambled spatial support on development.",
+      "development": "Evaluate classes independently. Maximum minimum mean gain over all controls on portrait and public. Open any independent checks only once for the eligible head per class.",
+      "minimumGroups": 12,
+      "minMAE": 1,
+      "minLuma": 0.5,
+      "minPinball": 0,
+      "minTarget": -6,
+      "minLower95": 0,
+      "paired": "2000 publisher or picture bootstrap replicates against 1.4 for each full independent group. Require the lower confidence bound above zero on audit in both domains.",
+      "panel": "For eligible candidates evaluate actual panel owner on 16 images per selected class and domain, chosen by SHA256 ranking before evaluating the output. Report row overlap between classes. Use the same pair of comparisons with no changes on fallback. Require at least 9 covered examples, positive mean MAE and luma gain over 1.4 in each domain, otherwise retain the experiment without activation.",
+      "panelPerClass": 16,
+      "panelMinCovered": 9
+    },
+    "release": "Do not change the shared entry or ship new default weights. Keep source images, masks, identifiers and fitted candidates in the local research directory."
+  },
+  "counts": {
+    "portrait": {
+      "train": 605,
+      "development": 229
+    },
+    "ade": {
+      "train": 900,
+      "development": 300,
+      "audit": 454
+    }
+  },
+  "independent": {
+    "groups": 103,
+    "works": 103,
+    "photos": 118,
+    "classes": {
+      "tree": {
+        "images": 56,
+        "groups": 48
+      },
+      "building": {
+        "images": 77,
+        "groups": 69
+      }
+    },
+    "b0": "3e5c18a4be395f16646438d54c42377ddc202edfa33d5eced0c9506de75c44c2"
+  },
+  "fitting": {
+    "plan": "c56af4f2c028b6a6fdc89b09133db492abb765db881f1a9babc712b6f03ef910",
+    "index": "e4bdc940e275530da37385c39afa75924ab2343770e96514a4c14aab164801e4",
+    "identities": {
+      "plan": "c56af4f2c028b6a6fdc89b09133db492abb765db881f1a9babc712b6f03ef910",
+      "prospective": "30350df1b24e4a3d0f7eb7598c1ef1f489ccb65547898fa511cd368a59d11124",
+      "photos": 118,
+      "publishers": 103,
+      "otherAccountsChecked": 301,
+      "historical": {
+        "portraitImages": 10276,
+        "authorGroups": 2744,
+        "works": 7189,
+        "counts": {
+          "test": 1615,
+          "train": 6520,
+          "development": 1349,
+          "artHoldout": 115,
+          "external": 216,
+          "oldBlind": 217,
+          "audit": 244
+        },
+        "partitions": {
+          "test": "860b2194bdb0c597cba48c0446b6fb517e7d8cef6a1d42fcdfd4eb30cb11a3e0",
+          "train": "589c4a6c700cfd8bcb96a79e2cfb21eceb1834bf7a3be7cf6993239053a2b563",
+          "development": "eee4aa9a00b37027fb3b94214f1fb428dbd9a768e234234e2fa882035bf0e6a5",
+          "artHoldout": "8fb53815ba3a545734c7311b48df4347ceadb5e68b9cff4136e9c58134f02f40",
+          "external": "451156a71edd04febafa02c74b4eeeb799e8e3417365da908bb8414792cb6f84",
+          "oldBlind": "c70b7ee8d71c0137b846897d3f573ebc0e635a067c4ba4716d6f37ade518d759",
+          "audit": "00717db8f5cd61540b7a2a020397cbdf01b84175030d8feea366c79c1964872a"
+        },
+        "excludedADE": 2000,
+        "excludedOI": 1448,
+        "priorBenchmarks": 24
+      }
+    },
+    "history": {
+      "affine": [
+        {
+          "parameters": 30,
+          "seed": 1023,
+          "loss": [
+            0.4765637218952179,
+            0.4654882550239563,
+            0.45899441838264465,
+            0.45520490407943726,
+            0.4534607231616974,
+            0.45236557722091675,
+            0.45174524188041687,
+            0.45134401321411133,
+            0.45096221566200256,
+            0.45067089796066284,
+            0.45054030418395996,
+            0.45042863488197327,
+            0.4501062035560608,
+            0.4501189589500427,
+            0.4499412178993225,
+            0.4499410390853882,
+            0.44973376393318176,
+            0.4496520757675171,
+            0.4495408236980438,
+            0.4494859278202057,
+            0.44943705201148987,
+            0.44940850138664246,
+            0.44936302304267883,
+            0.4493583142757416,
+            0.44928836822509766,
+            0.4492923319339752,
+            0.4494418501853943,
+            0.4492894411087036,
+            0.44927075505256653,
+            0.4492616057395935,
+            0.4491414725780487,
+            0.4491225779056549,
+            0.4490991532802582,
+            0.4491061568260193,
+            0.4491010308265686,
+            0.44909900426864624,
+            0.44908761978149414,
+            0.44907647371292114,
+            0.4490911662578583,
+            0.44909435510635376,
+            0.4490806758403778,
+            0.44909989833831787,
+            0.4490649104118347,
+            0.44905808568000793,
+            0.4490656554698944
+          ],
+          "digest": "4a846f963f1500a6467b2b1a05c982e5c4ed0a88a1d367a14050ebee10c254bb",
+          "numpyGap": 1.1920928955078125e-07
+        },
+        {
+          "parameters": 30,
+          "seed": 8261,
+          "loss": [
+            0.47664082050323486,
+            0.4653896689414978,
+            0.45867690443992615,
+            0.4551219940185547,
+            0.45353832840919495,
+            0.4523991048336029,
+            0.45177051424980164,
+            0.4513531029224396,
+            0.4509521424770355,
+            0.4506806433200836,
+            0.45050883293151855,
+            0.4502895772457123,
+            0.45026564598083496,
+            0.44997450709342957,
+            0.4498347342014313,
+            0.4498298168182373,
+            0.44971007108688354,
+            0.4497033655643463,
+            0.44958770275115967,
+            0.449577271938324,
+            0.4494742751121521,
+            0.44945812225341797,
+            0.4493587613105774,
+            0.4493600130081177,
+            0.44929608702659607,
+            0.4492379128932953,
+            0.4492652118206024,
+            0.4492429494857788,
+            0.4493103325366974,
+            0.44924500584602356,
+            0.4491231143474579,
+            0.44911447167396545,
+            0.44909921288490295,
+            0.4491172134876251,
+            0.4491061270236969,
+            0.4490875005722046,
+            0.4490903913974762,
+            0.4490800201892853,
+            0.4490918219089508,
+            0.4490760564804077,
+            0.4490630328655243,
+            0.449065238237381,
+            0.44906795024871826,
+            0.44909799098968506,
+            0.44906583428382874
+          ],
+          "digest": "ddab12edd3d6bc9d4fc80291876542b873b8a2008cbe52fc67500de5692f4799",
+          "numpyGap": 2.384185791015625e-07
+        }
+      ],
+      "confidence": [
+        {
+          "parameters": 110,
+          "seed": 1023,
+          "loss": [
+            0.46745070815086365,
+            0.4575819671154022,
+            0.4529089033603668,
+            0.45019808411598206,
+            0.44753727316856384,
+            0.4459315538406372,
+            0.4446694850921631,
+            0.4437057375907898,
+            0.44211047887802124,
+            0.4414275884628296,
+            0.4405283033847809,
+            0.44013309478759766,
+            0.43902337551116943,
+            0.4383705258369446,
+            0.4379405975341797,
+            0.43823137879371643,
+            0.4368920922279358,
+            0.43651413917541504,
+            0.4353261888027191,
+            0.43515151739120483,
+            0.4349736273288727,
+            0.43451690673828125,
+            0.43412765860557556,
+            0.4338098466396332,
+            0.43349865078926086,
+            0.433016836643219,
+            0.43382522463798523,
+            0.4330422878265381,
+            0.4328416883945465,
+            0.4323675036430359,
+            0.43191802501678467,
+            0.4318917393684387,
+            0.43174073100090027,
+            0.4317392408847809,
+            0.4316178560256958,
+            0.43162626028060913,
+            0.4315229058265686,
+            0.4314447045326233,
+            0.4314154088497162,
+            0.4314460754394531,
+            0.431263267993927,
+            0.4313914179801941,
+            0.431275337934494,
+            0.43109968304634094,
+            0.43106433749198914
+          ],
+          "digest": "0702e4d4ae54e2814b4be83549412a4545e8947da00513ac910db60ed60dd502",
+          "numpyGap": 2.384185791015625e-07
+        },
+        {
+          "parameters": 110,
+          "seed": 8261,
+          "loss": [
+            0.4700498878955841,
+            0.4591517746448517,
+            0.4557555019855499,
+            0.4513239562511444,
+            0.4491185247898102,
+            0.44721660017967224,
+            0.44587501883506775,
+            0.4451090693473816,
+            0.4435538649559021,
+            0.44233453273773193,
+            0.44142502546310425,
+            0.44052913784980774,
+            0.4398886263370514,
+            0.43892529606819153,
+            0.43875497579574585,
+            0.43778589367866516,
+            0.4373112618923187,
+            0.4371348023414612,
+            0.4363497197628021,
+            0.4359993040561676,
+            0.43549638986587524,
+            0.43503016233444214,
+            0.4348725974559784,
+            0.4347105026245117,
+            0.43418747186660767,
+            0.43386727571487427,
+            0.4339512884616852,
+            0.4333350360393524,
+            0.43316540122032166,
+            0.4327564835548401,
+            0.4324056804180145,
+            0.4322994351387024,
+            0.4322126805782318,
+            0.43218156695365906,
+            0.43216168880462646,
+            0.4320228397846222,
+            0.43198102712631226,
+            0.4318636953830719,
+            0.43185633420944214,
+            0.4317947030067444,
+            0.4316868782043457,
+            0.43166565895080566,
+            0.4315797686576843,
+            0.4316921830177307,
+            0.43155479431152344
+          ],
+          "digest": "dfca4d7ed388ee0a7c075c470a2116ef78f6a44884fe9c8bc6aa3347481f780d",
+          "numpyGap": 2.384185791015625e-07
+        }
+      ]
+    },
+    "support": {
+      "portrait": {
+        "images": 605,
+        "regions": 640,
+        "active": 438,
+        "groups": 281,
+        "classActive": {
+          "tree": 284,
+          "building": 154
+        },
+        "support": {
+          "protocol": "c56af4f2c028b6a6fdc89b09133db492abb765db881f1a9babc712b6f03ef910",
+          "members": "87862115650d510d990db7530ee222ac4e3dd261545c8edbf6d5196ac32da356",
+          "count": 605,
+          "digest": "d67e30df0fdcb0b01cd9374b58eaa451053d53bbce727d8d9a995d48d264fc2c",
+          "provider": [
+            "cpu"
+          ]
+        },
+        "assigned": {
+          "tree": 320,
+          "building": 320
+        }
+      },
+      "ade": {
+        "images": 300,
+        "regions": 403,
+        "active": 386,
+        "groups": 289,
+        "classActive": {
+          "tree": 192,
+          "building": 194
+        },
+        "support": {
+          "protocol": "c56af4f2c028b6a6fdc89b09133db492abb765db881f1a9babc712b6f03ef910",
+          "members": "c649b5346f7a1df38ac6dde08b5c237971589fe0bb77f8224bf14887939452a8",
+          "count": 900,
+          "digest": "245fdbb8bbee15e00423793404f43856ddef7b6deba41a2305f4da834691c4d8",
+          "provider": "eous-cuda"
+        }
+      }
+    },
+    "device": {
+      "provider": "cuda",
+      "torch": "2.10.0+cu128",
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "reservedMiB": 66,
+      "peakMiB": 65
+    }
+  },
+  "development": {
+    "tree": {
+      "affine-0.65": {
+        "mode": "affine",
+        "strength": 0.65,
+        "sets": {
+          "portrait": {
+            "regions": 120,
+            "groups": 70,
+            "covered": 102,
+            "use": 118,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 5.278658690243409,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 14.745415213173533,
+                "targetGain": [
+                  22.326045541136274,
+                  11.068260422281895,
+                  17.74855751982858,
+                  19.924142892054263,
+                  2.6600696905666465
+                ],
+                "pinballGain": 13.67922931397004,
+                "referenceMAE": [
+                  25.350385936992303,
+                  23.866182263239295,
+                  18.567261648078933,
+                  12.556378214776881,
+                  33.389192482634044
+                ],
+                "referencePinball": [
+                  11.1855463061045,
+                  10.169710983422766,
+                  7.987950989791534,
+                  5.60161748691118,
+                  14.621224463540209
+                ],
+                "referenceCoverage": [
+                  0.49166666666666664,
+                  0.4166666666666667,
+                  0.44166666666666665,
+                  0.4666666666666667,
+                  0.6
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 5.278658690243409,
+                "targetGain": [
+                  11.532929902380861,
+                  1.8836362815202623,
+                  0.4355677511847289,
+                  10.194795202432495,
+                  2.346364313698701
+                ],
+                "pinballGain": 5.189832730202784,
+                "referenceMAE": [
+                  22.257600716422413,
+                  21.63208077949791,
+                  15.338650750749691,
+                  11.196040919746675,
+                  33.28193207048996
+                ],
+                "referencePinball": [
+                  9.969085871440639,
+                  9.264608712221872,
+                  6.662273305677605,
+                  5.101215216810378,
+                  14.684854533156535
+                ],
+                "referenceCoverage": [
+                  0.6083333333333333,
+                  0.5166666666666667,
+                  0.5166666666666667,
+                  0.49166666666666664,
+                  0.625
+                ],
+                "paired95": [
+                  1.838,
+                  8.736
+                ],
+                "luma95": [
+                  3.651,
+                  18.857
+                ]
+              },
+              "midpoint": {
+                "meanGain": 6.516381696357248,
+                "targetGain": [
+                  12.711627436712735,
+                  5.370011657965701,
+                  7.682957710776539,
+                  8.682162796853454,
+                  -1.864851120522193
+                ],
+                "pinballGain": 5.996460240005111,
+                "referenceMAE": [
+                  22.558155971540373,
+                  22.42905386479861,
+                  16.54281826617328,
+                  11.010584333956947,
+                  31.906016978343892
+                ],
+                "referencePinball": [
+                  10.062450730920581,
+                  9.575671069374298,
+                  7.158259472310219,
+                  4.943753101083764,
+                  14.110955636120663
+                ],
+                "referenceCoverage": [
+                  0.5666666666666667,
+                  0.43333333333333335,
+                  0.48333333333333334,
+                  0.5166666666666667,
+                  0.6416666666666667
+                ]
+              }
+            },
+            "MAE": [
+              19.690647227845595,
+              21.224611057487518,
+              15.271840534612572,
+              10.054627477197963,
+              32.50101669347854
+            ],
+            "pinball": [
+              8.95224235398144,
+              9.099107905429976,
+              6.576606739455328,
+              4.559017270949572,
+              14.384083163676417
+            ],
+            "coverage": [
+              0.6333333333333333,
+              0.525,
+              0.49166666666666664,
+              0.55,
+              0.625
+            ]
+          },
+          "ade": {
+            "regions": 63,
+            "groups": 63,
+            "covered": 54,
+            "use": 61,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 7.622613281430501,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 25.39113590824786,
+                "targetGain": [
+                  34.21822535922288,
+                  15.785742495740907,
+                  14.09450339071282,
+                  37.46607238731484
+                ],
+                "pinballGain": 24.333547699648832,
+                "referenceMAE": [
+                  28.720209715086238,
+                  18.63522666585731,
+                  17.198591918647075,
+                  15.470524144504655
+                ],
+                "referencePinball": [
+                  12.77837743069026,
+                  8.232616197036842,
+                  7.321513180902215,
+                  6.759876404468375
+                ],
+                "referenceCoverage": [
+                  0.47619047619047616,
+                  0.5079365079365079,
+                  0.4126984126984127,
+                  0.30158730158730157
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 7.622613281430501,
+                "targetGain": [
+                  8.981549528815524,
+                  6.698424423877968,
+                  3.2195102282338794,
+                  11.590968944794632
+                ],
+                "pinballGain": 6.726559450323178,
+                "referenceMAE": [
+                  20.75696030127192,
+                  16.82020659777985,
+                  15.266027101496125,
+                  10.942690191668957
+                ],
+                "referencePinball": [
+                  9.41409673000097,
+                  7.364964646340929,
+                  6.450359475356666,
+                  4.8777489282668745
+                ],
+                "referenceCoverage": [
+                  0.6349206349206349,
+                  0.5714285714285714,
+                  0.5238095238095238,
+                  0.3968253968253968
+                ],
+                "paired95": [
+                  2.372,
+                  12.056
+                ],
+                "luma95": [
+                  -1.581,
+                  17.351
+                ]
+              },
+              "midpoint": {
+                "meanGain": 14.806513894071813,
+                "targetGain": [
+                  20.361976882810474,
+                  10.321214426864444,
+                  4.611693910535042,
+                  23.931170356077292
+                ],
+                "pinballGain": 13.297577487355072,
+                "referenceMAE": [
+                  23.72317002813535,
+                  17.49969925505841,
+                  15.488833383477239,
+                  12.717858832734679
+                ],
+                "referencePinball": [
+                  10.468885215140483,
+                  7.6842257997730306,
+                  6.636431676216351,
+                  5.5236843858738105
+                ],
+                "referenceCoverage": [
+                  0.5714285714285714,
+                  0.6031746031746031,
+                  0.47619047619047616,
+                  0.36507936507936506
+                ]
+              }
+            },
+            "MAE": [
+              18.892663631136607,
+              15.693517770887432,
+              14.774535797518501,
+              9.67432636982752
+            ],
+            "pinball": [
+              8.556574548829266,
+              7.019241323509351,
+              6.304377564098042,
+              4.3490008975479055
+            ],
+            "coverage": [
+              0.6666666666666666,
+              0.6031746031746031,
+              0.5555555555555556,
+              0.4444444444444444
+            ]
+          }
+        },
+        "score": 5.278658690243409,
+        "passed": true
+      },
+      "affine-1.00": {
+        "mode": "affine",
+        "strength": 1,
+        "sets": {
+          "portrait": {
+            "regions": 120,
+            "groups": 70,
+            "covered": 102,
+            "use": 118,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 5.759946524514048,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 15.14270052497686,
+                "targetGain": [
+                  23.37382145539969,
+                  11.286611584344264,
+                  17.09308044308646,
+                  23.18259300782588,
+                  0.7773961342280034
+                ],
+                "pinballGain": 14.062876638031938,
+                "referenceMAE": [
+                  25.350385936992303,
+                  23.866182263239295,
+                  18.567261648078933,
+                  12.556378214776881,
+                  33.389192482634044
+                ],
+                "referencePinball": [
+                  11.1855463061045,
+                  10.169710983422766,
+                  7.987950989791534,
+                  5.60161748691118,
+                  14.621224463540209
+                ],
+                "referenceCoverage": [
+                  0.49166666666666664,
+                  0.4166666666666667,
+                  0.44166666666666665,
+                  0.4666666666666667,
+                  0.6
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 5.759946524514048,
+                "targetGain": [
+                  12.726298592046714,
+                  2.1245381477942415,
+                  -0.3578797681542234,
+                  13.849152340003368,
+                  0.45762331088013974
+                ],
+                "pinballGain": 5.6097167932201755,
+                "referenceMAE": [
+                  22.257600716422413,
+                  21.63208077949791,
+                  15.338650750749691,
+                  11.196040919746675,
+                  33.28193207048996
+                ],
+                "referencePinball": [
+                  9.969085871440639,
+                  9.264608712221872,
+                  6.662273305677605,
+                  5.101215216810378,
+                  14.684854533156535
+                ],
+                "referenceCoverage": [
+                  0.6083333333333333,
+                  0.5166666666666667,
+                  0.5166666666666667,
+                  0.49166666666666664,
+                  0.625
+                ],
+                "paired95": [
+                  0.73,
+                  10.671
+                ],
+                "luma95": [
+                  1.308,
+                  22.615
+                ]
+              },
+              "midpoint": {
+                "meanGain": 7.000349113909623,
+                "targetGain": [
+                  13.88909619061145,
+                  5.602353541960614,
+                  6.947265992934559,
+                  12.398072035333275,
+                  -3.835042191291782
+                ],
+                "pinballGain": 6.443293647989353,
+                "referenceMAE": [
+                  22.558155971540373,
+                  22.42905386479861,
+                  16.54281826617328,
+                  11.010584333956947,
+                  31.906016978343892
+                ],
+                "referencePinball": [
+                  10.062450730920581,
+                  9.575671069374298,
+                  7.158259472310219,
+                  4.943753101083764,
+                  14.110955636120663
+                ],
+                "referenceCoverage": [
+                  0.5666666666666667,
+                  0.43333333333333335,
+                  0.48333333333333334,
+                  0.5166666666666667,
+                  0.6416666666666667
+                ]
+              }
+            },
+            "MAE": [
+              19.42503198982497,
+              21.172498971175813,
+              15.39354467849446,
+              9.645484156721844,
+              33.1296261910241
+            ],
+            "pinball": [
+              8.77876654943651,
+              9.062190568077657,
+              6.691031706914065,
+              4.423533781805413,
+              14.527641427028897
+            ],
+            "coverage": [
+              0.6166666666666667,
+              0.525,
+              0.4666666666666667,
+              0.5666666666666667,
+              0.625
+            ]
+          },
+          "ade": {
+            "regions": 63,
+            "groups": 63,
+            "covered": 54,
+            "use": 61,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 8.116930813207912,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 25.790540844421866,
+                "targetGain": [
+                  33.769538744746974,
+                  17.1340893341267,
+                  13.685394544004259,
+                  38.57314075480953
+                ],
+                "pinballGain": 24.726412478297533,
+                "referenceMAE": [
+                  28.720209715086238,
+                  18.63522666585731,
+                  17.198591918647075,
+                  15.470524144504655
+                ],
+                "referencePinball": [
+                  12.77837743069026,
+                  8.232616197036842,
+                  7.321513180902215,
+                  6.759876404468375
+                ],
+                "referenceCoverage": [
+                  0.47619047619047616,
+                  0.5079365079365079,
+                  0.4126984126984127,
+                  0.30158730158730157
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 8.116930813207912,
+                "targetGain": [
+                  8.3607277188268,
+                  8.19226748766222,
+                  2.7586112623097736,
+                  13.156116784032857
+                ],
+                "pinballGain": 7.281261330958843,
+                "referenceMAE": [
+                  20.75696030127192,
+                  16.82020659777985,
+                  15.266027101496125,
+                  10.942690191668957
+                ],
+                "referencePinball": [
+                  9.41409673000097,
+                  7.364964646340929,
+                  6.450359475356666,
+                  4.8777489282668745
+                ],
+                "referenceCoverage": [
+                  0.6349206349206349,
+                  0.5714285714285714,
+                  0.5238095238095238,
+                  0.3968253968253968
+                ],
+                "paired95": [
+                  0.046,
+                  14.866
+                ],
+                "luma95": [
+                  -8.531,
+                  20.772
+                ]
+              },
+              "midpoint": {
+                "meanGain": 15.252777753854332,
+                "targetGain": [
+                  19.818779087203197,
+                  11.757053328510047,
+                  4.157424958791078,
+                  25.277853640913005
+                ],
+                "pinballGain": 13.777845920798704,
+                "referenceMAE": [
+                  23.72317002813535,
+                  17.49969925505841,
+                  15.488833383477239,
+                  12.717858832734679
+                ],
+                "referencePinball": [
+                  10.468885215140483,
+                  7.6842257997730306,
+                  6.636431676216351,
+                  5.5236843858738105
+                ],
+                "referenceCoverage": [
+                  0.5714285714285714,
+                  0.6031746031746031,
+                  0.47619047619047616,
+                  0.36507936507936506
+                ]
+              }
+            },
+            "MAE": [
+              19.021527367777605,
+              15.442250281312317,
+              14.84489675856699,
+              9.50305709073808
+            ],
+            "pinball": [
+              8.520108680740561,
+              6.93271629802305,
+              6.400956625732528,
+              4.24393902893076
+            ],
+            "coverage": [
+              0.6349206349206349,
+              0.6031746031746031,
+              0.5396825396825397,
+              0.4444444444444444
+            ]
+          }
+        },
+        "score": 5.759946524514048,
+        "passed": true
+      },
+      "confidence-0.65": {
+        "mode": "confidence",
+        "strength": 0.65,
+        "sets": {
+          "portrait": {
+            "regions": 120,
+            "groups": 70,
+            "covered": 102,
+            "use": 118,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 8.023691724982445,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 17.07873410966611,
+                "targetGain": [
+                  25.532588536057222,
+                  11.983365769942866,
+                  24.418872211198238,
+                  20.868140419361993,
+                  2.59070361177024
+                ],
+                "pinballGain": 15.67566991233627,
+                "referenceMAE": [
+                  25.350385936992303,
+                  23.866182263239295,
+                  18.567261648078933,
+                  12.556378214776881,
+                  33.389192482634044
+                ],
+                "referencePinball": [
+                  11.1855463061045,
+                  10.169710983422766,
+                  7.987950989791534,
+                  5.60161748691118,
+                  14.621224463540209
+                ],
+                "referenceCoverage": [
+                  0.49166666666666664,
+                  0.4166666666666667,
+                  0.44166666666666665,
+                  0.4666666666666667,
+                  0.6
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 8.023691724982445,
+                "targetGain": [
+                  15.185035242954637,
+                  2.8932511789480087,
+                  8.509907545617567,
+                  11.253489974241004,
+                  2.276774683151006
+                ],
+                "pinballGain": 7.505961154169187,
+                "referenceMAE": [
+                  22.257600716422413,
+                  21.63208077949791,
+                  15.338650750749691,
+                  11.196040919746675,
+                  33.28193207048996
+                ],
+                "referencePinball": [
+                  9.969085871440639,
+                  9.264608712221872,
+                  6.662273305677605,
+                  5.101215216810378,
+                  14.684854533156535
+                ],
+                "referenceCoverage": [
+                  0.6083333333333333,
+                  0.5166666666666667,
+                  0.5166666666666667,
+                  0.49166666666666664,
+                  0.625
+                ],
+                "paired95": [
+                  4.659,
+                  11.673
+                ],
+                "luma95": [
+                  7.488,
+                  22.785
+                ]
+              },
+              "midpoint": {
+                "meanGain": 9.129926415466988,
+                "targetGain": [
+                  16.315073682379165,
+                  6.3437518410778715,
+                  15.169558612566803,
+                  9.758689675643561,
+                  -1.9374417343324568
+                ],
+                "pinballGain": 8.213525873417336,
+                "referenceMAE": [
+                  22.558155971540373,
+                  22.42905386479861,
+                  16.54281826617328,
+                  11.010584333956947,
+                  31.906016978343892
+                ],
+                "referencePinball": [
+                  10.062450730920581,
+                  9.575671069374298,
+                  7.158259472310219,
+                  4.943753101083764,
+                  14.110955636120663
+                ],
+                "referenceCoverage": [
+                  0.5666666666666667,
+                  0.43333333333333335,
+                  0.48333333333333334,
+                  0.5166666666666667,
+                  0.6416666666666667
+                ]
+              }
+            },
+            "MAE": [
+              18.877776203397545,
+              21.006210347314102,
+              14.033345753115718,
+              9.936095577331063,
+              32.524177467045526
+            ],
+            "pinball": [
+              8.634864875413376,
+              9.026501104786862,
+              6.125827209159188,
+              4.524581636787706,
+              14.358806821248098
+            ],
+            "coverage": [
+              0.6416666666666667,
+              0.55,
+              0.6,
+              0.5416666666666666,
+              0.6333333333333333
+            ]
+          },
+          "ade": {
+            "regions": 63,
+            "groups": 63,
+            "covered": 54,
+            "use": 61,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 9.502749622804135,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 26.986077280773983,
+                "targetGain": [
+                  35.42821772484639,
+                  14.801040713075441,
+                  20.236020097348916,
+                  37.4790305878252
+                ],
+                "pinballGain": 25.858888776786337,
+                "referenceMAE": [
+                  28.720209715086238,
+                  18.63522666585731,
+                  17.198591918647075,
+                  15.470524144504655
+                ],
+                "referencePinball": [
+                  12.77837743069026,
+                  8.232616197036842,
+                  7.321513180902215,
+                  6.759876404468375
+                ],
+                "referenceCoverage": [
+                  0.47619047619047616,
+                  0.5079365079365079,
+                  0.4126984126984127,
+                  0.30158730158730157
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 9.502749622804135,
+                "targetGain": [
+                  10.655746231510532,
+                  5.6074663068316095,
+                  10.138497001723612,
+                  11.609288951150788
+                ],
+                "pinballGain": 8.526805677359311,
+                "referenceMAE": [
+                  20.75696030127192,
+                  16.82020659777985,
+                  15.266027101496125,
+                  10.942690191668957
+                ],
+                "referencePinball": [
+                  9.41409673000097,
+                  7.364964646340929,
+                  6.450359475356666,
+                  4.8777489282668745
+                ],
+                "referenceCoverage": [
+                  0.6349206349206349,
+                  0.5714285714285714,
+                  0.5238095238095238,
+                  0.3968253968253968
+                ],
+                "paired95": [
+                  4.685,
+                  14.379
+                ],
+                "luma95": [
+                  0.491,
+                  18.968
+                ]
+              },
+              "midpoint": {
+                "meanGain": 16.619385769280807,
+                "targetGain": [
+                  21.82684158905108,
+                  9.272616925227927,
+                  11.431151321166343,
+                  23.946933241677883
+                ],
+                "pinballGain": 15.024201139422763,
+                "referenceMAE": [
+                  23.72317002813535,
+                  17.49969925505841,
+                  15.488833383477239,
+                  12.717858832734679
+                ],
+                "referencePinball": [
+                  10.468885215140483,
+                  7.6842257997730306,
+                  6.636431676216351,
+                  5.5236843858738105
+                ],
+                "referenceCoverage": [
+                  0.5714285714285714,
+                  0.6031746031746031,
+                  0.47619047619047616,
+                  0.36507936507936506
+                ]
+              }
+            },
+            "MAE": [
+              18.545151286193,
+              15.877019180069878,
+              13.718281401528627,
+              9.672321668288872
+            ],
+            "pinball": [
+              8.341102394618595,
+              7.106839479581908,
+              5.8688837914397505,
+              4.380702106282501
+            ],
+            "coverage": [
+              0.6666666666666666,
+              0.6190476190476191,
+              0.5714285714285714,
+              0.4444444444444444
+            ]
+          }
+        },
+        "score": 8.023691724982445,
+        "passed": true
+      },
+      "confidence-1.00": {
+        "mode": "confidence",
+        "strength": 1,
+        "sets": {
+          "portrait": {
+            "regions": 120,
+            "groups": 70,
+            "covered": 102,
+            "use": 118,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 9.504058320434202,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 18.313858433176975,
+                "targetGain": [
+                  27.196810036753416,
+                  12.563537779566648,
+                  27.181038436525185,
+                  23.826152489611808,
+                  0.8017534234278312
+                ],
+                "pinballGain": 17.017778416975172,
+                "referenceMAE": [
+                  25.350385936992303,
+                  23.866182263239295,
+                  18.567261648078933,
+                  12.556378214776881,
+                  33.389192482634044
+                ],
+                "referencePinball": [
+                  11.1855463061045,
+                  10.169710983422766,
+                  7.987950989791534,
+                  5.60161748691118,
+                  14.621224463540209
+                ],
+                "referenceCoverage": [
+                  0.49166666666666664,
+                  0.4166666666666667,
+                  0.44166666666666665,
+                  0.4666666666666667,
+                  0.6
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 9.504058320434202,
+                "targetGain": [
+                  17.080507170266223,
+                  3.533341749376828,
+                  11.853478232147818,
+                  14.570905352066566,
+                  0.48205909831358085
+                ],
+                "pinballGain": 9.055027356503592,
+                "referenceMAE": [
+                  22.257600716422413,
+                  21.63208077949791,
+                  15.338650750749691,
+                  11.196040919746675,
+                  33.28193207048996
+                ],
+                "referencePinball": [
+                  9.969085871440639,
+                  9.264608712221872,
+                  6.662273305677605,
+                  5.101215216810378,
+                  14.684854533156535
+                ],
+                "referenceCoverage": [
+                  0.6083333333333333,
+                  0.5166666666666667,
+                  0.5166666666666667,
+                  0.49166666666666664,
+                  0.625
+                ],
+                "paired95": [
+                  4.557,
+                  14.522
+                ],
+                "luma95": [
+                  6.048,
+                  27.425
+                ]
+              },
+              "midpoint": {
+                "meanGain": 10.547713205426565,
+                "targetGain": [
+                  18.18529114964531,
+                  6.961098030051193,
+                  18.26974760067901,
+                  13.131981881706157,
+                  -3.809552634948843
+                ],
+                "pinballGain": 9.72592855215293,
+                "referenceMAE": [
+                  22.558155971540373,
+                  22.42905386479861,
+                  16.54281826617328,
+                  11.010584333956947,
+                  31.906016978343892
+                ],
+                "referencePinball": [
+                  10.062450730920581,
+                  9.575671069374298,
+                  7.158259472310219,
+                  4.943753101083764,
+                  14.110955636120663
+                ],
+                "referenceCoverage": [
+                  0.5666666666666667,
+                  0.43333333333333335,
+                  0.48333333333333334,
+                  0.5166666666666667,
+                  0.6416666666666667
+                ]
+              }
+            },
+            "MAE": [
+              18.455889630124656,
+              20.867745438056993,
+              13.520487122904399,
+              9.564676394151745,
+              33.121493488849616
+            ],
+            "pinball": [
+              8.33160921630169,
+              8.977471861041849,
+              5.952671592352294,
+              4.398044695580934,
+              14.49176527054231
+            ],
+            "coverage": [
+              0.6333333333333333,
+              0.5333333333333333,
+              0.5833333333333334,
+              0.5916666666666667,
+              0.625
+            ]
+          },
+          "ade": {
+            "regions": 63,
+            "groups": 63,
+            "covered": 54,
+            "use": 61,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 10.433931882002584,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 27.699964813830416,
+                "targetGain": [
+                  37.03137903836353,
+                  16.07698784084537,
+                  19.796572988974106,
+                  37.89491938713866
+                ],
+                "pinballGain": 26.888427377487105,
+                "referenceMAE": [
+                  28.720209715086238,
+                  18.63522666585731,
+                  17.198591918647075,
+                  15.470524144504655
+                ],
+                "referencePinball": [
+                  12.77837743069026,
+                  8.232616197036842,
+                  7.321513180902215,
+                  6.759876404468375
+                ],
+                "referenceCoverage": [
+                  0.47619047619047616,
+                  0.5079365079365079,
+                  0.4126984126984127,
+                  0.30158730158730157
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 10.433931882002584,
+                "targetGain": [
+                  12.873948148508186,
+                  7.021097215668403,
+                  9.643419177184231,
+                  12.197262986649516
+                ],
+                "pinballGain": 9.913090126739899,
+                "referenceMAE": [
+                  20.75696030127192,
+                  16.82020659777985,
+                  15.266027101496125,
+                  10.942690191668957
+                ],
+                "referencePinball": [
+                  9.41409673000097,
+                  7.364964646340929,
+                  6.450359475356666,
+                  4.8777489282668745
+                ],
+                "referenceCoverage": [
+                  0.6349206349206349,
+                  0.5714285714285714,
+                  0.5238095238095238,
+                  0.3968253968253968
+                ],
+                "paired95": [
+                  3.402,
+                  17.14
+                ],
+                "luma95": [
+                  -2.879,
+                  26.006
+                ]
+              },
+              "midpoint": {
+                "meanGain": 17.448770748668625,
+                "targetGain": [
+                  23.76769220373366,
+                  10.631358215182896,
+                  10.94319517239466,
+                  24.452837403363283
+                ],
+                "pinballGain": 16.266740438228382,
+                "referenceMAE": [
+                  23.72317002813535,
+                  17.49969925505841,
+                  15.488833383477239,
+                  12.717858832734679
+                ],
+                "referencePinball": [
+                  10.468885215140483,
+                  7.6842257997730306,
+                  6.636431676216351,
+                  5.5236843858738105
+                ],
+                "referenceCoverage": [
+                  0.5714285714285714,
+                  0.6031746031746031,
+                  0.47619047619047616,
+                  0.36507936507936506
+                ]
+              }
+            },
+            "MAE": [
+              18.084719994879745,
+              15.639243540673457,
+              13.793860116396305,
+              9.607981491176792
+            ],
+            "pinball": [
+              8.040971075138048,
+              7.049544357385381,
+              5.895573671934978,
+              4.2834951830502535
+            ],
+            "coverage": [
+              0.6349206349206349,
+              0.6190476190476191,
+              0.5714285714285714,
+              0.4603174603174603
+            ]
+          }
+        },
+        "score": 9.504058320434202,
+        "passed": true
+      }
+    },
+    "building": {
+      "affine-0.65": {
+        "mode": "affine",
+        "strength": 0.65,
+        "sets": {
+          "portrait": {
+            "regions": 136,
+            "groups": 79,
+            "covered": 78,
+            "use": 134,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 5.11559352881318,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 7.308856815055198,
+                "targetGain": [
+                  11.117360697752721,
+                  6.44251729538291,
+                  -3.7717150765992136,
+                  20.839786975108233,
+                  1.9163341836313408
+                ],
+                "pinballGain": 6.619030557707572,
+                "referenceMAE": [
+                  23.263201158448155,
+                  33.16623407392218,
+                  18.806920288652478,
+                  12.260411289078991,
+                  33.344498062200294
+                ],
+                "referencePinball": [
+                  10.305369726546825,
+                  14.516629709847988,
+                  8.183761378896396,
+                  5.436401975954002,
+                  14.666225947612437
+                ],
+                "referenceCoverage": [
+                  0.4852941176470588,
+                  0.5220588235294118,
+                  0.5073529411764706,
+                  0.49264705882352944,
+                  0.5220588235294118
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 5.888552700479869,
+                "targetGain": [
+                  13.023064929795936,
+                  4.884427150128479,
+                  -3.2411536640553518,
+                  11.403450784377323,
+                  3.3729743021529535
+                ],
+                "pinballGain": 5.566591183371483,
+                "referenceMAE": [
+                  23.77290848330093,
+                  32.62293731485893,
+                  18.903569985404378,
+                  10.954566267070152,
+                  33.847162128061626
+                ],
+                "referencePinball": [
+                  10.47467725589367,
+                  14.206288315581283,
+                  8.355960777331749,
+                  4.950058127578473,
+                  14.864678466708622
+                ],
+                "referenceCoverage": [
+                  0.5220588235294118,
+                  0.5367647058823529,
+                  0.5147058823529411,
+                  0.5,
+                  0.5147058823529411
+                ],
+                "paired95": [
+                  2.693,
+                  9.124
+                ],
+                "luma95": [
+                  3.242,
+                  22.046
+                ]
+              },
+              "midpoint": {
+                "meanGain": 5.11559352881318,
+                "targetGain": [
+                  10.527026047209597,
+                  4.388040363395018,
+                  -4.815456819549957,
+                  14.075438435579501,
+                  1.4029196174317415
+                ],
+                "pinballGain": 4.525091832919526,
+                "referenceMAE": [
+                  23.109712645440496,
+                  32.453569433590964,
+                  18.619642874068404,
+                  11.295219338287076,
+                  33.17086664287913
+                ],
+                "referencePinball": [
+                  10.218765573672238,
+                  14.218494428048738,
+                  8.154354674146235,
+                  5.040339513428189,
+                  14.533412568711768
+                ],
+                "referenceCoverage": [
+                  0.5147058823529411,
+                  0.5367647058823529,
+                  0.5073529411764706,
+                  0.5147058823529411,
+                  0.5441176470588235
+                ]
+              }
+            },
+            "MAE": [
+              20.676947175819684,
+              31.029493707482565,
+              19.51626373662358,
+              9.705367694162808,
+              32.70550604747406
+            ],
+            "pinball": [
+              9.157919696377393,
+              13.546198164469072,
+              8.599639683201275,
+              4.4932512738548835,
+              14.22497083290452
+            ],
+            "coverage": [
+              0.5808823529411765,
+              0.5294117647058824,
+              0.5,
+              0.5661764705882353,
+              0.5441176470588235
+            ]
+          },
+          "ade": {
+            "regions": 69,
+            "groups": 69,
+            "covered": 67,
+            "use": 68,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 15.45011767338204,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 29.638777155187416,
+                "targetGain": [
+                  43.303420276189875,
+                  24.36439718007768,
+                  14.735183366813697,
+                  36.15210779766841
+                ],
+                "pinballGain": 29.402906810564744,
+                "referenceMAE": [
+                  31.420020865852496,
+                  27.651572720534375,
+                  24.17622001096406,
+                  16.303219424218707
+                ],
+                "referencePinball": [
+                  14.037269315784627,
+                  11.927428627715633,
+                  10.736560170838857,
+                  7.453373266410747
+                ],
+                "referenceCoverage": [
+                  0.391304347826087,
+                  0.5217391304347826,
+                  0.4927536231884058,
+                  0.36231884057971014
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 15.45011767338204,
+                "targetGain": [
+                  26.17021309055856,
+                  9.178182049024874,
+                  9.32057770864696,
+                  17.131497845297773
+                ],
+                "pinballGain": 15.364536095204695,
+                "referenceMAE": [
+                  24.128577265564008,
+                  23.02798401112694,
+                  22.732621294114573,
+                  12.561180295080415
+                ],
+                "referencePinball": [
+                  10.858473929109598,
+                  9.926821329883094,
+                  10.006682059805707,
+                  5.823426912792747
+                ],
+                "referenceCoverage": [
+                  0.5217391304347826,
+                  0.5362318840579711,
+                  0.5507246376811594,
+                  0.5072463768115942
+                ],
+                "paired95": [
+                  10.32,
+                  19.741
+                ],
+                "luma95": [
+                  14.17,
+                  34.931
+                ]
+              },
+              "midpoint": {
+                "meanGain": 20.860255126292692,
+                "targetGain": [
+                  33.161971070077776,
+                  14.333146099213579,
+                  9.353779643426098,
+                  26.592123692453317
+                ],
+                "pinballGain": 20.61606069246764,
+                "referenceMAE": [
+                  26.652607003302556,
+                  24.41368249683484,
+                  22.74094780796807,
+                  14.180034196704616
+                ],
+                "referencePinball": [
+                  11.859929203955186,
+                  10.63195837077384,
+                  10.127692193407434,
+                  6.422052801638999
+                ],
+                "referenceCoverage": [
+                  0.4492753623188406,
+                  0.5507246376811594,
+                  0.5507246376811594,
+                  0.43478260869565216
+                ]
+              }
+            },
+            "MAE": [
+              17.81407717944584,
+              20.91443371636537,
+              20.6138096611842,
+              10.409261963484745
+            ],
+            "pinball": [
+              8.0575556667981,
+              9.01683298363429,
+              9.182277701868644,
+              4.760193151885255
+            ],
+            "coverage": [
+              0.6086956521739131,
+              0.6521739130434783,
+              0.5507246376811594,
+              0.5797101449275363
+            ]
+          }
+        },
+        "score": 5.11559352881318,
+        "passed": true
+      },
+      "affine-1.00": {
+        "mode": "affine",
+        "strength": 1,
+        "sets": {
+          "portrait": {
+            "regions": 136,
+            "groups": 79,
+            "covered": 78,
+            "use": 134,
+            "passed": false,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": false,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": false,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": false
+            },
+            "score": 4.54664190859514,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 6.766392167329585,
+                "targetGain": [
+                  13.96196949913402,
+                  6.83397395852473,
+                  -10.092806630754293,
+                  19.614394625097688,
+                  3.5144293846457786
+                ],
+                "pinballGain": 6.647987148972686,
+                "referenceMAE": [
+                  23.263201158448155,
+                  33.16623407392218,
+                  18.806920288652478,
+                  12.260411289078991,
+                  33.344498062200294
+                ],
+                "referencePinball": [
+                  10.305369726546825,
+                  14.516629709847988,
+                  8.183761378896396,
+                  5.436401975954002,
+                  14.666225947612437
+                ],
+                "referenceCoverage": [
+                  0.4852941176470588,
+                  0.5220588235294118,
+                  0.5073529411764706,
+                  0.49264705882352944,
+                  0.5220588235294118
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 5.3076961240001035,
+                "targetGain": [
+                  15.806683383974951,
+                  5.282403064873731,
+                  -9.52992690043648,
+                  10.03198487369289,
+                  4.9473361978954244
+                ],
+                "pinballGain": 5.590303431292091,
+                "referenceMAE": [
+                  23.77290848330093,
+                  32.62293731485893,
+                  18.903569985404378,
+                  10.954566267070152,
+                  33.847162128061626
+                ],
+                "referencePinball": [
+                  10.47467725589367,
+                  14.206288315581283,
+                  8.355960777331749,
+                  4.950058127578473,
+                  14.864678466708622
+                ],
+                "referenceCoverage": [
+                  0.5220588235294118,
+                  0.5367647058823529,
+                  0.5147058823529411,
+                  0.5,
+                  0.5147058823529411
+                ],
+                "paired95": [
+                  -0.194,
+                  10.271
+                ],
+                "luma95": [
+                  0.799,
+                  29.156
+                ]
+              },
+              "midpoint": {
+                "meanGain": 4.54664190859514,
+                "targetGain": [
+                  13.390527977281474,
+                  4.788093224949275,
+                  -11.200126267847143,
+                  12.74533463222134,
+                  3.009379976370752
+                ],
+                "pinballGain": 4.551810788646294,
+                "referenceMAE": [
+                  23.109712645440496,
+                  32.453569433590964,
+                  18.619642874068404,
+                  11.295219338287076,
+                  33.17086664287913
+                ],
+                "referencePinball": [
+                  10.218765573672238,
+                  14.218494428048738,
+                  8.154354674146235,
+                  5.040339513428189,
+                  14.533412568711768
+                ],
+                "referenceCoverage": [
+                  0.5147058823529411,
+                  0.5367647058823529,
+                  0.5073529411764706,
+                  0.5147058823529411,
+                  0.5441176470588235
+                ]
+              }
+            },
+            "MAE": [
+              20.015200108183432,
+              30.899662274286985,
+              20.705066386586267,
+              9.855605836179011,
+              32.17262922413968
+            ],
+            "pinball": [
+              8.801789820913037,
+              13.45431059441576,
+              9.019881906054414,
+              4.52935416473827,
+              13.952882849443592
+            ],
+            "coverage": [
+              0.5735294117647058,
+              0.4852941176470588,
+              0.47794117647058826,
+              0.6176470588235294,
+              0.5514705882352942
+            ]
+          },
+          "ade": {
+            "regions": 69,
+            "groups": 69,
+            "covered": 67,
+            "use": 68,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 20.124580099835228,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 33.42717458220118,
+                "targetGain": [
+                  48.130344657257815,
+                  25.743613307116718,
+                  18.390469915449504,
+                  41.44427044898068
+                ],
+                "pinballGain": 32.53397297826852,
+                "referenceMAE": [
+                  31.420020865852496,
+                  27.651572720534375,
+                  24.17622001096406,
+                  16.303219424218707
+                ],
+                "referencePinball": [
+                  14.037269315784627,
+                  11.927428627715633,
+                  10.736560170838857,
+                  7.453373266410747
+                ],
+                "referenceCoverage": [
+                  0.391304347826087,
+                  0.5217391304347826,
+                  0.4927536231884058,
+                  0.36231884057971014
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 20.124580099835228,
+                "targetGain": [
+                  32.45579151906779,
+                  10.834318991612902,
+                  13.207987376876273,
+                  24.000222511783953
+                ],
+                "pinballGain": 19.252729844621577,
+                "referenceMAE": [
+                  24.128577265564008,
+                  23.02798401112694,
+                  22.732621294114573,
+                  12.561180295080415
+                ],
+                "referencePinball": [
+                  10.858473929109598,
+                  9.926821329883094,
+                  10.006682059805707,
+                  5.823426912792747
+                ],
+                "referenceCoverage": [
+                  0.5217391304347826,
+                  0.5362318840579711,
+                  0.5507246376811594,
+                  0.5072463768115942
+                ],
+                "paired95": [
+                  12.141,
+                  26.752
+                ],
+                "luma95": [
+                  13.846,
+                  45.625
+                ]
+              },
+              "midpoint": {
+                "meanGain": 25.166007980229885,
+                "targetGain": [
+                  38.85229865237599,
+                  15.89528221035119,
+                  13.239765950996485,
+                  32.67668510719588
+                ],
+                "pinballGain": 24.210788886378673,
+                "referenceMAE": [
+                  26.652607003302556,
+                  24.41368249683484,
+                  22.74094780796807,
+                  14.180034196704616
+                ],
+                "referencePinball": [
+                  11.859929203955186,
+                  10.63195837077384,
+                  10.127692193407434,
+                  6.422052801638999
+                ],
+                "referenceCoverage": [
+                  0.4492753623188406,
+                  0.5507246376811594,
+                  0.5507246376811594,
+                  0.43478260869565216
+                ]
+              }
+            },
+            "MAE": [
+              16.297456531735367,
+              20.53305876602383,
+              19.730099543154832,
+              9.546469074154755
+            ],
+            "pinball": [
+              7.431363023195293,
+              9.045642281964236,
+              8.895270495591626,
+              4.340441740152011
+            ],
+            "coverage": [
+              0.6811594202898551,
+              0.6376811594202898,
+              0.5652173913043478,
+              0.6666666666666666
+            ]
+          }
+        },
+        "score": 4.54664190859514,
+        "passed": false
+      },
+      "confidence-0.65": {
+        "mode": "confidence",
+        "strength": 0.65,
+        "sets": {
+          "portrait": {
+            "regions": 136,
+            "groups": 79,
+            "covered": 78,
+            "use": 134,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 7.3088474699968105,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 9.47392729343638,
+                "targetGain": [
+                  13.897310921936345,
+                  6.689462756000486,
+                  2.732468232390828,
+                  21.39872857908294,
+                  2.6516659777713003
+                ],
+                "pinballGain": 8.80443832120542,
+                "referenceMAE": [
+                  23.263201158448155,
+                  33.16623407392218,
+                  18.806920288652478,
+                  12.260411289078991,
+                  33.344498062200294
+                ],
+                "referencePinball": [
+                  10.305369726546825,
+                  14.516629709847988,
+                  8.183761378896396,
+                  5.436401975954002,
+                  14.666225947612437
+                ],
+                "referenceCoverage": [
+                  0.4852941176470588,
+                  0.5220588235294118,
+                  0.5073529411764706,
+                  0.49264705882352944,
+                  0.5220588235294118
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 8.047015712267806,
+                "targetGain": [
+                  15.743411130644013,
+                  5.13548519776188,
+                  3.229775220245701,
+                  12.02902132585163,
+                  4.097385686835809
+                ],
+                "pinballGain": 7.716952877752211,
+                "referenceMAE": [
+                  23.77290848330093,
+                  32.62293731485893,
+                  18.903569985404378,
+                  10.954566267070152,
+                  33.847162128061626
+                ],
+                "referencePinball": [
+                  10.47467725589367,
+                  14.206288315581283,
+                  8.355960777331749,
+                  4.950058127578473,
+                  14.864678466708622
+                ],
+                "referenceCoverage": [
+                  0.5220588235294118,
+                  0.5367647058823529,
+                  0.5147058823529411,
+                  0.5,
+                  0.5147058823529411
+                ],
+                "paired95": [
+                  4.699,
+                  11.68
+                ],
+                "luma95": [
+                  6.289,
+                  24.472
+                ]
+              },
+              "midpoint": {
+                "meanGain": 7.3088474699968105,
+                "targetGain": [
+                  13.325439955156481,
+                  4.64040862652535,
+                  1.7541459307433782,
+                  14.682142364566374,
+                  2.1421004729924698
+                ],
+                "pinballGain": 6.725452808327712,
+                "referenceMAE": [
+                  23.109712645440496,
+                  32.453569433590964,
+                  18.619642874068404,
+                  11.295219338287076,
+                  33.17086664287913
+                ],
+                "referencePinball": [
+                  10.218765573672238,
+                  14.218494428048738,
+                  8.154354674146235,
+                  5.040339513428189,
+                  14.533412568711768
+                ],
+                "referenceCoverage": [
+                  0.5147058823529411,
+                  0.5367647058823529,
+                  0.5073529411764706,
+                  0.5147058823529411,
+                  0.5441176470588235
+                ]
+              }
+            },
+            "MAE": [
+              20.030241763063117,
+              30.947591197979214,
+              18.293027166273983,
+              9.636839154649735,
+              32.46031335162632
+            ],
+            "pinball": [
+              8.835795486414908,
+              13.495579545288336,
+              8.059013473660546,
+              4.485888341374834,
+              14.120689193082983
+            ],
+            "coverage": [
+              0.5588235294117647,
+              0.5220588235294118,
+              0.5367647058823529,
+              0.5735294117647058,
+              0.5514705882352942
+            ]
+          },
+          "ade": {
+            "regions": 69,
+            "groups": 69,
+            "covered": 67,
+            "use": 68,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 16.82474945990288,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 30.873669776784638,
+                "targetGain": [
+                  43.04085470559612,
+                  26.10517949365081,
+                  17.902267053464627,
+                  36.446377854427006
+                ],
+                "pinballGain": 30.54195390302506,
+                "referenceMAE": [
+                  31.420020865852496,
+                  27.651572720534375,
+                  24.17622001096406,
+                  16.303219424218707
+                ],
+                "referencePinball": [
+                  14.037269315784627,
+                  11.927428627715633,
+                  10.736560170838857,
+                  7.453373266410747
+                ],
+                "referenceCoverage": [
+                  0.391304347826087,
+                  0.5217391304347826,
+                  0.4927536231884058,
+                  0.36231884057971014
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 16.82474945990288,
+                "targetGain": [
+                  25.828302516391222,
+                  11.26848090936492,
+                  12.688781973829133,
+                  17.513432440026232
+                ],
+                "pinballGain": 16.640022129830783,
+                "referenceMAE": [
+                  24.128577265564008,
+                  23.02798401112694,
+                  22.732621294114573,
+                  12.561180295080415
+                ],
+                "referencePinball": [
+                  10.858473929109598,
+                  9.926821329883094,
+                  10.006682059805707,
+                  5.823426912792747
+                ],
+                "referenceCoverage": [
+                  0.5217391304347826,
+                  0.5362318840579711,
+                  0.5507246376811594,
+                  0.5072463768115942
+                ],
+                "paired95": [
+                  11.471,
+                  21.338
+                ],
+                "luma95": [
+                  13.68,
+                  34.651
+                ]
+              },
+              "midpoint": {
+                "meanGain": 22.202111728614312,
+                "targetGain": [
+                  32.85243978461337,
+                  16.304801491251563,
+                  12.720750653085588,
+                  26.930454985506724
+                ],
+                "pinballGain": 21.847962449790746,
+                "referenceMAE": [
+                  26.652607003302556,
+                  24.41368249683484,
+                  22.74094780796807,
+                  14.180034196704616
+                ],
+                "referencePinball": [
+                  11.859929203955186,
+                  10.63195837077384,
+                  10.127692193407434,
+                  6.422052801638999
+                ],
+                "referenceCoverage": [
+                  0.4492753623188406,
+                  0.5507246376811594,
+                  0.5507246376811594,
+                  0.43478260869565216
+                ]
+              }
+            },
+            "MAE": [
+              17.89657533651294,
+              20.433080029021493,
+              19.84812854116812,
+              10.361286470431619
+            ],
+            "pinball": [
+              8.099013055697128,
+              8.819602042555283,
+              8.873015521246375,
+              4.736530465067324
+            ],
+            "coverage": [
+              0.6086956521739131,
+              0.6521739130434783,
+              0.6086956521739131,
+              0.5652173913043478
+            ]
+          }
+        },
+        "score": 7.3088474699968105,
+        "passed": true
+      },
+      "confidence-1.00": {
+        "mode": "confidence",
+        "strength": 1,
+        "sets": {
+          "portrait": {
+            "regions": 136,
+            "groups": 79,
+            "covered": 78,
+            "use": 134,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 7.685237339480045,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 9.879678786902492,
+                "targetGain": [
+                  18.16309982032662,
+                  7.572561573921854,
+                  -0.3856197518609994,
+                  19.364741402607088,
+                  4.683610889517897
+                ],
+                "pinballGain": 9.567831817345246,
+                "referenceMAE": [
+                  23.263201158448155,
+                  33.16623407392218,
+                  18.806920288652478,
+                  12.260411289078991,
+                  33.344498062200294
+                ],
+                "referencePinball": [
+                  10.305369726546825,
+                  14.516629709847988,
+                  8.183761378896396,
+                  5.436401975954002,
+                  14.666225947612437
+                ],
+                "referenceCoverage": [
+                  0.4852941176470588,
+                  0.5220588235294118,
+                  0.5073529411764706,
+                  0.49264705882352944,
+                  0.5220588235294118
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 8.386076943762484,
+                "targetGain": [
+                  19.917738614066383,
+                  6.033290990750462,
+                  0.12762931774650266,
+                  9.752571603212278,
+                  6.099154193036793
+                ],
+                "pinballGain": 8.448179323497985,
+                "referenceMAE": [
+                  23.77290848330093,
+                  32.62293731485893,
+                  18.903569985404378,
+                  10.954566267070152,
+                  33.847162128061626
+                ],
+                "referencePinball": [
+                  10.47467725589367,
+                  14.206288315581283,
+                  8.355960777331749,
+                  4.950058127578473,
+                  14.864678466708622
+                ],
+                "referenceCoverage": [
+                  0.5220588235294118,
+                  0.5367647058823529,
+                  0.5147058823529411,
+                  0.5,
+                  0.5147058823529411
+                ],
+                "paired95": [
+                  3.219,
+                  13.552
+                ],
+                "luma95": [
+                  5.128,
+                  33.294
+                ]
+              },
+              "midpoint": {
+                "meanGain": 7.685237339480045,
+                "targetGain": [
+                  17.619561079259128,
+                  5.5428998660642765,
+                  -1.3953039577128123,
+                  12.474348200200192,
+                  4.184681509589449
+                ],
+                "pinballGain": 7.481234997767042,
+                "referenceMAE": [
+                  23.109712645440496,
+                  32.453569433590964,
+                  18.619642874068404,
+                  11.295219338287076,
+                  33.17086664287913
+                ],
+                "referencePinball": [
+                  10.218765573672238,
+                  14.218494428048738,
+                  8.154354674146235,
+                  5.040339513428189,
+                  14.533412568711768
+                ],
+                "referenceCoverage": [
+                  0.5147058823529411,
+                  0.5367647058823529,
+                  0.5073529411764706,
+                  0.5147058823529411,
+                  0.5441176470588235
+                ]
+              }
+            },
+            "MAE": [
+              19.037882710635838,
+              30.654700576923375,
+              18.879443488002273,
+              9.886214348052798,
+              31.782771519903996
+            ],
+            "pinball": [
+              8.479117780684097,
+              13.35077431098649,
+              8.1969013441624,
+              4.557728772704349,
+              13.773871820456025
+            ],
+            "coverage": [
+              0.5735294117647058,
+              0.49264705882352944,
+              0.5294117647058824,
+              0.6176470588235294,
+              0.5441176470588235
+            ]
+          },
+          "ade": {
+            "regions": 69,
+            "groups": 69,
+            "covered": 67,
+            "use": 68,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 21.697461708671746,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 34.8383395781258,
+                "targetGain": [
+                  48.742646417102755,
+                  26.296953439261205,
+                  22.586635808845003,
+                  41.72712264729422
+                ],
+                "pinballGain": 33.91853589757178,
+                "referenceMAE": [
+                  31.420020865852496,
+                  27.651572720534375,
+                  24.17622001096406,
+                  16.303219424218707
+                ],
+                "referencePinball": [
+                  14.037269315784627,
+                  11.927428627715633,
+                  10.736560170838857,
+                  7.453373266410747
+                ],
+                "referenceCoverage": [
+                  0.391304347826087,
+                  0.5217391304347826,
+                  0.4927536231884058,
+                  0.36231884057971014
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 21.697461708671746,
+                "targetGain": [
+                  33.253125479490855,
+                  11.498759478274268,
+                  17.670624066622985,
+                  24.367337810298885
+                ],
+                "pinballGain": 20.80026534720334,
+                "referenceMAE": [
+                  24.128577265564008,
+                  23.02798401112694,
+                  22.732621294114573,
+                  12.561180295080415
+                ],
+                "referencePinball": [
+                  10.858473929109598,
+                  9.926821329883094,
+                  10.006682059805707,
+                  5.823426912792747
+                ],
+                "referenceCoverage": [
+                  0.5217391304347826,
+                  0.5362318840579711,
+                  0.5507246376811594,
+                  0.5072463768115942
+                ],
+                "paired95": [
+                  13.152,
+                  28.711
+                ],
+                "luma95": [
+                  13.565,
+                  46.744
+                ]
+              },
+              "midpoint": {
+                "meanGain": 26.699697878124702,
+                "targetGain": [
+                  39.574124253456674,
+                  16.522009657354197,
+                  17.700768662839806,
+                  33.00188893884813
+                ],
+                "pinballGain": 25.710570323502232,
+                "referenceMAE": [
+                  26.652607003302556,
+                  24.41368249683484,
+                  22.74094780796807,
+                  14.180034196704616
+                ],
+                "referencePinball": [
+                  11.859929203955186,
+                  10.63195837077384,
+                  10.127692193407434,
+                  6.422052801638999
+                ],
+                "referenceCoverage": [
+                  0.4492753623188406,
+                  0.5507246376811594,
+                  0.5507246376811594,
+                  0.43478260869565216
+                ]
+              }
+            },
+            "MAE": [
+              16.105071191030106,
+              20.380051516991998,
+              18.7156252447425,
+              9.500355059617473
+            ],
+            "pinball": [
+              7.362140567070509,
+              8.92500930608286,
+              8.467104525636287,
+              4.337027946125077
+            ],
+            "coverage": [
+              0.6376811594202898,
+              0.6521739130434783,
+              0.6086956521739131,
+              0.6666666666666666
+            ]
+          }
+        },
+        "score": 7.685237339480045,
+        "passed": true
+      }
+    }
+  },
+  "controls": {
+    "tree": {
+      "key": "confidence-1.00",
+      "fixedQuarterProxy": {
+        "sets": {
+          "portrait": {
+            "regions": 120,
+            "groups": 70,
+            "covered": 102,
+            "use": 118,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 2.589304503444216,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 12.425523547323674,
+                "targetGain": [
+                  19.64235289806673,
+                  10.284866394898696,
+                  12.833520797445708,
+                  16.977142737048435,
+                  2.3897349091588027
+                ],
+                "pinballGain": 11.358698033547475,
+                "referenceMAE": [
+                  25.350385936992303,
+                  23.866182263239295,
+                  18.567261648078933,
+                  12.556378214776881,
+                  33.389192482634044
+                ],
+                "referencePinball": [
+                  11.1855463061045,
+                  10.169710983422766,
+                  7.987950989791534,
+                  5.60161748691118,
+                  14.621224463540209
+                ],
+                "referenceCoverage": [
+                  0.49166666666666664,
+                  0.4166666666666667,
+                  0.44166666666666665,
+                  0.4666666666666667,
+                  0.6
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 2.589304503444216,
+                "targetGain": [
+                  8.476327121835736,
+                  1.0193354853074155,
+                  -5.514028097716039,
+                  6.889729705575009,
+                  2.07515830221896
+                ],
+                "pinballGain": 2.5364554882959456,
+                "referenceMAE": [
+                  22.257600716422413,
+                  21.63208077949791,
+                  15.338650750749691,
+                  11.196040919746675,
+                  33.28193207048996
+                ],
+                "referencePinball": [
+                  9.969085871440639,
+                  9.264608712221872,
+                  6.662273305677605,
+                  5.101215216810378,
+                  14.684854533156535
+                ],
+                "referenceCoverage": [
+                  0.6083333333333333,
+                  0.5166666666666667,
+                  0.5166666666666667,
+                  0.49166666666666664,
+                  0.625
+                ],
+                "paired95": [
+                  -1.545,
+                  6.338
+                ],
+                "luma95": [
+                  2.461,
+                  14.222
+                ]
+              },
+              "midpoint": {
+                "meanGain": 3.914457226484454,
+                "targetGain": [
+                  9.6957495287884,
+                  4.536422120298933,
+                  2.1664386167473904,
+                  5.32142848676429,
+                  -2.147752620176746
+                ],
+                "pinballGain": 3.420527445381114,
+                "referenceMAE": [
+                  22.558155971540373,
+                  22.42905386479861,
+                  16.54281826617328,
+                  11.010584333956947,
+                  31.906016978343892
+                ],
+                "referencePinball": [
+                  10.062450730920581,
+                  9.575671069374298,
+                  7.158259472310219,
+                  4.943753101083764,
+                  14.110955636120663
+                ],
+                "referenceCoverage": [
+                  0.5666666666666667,
+                  0.43333333333333335,
+                  0.48333333333333334,
+                  0.5166666666666667,
+                  0.6416666666666667
+                ]
+              }
+            },
+            "MAE": [
+              20.370973670226395,
+              21.411577303902124,
+              16.184428262956562,
+              10.424663962650556,
+              32.59127929399031
+            ],
+            "pinball": [
+              9.152981790639837,
+              9.28064701710878,
+              6.973410361658338,
+              4.720695790882278,
+              14.408810311908518
+            ],
+            "coverage": [
+              0.6333333333333333,
+              0.5166666666666667,
+              0.5333333333333333,
+              0.525,
+              0.625
+            ]
+          },
+          "ade": {
+            "regions": 63,
+            "groups": 63,
+            "covered": 54,
+            "use": 61,
+            "passed": false,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": false,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 1.7294071625924696,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 20.301102519808673,
+                "targetGain": [
+                  32.637149948427314,
+                  7.623039937795639,
+                  4.806069248679512,
+                  36.138150944332224
+                ],
+                "pinballGain": 19.822664032879715,
+                "referenceMAE": [
+                  28.720209715086238,
+                  18.63522666585731,
+                  17.198591918647075,
+                  15.470524144504655
+                ],
+                "referencePinball": [
+                  12.77837743069026,
+                  8.232616197036842,
+                  7.321513180902215,
+                  6.759876404468375
+                ],
+                "referenceCoverage": [
+                  0.47619047619047616,
+                  0.5079365079365079,
+                  0.4126984126984127,
+                  0.30158730158730157
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 1.7294071625924696,
+                "targetGain": [
+                  6.793906602571065,
+                  -2.3450918664249754,
+                  -7.244770184081384,
+                  9.713584098305173
+                ],
+                "pinballGain": 1.4231945631681011,
+                "referenceMAE": [
+                  20.75696030127192,
+                  16.82020659777985,
+                  15.266027101496125,
+                  10.942690191668957
+                ],
+                "referencePinball": [
+                  9.41409673000097,
+                  7.364964646340929,
+                  6.450359475356666,
+                  4.8777489282668745
+                ],
+                "referenceCoverage": [
+                  0.6349206349206349,
+                  0.5714285714285714,
+                  0.5238095238095238,
+                  0.3968253968253968
+                ],
+                "paired95": [
+                  -4.755,
+                  7.262
+                ],
+                "luma95": [
+                  -1.633,
+                  13.403
+                ]
+              },
+              "midpoint": {
+                "meanGain": 9.172621414157161,
+                "targetGain": [
+                  18.447864337161622,
+                  1.6288471949353678,
+                  -5.702058224113871,
+                  22.315832348645525
+                ],
+                "pinballGain": 8.263367206205327,
+                "referenceMAE": [
+                  23.72317002813535,
+                  17.49969925505841,
+                  15.488833383477239,
+                  12.717858832734679
+                ],
+                "referencePinball": [
+                  10.468885215140483,
+                  7.6842257997730306,
+                  6.636431676216351,
+                  5.5236843858738105
+                ],
+                "referenceCoverage": [
+                  0.5714285714285714,
+                  0.6031746031746031,
+                  0.47619047619047616,
+                  0.36507936507936506
+                ]
+              }
+            },
+            "MAE": [
+              19.346751804870753,
+              17.214655894620265,
+              16.3720156812391,
+              9.879762777284201
+            ],
+            "pinball": [
+              8.736367792301946,
+              7.495983342000609,
+              6.946603332723417,
+              4.489191748167189
+            ],
+            "coverage": [
+              0.6666666666666666,
+              0.49206349206349204,
+              0.4603174603174603,
+              0.42857142857142855
+            ]
+          }
+        },
+        "score": 1.7294071625924696,
+        "passed": false
+      },
+      "scrambled": {
+        "sets": {
+          "portrait": {
+            "regions": 120,
+            "groups": 70,
+            "covered": 102,
+            "use": 118,
+            "passed": false,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": false,
+              "1.3.1Luma": false,
+              "1.3.1Pinball": false,
+              "1.3.1Targets": false,
+              "1.4.0Mean": false,
+              "1.4.0Luma": false,
+              "1.4.0Pinball": false,
+              "1.4.0Targets": false,
+              "midpointMean": false,
+              "midpointLuma": false,
+              "midpointPinball": false,
+              "midpointTargets": false
+            },
+            "score": -20.488661146248223,
+            "controls": {
+              "1.3.1": {
+                "meanGain": -8.109743772730067,
+                "targetGain": [
+                  -17.308689098270392,
+                  8.180304731540023,
+                  -6.8585465495971,
+                  -9.021680821588273,
+                  -15.540107125734593
+                ],
+                "pinballGain": -8.743628306285107,
+                "referenceMAE": [
+                  25.350385936992303,
+                  23.866182263239295,
+                  18.567261648078933,
+                  12.556378214776881,
+                  33.389192482634044
+                ],
+                "referencePinball": [
+                  11.1855463061045,
+                  10.169710983422766,
+                  7.987950989791534,
+                  5.60161748691118,
+                  14.621224463540209
+                ],
+                "referenceCoverage": [
+                  0.49166666666666664,
+                  0.4166666666666667,
+                  0.44166666666666665,
+                  0.4666666666666667,
+                  0.6
+                ]
+              },
+              "1.4.0": {
+                "meanGain": -20.488661146248223,
+                "targetGain": [
+                  -33.60921423168537,
+                  -1.3025794869012675,
+                  -29.35105084277496,
+                  -22.267993464740133,
+                  -15.912467705139388
+                ],
+                "pinballGain": -19.856726109318764,
+                "referenceMAE": [
+                  22.257600716422413,
+                  21.63208077949791,
+                  15.338650750749691,
+                  11.196040919746675,
+                  33.28193207048996
+                ],
+                "referencePinball": [
+                  9.969085871440639,
+                  9.264608712221872,
+                  6.662273305677605,
+                  5.101215216810378,
+                  14.684854533156535
+                ],
+                "referenceCoverage": [
+                  0.6083333333333333,
+                  0.5166666666666667,
+                  0.5166666666666667,
+                  0.49166666666666664,
+                  0.625
+                ],
+                "paired95": [
+                  -34.799,
+                  -8.879
+                ],
+                "luma95": [
+                  -60.926,
+                  -11.613
+                ]
+              },
+              "midpoint": {
+                "meanGain": -18.941200784295244,
+                "targetGain": [
+                  -31.829062010015452,
+                  2.297011909564428,
+                  -19.935464513734935,
+                  -24.32741228680935,
+                  -20.911077020480917
+                ],
+                "pinballGain": -18.82035711779452,
+                "referenceMAE": [
+                  22.558155971540373,
+                  22.42905386479861,
+                  16.54281826617328,
+                  11.010584333956947,
+                  31.906016978343892
+                ],
+                "referencePinball": [
+                  10.062450730920581,
+                  9.575671069374298,
+                  7.158259472310219,
+                  4.943753101083764,
+                  14.110955636120663
+                ],
+                "referenceCoverage": [
+                  0.5666666666666667,
+                  0.43333333333333335,
+                  0.48333333333333334,
+                  0.5166666666666667,
+                  0.6416666666666667
+                ]
+              }
+            },
+            "MAE": [
+              29.73820542403796,
+              21.913855826321566,
+              19.840705931197917,
+              13.689174580065496,
+              38.5779087628531
+            ],
+            "pinball": [
+              13.035298491736468,
+              9.44802309973347,
+              8.77802749204987,
+              6.220801662805964,
+              16.570683952651905
+            ],
+            "coverage": [
+              0.49166666666666664,
+              0.5083333333333333,
+              0.44166666666666665,
+              0.4166666666666667,
+              0.49166666666666664
+            ]
+          },
+          "ade": {
+            "regions": 63,
+            "groups": 63,
+            "covered": 54,
+            "use": 61,
+            "passed": false,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": false,
+              "1.3.1Luma": false,
+              "1.3.1Pinball": false,
+              "1.3.1Targets": false,
+              "1.4.0Mean": false,
+              "1.4.0Luma": false,
+              "1.4.0Pinball": false,
+              "1.4.0Targets": false,
+              "midpointMean": false,
+              "midpointLuma": false,
+              "midpointPinball": false,
+              "midpointTargets": false
+            },
+            "score": -31.45929033501264,
+            "controls": {
+              "1.3.1": {
+                "meanGain": -4.744567008486799,
+                "targetGain": [
+                  -5.145726783273896,
+                  0.4651030952121826,
+                  -14.530655264938996,
+                  0.23301091905351123
+                ],
+                "pinballGain": -5.623529873572112,
+                "referenceMAE": [
+                  28.720209715086238,
+                  18.63522666585731,
+                  17.198591918647075,
+                  15.470524144504655
+                ],
+                "referencePinball": [
+                  12.77837743069026,
+                  8.232616197036842,
+                  7.321513180902215,
+                  6.759876404468375
+                ],
+                "referenceCoverage": [
+                  0.47619047619047616,
+                  0.5079365079365079,
+                  0.4126984126984127,
+                  0.30158730158730157
+                ]
+              },
+              "1.4.0": {
+                "meanGain": -31.45929033501264,
+                "targetGain": [
+                  -45.48408244899627,
+                  -10.275421065772639,
+                  -29.02937935200509,
+                  -41.04827847327655
+                ],
+                "pinballGain": -31.73835649572474,
+                "referenceMAE": [
+                  20.75696030127192,
+                  16.82020659777985,
+                  15.266027101496125,
+                  10.942690191668957
+                ],
+                "referencePinball": [
+                  9.41409673000097,
+                  7.364964646340929,
+                  6.450359475356666,
+                  4.8777489282668745
+                ],
+                "referenceCoverage": [
+                  0.6349206349206349,
+                  0.5714285714285714,
+                  0.5238095238095238,
+                  0.3968253968253968
+                ],
+                "paired95": [
+                  -49.162,
+                  -18.046
+                ],
+                "luma95": [
+                  -81.093,
+                  -20.134
+                ]
+              },
+              "midpoint": {
+                "meanGain": -20.45527166688482,
+                "targetGain": [
+                  -27.29358345783204,
+                  -5.993556686255697,
+                  -27.17329661368739,
+                  -21.360649909764142
+                ],
+                "pinballGain": -21.927381624027543,
+                "referenceMAE": [
+                  23.72317002813535,
+                  17.49969925505841,
+                  15.488833383477239,
+                  12.717858832734679
+                ],
+                "referencePinball": [
+                  10.468885215140483,
+                  7.6842257997730306,
+                  6.636431676216351,
+                  5.5236843858738105
+                ],
+                "referenceCoverage": [
+                  0.5714285714285714,
+                  0.6031746031746031,
+                  0.47619047619047616,
+                  0.36507936507936506
+                ]
+              }
+            },
+            "MAE": [
+              30.198073238607865,
+              18.548553649834602,
+              19.69766002076934,
+              15.434476134013149
+            ],
+            "pinball": [
+              13.550965940050423,
+              8.028185888481765,
+              8.583350559327428,
+              6.874563186598944
+            ],
+            "coverage": [
+              0.5079365079365079,
+              0.5396825396825397,
+              0.4603174603174603,
+              0.2857142857142857
+            ]
+          }
+        },
+        "score": -31.45929033501264,
+        "passed": false
+      }
+    },
+    "building": {
+      "key": "confidence-1.00",
+      "fixedQuarterProxy": {
+        "sets": {
+          "portrait": {
+            "regions": 136,
+            "groups": 79,
+            "covered": 78,
+            "use": 134,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 2.6840860883342943,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 4.959824002724524,
+                "targetGain": [
+                  5.395130328782094,
+                  4.857628874229114,
+                  -3.8796708677975023,
+                  16.90280233631788,
+                  1.523229342091037
+                ],
+                "pinballGain": 4.621567840343512,
+                "referenceMAE": [
+                  23.263201158448155,
+                  33.16623407392218,
+                  18.806920288652478,
+                  12.260411289078991,
+                  33.344498062200294
+                ],
+                "referencePinball": [
+                  10.305369726546825,
+                  14.516629709847988,
+                  8.183761378896396,
+                  5.436401975954002,
+                  14.666225947612437
+                ],
+                "referenceCoverage": [
+                  0.4852941176470588,
+                  0.5220588235294118,
+                  0.5073529411764706,
+                  0.49264705882352944,
+                  0.5220588235294118
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 3.466194610646906,
+                "targetGain": [
+                  7.423523071387994,
+                  3.2731442711617875,
+                  -3.348557501602012,
+                  6.997155753285622,
+                  2.985707459001141
+                ],
+                "pinballGain": 3.5360222595777118,
+                "referenceMAE": [
+                  23.77290848330093,
+                  32.62293731485893,
+                  18.903569985404378,
+                  10.954566267070152,
+                  33.847162128061626
+                ],
+                "referencePinball": [
+                  10.47467725589367,
+                  14.206288315581283,
+                  8.355960777331749,
+                  4.950058127578473,
+                  14.864678466708622
+                ],
+                "referenceCoverage": [
+                  0.5220588235294118,
+                  0.5367647058823529,
+                  0.5147058823529411,
+                  0.5,
+                  0.5147058823529411
+                ],
+                "paired95": [
+                  1.497,
+                  5.38
+                ],
+                "luma95": [
+                  2.89,
+                  11.522
+                ]
+              },
+              "midpoint": {
+                "meanGain": 2.6840860883342943,
+                "targetGain": [
+                  4.766790158919198,
+                  2.7683485614008463,
+                  -4.924498436164004,
+                  9.802033071352556,
+                  1.0077570861628748
+                ],
+                "pinballGain": 2.474237723731705,
+                "referenceMAE": [
+                  23.109712645440496,
+                  32.453569433590964,
+                  18.619642874068404,
+                  11.295219338287076,
+                  33.17086664287913
+                ],
+                "referencePinball": [
+                  10.218765573672238,
+                  14.218494428048738,
+                  8.154354674146235,
+                  5.040339513428189,
+                  14.533412568711768
+                ],
+                "referenceCoverage": [
+                  0.5147058823529411,
+                  0.5367647058823529,
+                  0.5073529411764706,
+                  0.5147058823529411,
+                  0.5441176470588235
+                ]
+              }
+            },
+            "MAE": [
+              22.00812113730313,
+              31.555141511052923,
+              19.536566896221224,
+              10.188058203266367,
+              32.83658488374388
+            ],
+            "pinball": [
+              9.706802476604736,
+              13.773421591771564,
+              8.623727612784732,
+              4.620340917303922,
+              14.292989461926288
+            ],
+            "coverage": [
+              0.5882352941176471,
+              0.5514705882352942,
+              0.47794117647058826,
+              0.5367647058823529,
+              0.5441176470588235
+            ]
+          },
+          "ade": {
+            "regions": 69,
+            "groups": 69,
+            "covered": 67,
+            "use": 68,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 9.302129252644342,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 24.688961365916377,
+                "targetGain": [
+                  34.310976730478515,
+                  22.232558746812348,
+                  10.7373413283959,
+                  31.474968657978753
+                ],
+                "pinballGain": 24.526260633198167,
+                "referenceMAE": [
+                  31.420020865852496,
+                  27.651572720534375,
+                  24.17622001096406,
+                  16.303219424218707
+                ],
+                "referencePinball": [
+                  14.037269315784627,
+                  11.927428627715633,
+                  10.736560170838857,
+                  7.453373266410747
+                ],
+                "referenceCoverage": [
+                  0.391304347826087,
+                  0.5217391304347826,
+                  0.4927536231884058,
+                  0.36231884057971014
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 9.302129252644342,
+                "targetGain": [
+                  14.460332282770826,
+                  6.6183103104748175,
+                  5.06885911274122,
+                  11.061015304590505
+                ],
+                "pinballGain": 9.31032740846295,
+                "referenceMAE": [
+                  24.128577265564008,
+                  23.02798401112694,
+                  22.732621294114573,
+                  12.561180295080415
+                ],
+                "referencePinball": [
+                  10.858473929109598,
+                  9.926821329883094,
+                  10.006682059805707,
+                  5.823426912792747
+                ],
+                "referenceCoverage": [
+                  0.5217391304347826,
+                  0.5362318840579711,
+                  0.5507246376811594,
+                  0.5072463768115942
+                ],
+                "paired95": [
+                  6.399,
+                  11.855
+                ],
+                "luma95": [
+                  9.078,
+                  18.956
+                ]
+              },
+              "midpoint": {
+                "meanGain": 15.199472502123037,
+                "targetGain": [
+                  22.56102821273399,
+                  11.918570359830195,
+                  5.1036177985445015,
+                  21.214673637383452
+                ],
+                "pinballGain": 15.010310501923506,
+                "referenceMAE": [
+                  26.652607003302556,
+                  24.41368249683484,
+                  22.74094780796807,
+                  14.180034196704616
+                ],
+                "referencePinball": [
+                  11.859929203955186,
+                  10.63195837077384,
+                  10.127692193407434,
+                  6.422052801638999
+                ],
+                "referenceCoverage": [
+                  0.4492753623188406,
+                  0.5507246376811594,
+                  0.5507246376811594,
+                  0.43478260869565216
+                ]
+              }
+            },
+            "MAE": [
+              20.639504817858352,
+              21.503920571024032,
+              21.580336748082896,
+              11.171786220204364
+            ],
+            "pinball": [
+              9.305084605169908,
+              9.221210144969048,
+              9.56073207271411,
+              5.161252022266127
+            ],
+            "coverage": [
+              0.5652173913043478,
+              0.5942028985507246,
+              0.4927536231884058,
+              0.5072463768115942
+            ]
+          }
+        },
+        "score": 2.6840860883342943,
+        "passed": true
+      },
+      "scrambled": {
+        "sets": {
+          "portrait": {
+            "regions": 136,
+            "groups": 79,
+            "covered": 78,
+            "use": 134,
+            "passed": false,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": false,
+              "1.3.1Luma": false,
+              "1.3.1Pinball": false,
+              "1.3.1Targets": false,
+              "1.4.0Mean": false,
+              "1.4.0Luma": false,
+              "1.4.0Pinball": false,
+              "1.4.0Targets": false,
+              "midpointMean": false,
+              "midpointLuma": false,
+              "midpointPinball": false,
+              "midpointTargets": false
+            },
+            "score": -14.128037160638968,
+            "controls": {
+              "1.3.1": {
+                "meanGain": -11.436177879084916,
+                "targetGain": [
+                  -30.682285435087152,
+                  -3.977822572266354,
+                  -14.754860539902959,
+                  -0.5559125214766647,
+                  -7.210008326691453
+                ],
+                "pinballGain": -12.634641511549143,
+                "referenceMAE": [
+                  23.263201158448155,
+                  33.16623407392218,
+                  18.806920288652478,
+                  12.260411289078991,
+                  33.344498062200294
+                ],
+                "referencePinball": [
+                  10.305369726546825,
+                  14.516629709847988,
+                  8.183761378896396,
+                  5.436401975954002,
+                  14.666225947612437
+                ],
+                "referenceCoverage": [
+                  0.4852941176470588,
+                  0.5220588235294118,
+                  0.5073529411764706,
+                  0.49264705882352944,
+                  0.5220588235294118
+                ]
+              },
+              "1.4.0": {
+                "meanGain": -13.183706404611968,
+                "targetGain": [
+                  -27.8803683637471,
+                  -5.709451256487741,
+                  -14.168144777718794,
+                  -12.54273469210434,
+                  -5.617832933001865
+                ],
+                "pinballGain": -13.935949692711182,
+                "referenceMAE": [
+                  23.77290848330093,
+                  32.62293731485893,
+                  18.903569985404378,
+                  10.954566267070152,
+                  33.847162128061626
+                ],
+                "referencePinball": [
+                  10.47467725589367,
+                  14.206288315581283,
+                  8.355960777331749,
+                  4.950058127578473,
+                  14.864678466708622
+                ],
+                "referenceCoverage": [
+                  0.5220588235294118,
+                  0.5367647058823529,
+                  0.5147058823529411,
+                  0.5,
+                  0.5147058823529411
+                ],
+                "paired95": [
+                  -19.885,
+                  -7.37
+                ],
+                "luma95": [
+                  -46.417,
+                  -12.011
+                ]
+              },
+              "midpoint": {
+                "meanGain": -14.128037160638968,
+                "targetGain": [
+                  -31.550242123931184,
+                  -6.261125112454402,
+                  -15.909071377254701,
+                  -9.148552864571036,
+                  -7.771194324983521
+                ],
+                "pinballGain": -15.207195261927447,
+                "referenceMAE": [
+                  23.109712645440496,
+                  32.453569433590964,
+                  18.619642874068404,
+                  11.295219338287076,
+                  33.17086664287913
+                ],
+                "referencePinball": [
+                  10.218765573672238,
+                  14.218494428048738,
+                  8.154354674146235,
+                  5.040339513428189,
+                  14.533412568711768
+                ],
+                "referenceCoverage": [
+                  0.5147058823529411,
+                  0.5367647058823529,
+                  0.5073529411764706,
+                  0.5147058823529411,
+                  0.5441176470588235
+                ]
+              }
+            },
+            "MAE": [
+              30.400882939221717,
+              34.485528019285354,
+              21.581855149093865,
+              12.32856845061952,
+              35.748639148978405
+            ],
+            "pinball": [
+              13.649406312277168,
+              14.923981503728932,
+              9.59931357462696,
+              5.665668062741836,
+              15.605351417014456
+            ],
+            "coverage": [
+              0.39705882352941174,
+              0.4485294117647059,
+              0.49264705882352944,
+              0.47058823529411764,
+              0.5367647058823529
+            ]
+          },
+          "ade": {
+            "regions": 69,
+            "groups": 69,
+            "covered": 67,
+            "use": 68,
+            "passed": false,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": false,
+              "1.3.1Luma": false,
+              "1.3.1Pinball": false,
+              "1.3.1Targets": false,
+              "1.4.0Mean": false,
+              "1.4.0Luma": false,
+              "1.4.0Pinball": false,
+              "1.4.0Targets": false,
+              "midpointMean": false,
+              "midpointLuma": false,
+              "midpointPinball": false,
+              "midpointTargets": false
+            },
+            "score": -26.2552384878118,
+            "controls": {
+              "1.3.1": {
+                "meanGain": -3.8697324745580692,
+                "targetGain": [
+                  -9.000898256738378,
+                  -9.574810990898918,
+                  -2.6277999924238404,
+                  5.7245793418288615
+                ],
+                "pinballGain": -5.096263445606203,
+                "referenceMAE": [
+                  31.420020865852496,
+                  27.651572720534375,
+                  24.17622001096406,
+                  16.303219424218707
+                ],
+                "referencePinball": [
+                  14.037269315784627,
+                  11.927428627715633,
+                  10.736560170838857,
+                  7.453373266410747
+                ],
+                "referenceCoverage": [
+                  0.391304347826087,
+                  0.5217391304347826,
+                  0.4927536231884058,
+                  0.36231884057971014
+                ]
+              },
+              "1.4.0": {
+                "meanGain": -26.2552384878118,
+                "targetGain": [
+                  -41.94000996947425,
+                  -31.575384670651996,
+                  -9.145014108004323,
+                  -22.360545203116633
+                ],
+                "pinballGain": -27.301696990408452,
+                "referenceMAE": [
+                  24.128577265564008,
+                  23.02798401112694,
+                  22.732621294114573,
+                  12.561180295080415
+                ],
+                "referencePinball": [
+                  10.858473929109598,
+                  9.926821329883094,
+                  10.006682059805707,
+                  5.823426912792747
+                ],
+                "referenceCoverage": [
+                  0.5217391304347826,
+                  0.5362318840579711,
+                  0.5507246376811594,
+                  0.5072463768115942
+                ],
+                "paired95": [
+                  -39.851,
+                  -14.537
+                ],
+                "luma95": [
+                  -73.6,
+                  -18.076
+                ]
+              },
+              "midpoint": {
+                "meanGain": -17.525454038068688,
+                "targetGain": [
+                  -28.498142684466576,
+                  -24.107285119582844,
+                  -9.105051065140636,
+                  -8.391337283084699
+                ],
+                "pinballGain": -18.914369479854855,
+                "referenceMAE": [
+                  26.652607003302556,
+                  24.41368249683484,
+                  22.74094780796807,
+                  14.180034196704616
+                ],
+                "referencePinball": [
+                  11.859929203955186,
+                  10.63195837077384,
+                  10.127692193407434,
+                  6.422052801638999
+                ],
+                "referenceCoverage": [
+                  0.4492753623188406,
+                  0.5507246376811594,
+                  0.5507246376811594,
+                  0.43478260869565216
+                ]
+              }
+            },
+            "MAE": [
+              34.24810497623385,
+              30.299158544536507,
+              24.811522718580544,
+              15.369928693006852
+            ],
+            "pinball": [
+              15.435539194178915,
+              13.274696120647734,
+              11.171602771834396,
+              7.086400120894319
+            ],
+            "coverage": [
+              0.43478260869565216,
+              0.463768115942029,
+              0.4927536231884058,
+              0.463768115942029
+            ]
+          }
+        },
+        "score": -26.2552384878118,
+        "passed": false
+      }
+    }
+  },
+  "lock": {
+    "protocol": "c56af4f2c028b6a6fdc89b09133db492abb765db881f1a9babc712b6f03ef910",
+    "stage": "sealed",
+    "future": "30350df1b24e4a3d0f7eb7598c1ef1f489ccb65547898fa511cd368a59d11124",
+    "trained": "4e6962d7492580e32b93e3ba120e79d629d0a46d1896f4db61cacd76a4aedb6d",
+    "development": "27efd15cf26ef632d9b079ad879dfdc874b54ad96c37c8c451d9aa5f246af2f2",
+    "selected": {
+      "tree": "confidence-1.00",
+      "building": "confidence-1.00"
+    }
+  },
+  "audited": true,
+  "enabled": false,
+  "confirmation": {
+    "tree": {
+      "proxy": {
+        "sets": {
+          "portrait": {
+            "regions": 56,
+            "groups": 48,
+            "covered": 53,
+            "use": 55,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "paired": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 14.605747993441701,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 22.72861053854883,
+                "targetGain": [
+                  32.56724825445904,
+                  22.37312745500224,
+                  14.904911222132977,
+                  24.929684280699504,
+                  18.86808148045037
+                ],
+                "pinballGain": 20.772323765733173,
+                "referenceMAE": [
+                  29.340737338061135,
+                  25.18146038735455,
+                  19.46946535204621,
+                  11.258768721977772,
+                  37.32479033780026
+                ],
+                "referencePinball": [
+                  13.180027678757689,
+                  10.696920714436288,
+                  8.705292227192126,
+                  4.806602150684438,
+                  16.076004820501783
+                ],
+                "referenceCoverage": [
+                  0.4642857142857143,
+                  0.35714285714285715,
+                  0.44642857142857145,
+                  0.42857142857142855,
+                  0.4642857142857143
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 14.605747993441701,
+                "targetGain": [
+                  29.48671347984162,
+                  9.81215265383556,
+                  12.580380005389213,
+                  7.108336752809019,
+                  14.04115707533309
+                ],
+                "pinballGain": 14.793890772821257,
+                "referenceMAE": [
+                  28.058919880056624,
+                  21.674295079726335,
+                  18.951762575633634,
+                  9.09876401201176,
+                  35.22885773485321
+                ],
+                "referencePinball": [
+                  12.67757464735432,
+                  9.339731654440115,
+                  8.69081572621897,
+                  4.035971979085738,
+                  15.917107043476078
+                ],
+                "referenceCoverage": [
+                  0.5357142857142857,
+                  0.48214285714285715,
+                  0.5714285714285714,
+                  0.5535714285714286,
+                  0.625
+                ],
+                "paired95": [
+                  4.913,
+                  22.014
+                ],
+                "luma95": [
+                  10.838,
+                  44.503
+                ]
+              },
+              "midpoint": {
+                "meanGain": 16.612917746368815,
+                "targetGain": [
+                  27.882563546512152,
+                  15.388750004067775,
+                  11.456930664178099,
+                  13.701512308086993,
+                  14.634832208999061
+                ],
+                "pinballGain": 15.600356395627452,
+                "referenceMAE": [
+                  27.43478906414889,
+                  23.102814532110788,
+                  18.711299427697885,
+                  9.793906535034912,
+                  35.47385809467026
+                ],
+                "referencePinball": [
+                  12.337368839244922,
+                  9.85251839732238,
+                  8.458543275850825,
+                  4.285177684335048,
+                  15.615442379643715
+                ],
+                "referenceCoverage": [
+                  0.5357142857142857,
+                  0.4107142857142857,
+                  0.5,
+                  0.4642857142857143,
+                  0.5892857142857143
+                ]
+              }
+            },
+            "MAE": [
+              19.78526656948601,
+              19.547580159860818,
+              16.567558825899784,
+              8.451993225694567,
+              30.282318484456837
+            ],
+            "pinball": [
+              9.062360380172217,
+              8.432831459624806,
+              7.483800796883707,
+              3.704128532334318,
+              13.747259328083443
+            ],
+            "coverage": [
+              0.6607142857142857,
+              0.5535714285714286,
+              0.5535714285714286,
+              0.5892857142857143,
+              0.625
+            ]
+          },
+          "ade": {
+            "regions": 97,
+            "groups": 97,
+            "covered": 94,
+            "use": 95,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "paired": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 10.588475058470841,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 34.278588281831055,
+                "targetGain": [
+                  48.24336741032395,
+                  13.041451942472392,
+                  29.433765909094177,
+                  46.395767865433704
+                ],
+                "pinballGain": 33.12273930640583,
+                "referenceMAE": [
+                  31.044416550279113,
+                  19.8013359356818,
+                  14.048256523544083,
+                  15.668907126352003
+                ],
+                "referencePinball": [
+                  13.570993167860832,
+                  8.707364687462691,
+                  6.095324344229924,
+                  7.077126148581212
+                ],
+                "referenceCoverage": [
+                  0.41237113402061853,
+                  0.5154639175257731,
+                  0.5773195876288659,
+                  0.41237113402061853
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 10.588475058470841,
+                "targetGain": [
+                  22.302498107235124,
+                  1.4663230239414293,
+                  3.8657030505558354,
+                  14.719376052150979
+                ],
+                "pinballGain": 10.059674357361885,
+                "referenceMAE": [
+                  20.679615460111393,
+                  17.47519706368631,
+                  10.311955148856356,
+                  9.848892937387072
+                ],
+                "referencePinball": [
+                  9.087774155561528,
+                  7.737291847671862,
+                  4.633590455101477,
+                  4.4450512897465995
+                ],
+                "referenceCoverage": [
+                  0.5360824742268041,
+                  0.5979381443298969,
+                  0.6494845360824743,
+                  0.5154639175257731
+                ],
+                "paired95": [
+                  3.927,
+                  16.263
+                ],
+                "luma95": [
+                  11.84,
+                  31.342
+                ]
+              },
+              "midpoint": {
+                "meanGain": 20.442223508983243,
+                "targetGain": [
+                  31.11888070649117,
+                  6.600497640939662,
+                  15.466971306365885,
+                  28.582544382136255
+                ],
+                "pinballGain": 19.371295765963257,
+                "referenceMAE": [
+                  23.32648594903235,
+                  18.435809389504733,
+                  11.727162432595538,
+                  11.760706505565324
+                ],
+                "referencePinball": [
+                  10.251414773415677,
+                  8.089785930842623,
+                  5.111918985985734,
+                  5.380466900367188
+                ],
+                "referenceCoverage": [
+                  0.5463917525773195,
+                  0.5876288659793815,
+                  0.6391752577319587,
+                  0.5257731958762887
+                ]
+              }
+            },
+            "MAE": [
+              16.067544613536548,
+              17.21895422566234,
+              9.913325584095066,
+              8.39919734895933
+            ],
+            "pinball": [
+              7.183678278148884,
+              7.517606410921898,
+              4.542932018322095,
+              3.800938349197206
+            ],
+            "coverage": [
+              0.6288659793814433,
+              0.6082474226804123,
+              0.6907216494845361,
+              0.5051546391752577
+            ]
+          }
+        },
+        "score": 10.588475058470841,
+        "passed": true
+      },
+      "panel": {
+        "portrait": {
+          "approximation": {
+            "regions": 16,
+            "groups": 16,
+            "covered": 16,
+            "use": 16,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "mean": true,
+              "luma": true
+            },
+            "score": 10.692136037057429,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 22.43776422737476,
+                "targetGain": [
+                  35.25805443348755,
+                  25.982144513534777,
+                  16.407932107251398,
+                  16.095462860197085,
+                  18.44522722240297
+                ],
+                "pinballGain": 24.652393571464465,
+                "referenceMAE": [
+                  21.920898511438928,
+                  27.714511629597688,
+                  12.842895870610262,
+                  12.854252886880007,
+                  34.69937236906785
+                ],
+                "referencePinball": [
+                  9.916255997858508,
+                  11.761914617855787,
+                  5.8836683070311,
+                  5.709114863750764,
+                  14.886317581043267
+                ],
+                "referenceCoverage": [
+                  0.625,
+                  0.3125,
+                  0.5625,
+                  0.4375,
+                  0.5625
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 10.692136037057429,
+                "targetGain": [
+                  11.381907271464408,
+                  12.513166710973934,
+                  15.154944135789982,
+                  2.8844347415642124,
+                  11.52622732549461
+                ],
+                "pinballGain": 13.191851201312115,
+                "referenceMAE": [
+                  16.014806621307827,
+                  23.44774224368726,
+                  12.653232561644321,
+                  11.105636216826298,
+                  31.98574383728096
+                ],
+                "referencePinball": [
+                  7.50177257054142,
+                  9.769443018214972,
+                  5.6514029458396555,
+                  4.755366612157979,
+                  14.291824704613544
+                ],
+                "referenceCoverage": [
+                  0.8125,
+                  0.4375,
+                  0.625,
+                  0.5,
+                  0.6875
+                ],
+                "paired95": [
+                  -9.832,
+                  23.93
+                ],
+                "luma95": [
+                  -41.492,
+                  40.544
+                ]
+              },
+              "midpoint": {
+                "meanGain": 12.50751338423323,
+                "targetGain": [
+                  14.295987378914432,
+                  16.71512530606485,
+                  12.647152042682752,
+                  7.182569965675356,
+                  11.696732227828765
+                ],
+                "pinballGain": 15.877519558613335,
+                "referenceMAE": [
+                  16.559336894425172,
+                  24.630747470247478,
+                  12.289973923690772,
+                  11.619909518640982,
+                  32.0475051544627
+                ],
+                "referencePinball": [
+                  7.622395259348294,
+                  10.547002342380932,
+                  5.651210897985889,
+                  5.1028766822097165,
+                  14.14675701472248
+                ],
+                "referenceCoverage": [
+                  0.6875,
+                  0.375,
+                  0.625,
+                  0.4375,
+                  0.6875
+                ]
+              }
+            },
+            "MAE": [
+              14.192016181966228,
+              20.513687166775213,
+              10.735642235555536,
+              10.785301387516423,
+              28.298994290845574
+            ],
+            "pinball": [
+              6.016841787876327,
+              8.673100842666333,
+              4.538118843023786,
+              4.558668981538354,
+              12.704414673320226
+            ],
+            "coverage": [
+              0.6875,
+              0.5625,
+              0.625,
+              0.4375,
+              0.6875
+            ]
+          },
+          "owner": {
+            "regions": 16,
+            "groups": 16,
+            "covered": 16,
+            "use": 16,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "mean": true,
+              "luma": true
+            },
+            "score": 10.309839676120927,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 22.053594563528677,
+                "targetGain": [
+                  35.06174308064375,
+                  26.69648697638444,
+                  14.143007002426577,
+                  16.102120027797827,
+                  18.264615730390798
+                ],
+                "pinballGain": 24.476847189737427,
+                "referenceMAE": [
+                  21.920898511438928,
+                  27.714511629597688,
+                  12.842895870610262,
+                  12.854252886880007,
+                  34.69937236906785
+                ],
+                "referencePinball": [
+                  9.916255997858508,
+                  11.761914617855787,
+                  5.8836683070311,
+                  5.709114863750764,
+                  14.886317581043267
+                ],
+                "referenceCoverage": [
+                  0.625,
+                  0.3125,
+                  0.5625,
+                  0.4375,
+                  0.5625
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 10.309839676120927,
+                "targetGain": [
+                  11.1131983607613,
+                  13.357497576112653,
+                  12.856069351478261,
+                  2.8921401007331426,
+                  11.330292991519276
+                ],
+                "pinballGain": 13.009793152006292,
+                "referenceMAE": [
+                  16.014806621307827,
+                  23.44774224368726,
+                  12.653232561644321,
+                  11.105636216826298,
+                  31.98574383728096
+                ],
+                "referencePinball": [
+                  7.50177257054142,
+                  9.769443018214972,
+                  5.6514029458396555,
+                  4.755366612157979,
+                  14.291824704613544
+                ],
+                "referenceCoverage": [
+                  0.8125,
+                  0.4375,
+                  0.625,
+                  0.5,
+                  0.6875
+                ],
+                "paired95": [
+                  -11.116,
+                  23.673
+                ],
+                "luma95": [
+                  -41.906,
+                  40.427
+                ]
+              },
+              "midpoint": {
+                "meanGain": 12.105291270798247,
+                "targetGain": [
+                  14.036114579069348,
+                  17.518903287958288,
+                  10.28032869085087,
+                  7.189934301491652,
+                  11.501175494621075
+                ],
+                "pinballGain": 15.692300551925987,
+                "referenceMAE": [
+                  16.559336894425172,
+                  24.630747470247478,
+                  12.289973923690772,
+                  11.619909518640982,
+                  32.0475051544627
+                ],
+                "referencePinball": [
+                  7.622395259348294,
+                  10.547002342380932,
+                  5.651210897985889,
+                  5.1028766822097165,
+                  14.14675701472248
+                ],
+                "referenceCoverage": [
+                  0.6875,
+                  0.375,
+                  0.625,
+                  0.4375,
+                  0.6875
+                ]
+              }
+            },
+            "MAE": [
+              14.235049394389552,
+              20.31571064183359,
+              11.026524208315498,
+              10.784445658357921,
+              28.36166534500021
+            ],
+            "pinball": [
+              6.026614560466647,
+              8.649428532806986,
+              4.59100019873163,
+              4.559225772109005,
+              12.71511890570002
+            ],
+            "coverage": [
+              0.6875,
+              0.5625,
+              0.625,
+              0.4375,
+              0.6875
+            ]
+          },
+          "histogramOverlap": 0.9857112390701642,
+          "meanChangedArea": 0.003634982638888889,
+          "gainedSupport": 0,
+          "lostSupport": 0,
+          "meanAbsoluteLumaDrift": 0.0631813108921051,
+          "maximumLumaDrift": 0.6955738067626953,
+          "passed": true
+        },
+        "ade": {
+          "approximation": {
+            "regions": 16,
+            "groups": 16,
+            "covered": 15,
+            "use": 15,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "mean": true,
+              "luma": true
+            },
+            "score": 9.982106380539193,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 31.29194242865559,
+                "targetGain": [
+                  43.73211122511861,
+                  1.4364925299645948,
+                  27.88036524231177,
+                  52.11880071722739
+                ],
+                "pinballGain": 32.04358253399359,
+                "referenceMAE": [
+                  30.090193717598126,
+                  22.223380871955317,
+                  17.333738022158432,
+                  13.975116855203616
+                ],
+                "referencePinball": [
+                  12.81487269453971,
+                  9.8426862639966,
+                  7.387074349353969,
+                  6.280879751376415
+                ],
+                "referenceCoverage": [
+                  0.3125,
+                  0.4375,
+                  0.5,
+                  0.3125
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 9.982106380539193,
+                "targetGain": [
+                  18.629210574203935,
+                  2.6388329163627433,
+                  -11.337133828459889,
+                  29.997515860049983
+                ],
+                "pinballGain": 11.395652939985627,
+                "referenceMAE": [
+                  20.807364476418588,
+                  22.497823641542357,
+                  11.228085474784958,
+                  9.558880136400209
+                ],
+                "referencePinball": [
+                  9.240763993883837,
+                  9.494603296857951,
+                  5.089593872095734,
+                  4.09744978802768
+                ],
+                "referenceCoverage": [
+                  0.5625,
+                  0.5,
+                  0.5625,
+                  0.375
+                ],
+                "paired95": [
+                  -6.303,
+                  19.809
+                ],
+                "luma95": [
+                  -21.052,
+                  41.72
+                ]
+              },
+              "midpoint": {
+                "meanGain": 20.680220491496556,
+                "targetGain": [
+                  29.828935534753764,
+                  2.0413519532416546,
+                  11.096666913495811,
+                  39.75392756449499
+                ],
+                "pinballGain": 20.647235780104463,
+                "referenceMAE": [
+                  24.128345297583408,
+                  22.360602256748837,
+                  14.061372186430308,
+                  11.10687100574691
+                ],
+                "referencePinball": [
+                  10.479761213351688,
+                  9.63572758767279,
+                  6.020527159688556,
+                  4.77997255677944
+                ],
+                "referenceCoverage": [
+                  0.5625,
+                  0.5,
+                  0.4375,
+                  0.3125
+                ]
+              }
+            },
+            "MAE": [
+              16.931116733164462,
+              21.904143665824098,
+              12.501028551435194,
+              6.691453551440389
+            ],
+            "pinball": [
+              7.159731770556871,
+              9.576120622853155,
+              5.2748273876557095,
+              2.9681721142268906
+            ],
+            "coverage": [
+              0.5625,
+              0.4375,
+              0.5625,
+              0.4375
+            ]
+          },
+          "owner": {
+            "regions": 16,
+            "groups": 16,
+            "covered": 15,
+            "use": 15,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "mean": true,
+              "luma": true
+            },
+            "score": 9.982106380539193,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 31.29194242865559,
+                "targetGain": [
+                  43.73211122511861,
+                  1.4364925299645948,
+                  27.88036524231177,
+                  52.11880071722739
+                ],
+                "pinballGain": 32.04358253399359,
+                "referenceMAE": [
+                  30.090193717598126,
+                  22.223380871955317,
+                  17.333738022158432,
+                  13.975116855203616
+                ],
+                "referencePinball": [
+                  12.81487269453971,
+                  9.8426862639966,
+                  7.387074349353969,
+                  6.280879751376415
+                ],
+                "referenceCoverage": [
+                  0.3125,
+                  0.4375,
+                  0.5,
+                  0.3125
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 9.982106380539193,
+                "targetGain": [
+                  18.629210574203935,
+                  2.6388329163627433,
+                  -11.337133828459889,
+                  29.997515860049983
+                ],
+                "pinballGain": 11.395652939985627,
+                "referenceMAE": [
+                  20.807364476418588,
+                  22.497823641542357,
+                  11.228085474784958,
+                  9.558880136400209
+                ],
+                "referencePinball": [
+                  9.240763993883837,
+                  9.494603296857951,
+                  5.089593872095734,
+                  4.09744978802768
+                ],
+                "referenceCoverage": [
+                  0.5625,
+                  0.5,
+                  0.5625,
+                  0.375
+                ],
+                "paired95": [
+                  -6.303,
+                  19.809
+                ],
+                "luma95": [
+                  -21.052,
+                  41.72
+                ]
+              },
+              "midpoint": {
+                "meanGain": 20.680220491496556,
+                "targetGain": [
+                  29.828935534753764,
+                  2.0413519532416546,
+                  11.096666913495811,
+                  39.75392756449499
+                ],
+                "pinballGain": 20.647235780104463,
+                "referenceMAE": [
+                  24.128345297583408,
+                  22.360602256748837,
+                  14.061372186430308,
+                  11.10687100574691
+                ],
+                "referencePinball": [
+                  10.479761213351688,
+                  9.63572758767279,
+                  6.020527159688556,
+                  4.77997255677944
+                ],
+                "referenceCoverage": [
+                  0.5625,
+                  0.5,
+                  0.4375,
+                  0.3125
+                ]
+              }
+            },
+            "MAE": [
+              16.931116733164462,
+              21.904143665824098,
+              12.501028551435194,
+              6.691453551440389
+            ],
+            "pinball": [
+              7.159731770556871,
+              9.576120622853155,
+              5.2748273876557095,
+              2.9681721142268906
+            ],
+            "coverage": [
+              0.5625,
+              0.4375,
+              0.5625,
+              0.4375
+            ]
+          },
+          "histogramOverlap": 1.0,
+          "meanChangedArea": 0.0,
+          "gainedSupport": 0,
+          "lostSupport": 0,
+          "meanAbsoluteLumaDrift": 0.0,
+          "maximumLumaDrift": 0.0,
+          "passed": true
+        }
+      },
+      "descriptive": {
+        "portrait": {
+          "all": {
+            "rows": 56,
+            "groups": 48,
+            "referenceLumaMAE": 27.948474909211175,
+            "candidateLumaMAE": 19.382729916942512,
+            "medianAbsoluteError": 12.817877976242372,
+            "p90AbsoluteError": 51.40641257744208,
+            "benefited": 36,
+            "worsened": 17,
+            "lumaBias": -4.328166376129007
+          },
+          "byArea": {
+            "referenceUnavailable": {
+              "rows": 1,
+              "groups": 1
+            },
+            "smallOrMissing": {
+              "rows": 2,
+              "groups": 2
+            },
+            "activeUnderFivePct": {
+              "rows": 6,
+              "groups": 6,
+              "referenceLumaMAE": 38.888326856373034,
+              "candidateLumaMAE": 31.863805177564387,
+              "medianAbsoluteError": 26.159600486744033,
+              "p90AbsoluteError": 58.57190502138455,
+              "benefited": 5,
+              "worsened": 1,
+              "lumaBias": -4.164378766992482
+            },
+            "activeAtLeastFivePct": {
+              "rows": 47,
+              "groups": 40,
+              "referenceLumaMAE": 25.25184871826535,
+              "candidateLumaMAE": 15.942602133282513,
+              "medianAbsoluteError": 10.472898513220052,
+              "p90AbsoluteError": 40.510352708633356,
+              "benefited": 31,
+              "worsened": 16,
+              "lumaBias": -1.541346817918155
+            }
+          }
+        },
+        "ade": {
+          "all": {
+            "rows": 97,
+            "groups": 97,
+            "referenceLumaMAE": 20.679615460111393,
+            "candidateLumaMAE": 16.067544613536548,
+            "medianAbsoluteError": 12.669993349461791,
+            "p90AbsoluteError": 32.93176020086125,
+            "benefited": 66,
+            "worsened": 28,
+            "lumaBias": 0.08678752339701287
+          },
+          "byArea": {
+            "referenceUnavailable": {
+              "rows": 2,
+              "groups": 2
+            },
+            "smallOrMissing": {
+              "rows": 1,
+              "groups": 1
+            },
+            "activeUnderFivePct": {
+              "rows": 14,
+              "groups": 14,
+              "referenceLumaMAE": 24.511741891223046,
+              "candidateLumaMAE": 15.67785525630542,
+              "medianAbsoluteError": 11.621672367529982,
+              "p90AbsoluteError": 33.42406256532064,
+              "benefited": 12,
+              "worsened": 2,
+              "lumaBias": -6.530446789533061
+            },
+            "activeAtLeastFivePct": {
+              "rows": 80,
+              "groups": 80,
+              "referenceLumaMAE": 19.650329019407692,
+              "candidateLumaMAE": 15.604123279046282,
+              "medianAbsoluteError": 12.7280067559457,
+              "p90AbsoluteError": 30.76155388401857,
+              "benefited": 54,
+              "worsened": 26,
+              "lumaBias": 0.27732051621004306
+            }
+          }
+        }
+      },
+      "passed": true
+    },
+    "building": {
+      "proxy": {
+        "sets": {
+          "portrait": {
+            "regions": 77,
+            "groups": 69,
+            "covered": 43,
+            "use": 76,
+            "passed": false,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": false,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "paired": false,
+              "midpointMean": true,
+              "midpointLuma": false,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 5.1146039103963155,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 9.081393390364283,
+                "targetGain": [
+                  0.8788144439342505,
+                  19.52837520259447,
+                  6.324997348378581,
+                  9.937941569039776,
+                  8.736838387874347
+                ],
+                "pinballGain": 6.86289164158879,
+                "referenceMAE": [
+                  23.649623747602817,
+                  30.63628361253593,
+                  19.22135831053682,
+                  14.550108416617345,
+                  38.37993825408081
+                ],
+                "referencePinball": [
+                  10.527260855474449,
+                  13.077357235230926,
+                  8.193500173314247,
+                  6.630398560101327,
+                  16.218368879409773
+                ],
+                "referenceCoverage": [
+                  0.4935064935064935,
+                  0.5194805194805194,
+                  0.5974025974025974,
+                  0.5064935064935064,
+                  0.4805194805194805
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 5.1146039103963155,
+                "targetGain": [
+                  -1.716751270077399,
+                  6.5038622256912255,
+                  4.264566611102982,
+                  14.61943266868575,
+                  1.9019093165790202
+                ],
+                "pinballGain": 4.133410213533734,
+                "referenceMAE": [
+                  23.046142494199756,
+                  26.36848514540815,
+                  18.807673679117887,
+                  15.347903572826102,
+                  35.70583772980149
+                ],
+                "referencePinball": [
+                  10.193814502471865,
+                  11.309252318822235,
+                  8.544720089693653,
+                  6.937453449885478,
+                  15.279436187970944
+                ],
+                "referenceCoverage": [
+                  0.4935064935064935,
+                  0.5844155844155844,
+                  0.6233766233766234,
+                  0.5714285714285714,
+                  0.5324675324675324
+                ],
+                "paired95": [
+                  -2.002,
+                  11.582
+                ],
+                "luma95": [
+                  -24.941,
+                  15.32
+                ]
+              },
+              "midpoint": {
+                "meanGain": 5.62284023495933,
+                "targetGain": [
+                  -2.770592772478042,
+                  11.398659061844885,
+                  3.5024675693019147,
+                  11.587984990544886,
+                  4.395682325583006
+                ],
+                "pinballGain": 4.177642831260373,
+                "referenceMAE": [
+                  22.80982020807268,
+                  27.825216796388467,
+                  18.659138170195348,
+                  14.821658733307425,
+                  36.63720000046473
+                ],
+                "referencePinball": [
+                  10.157239628732407,
+                  11.967891051587301,
+                  8.226865300521869,
+                  6.70265326253712,
+                  15.617536381819006
+                ],
+                "referenceCoverage": [
+                  0.5584415584415584,
+                  0.5844155844155844,
+                  0.6233766233766234,
+                  0.5454545454545454,
+                  0.5064935064935064
+                ]
+              }
+            },
+            "MAE": [
+              23.441787438172778,
+              24.65351520054895,
+              18.00560790707302,
+              13.104127143941975,
+              35.02674507545581
+            ],
+            "pinball": [
+              10.320062786882618,
+              10.881240398776285,
+              8.399191441387282,
+              5.980220881279804,
+              14.879155852987806
+            ],
+            "coverage": [
+              0.5324675324675324,
+              0.6103896103896104,
+              0.6233766233766234,
+              0.6103896103896104,
+              0.5194805194805194
+            ]
+          },
+          "ade": {
+            "regions": 98,
+            "groups": 98,
+            "covered": 96,
+            "use": 97,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "1.3.1Mean": true,
+              "1.3.1Luma": true,
+              "1.3.1Pinball": true,
+              "1.3.1Targets": true,
+              "1.4.0Mean": true,
+              "1.4.0Luma": true,
+              "1.4.0Pinball": true,
+              "1.4.0Targets": true,
+              "paired": true,
+              "midpointMean": true,
+              "midpointLuma": true,
+              "midpointPinball": true,
+              "midpointTargets": true
+            },
+            "score": 20.701666176599858,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 37.240701141433334,
+                "targetGain": [
+                  48.363004702568105,
+                  22.392387446797844,
+                  30.932125950161982,
+                  47.2752864662054
+                ],
+                "pinballGain": 35.26879754884483,
+                "referenceMAE": [
+                  36.14666378924565,
+                  30.028708338731363,
+                  23.766387236734058,
+                  17.10685979487679
+                ],
+                "referencePinball": [
+                  16.253766036477494,
+                  12.824339026729595,
+                  10.313941154493634,
+                  7.940382789388668
+                ],
+                "referenceCoverage": [
+                  0.336734693877551,
+                  0.45918367346938777,
+                  0.46938775510204084,
+                  0.4489795918367347
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 20.701666176599858,
+                "targetGain": [
+                  32.72534138266169,
+                  8.169872752961982,
+                  19.085719389014642,
+                  22.82573118176111
+                ],
+                "pinballGain": 18.413184938067396,
+                "referenceMAE": [
+                  27.7445496783552,
+                  25.377906272045845,
+                  20.28682487060965,
+                  11.687241044964777
+                ],
+                "referencePinball": [
+                  12.573561945967679,
+                  10.91311518712292,
+                  9.035800734325253,
+                  5.189505630651019
+                ],
+                "referenceCoverage": [
+                  0.5102040816326531,
+                  0.5204081632653061,
+                  0.5816326530612245,
+                  0.5204081632653061
+                ],
+                "paired95": [
+                  14.379,
+                  26.924
+                ],
+                "luma95": [
+                  22.364,
+                  42.339
+                ]
+              },
+              "midpoint": {
+                "meanGain": 27.793496941565035,
+                "targetGain": [
+                  38.79650166430169,
+                  13.623151194708916,
+                  23.918836064734883,
+                  34.83549884251465
+                ],
+                "pinballGain": 25.370268112525746,
+                "referenceMAE": [
+                  30.496706215475406,
+                  26.98010397992917,
+                  21.575561615791226,
+                  13.841190619535048
+                ],
+                "referencePinball": [
+                  13.711186384033436,
+                  11.582801800324226,
+                  9.37115588158778,
+                  6.272987833164477
+                ],
+                "referenceCoverage": [
+                  0.4387755102040816,
+                  0.5,
+                  0.5,
+                  0.4897959183673469
+                ]
+              }
+            },
+            "MAE": [
+              18.665051081031294,
+              23.304563622253742,
+              16.41493840286426,
+              9.01954282147667
+            ],
+            "pinball": [
+              8.670566823388427,
+              10.648240889833543,
+              7.349653937834458,
+              4.07253710952448
+            ],
+            "coverage": [
+              0.6122448979591837,
+              0.5816326530612245,
+              0.6122448979591837,
+              0.6428571428571429
+            ]
+          }
+        },
+        "score": 5.1146039103963155,
+        "passed": false
+      },
+      "panel": {
+        "portrait": {
+          "approximation": {
+            "regions": 16,
+            "groups": 15,
+            "covered": 8,
+            "use": 16,
+            "passed": false,
+            "checks": {
+              "support": false,
+              "mean": false,
+              "luma": false
+            },
+            "score": -0.6929762707733845,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 14.272397921357305,
+                "targetGain": [
+                  11.394339312549606,
+                  20.745108041713113,
+                  21.236190799804653,
+                  4.354224260763784,
+                  13.632127191955368
+                ],
+                "pinballGain": 12.491274437859818,
+                "referenceMAE": [
+                  22.243436134489528,
+                  45.80632106202417,
+                  14.160679371998093,
+                  15.79143355161997,
+                  39.071098711644005
+                ],
+                "referencePinball": [
+                  10.302971239108336,
+                  19.238843966396526,
+                  6.097520317942057,
+                  7.210007934417378,
+                  16.46824805669216
+                ],
+                "referenceCoverage": [
+                  0.625,
+                  0.3125,
+                  0.625,
+                  0.5625,
+                  0.375
+                ]
+              },
+              "1.4.0": {
+                "meanGain": -0.6929762707733845,
+                "targetGain": [
+                  -5.637306616516491,
+                  0.9145373187650185,
+                  -1.536398502175973,
+                  2.3044082872976768,
+                  0.48987815876284646
+                ],
+                "pinballGain": -0.8850531207972588,
+                "referenceMAE": [
+                  18.657181045047594,
+                  36.63882600474403,
+                  10.984721387151598,
+                  15.46010301591648,
+                  33.910999419552844
+                ],
+                "referencePinball": [
+                  8.432670241819281,
+                  15.274759050974522,
+                  5.42312383034175,
+                  7.079787863205814,
+                  14.06160379344447
+                ],
+                "referenceCoverage": [
+                  0.6875,
+                  0.5,
+                  0.75,
+                  0.6875,
+                  0.5
+                ],
+                "paired95": [
+                  -20.786,
+                  13.909
+                ],
+                "luma95": [
+                  -51.151,
+                  30.289
+                ]
+              },
+              "midpoint": {
+                "meanGain": 6.115790792268167,
+                "targetGain": [
+                  3.6252022308550735,
+                  11.390659623524646,
+                  7.4148709457447115,
+                  1.4235205759562386,
+                  6.724700585260168
+                ],
+                "pinballGain": 4.894962996733294,
+                "referenceMAE": [
+                  20.45030858976856,
+                  40.97056824204895,
+                  12.046740762737398,
+                  15.321950235026318,
+                  36.17772020214574
+                ],
+                "referencePinball": [
+                  9.229208131888452,
+                  17.125910363614786,
+                  5.570577146145493,
+                  7.045946045833489,
+                  15.138217132542533
+                ],
+                "referenceCoverage": [
+                  0.6875,
+                  0.4375,
+                  0.8125,
+                  0.6875,
+                  0.4375
+                ]
+              }
+            },
+            "MAE": [
+              19.708943546555524,
+              36.30375026777327,
+              11.153490482011998,
+              15.103839120792943,
+              33.74487683997826
+            ],
+            "pinball": [
+              8.713177525685062,
+              14.93090328754568,
+              5.673092601531234,
+              6.981322755798247,
+              14.08008723961927
+            ],
+            "coverage": [
+              0.625,
+              0.4375,
+              0.8125,
+              0.6875,
+              0.5
+            ]
+          },
+          "owner": {
+            "regions": 16,
+            "groups": 15,
+            "covered": 8,
+            "use": 16,
+            "passed": false,
+            "checks": {
+              "support": false,
+              "mean": false,
+              "luma": false
+            },
+            "score": -2.6821874837890762,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 12.780945741469104,
+                "targetGain": [
+                  11.004478074839053,
+                  14.679703609205298,
+                  18.014773800034945,
+                  6.668410540954984,
+                  13.53736268231125
+                ],
+                "pinballGain": 11.002092158484642,
+                "referenceMAE": [
+                  22.243436134489528,
+                  45.80632106202417,
+                  14.160679371998093,
+                  15.79143355161997,
+                  39.071098711644005
+                ],
+                "referencePinball": [
+                  10.302971239108336,
+                  19.238843966396526,
+                  6.097520317942057,
+                  7.210007934417378,
+                  16.46824805669216
+                ],
+                "referenceCoverage": [
+                  0.625,
+                  0.3125,
+                  0.625,
+                  0.5625,
+                  0.375
+                ]
+              },
+              "1.4.0": {
+                "meanGain": -2.6821874837890762,
+                "targetGain": [
+                  -6.1021063910049245,
+                  -6.668507584761718,
+                  -5.68920781335247,
+                  4.66819065227202,
+                  0.38069371790171447
+                ],
+                "pinballGain": -2.8052512547791464,
+                "referenceMAE": [
+                  18.657181045047594,
+                  36.63882600474403,
+                  10.984721387151598,
+                  15.46010301591648,
+                  33.910999419552844
+                ],
+                "referencePinball": [
+                  8.432670241819281,
+                  15.274759050974522,
+                  5.42312383034175,
+                  7.079787863205814,
+                  14.06160379344447
+                ],
+                "referenceCoverage": [
+                  0.6875,
+                  0.5,
+                  0.75,
+                  0.6875,
+                  0.5
+                ],
+                "paired95": [
+                  -22.427,
+                  12.551
+                ],
+                "luma95": [
+                  -51.294,
+                  29.162
+                ]
+              },
+              "midpoint": {
+                "meanGain": 4.373930509589177,
+                "targetGain": [
+                  3.2011571117185222,
+                  4.609356001737663,
+                  3.628165964232577,
+                  3.8086163574429066,
+                  6.622357112814214
+                ],
+                "pinballGain": 3.1967906797309475,
+                "referenceMAE": [
+                  20.45030858976856,
+                  40.97056824204895,
+                  12.046740762737398,
+                  15.321950235026318,
+                  36.17772020214574
+                ],
+                "referencePinball": [
+                  9.229208131888452,
+                  17.125910363614786,
+                  5.570577146145493,
+                  7.045946045833489,
+                  15.138217132542533
+                ],
+                "referenceCoverage": [
+                  0.6875,
+                  0.4375,
+                  0.8125,
+                  0.6875,
+                  0.4375
+                ]
+              }
+            },
+            "MAE": [
+              19.7956620819788,
+              39.08208889583804,
+              11.609665014584428,
+              14.738395932095843,
+              33.78190237508492
+            ],
+            "pinball": [
+              8.709027713887387,
+              16.42932222749561,
+              5.749121690293306,
+              6.861984888617583,
+              14.097537876244559
+            ],
+            "coverage": [
+              0.625,
+              0.4375,
+              0.8125,
+              0.6875,
+              0.5
+            ]
+          },
+          "histogramOverlap": 0.9582843713278496,
+          "meanChangedArea": 0.0038519965277777775,
+          "gainedSupport": 0,
+          "lostSupport": 0,
+          "meanAbsoluteLumaDrift": 0.24896157532930374,
+          "maximumLumaDrift": 2.357887625694275,
+          "passed": false
+        },
+        "ade": {
+          "approximation": {
+            "regions": 16,
+            "groups": 16,
+            "covered": 15,
+            "use": 16,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "mean": true,
+              "luma": true
+            },
+            "score": 24.40012093666198,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 43.7824131741812,
+                "targetGain": [
+                  47.32108073885281,
+                  53.84558358209019,
+                  33.98993684692958,
+                  39.97305152885223
+                ],
+                "pinballGain": 40.2666621441752,
+                "referenceMAE": [
+                  35.51053479429905,
+                  34.3602737726501,
+                  25.021947250181555,
+                  13.250602210688076
+                ],
+                "referencePinball": [
+                  15.532074434081988,
+                  14.712942637587762,
+                  10.508090948629139,
+                  5.835842876302216
+                ],
+                "referenceCoverage": [
+                  0.375,
+                  0.4375,
+                  0.375,
+                  0.375
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 24.40012093666198,
+                "targetGain": [
+                  22.597246329292275,
+                  32.561835086383596,
+                  12.48524422153725,
+                  29.956158109434806
+                ],
+                "pinballGain": 19.6476805905248,
+                "referenceMAE": [
+                  24.16783004009544,
+                  23.516037038784752,
+                  18.873392304018314,
+                  11.355648043340526
+                ],
+                "referencePinball": [
+                  10.945144254570936,
+                  10.223939514734916,
+                  8.162754687763899,
+                  4.667939848380505
+                ],
+                "referenceCoverage": [
+                  0.5625,
+                  0.625,
+                  0.5625,
+                  0.4375
+                ],
+                "paired95": [
+                  10.849,
+                  38.153
+                ],
+                "luma95": [
+                  1.501,
+                  52.538
+                ]
+              },
+              "midpoint": {
+                "meanGain": 31.984331888607628,
+                "targetGain": [
+                  35.65769388423355,
+                  42.86412024358051,
+                  22.621262023855692,
+                  26.79425140276076
+                ],
+                "pinballGain": 27.194680100156386,
+                "referenceMAE": [
+                  29.073508680016857,
+                  27.75626087665337,
+                  21.34566111308893,
+                  10.865174270516864
+                ],
+                "referencePinball": [
+                  12.742491061862182,
+                  11.945418422187382,
+                  8.916896461244479,
+                  4.661636182566495
+                ],
+                "referenceCoverage": [
+                  0.4375,
+                  0.5625,
+                  0.5625,
+                  0.375
+                ]
+              }
+            },
+            "MAE": [
+              18.706565953490376,
+              15.858783839362777,
+              16.51700318197281,
+              7.953932161126498
+            ],
+            "pinball": [
+              9.276818882762417,
+              7.915945140928714,
+              6.925446886624959,
+              3.472212849440085
+            ],
+            "coverage": [
+              0.75,
+              0.6875,
+              0.5625,
+              0.75
+            ]
+          },
+          "owner": {
+            "regions": 16,
+            "groups": 16,
+            "covered": 15,
+            "use": 16,
+            "passed": true,
+            "checks": {
+              "support": true,
+              "mean": true,
+              "luma": true
+            },
+            "score": 24.53931421822859,
+            "controls": {
+              "1.3.1": {
+                "meanGain": 43.898105495505554,
+                "targetGain": [
+                  47.32072569287676,
+                  53.88558383900548,
+                  34.022135619286246,
+                  40.36397683085371
+                ],
+                "pinballGain": 40.310625591659615,
+                "referenceMAE": [
+                  35.51053479429905,
+                  34.3602737726501,
+                  25.021947250181555,
+                  13.250602210688076
+                ],
+                "referencePinball": [
+                  15.532074434081988,
+                  14.712942637587762,
+                  10.508090948629139,
+                  5.835842876302216
+                ],
+                "referenceCoverage": [
+                  0.375,
+                  0.4375,
+                  0.375,
+                  0.375
+                ]
+              },
+              "1.4.0": {
+                "meanGain": 24.53931421822859,
+                "targetGain": [
+                  22.59672464933734,
+                  32.62028114922653,
+                  12.527932677881026,
+                  30.412318396469463
+                ],
+                "pinballGain": 19.703526267225666,
+                "referenceMAE": [
+                  24.16783004009544,
+                  23.516037038784752,
+                  18.873392304018314,
+                  11.355648043340526
+                ],
+                "referencePinball": [
+                  10.945144254570936,
+                  10.223939514734916,
+                  8.162754687763899,
+                  4.667939848380505
+                ],
+                "referenceCoverage": [
+                  0.5625,
+                  0.625,
+                  0.5625,
+                  0.4375
+                ],
+                "paired95": [
+                  10.88,
+                  38.43
+                ],
+                "luma95": [
+                  1.489,
+                  52.541
+                ]
+              },
+              "midpoint": {
+                "meanGain": 32.12522695317285,
+                "targetGain": [
+                  35.657260229230815,
+                  42.91363771225877,
+                  22.659006274509753,
+                  27.271003596692044
+                ],
+                "pinballGain": 27.249420792600514,
+                "referenceMAE": [
+                  29.073508680016857,
+                  27.75626087665337,
+                  21.34566111308893,
+                  10.865174270516864
+                ],
+                "referencePinball": [
+                  12.742491061862182,
+                  11.945418422187382,
+                  8.916896461244479,
+                  4.661636182566495
+                ],
+                "referenceCoverage": [
+                  0.4375,
+                  0.5625,
+                  0.5625,
+                  0.375
+                ]
+              }
+            },
+            "MAE": [
+              18.706692032215237,
+              15.845039641576923,
+              16.50894642213852,
+              7.902132204417351
+            ],
+            "pinball": [
+              9.276517782448751,
+              7.913774246633736,
+              6.924267459716467,
+              3.463579523321893
+            ],
+            "coverage": [
+              0.75,
+              0.6875,
+              0.5625,
+              0.75
+            ]
+          },
+          "histogramOverlap": 0.9986650647443599,
+          "meanChangedArea": 0.0005425347222222222,
+          "gainedSupport": 0,
+          "lostSupport": 0,
+          "meanAbsoluteLumaDrift": 0.0027440935373306274,
+          "maximumLumaDrift": 0.022354841232299805,
+          "passed": true
+        }
+      },
+      "descriptive": {
+        "portrait": {
+          "all": {
+            "rows": 77,
+            "groups": 69,
+            "referenceLumaMAE": 23.4479174914871,
+            "candidateLumaMAE": 23.033156423792725,
+            "medianAbsoluteError": 14.299438114622282,
+            "p90AbsoluteError": 49.78049492725145,
+            "benefited": 23,
+            "worsened": 20,
+            "lumaBias": 4.242717613541058
+          },
+          "byArea": {
+            "referenceUnavailable": {
+              "rows": 1,
+              "groups": 1
+            },
+            "smallOrMissing": {
+              "rows": 33,
+              "groups": 31,
+              "referenceLumaMAE": 23.96905489741403,
+              "candidateLumaMAE": 23.96905489741403,
+              "medianAbsoluteError": 13.48395461120418,
+              "p90AbsoluteError": 62.01861456488859,
+              "benefited": 0,
+              "worsened": 0,
+              "lumaBias": 3.711004900267952
+            },
+            "activeUnderFivePct": {
+              "rows": 6,
+              "groups": 6,
+              "referenceLumaMAE": 14.24383357329534,
+              "candidateLumaMAE": 27.492155133847888,
+              "medianAbsoluteError": 28.346055653565667,
+              "p90AbsoluteError": 43.463026652259856,
+              "benefited": 1,
+              "worsened": 5,
+              "lumaBias": 10.596563772832408
+            },
+            "activeAtLeastFivePct": {
+              "rows": 37,
+              "groups": 32,
+              "referenceLumaMAE": 24.037584598420136,
+              "candidateLumaMAE": 21.026056717993608,
+              "medianAbsoluteError": 14.299438114622282,
+              "p90AbsoluteError": 38.44606652926965,
+              "benefited": 22,
+              "worsened": 15,
+              "lumaBias": 2.729446168872918
+            }
+          }
+        },
+        "ade": {
+          "all": {
+            "rows": 98,
+            "groups": 98,
+            "referenceLumaMAE": 27.7445496783552,
+            "candidateLumaMAE": 18.66505108103129,
+            "medianAbsoluteError": 9.65095390957614,
+            "p90AbsoluteError": 38.765803575967276,
+            "benefited": 63,
+            "worsened": 33,
+            "lumaBias": -1.3839608713220486
+          },
+          "byArea": {
+            "referenceUnavailable": {
+              "rows": 1,
+              "groups": 1
+            },
+            "smallOrMissing": {
+              "rows": 1,
+              "groups": 1
+            },
+            "activeUnderFivePct": {
+              "rows": 8,
+              "groups": 8,
+              "referenceLumaMAE": 39.611563489973406,
+              "candidateLumaMAE": 32.95153920462531,
+              "medianAbsoluteError": 29.226435286390323,
+              "p90AbsoluteError": 57.67831906697291,
+              "benefited": 4,
+              "worsened": 4,
+              "lumaBias": -7.564473724882472
+            },
+            "activeAtLeastFivePct": {
+              "rows": 88,
+              "groups": 88,
+              "referenceLumaMAE": 25.102538173179923,
+              "candidateLumaMAE": 15.596735124828122,
+              "medianAbsoluteError": 8.852124621759803,
+              "p90AbsoluteError": 31.855220155968496,
+              "benefited": 59,
+              "worsened": 29,
+              "lumaBias": 0.3001355974452528
+            }
+          }
+        }
+      },
+      "passed": false
+    }
+  },
+  "panelSummary": {
+    "portrait": {
+      "worker": "efaee18466128f88cea74d9c65b94795dd515f43a6a4ead5d7973e9e567c5f1b",
+      "checkedOwnerFrames": 30,
+      "aethon": {
+        "aethon-1.2.0": 30
+      },
+      "images": 30,
+      "classes": {
+        "tree": 16,
+        "building": 16
+      },
+      "repeatedRows": 2,
+      "instances": {
+        "ade2": 30,
+        "clothes": 30,
+        "face": 28,
+        "human": 30,
+        "objects": 30,
+        "material": 30,
+        "locator": 30
+      },
+      "providers": {
+        "ade2": [
+          "CPU"
+        ],
+        "clothes": [
+          "CPU"
+        ],
+        "face": [
+          "CPU"
+        ],
+        "human": [
+          "CPU"
+        ],
+        "objects": [
+          "CPU"
+        ],
+        "material": [
+          "CPU"
+        ],
+        "locator": [
+          "CPU"
+        ]
+      },
+      "seconds": [
+        7.72,
+        18.311
+      ]
+    },
+    "ade": {
+      "worker": "efaee18466128f88cea74d9c65b94795dd515f43a6a4ead5d7973e9e567c5f1b",
+      "checkedOwnerFrames": 30,
+      "aethon": {
+        "off": 26,
+        "aethon-1.2.0": 4
+      },
+      "images": 30,
+      "classes": {
+        "tree": 16,
+        "building": 16
+      },
+      "repeatedRows": 2,
+      "instances": {
+        "ade2": 30,
+        "objects": 30,
+        "material": 30,
+        "locator": 30,
+        "clothes": 4,
+        "human": 4
+      },
+      "providers": {
+        "ade2": [
+          "CPU"
+        ],
+        "objects": [
+          "CPU"
+        ],
+        "material": [
+          "CPU"
+        ],
+        "locator": [
+          "CPU"
+        ],
+        "clothes": [
+          "CPU"
+        ],
+        "human": [
+          "CPU"
+        ]
+      },
+      "seconds": [
+        2.63,
+        5.982
+      ]
+    }
+  },
+  "runtimeParity": {
+    "lock": "907b0196c15c1ab1e0d5f52be935238732157688fa9d55ad8f09229451f921e3",
+    "development": {
+      "portrait": {
+        "tree": {
+          "frames": 4,
+          "cellMax": 0.0,
+          "referenceMax": 7.284211704927657e-06,
+          "projectionMax": 9.221962699257347e-06
+        },
+        "building": {
+          "frames": 4,
+          "cellMax": 0.0,
+          "referenceMax": 1.262205373109282e-05,
+          "projectionMax": 4.337245385954702e-06
+        }
+      },
+      "ade": {
+        "tree": {
+          "frames": 4,
+          "cellMax": 0.0,
+          "referenceMax": 9.030213348637517e-06,
+          "projectionMax": 6.880328385250323e-06
+        },
+        "building": {
+          "frames": 4,
+          "cellMax": 0.0,
+          "referenceMax": 2.1207517960419864e-05,
+          "projectionMax": 6.109126161391032e-06
+        }
+      }
+    }
+  },
+  "auditInputs": {
+    "portrait": {
+      "processed": 118,
+      "eligible": 118,
+      "regions": 133,
+      "groups": 103,
+      "providerCounts": {
+        "cpu": 118
+      },
+      "supportDigest": "c98e1e8755b23f47e5e51c88f2e7917d11d49bb815a13f4113e38dab88f63c12"
+    },
+    "ade": {
+      "processed": 454,
+      "eligible": 142,
+      "regions": 195,
+      "groups": 142,
+      "providerCounts": {
+        "cuda": 376,
+        "cpu": 78
+      },
+      "supportDigest": "eff997f5daa98b8b26dbd601bd2dcc85d9c1e8811de1eec433ba9cac174533f6"
+    }
+  },
+  "diagnosticsNote": "Unweighted, descriptive rows by coarse support. Luma is an 8-bit display-code difference, not physical lux or an assessment of artistic quality. Area comes from B2 proxy counts. Suppress strata with fewer than six groups. These summaries do not change the decision."
+}

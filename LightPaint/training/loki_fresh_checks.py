@@ -36,6 +36,31 @@ from loki_highlight_data import jobs
 
 
 class Audit(unittest.TestCase):
+    def test_camera_support_never_counts_extra_lights_or_patches(self):
+        from loki_highlight_calibration import (
+            adjust_fraction,
+            camera_table,
+            config,
+            effective,
+        )
+
+        with TemporaryDirectory() as directory:
+            plan = config(Path(directory))
+        self.assertEqual(effective([10, 10]), 20)
+        self.assertAlmostEqual(effective([1, 9]), 3.6)
+        self.assertEqual(effective([]), 0)
+        table = camera_table(["glass"] * 4, ["one", "one", "one", "two"], ["A", "A", "A", "B"], plan)
+        self.assertEqual(table["glass"]["cameras"], 2)
+        self.assertEqual(table["glass"]["effectiveCameras"], 2)
+        self.assertEqual(table["metal"]["support"], 0.0)
+        raw = np.array([0.1, 0.3, 0.7, 0.9])
+        table["paper"]["support"] = 1.0
+        corrected = adjust_fraction(raw, ["glass", "metal", "paper", "unknown"], table, 0.65)
+        self.assertTrue(raw[0] < corrected[0] < 0.65)
+        np.testing.assert_equal(corrected[1:], [0.65, 0.7, 0.65])
+        with self.assertRaises(ValueError):
+            camera_table(["metal", "paper"], ["one", "one"], ["A", "B"], plan)
+
     def test_shared_device_limits_checked_before_fitting(self):
         from unittest.mock import patch
 
@@ -54,6 +79,10 @@ class Audit(unittest.TestCase):
             vram.assert_called_once_with(1851)
             resource_guard()
             vram.assert_called_with(1440)
+            resource_guard(start=True, reserve_mib=1024)
+            vram.assert_called_with(1435)
+            with self.assertRaises(ValueError):
+                resource_guard(start=True, reserve_mib=1023)
             memory.return_value = 3583
             with self.assertRaises(SystemExit):
                 resource_guard()
@@ -72,7 +101,17 @@ class Audit(unittest.TestCase):
         self.assertEqual(evidence["networkSHA256"], previous["refit"]["candidate"])
         self.assertEqual(evidence["releaseSHA256"], digest(MODELS / "loki.json"))
         self.assertFalse(evidence["automaticDeployment"])
+        area = evidence["trainingArea"]
+        self.assertEqual(set(area), set(LABELS))
+        self.assertEqual(sum(row["observations"] for row in area.values()), 58237)
+        self.assertTrue(all(0 <= r["medianAreaPct"] <= r["p90AreaPct"] <= 80 for r in area.values()))
+        bench = evidence["syntheticRuntime"]
+        self.assertEqual(bench["network"], evidence["networkSHA256"])
+        self.assertEqual(bench["labels"] * bench["images"], bench["processed"])
+        self.assertEqual(bench["sceneDrift"], 0)
+        self.assertLess(bench["outputDrift"], 1e-5)
         current = evidence["development"]
+        self.assertEqual(set(current), {"1.9.0", "1.10.0", "1.11.0"})
         self.assertEqual(current["1.9.0"]["protocol"], SUPPORT)
         self.assertFalse(current["1.9.0"]["gates"]["lowSupportNoWorseThan18"])
         for version, row in current.items():
@@ -100,6 +139,7 @@ class Audit(unittest.TestCase):
         for k in ("byClass", "byMaterial", "byShape", "bySourceAngle", "validInputsBySpecimen"):
             self.assertEqual(sum(coverage[k].values()), coverage["validInputs"])
         external = evidence["industrial"]
+        self.assertIsNotNone(external)
         if external is not None:
             self.assertEqual(external["manifestSHA256"], coverage["manifestSHA256"])
             self.assertEqual(external["validInputs"], coverage["validInputs"])
@@ -110,6 +150,63 @@ class Audit(unittest.TestCase):
             self.assertEqual(set(external["decisions"]), set(external["versions"][1:]))
             for row in external["decisions"].values():
                 self.assertEqual(row["diagnosticPassed"], all(row["gates"].values()))
+
+    def test_nested_and_calibrated_decisions_do_not_override_failed_transfer(self):
+        from loki_fresh_data import read
+        from loki_highlight_calibration import LOCK
+        from loki_highlight_industrial import registered_versions
+        from loki_highlight_report import validate_external
+
+        evidence = read(Path(__file__).with_name("loki-materials.json"))
+        earlier = evidence["development"]["1.10.0"]
+        calibrated = evidence["development"]["1.11.0"]
+        self.assertEqual(earlier["refits"]["totalSteps"], 88272)
+        self.assertFalse(earlier["gates"]["materialFloor"])
+        self.assertEqual(calibrated["protocol"], LOCK)
+        self.assertTrue(calibrated["passed"])
+        self.assertEqual(calibrated["mixer"], earlier["profile"])
+        self.assertGreater(calibrated["matchedControl"]["maeGainVsMatchedPct"], 0)
+        self.assertEqual(
+            sum(v["changedRows"] for v in calibrated["byOuterFold"].values()), calibrated["changedRows"]
+        )
+        for k in ["plastic", "metal", "clearPlastic"]:
+            self.assertEqual(calibrated["fullTrainingSupport"][k]["support"], 1.0)
+        scores = evidence["industrial"]
+        self.assertTrue(scores["identicalMixAndCalibration"])
+        for row in [scores["all"], *scores["byClass"].values(), *scores["byMaterial"].values()]:
+            self.assertEqual(row["mae"][-1], row["mae"][-2])
+            self.assertEqual(row["pinball"][-1], row["pinball"][-2])
+        with TemporaryDirectory() as folder:
+            plan = registered_versions(Path(folder))
+        validate_external(plan, scores)
+        self.assertTrue(scores["decisions"]["1.8.0"]["diagnosticPassed"])
+        self.assertFalse(scores["decisions"]["1.11.0"]["diagnosticPassed"])
+        scores["decisions"]["1.11.0"]["diagnosticPassed"] = True
+        with self.assertRaises(ValueError):
+            validate_external(plan, scores)
+
+    def test_registered_sources_and_digest_counts(self):
+        from loki_fresh_data import read
+        from loki_fresh_provenance import inside
+        from loki_samples import training_keys
+
+        report = read(Path(__file__).with_name("loki-sources.json"))
+        sources = report["datasets"]
+        self.assertEqual(
+            set(sources), {"MITTrain", "Middlebury", "SyncLight", "DiLiGenT102", "OpenIllumination"}
+        )
+        self.assertEqual(sources["MITTrain"]["uniquePhotos"], len(training_keys()) * 25)
+        self.assertEqual(
+            sources["OpenIllumination"]["uniquePhotos"] + report["olatMasks"] + report["olatMissing"],
+            1326,
+        )
+        self.assertEqual(report["completePhotos"], sum(item["uniquePhotos"] for item in sources.values()))
+        self.assertEqual(report["byteIdenticalRepeats"], 0)
+        with TemporaryDirectory() as folder:
+            base = Path(folder)
+            self.assertEqual(inside(base, base / "registered"), (base / "registered").resolve())
+            with self.assertRaises(ValueError):
+                inside(base, base / ".." / "different-study")
 
     def test_industrial_lights_masks_and_display_encoding(self):
         from loki_highlight_industrial import config, lighting, srgb_lut, surface
