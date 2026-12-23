@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1680" height="1040" viewBox="0 0 1680 1040" role="img" aria-labelledby="title description"><title id="title">Apollo   /   全图分割与局部细化</title><desc id="description">由全图建立物体关系。原图重叠切块，多尺度复核边界与材质，汇合成物体、部位、材质三个通道。AgPicasso 用原像素蒙版在 Photoshop 检查并写入。</desc>
+<defs><marker id="a101114" viewBox="0 0 18 16" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="16" refX="15" refY="8" orient="auto"><path d="M2 2 L15 8 L2 14" fill="none" stroke="#101114" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1680" height="1040" fill="#fff"/>
+<g transform="translate(54.7578 43) scale(0.492188)"><defs>
+<linearGradient id="i3-apolloInk" x1="15" y1="50" x2="252" y2="225" gradientUnits="userSpaceOnUse"><stop stop-color="#135BC0"/><stop offset=".53" stop-color="#315ACB"/><stop offset="1" stop-color="#6342C6"/></linearGradient>
+<linearGradient id="i3-apolloHead" x1="531" y1="141" x2="641" y2="53" gradientUnits="userSpaceOnUse"><stop stop-color="#6342C6"/><stop offset=".56" stop-color="#4658D6"/><stop offset="1" stop-color="#126ADB"/></linearGradient>
+<linearGradient id="i3-apolloGold" x1="510" y1="126" x2="602" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#F7840F"/><stop offset=".75" stop-color="#FFAE15"/><stop offset="1" stop-color="#FFC431"/></linearGradient></defs><defs><linearGradient id="i3-sun" x1="36" y1="220" x2="166" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#FC841C"/><stop offset="1" stop-color="#FFBD19"/></linearGradient><linearGradient id="i3-speed" x1="20" y1="188" x2="275" y2="119" gradientUnits="userSpaceOnUse"><stop stop-color="#7444CD"/><stop offset=".74" stop-color="#3E51CA"/><stop offset="1" stop-color="#1767D5"/></linearGradient></defs><g transform="translate(21 0) scale(.87 1)"><g transform="translate(5 -10) scale(.81 .90)" fill="none" stroke="url(#i3-apolloInk)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 101L33 58Q35 54 37 58L55 101M23 85H46"/>
+<path d="M63 73H95M72 75V87Q72 97 67 101M88 75V92Q88 100 94 101"/><ellipse cx="117" cy="87" rx="14" ry="15"/>
+</g>
+<g transform="translate(-182 5) scale(.595)"><g fill="none" stroke="url(#i3-apolloHead)" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="9.5" d="M572 168Q540 156 540 130C521 119 527 66 566 51C599 37 631 52 639 79L642 98Q641 102 653 116Q657 122 643 123L643 130L638 133L642 137L637 143Q640 158 630 158L606 155Q594 154 592 172"/>
+<path stroke-width="4.7" d="M610 99Q621 93 633 97M615 105L627 106L621 109M576 104Q580 104 579 109M610 155Q599 153 591 142"/>
+</g>
+<path fill="url(#i3-apolloHead)" d="M546 159C527 163 517 145 522 134C509 122 510 109 517 98C505 81 516 67 530 62C532 46 545 39 562 39Q571 26 587 32C600 23 617 29 624 39C636 37 650 49 647 62C653 78 638 91 628 83Q622 79 624 74Q614 84 600 80C601 95 593 103 583 112C583 89 562 95 569 111Q572 120 580 117C584 125 569 134 578 154Q562 170 546 159Z"/>
+<g fill="none" stroke="#fff" stroke-linecap="round">
+<path stroke-width="5" d="M620 54C627 47 640 55 636 64C633 72 622 71 622 64M614 61Q610 76 596 70M545 119C543 134 563 141 559 125M539 138Q545 157 558 147"/>
+</g>
+<g fill="url(#i3-apolloGold)">
+<path d="M523 148Q512 81 609 36C545 76 528 110 523 148Z"/>
+<path d="M535 108Q512 90 526 70Q545 84 535 108ZM550 84Q534 63 549 46Q562 62 550 84ZM569 66Q559 44 578 31Q588 52 569 66ZM588 50Q587 28 613 18Q612 39 588 50Z"/>
+<path d="M534 117Q539 94 560 96Q554 114 534 117ZM547 93Q560 71 580 77Q571 95 547 93ZM566 71Q584 55 602 64Q587 78 566 71Z"/>
+</g></g>
+<g fill="none" stroke="url(#i3-speed)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 159Q59 154 84 116M56 105Q80 102 94 129L107 152M28 190Q80 184 126 116M100 99Q126 99 139 131L150 154"/>
+<path d="M127 116Q141 103 157 105L184 133L213 119"/>
+<path d="M168 166C172 242 243 228 203 155"/>
+<path d="M226 157Q238 163 245 204Q265 180 268 136L270 105"/>
+</g>
+<g transform="translate(-16 0) scale(1.13 1)"><circle cx="124" cy="188" r="38" fill="#fff" stroke="url(#i3-sun)" stroke-width="12"/>
+<path fill="none" stroke="url(#i3-sun)" stroke-width="6.5" d="M124 153V223M89 188H159M99 163L149 213M99 213L149 163"/>
+<circle cx="124" cy="188" r="11" fill="url(#i3-sun)"/></g>
+<path d="M213 119Q258 155 294 114" stroke="#FFAC16" stroke-linecap="round" stroke-width="6" fill="none"/>
+<path fill="url(#i3-speed)" d="M223 104Q241 76 259 72L250 53Q267 55 277 71L285 60L287 79L309 107Q312 121 299 121L279 111L270 94Q268 117 258 124L256 93Q242 108 223 104Z"/>
+<path stroke="url(#i3-speed)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M248 65Q238 66 222 80M268 153L294 146L307 166M261 175L286 173L302 201"/>
+<path fill="#fff" d="M279 84L289 89L282 94Z"/>
+<path d="M289 114L299 103" stroke="#FFA817" stroke-width="6"/></g></g>
+<text x="252" y="96" font-size="46" font-weight="700" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">全图分割与局部细化</text>
+<text x="253" y="145" font-size="27" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">全图确定归属，原像素补充边缘与材质</text>
+<text x="1608" y="97" font-size="29" font-weight="650" text-anchor="end" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">OysterLightLab</text>
+<text x="1608" y="142" font-size="23" font-weight="500" text-anchor="end" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">06   /   Apollo  ×  Ag<tspan font-style="italic">Picasso</tspan></text>
+<g id="source" data-label="01 · 在本机读取照片"><title>01 · 在本机读取照片</title>
+<g transform="translate(67 379)">
+<path d="M4 157 L68 85 117 132 187 42 227 112" fill="none" stroke="#b8bdc3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="72" cy="40" r="23" fill="#f9e6be" stroke="#25292e" stroke-width="2"/>
+<line x1="102.0" y1="40.0" x2="110.0" y2="40.0" stroke="#25292e" stroke-width="2"/>
+<line x1="87.0" y1="65.98076211353316" x2="91.0" y2="72.90896534380866" stroke="#25292e" stroke-width="2"/>
+<line x1="57.00000000000001" y1="65.98076211353316" x2="53.00000000000001" y2="72.90896534380867" stroke="#25292e" stroke-width="2"/>
+<line x1="42.0" y1="40.00000000000001" x2="34.0" y2="40.00000000000001" stroke="#25292e" stroke-width="2"/>
+<line x1="56.999999999999986" y1="14.019237886466847" x2="52.999999999999986" y2="7.09103465619134" stroke="#25292e" stroke-width="2"/>
+<line x1="87.0" y1="14.019237886466843" x2="91.0" y2="7.091034656191333" stroke="#25292e" stroke-width="2"/>
+<path d="M94 132 Q86 87 123 53 L153 31 181 63 198 144Z" fill="#495560" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 158 Q72 122 121 108 H156 Q195 121 209 158Z" fill="#ced7e1" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M113 52 Q100 75 103 90 Q113 113 130 115 Q161 113 169 72 L156 38Z" fill="#fff" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="121" cy="81" r="3" fill="#25292e" stroke="none" stroke-width="0"/>
+<circle cx="145" cy="80" r="3" fill="#25292e" stroke="none" stroke-width="0"/>
+<path d="M126 97 Q131 101 137 96" fill="none" stroke="#25292e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89 97 Q77 20 134 17 Q182 13 182 89 Q157 73 147 44 L124 66 126 52 Q108 72 101 74Z" fill="#495560" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 38 Q78 47 84 79 M178 38 Q192 61 188 94" fill="none" stroke="#25292e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 163 Q26 120 87 82" fill="none" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 136 Q1 123 9 85 Q47 94 30 136Z M51 110 Q47 79 31 74 Q9 79 51 110Z M48 119 Q62 98 91 115 Q73 135 48 119Z" fill="#94a693" stroke="#25292e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="0" y1="159" x2="232" y2="159" stroke="#25292e" stroke-width="3"/>
+</g>
+<text x="183" y="605" font-size="34" font-weight="650" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">原始照片</text>
+<text x="183" y="651" font-size="23" font-weight="400" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">人物和背景一同处理</text>
+</g>
+<path d="M326 468 H366 M366 319 V636" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M366 319 H441" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
+<path d="M366 636 H441" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
+<g id="global" data-label="02 · 建立全图关系"><title>02 · 建立全图关系</title>
+<g transform="translate(459.5 230.5) scale(0.618056)"><defs><linearGradient id="i37-eousline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#2141A6"/><stop offset="1" stop-color="#1470DE"/></linearGradient></defs><g fill="none" stroke="url(#i37-eousline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 59Q29 42 61 31L60 12Q74 18 76 34L93 18L89 39Q105 46 103 63L129 96Q133 107 120 114Q112 118 106 109L86 93Q70 94 66 78C61 58 84 65 78 82Q72 100 56 126"/>
+<path d="M85 51Q92 46 99 52Q92 61 85 51Z" fill="#2141A6" stroke="none"/>
+<path d="M61 46Q43 52 39 62M115 99L118 97"/>
+<path d="M11 113 32 88 43 102 60 80M14 120H40"/>
+<path class="light" d="M10 78A15.5 15.5 0 0 1 41 78Z" fill="#FFAC16" stroke="none"/></g></g>
+<g transform="translate(553.5 230.5) scale(0.618056)"><defs><linearGradient id="i38-aethonline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#4448BA"/><stop offset="1" stop-color="#8A42D4"/></linearGradient></defs><g fill="none" stroke="url(#i38-aethonline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 121Q35 94 35 75Q35 41 64 31Q58 24 60 10Q73 16 79 33L98 16L94 40Q108 49 104 62L126 93Q130 106 117 110Q109 112 103 104L86 89Q67 85 68 70Q69 61 77 67Q84 74 73 88Q66 96 70 108"/>
+<path d="M58 46C23 59 61 93 39 124M62 63Q53 75 58 89M114 96L116 94"/>
+<path d="M87 51Q94 46 100 52Q94 61 87 51Z" fill="#4448BA" stroke="none"/>
+<path d="M12 102Q21 92 21 81Q18 49 39 31M47 25L50 23"/>
+<path d="M67 105Q46 99 48 126Q66 122 70 109Q79 93 94 100Q96 110 92 122Q81 120 70 110"/>
+<circle class="light" cx="70" cy="109" r="8" fill="#FFAC16" stroke="none"/></g></g>
+<g transform="translate(647.5 230.5) scale(0.618056)"><defs><linearGradient id="i39-pyroisline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#AA2D7D"/><stop offset="1" stop-color="#DE4663"/></linearGradient></defs><g fill="none" stroke="url(#i39-pyroisline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M34 123C66 104 20 87 39 61Q49 44 64 35Q56 25 57 12Q72 18 78 32L97 15L93 39Q106 45 104 61L127 92Q132 103 119 111Q108 115 102 104L84 89Q74 93 68 82"/>
+<path d="M56 128C51 110 57 90 74 68Q83 55 71 48Q52 38 35 47Q25 55 26 65L14 79L25 82L22 90Q25 95 31 95L32 103Q40 108 51 100"/>
+<path d="M43 68Q55 52 68 63Q61 77 43 68ZM85 50Q94 45 99 52M118 95L115 97"/>
+<circle class="light" cx="56" cy="65.5" r="4.8" fill="#FFAC16" stroke="none"/></g></g>
+<g transform="translate(741.5 230.5) scale(0.618056)"><defs><linearGradient id="i40-phlegonline" gradientUnits="userSpaceOnUse" x1="20" y1="130" x2="105" y2="26"><stop stop-color="#086793"/><stop offset="1" stop-color="#00A689"/></linearGradient></defs><g fill="none" stroke="url(#i40-phlegonline)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 93Q32 68 37 51L67 31L66 12L83 32L99 18L98 41Q109 49 107 63L131 94Q134 106 121 112Q113 117 106 107L87 90L72 86L58 126"/>
+<path d="M15 111L52 56L70 48M35 125L56 90M70 48L59 69L72 86L82 64L70 48M116 98L120 96"/>
+<path d="M87 52Q96 46 102 53Q95 61 87 52Z" fill="#086793" stroke="none"/>
+<path class="light" fill="#FFAC16" stroke="none" d="M26 15Q27 11 28 15Q31 29 43 31Q47 32 43 33Q31 36 28 49Q27 53 26 49Q23 36 10 33Q6 32 10 31Q23 28 26 15Z"/></g></g>
+<text x="645" y="366" font-size="34" font-weight="650" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">全图识别</text>
+<text x="645" y="411" font-size="23" font-weight="400" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">统一编号，确定物体与部位归属</text>
+</g>
+<g id="tiles" data-label="03 · 按原像素重叠切块"><title>03 · 按原像素重叠切块</title>
+<g transform="translate(529 513)">
+<path d="M4 157 L68 85 117 132 187 42 227 112" fill="none" stroke="#b8bdc3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="72" cy="40" r="23" fill="#f9e6be" stroke="#25292e" stroke-width="2"/>
+<line x1="102.0" y1="40.0" x2="110.0" y2="40.0" stroke="#25292e" stroke-width="2"/>
+<line x1="87.0" y1="65.98076211353316" x2="91.0" y2="72.90896534380866" stroke="#25292e" stroke-width="2"/>
+<line x1="57.00000000000001" y1="65.98076211353316" x2="53.00000000000001" y2="72.90896534380867" stroke="#25292e" stroke-width="2"/>
+<line x1="42.0" y1="40.00000000000001" x2="34.0" y2="40.00000000000001" stroke="#25292e" stroke-width="2"/>
+<line x1="56.999999999999986" y1="14.019237886466847" x2="52.999999999999986" y2="7.09103465619134" stroke="#25292e" stroke-width="2"/>
+<line x1="87.0" y1="14.019237886466843" x2="91.0" y2="7.091034656191333" stroke="#25292e" stroke-width="2"/>
+<path d="M94 132 Q86 87 123 53 L153 31 181 63 198 144Z" fill="#495560" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 158 Q72 122 121 108 H156 Q195 121 209 158Z" fill="#ced7e1" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M113 52 Q100 75 103 90 Q113 113 130 115 Q161 113 169 72 L156 38Z" fill="#fff" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="121" cy="81" r="3" fill="#25292e" stroke="none" stroke-width="0"/>
+<circle cx="145" cy="80" r="3" fill="#25292e" stroke="none" stroke-width="0"/>
+<path d="M126 97 Q131 101 137 96" fill="none" stroke="#25292e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89 97 Q77 20 134 17 Q182 13 182 89 Q157 73 147 44 L124 66 126 52 Q108 72 101 74Z" fill="#495560" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 38 Q78 47 84 79 M178 38 Q192 61 188 94" fill="none" stroke="#25292e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 163 Q26 120 87 82" fill="none" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 136 Q1 123 9 85 Q47 94 30 136Z M51 110 Q47 79 31 74 Q9 79 51 110Z M48 119 Q62 98 91 115 Q73 135 48 119Z" fill="#94a693" stroke="#25292e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="0" y1="159" x2="232" y2="159" stroke="#25292e" stroke-width="3"/>
+<rect x="0" y="0" width="90" height="94" rx="1" fill="none" stroke="#62728b" stroke-width="1.6"/>
+<rect x="0" y="69" width="90" height="94" rx="1" fill="none" stroke="#62728b" stroke-width="1.6"/>
+<rect x="71" y="0" width="90" height="94" rx="1" fill="none" stroke="#62728b" stroke-width="1.6"/>
+<rect x="71" y="69" width="90" height="94" rx="1" fill="none" stroke="#62728b" stroke-width="1.6"/>
+<rect x="142" y="0" width="90" height="94" rx="1" fill="none" stroke="#62728b" stroke-width="1.6"/>
+<rect x="142" y="69" width="90" height="94" rx="1" fill="none" stroke="#62728b" stroke-width="1.6"/>
+<rect x="70" y="0" width="92" height="96" rx="1" fill="none" stroke="#101114" stroke-width="4"/>
+</g>
+<text x="645" y="735" font-size="34" font-weight="650" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">原图分块</text>
+<text x="645" y="780" font-size="23" font-weight="400" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">相邻块重叠，较大视野复核上下文</text>
+</g>
+<path d="M851 319 H898 V636 H851" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M898 468 H946" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
+<g id="fusion" data-label="04 · 融合边界与材质"><title>04 · 融合边界与材质</title>
+<g transform="translate(989 353)">
+<path d="M4 157 L68 85 117 132 187 42 227 112" fill="none" stroke="#b8bdc3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="72" cy="40" r="23" fill="#f9e6be" stroke="#25292e" stroke-width="2"/>
+<line x1="102.0" y1="40.0" x2="110.0" y2="40.0" stroke="#25292e" stroke-width="2"/>
+<line x1="87.0" y1="65.98076211353316" x2="91.0" y2="72.90896534380866" stroke="#25292e" stroke-width="2"/>
+<line x1="57.00000000000001" y1="65.98076211353316" x2="53.00000000000001" y2="72.90896534380867" stroke="#25292e" stroke-width="2"/>
+<line x1="42.0" y1="40.00000000000001" x2="34.0" y2="40.00000000000001" stroke="#25292e" stroke-width="2"/>
+<line x1="56.999999999999986" y1="14.019237886466847" x2="52.999999999999986" y2="7.09103465619134" stroke="#25292e" stroke-width="2"/>
+<line x1="87.0" y1="14.019237886466843" x2="91.0" y2="7.091034656191333" stroke="#25292e" stroke-width="2"/>
+<path d="M94 132 Q86 87 123 53 L153 31 181 63 198 144Z" fill="#425c89" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 158 Q72 122 121 108 H156 Q195 121 209 158Z" fill="#aebdea" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M113 52 Q100 75 103 90 Q113 113 130 115 Q161 113 169 72 L156 38Z" fill="#f9deac" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="121" cy="81" r="3" fill="#25292e" stroke="none" stroke-width="0"/>
+<circle cx="145" cy="80" r="3" fill="#25292e" stroke="none" stroke-width="0"/>
+<path d="M126 97 Q131 101 137 96" fill="none" stroke="#25292e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89 97 Q77 20 134 17 Q182 13 182 89 Q157 73 147 44 L124 66 126 52 Q108 72 101 74Z" fill="#425c89" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 38 Q78 47 84 79 M178 38 Q192 61 188 94" fill="none" stroke="#25292e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 163 Q26 120 87 82" fill="none" stroke="#25292e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 136 Q1 123 9 85 Q47 94 30 136Z M51 110 Q47 79 31 74 Q9 79 51 110Z M48 119 Q62 98 91 115 Q73 135 48 119Z" fill="#559384" stroke="#25292e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="0" y1="159" x2="232" y2="159" stroke="#25292e" stroke-width="3"/>
+<path d="M107 45 Q93 54 91 71 M109 80 Q105 92 118 102 M82 139 L97 125" fill="none" stroke="#fff6da" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1105" y="581" font-size="34" font-weight="650" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">合并区域</text>
+<text x="1105" y="627" font-size="24" font-weight="400" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">物体  /  部位  /  材质</text>
+<text x="1105" y="666" font-size="23" font-weight="400" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">低置信候选留给人工核对</text>
+</g>
+<path d="M1258 468 H1320" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
+<g id="paint" data-label="05 · 绘制原图蒙版并检查"><title>05 · 绘制原图蒙版并检查</title>
+<g transform="translate(1416.5 229.5) scale(1.02344)"><defs><linearGradient id="i107-icon" gradientUnits="userSpaceOnUse" x1="22" y1="101" x2="88" y2="22"><stop stop-color="#8A38C9"/><stop offset="1" stop-color="#336AEA"/></linearGradient></defs><path d="M94 115C66 110 50 75 28 83C8 90 20 115 37 104C57 91 13 73 24 40C33 11 74 6 82 29C89 48 65 57 51 49Q71 29 87 43Q91 52 105 64L91 70Q97 75 90 79C94 98 84 96 75 92" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="7.5" stroke="url(#i107-icon)"/><path transform="translate(104 19) scale(0.875)" fill="#FFAD19" d="M-1.3-18.1Q0-23 1.3-18.1C4-7.1 7.1-4 18.1-1.3Q23 0 18.1 1.3C7.1 4 4 7.1 1.3 18.1Q0 23-1.3 18.1C-4 7.1-7.1 4-18.1 1.3Q-23 0-18.1-1.3C-7.1-4-4-7.1-1.3-18.1Z"/></g>
+<text x="1482" y="421" font-size="35" font-weight="650" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Ag<tspan font-style="italic">Picasso</tspan></text>
+<text x="1482" y="472" font-size="23" font-weight="400" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">限制受光面与保护范围</text>
+<path d="M1482 512 V583" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a101114)"/>
+<path d="M1417 678 l65 -26 65 26 -65 27 Z" fill="#fff" stroke="#101114" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1417 652 l65 -26 65 26 -65 27 Z" fill="#fff" stroke="#101114" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1417 626 l65 -26 65 26 -65 27 Z" fill="#fff" stroke="#101114" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1482" y="766" font-size="35" font-weight="650" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">Photoshop</text>
+<text x="1482" y="811" font-size="23" font-weight="400" text-anchor="middle" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">核对细节，确认后写入</text>
+</g>
+<line x1="70" y1="869" x2="1610" y2="869" stroke="#d3d7dc" stroke-width="2"/>
+<text x="73" y="929" font-size="28" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">自动</text>
+<text x="73" y="980" font-size="24" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">原图大于预览时启用分块</text>
+<text x="604" y="929" font-size="28" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">全图精细</text>
+<text x="604" y="980" font-size="24" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">按原像素检查整张照片</text>
+<text x="1150" y="929" font-size="28" font-weight="650" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#101114">快速预览</text>
+<text x="1150" y="980" font-size="24" font-weight="400" text-anchor="start" font-family="'Microsoft YaHei UI','Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#474a51">仅根据缩小图估计区域</text>
+</svg>

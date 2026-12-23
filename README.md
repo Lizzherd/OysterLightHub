@@ -62,6 +62,15 @@ node 3DLight/server.js --open
 [世界树的四个分支](docs/architecture/README.md#yggdrasil-的四个分支) · [四匹日马与七个模型](docs/architecture/README.md#apollo-的四匹日马) · [图解与完整步骤](docs/architecture/README.md) · [训练复现](LightPaint/training/README.md) · [八份 COS 灯位跟练](LightPaint/examples/studies/README.md)
 
 <details>
+<summary>查看 Apollo 怎样用局部细节修正全图标注</summary>
+
+[![全图先识别物体，局部按原像素复核，再把三类区域合并成绘光蒙版](docs/architecture/06-apollo-detail.png)](docs/architecture/06-apollo-detail.svg)
+
+[分割精度的三种选择与核对方法](docs/architecture/README.md#全图分割与局部细化)
+
+</details>
+
+<details>
 <summary>展开查看光感模型的训练方法和首轮对照实验</summary>
 
 [四个分支怎样参考光线与材质 · 含实拍对照](docs/architecture/05-light-study.png)
